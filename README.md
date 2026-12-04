@@ -2,6 +2,8 @@
 
 A desktop-first Grade 9 to Grade 10 Sri Lankan science course for IS 4000 Educational Technology, Group 08, University of Moratuwa.
 
+[Open the course](https://dasun-sathsara.github.io/atoms-matter-platform/)
+
 ## Run locally
 
 ```sh
@@ -29,4 +31,4 @@ npm run build:analyze
 
 Next.js 16.5.0 bundles Inter, Plus Jakarta Sans, and JetBrains Mono locally. The paper and teal interface follows the course brief and guidance from [Impeccable 4.13.1](https://github.com/pbakaus/impeccable/tree/63469aab280ac4e0829ef97f85f7a224c85569ca) and [Taste 2.5.1](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0).
 
-The GitHub URL and automatic CODEOWNERS review assignments require the project’s verified repository and handles.
+GitHub Actions builds a static export for GitHub Pages. Automatic CODEOWNERS review assignments require verified team handles.

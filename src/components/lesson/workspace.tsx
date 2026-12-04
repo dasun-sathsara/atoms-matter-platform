@@ -27,6 +27,7 @@ import {
 } from "@/components/shell/community";
 import { Overlay } from "@/components/ui/dialog";
 import { AppIcon } from "@/components/ui/icon";
+import { withBasePath } from "@/lib/base-path";
 import {
   type Lesson,
   type Stage,
@@ -258,9 +259,12 @@ export function Workspace({
               onClick={async () => {
                 setOfflineStatus("Preparing the offline copy…");
                 try {
-                  const response = await fetch(`${href(lesson)}/offline`, {
-                    signal: AbortSignal.timeout(10000),
-                  });
+                  const response = await fetch(
+                    withBasePath(`${href(lesson)}/offline`),
+                    {
+                      signal: AbortSignal.timeout(10000),
+                    },
+                  );
                   if (!response.ok) throw Error();
                   const url = URL.createObjectURL(await response.blob());
                   const link = document.createElement("a");
