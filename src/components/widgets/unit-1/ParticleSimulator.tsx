@@ -1,14 +1,13 @@
 "use client";
 
-import {
-  FlaskConical,
-  Minimize2,
-  Pause,
-  Play,
-  RotateCcw,
-  Thermometer,
-} from "lucide-react";
+import IconArrowsDiagonalMinimize2 from "@tabler/icons-react/icons/IconArrowsDiagonalMinimize2";
+import IconFlask2 from "@tabler/icons-react/icons/IconFlask2";
+import IconPlayerPause from "@tabler/icons-react/icons/IconPlayerPause";
+import IconPlayerPlay from "@tabler/icons-react/icons/IconPlayerPlay";
+import IconRotate from "@tabler/icons-react/icons/IconRotate";
+import IconTemperature from "@tabler/icons-react/icons/IconTemperature";
 import { useEffect, useRef, useState } from "react";
+import { AppIcon } from "@/components/ui/icon";
 import {
   airTemperature,
   markerDiameter,
@@ -146,7 +145,7 @@ export default function ParticleSimulator({
       <header className="lab-top">
         <div className="lab-name">
           <span>
-            <FlaskConical size={19} aria-hidden />
+            <AppIcon glyph={IconFlask2} />
           </span>
           <strong>Particle experiments</strong>
         </div>
@@ -200,13 +199,13 @@ export default function ParticleSimulator({
       <div className="lab-controls">
         {air ? (
           <p className="model-assumption">
-            <Thermometer size={16} aria-hidden />{" "}
+            <AppIcon glyph={IconTemperature} size="small" />{" "}
             <strong>{airTemperature} °C</strong> held constant in this model.
           </p>
         ) : (
           <>
             <label className="temperature-label">
-              <Thermometer size={19} aria-hidden /> Water temperature{" "}
+              <AppIcon glyph={IconTemperature} /> Water temperature{" "}
               <output aria-hidden="true">{temperature} °C</output>
               <input
                 type="range"
@@ -238,7 +237,7 @@ export default function ParticleSimulator({
                 );
               }}
             >
-              <Minimize2 size={17} />
+              <AppIcon glyph={IconArrowsDiagonalMinimize2} />
               {compressed ? "Release plunger" : "Press plunger"}
             </button>
           )}
@@ -254,7 +253,11 @@ export default function ParticleSimulator({
             aria-label={running ? "Pause particles" : "Play particles"}
             onClick={() => setRunning(!running)}
           >
-            {running ? <Pause size={17} /> : <Play size={17} />}
+            {running ? (
+              <AppIcon glyph={IconPlayerPause} />
+            ) : (
+              <AppIcon glyph={IconPlayerPlay} />
+            )}
           </button>
           <button
             type="button"
@@ -267,7 +270,7 @@ export default function ParticleSimulator({
               setAnnouncement("Experiment reset.");
             }}
           >
-            <RotateCcw size={17} />
+            <AppIcon glyph={IconRotate} />
           </button>
         </div>
         <p className="model-state" role="status">

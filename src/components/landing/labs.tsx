@@ -1,5 +1,8 @@
 "use client";
 
+import IconArrowsMove from "@tabler/icons-react/icons/IconArrowsMove";
+import IconCube from "@tabler/icons-react/icons/IconCube";
+import IconLayersIntersect from "@tabler/icons-react/icons/IconLayersIntersect";
 import { motion } from "motion/react";
 import { useCallback, useState } from "react";
 import {
@@ -8,6 +11,7 @@ import {
   StaticModel,
 } from "@/components/lesson/interactive";
 import { useStaticMode } from "@/components/shell/preferences";
+import { AppIcon } from "@/components/ui/icon";
 import { ParticleSimulator, SaltModel } from "@/components/widgets/registry";
 
 export function HeroLab() {
@@ -120,6 +124,10 @@ export function SaltExplorer() {
                 }
               }}
             >
+              <AppIcon
+                glyph={showing ? IconLayersIntersect : IconCube}
+                size="small"
+              />
               {showing
                 ? "Show diagram"
                 : mode === "failed"
@@ -147,7 +155,7 @@ export function SaltExplorer() {
                 className="button secondary"
                 onClick={() => setStep(step + 1)}
               >
-                Move ions
+                <AppIcon glyph={IconArrowsMove} size="small" /> Move ions
               </button>
             )}
           </div>

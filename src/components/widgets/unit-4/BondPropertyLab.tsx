@@ -1,5 +1,8 @@
 "use client";
+import IconBulb from "@tabler/icons-react/icons/IconBulb";
+import IconCircuitResistor from "@tabler/icons-react/icons/IconCircuitResistor";
 import { useState } from "react";
+import { AppIcon } from "@/components/ui/icon";
 import { Choices, Lab } from "../controls";
 import { LatticeDiagram } from "./LatticeDiagram";
 
@@ -42,7 +45,7 @@ export default function BondPropertyLab() {
   const [observations, setObservations] = useState<Record<string, boolean>>({});
   const current = samples[sample];
   return (
-    <Lab title="Virtual bond-property lab">
+    <Lab title="Virtual bond-property lab" glyph={IconCircuitResistor}>
       <Choices
         label="Bond property view"
         values={tabs}
@@ -89,7 +92,7 @@ export default function BondPropertyLab() {
                   });
                 }}
               >
-                Test circuit
+                <AppIcon glyph={IconBulb} size="small" /> Test circuit
               </button>
               <div className="lab-readout" role="status">
                 <strong>

@@ -1,7 +1,9 @@
 "use client";
-import { Download, Play } from "lucide-react";
+import IconDownload from "@tabler/icons-react/icons/IconDownload";
+import IconPlayerPlay from "@tabler/icons-react/icons/IconPlayerPlay";
 import { useState } from "react";
 import { useStaticMode } from "@/components/shell/preferences";
+import { AppIcon } from "@/components/ui/icon";
 import { bingo, chant } from "@/lib/chemistry/study-activities";
 import { downloadLocal } from "@/lib/storage/adapter";
 import { mastery, useCourse, useLearner } from "@/lib/storage/store";
@@ -65,7 +67,7 @@ export function RhythmCard() {
             className="button secondary"
             onClick={() => setLoaded(true)}
           >
-            <Play size={16} /> Hear the chant
+            <AppIcon glyph={IconPlayerPlay} size="small" /> Hear the chant
           </button>
         ))}
     </section>
@@ -169,7 +171,7 @@ export function CompletionBadge() {
           )
         }
       >
-        <Download size={17} /> Download course badge
+        <AppIcon glyph={IconDownload} /> Download course badge
       </button>
     </section>
   );

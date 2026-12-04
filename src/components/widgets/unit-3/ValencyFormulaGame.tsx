@@ -1,4 +1,5 @@
 "use client";
+import IconMathSymbols from "@tabler/icons-react/icons/IconMathSymbols";
 import { useState } from "react";
 import { AnswerChoice, Choices, Counter, Lab } from "../controls";
 
@@ -56,7 +57,7 @@ export default function ValencyFormulaGame() {
     setAccepted(false);
   }
   return (
-    <Lab title="Valency formula builder">
+    <Lab title="Valency formula builder" glyph={IconMathSymbols}>
       <Choices
         label="Element pair"
         values={names}

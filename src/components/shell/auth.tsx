@@ -1,9 +1,15 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import IconArrowLeft from "@tabler/icons-react/icons/IconArrowLeft";
+import IconArrowRight from "@tabler/icons-react/icons/IconArrowRight";
+import IconClipboardCheck from "@tabler/icons-react/icons/IconClipboardCheck";
+import IconSchool from "@tabler/icons-react/icons/IconSchool";
+import IconUser from "@tabler/icons-react/icons/IconUser";
+import IconUserCircle from "@tabler/icons-react/icons/IconUserCircle";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
+import { AppIcon } from "@/components/ui/icon";
 import {
   examiner,
   guest,
@@ -92,7 +98,7 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
       <section className="auth-main">
         <div className="auth-card">
           <Link href="/" className="back-link">
-            Atoms &amp; Matter
+            <AppIcon glyph={IconArrowLeft} size="small" inline /> Back to home
           </Link>
           <h1>{signup ? "Create a local alias" : "Choose a profile"}</h1>
           <p className="muted">
@@ -126,40 +132,81 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
                 </p>
               )}
               <button className="button primary" type="submit">
-                Create profile <ArrowRight size={18} />
+                Create profile <AppIcon glyph={IconArrowRight} inline />
               </button>
             </form>
           ) : (
             <div className="demo-actions">
               <button
-                className="button primary"
+                className="profile-choice"
+                aria-label="Continue as guest"
+                aria-describedby="profile-guest-help"
                 type="button"
                 onClick={() => enter(guest)}
               >
-                Continue as guest
+                <span className="profile-choice-symbol">
+                  <AppIcon glyph={IconUser} size="feature" />
+                </span>
+                <span className="profile-choice-copy">
+                  <strong>Continue as guest</strong>
+                  <small id="profile-guest-help">
+                    Start without creating an alias.
+                  </small>
+                </span>
+                <AppIcon glyph={IconArrowRight} inline />
               </button>
               <button
-                className="button secondary"
+                className="profile-choice"
+                aria-label="Open sample learner"
+                aria-describedby="profile-sample-help"
                 type="button"
                 onClick={() => enter(student)}
               >
-                Open sample learner
+                <span className="profile-choice-symbol">
+                  <AppIcon glyph={IconSchool} size="feature" />
+                </span>
+                <span className="profile-choice-copy">
+                  <strong>Open sample learner</strong>
+                  <small id="profile-sample-help">
+                    Browse example progress and notes.
+                  </small>
+                </span>
+                <AppIcon glyph={IconArrowRight} inline />
               </button>
               <button
-                className="button secondary"
+                className="profile-choice"
+                aria-label="Start examiner tour"
+                aria-describedby="profile-examiner-help"
                 type="button"
                 onClick={() => enter(examiner, true)}
               >
-                Start examiner tour
+                <span className="profile-choice-symbol">
+                  <AppIcon glyph={IconClipboardCheck} size="feature" />
+                </span>
+                <span className="profile-choice-copy">
+                  <strong>Start examiner tour</strong>
+                  <small id="profile-examiner-help">
+                    Open the guided course review.
+                  </small>
+                </span>
+                <AppIcon glyph={IconArrowRight} inline />
               </button>
               {profiles.map((profile) => (
                 <button
-                  className="button secondary"
+                  className="profile-choice"
+                  aria-label={`Open ${profile.name}`}
                   type="button"
                   key={profile.id}
                   onClick={() => enter(profile)}
                 >
-                  Open {profile.name}
+                  <span className="profile-choice-symbol">
+                    <AppIcon glyph={IconUserCircle} size="feature" />
+                  </span>
+                  <span className="profile-choice-copy">
+                    <strong>Open {profile.name}</strong>
+                    <small>Local profile</small>
+                  </span>
+                  <AppIcon glyph={IconArrowRight} inline />
                 </button>
               ))}
             </div>

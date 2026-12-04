@@ -1,4 +1,5 @@
 "use client";
+import IconCirclesRelation from "@tabler/icons-react/icons/IconCirclesRelation";
 import { useState } from "react";
 import { elements, notation, shellCounts } from "@/lib/chemistry/first-twenty";
 import { AnswerChoice, Choices, Lab } from "../controls";
@@ -11,7 +12,7 @@ export default function ShellMode() {
   const element = elements[z - 1],
     counts = shellCounts(z);
   return (
-    <Lab title="Atom builder · shell mode">
+    <Lab title="Atom builder · shell mode" glyph={IconCirclesRelation}>
       <div className="lab-examples actions">
         {[3, 8, 10, 11, 17, 20].map((id) => (
           <button

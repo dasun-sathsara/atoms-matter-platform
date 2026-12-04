@@ -1,8 +1,9 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
+import IconX from "@tabler/icons-react/icons/IconX";
 import { type ReactNode, useRef } from "react";
+import { AppIcon } from "@/components/ui/icon";
 
 export function Overlay({
   open,
@@ -47,7 +48,7 @@ export function Overlay({
               </Dialog.Description>
             </div>
             <Dialog.Close className="icon-button" aria-label="Close dialog">
-              <X size={22} />
+              <AppIcon glyph={IconX} size="feature" />
             </Dialog.Close>
           </header>
           {children}

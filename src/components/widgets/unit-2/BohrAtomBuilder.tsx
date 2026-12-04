@@ -1,4 +1,5 @@
 "use client";
+import IconAtom from "@tabler/icons-react/icons/IconAtom";
 import { useState } from "react";
 import {
   classroomIsotopes,
@@ -52,7 +53,7 @@ export default function BohrAtomBuilder() {
     setResult("");
   }
   return (
-    <Lab title="Bohr-style atom builder">
+    <Lab title="Bohr-style atom builder" glyph={IconAtom}>
       <Choices
         label="Atom builder mode"
         values={modes}

@@ -1,8 +1,9 @@
 "use client";
 
-import { Feather } from "lucide-react";
+import IconLeaf from "@tabler/icons-react/icons/IconLeaf";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
+import { AppIcon } from "@/components/ui/icon";
 import { observeStorage, useCourse } from "@/lib/storage/store";
 
 export function Preferences() {
@@ -65,7 +66,7 @@ export function LiteToggle() {
       title="Use lightweight static diagrams"
       onClick={() => set(!lite)}
     >
-      <Feather size={16} aria-hidden /> Lite Mode{" "}
+      <AppIcon glyph={IconLeaf} size="small" /> Lite Mode{" "}
       <span className="switch-track" aria-hidden />
     </button>
   );

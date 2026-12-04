@@ -1,6 +1,11 @@
 "use client";
+import IconCube from "@tabler/icons-react/icons/IconCube";
+import IconLayersIntersect from "@tabler/icons-react/icons/IconLayersIntersect";
+import IconTopologyRing3 from "@tabler/icons-react/icons/IconTopologyRing3";
+import IconTransfer from "@tabler/icons-react/icons/IconTransfer";
 import dynamic from "next/dynamic";
 import { useCallback, useState } from "react";
+import { AppIcon } from "@/components/ui/icon";
 import { Choices, Lab } from "../controls";
 import { SaltModel } from "../registry";
 import { LatticeDiagram } from "./LatticeDiagram";
@@ -135,7 +140,7 @@ export default function BondingSimulator() {
   const lattice = <LatticeDiagram />,
     dots = <DotCross formula={formula} links={links} />;
   return (
-    <Lab title="Electron transfer and sharing">
+    <Lab title="Electron transfer and sharing" glyph={IconTopologyRing3}>
       <Choices
         label="Bonding model"
         values={modes}
@@ -156,7 +161,8 @@ export default function BondingSimulator() {
               disabled={transferred}
               onClick={() => setTransferred(true)}
             >
-              Transfer one electron
+              <AppIcon glyph={IconTransfer} size="small" /> Transfer one
+              electron
             </button>
             <button
               type="button"
@@ -164,7 +170,8 @@ export default function BondingSimulator() {
               disabled={!transferred || zoom}
               onClick={() => setZoom(true)}
             >
-              Zoom out to the lattice
+              <AppIcon glyph={IconLayersIntersect} size="small" /> Zoom out to
+              the lattice
             </button>
             {transferred && (
               <button
@@ -289,7 +296,8 @@ export default function BondingSimulator() {
         </>
       )}
       {((ionic && zoom) || (!ionic && links === limit)) && (
-        <div className="actions">
+        <fieldset className="model-toolbar">
+          <legend className="sr-only">Model display</legend>
           <button
             type="button"
             className="button secondary"
@@ -298,6 +306,10 @@ export default function BondingSimulator() {
               setStatus("");
             }}
           >
+            <AppIcon
+              glyph={dimension === "3D" ? IconLayersIntersect : IconCube}
+              size="small"
+            />
             {dimension === "3D"
               ? "Show 2D model"
               : dimension === "failed"
@@ -312,7 +324,7 @@ export default function BondingSimulator() {
               onChange={setView}
             />
           )}
-        </div>
+        </fieldset>
       )}
       {status && (
         <p role="status" className="lab-note">

@@ -1,0 +1,9 @@
+# Desktop interface refinement
+
+The course uses [Tabler Icons React 3.55.0](https://github.com/tabler/tabler-icons/releases/tag/v3.55.0) under the [MIT license](tabler-license.txt). Its outline set covers the flask, atom, circuit, lattice and navigation in one consistent style. Phosphor React’s weights would also support a consistent interface. Tabler’s science-specific shapes and direct modules work for both React Server and Client Components. [Tabler’s React integration](https://docs.tabler.io/icons/libraries/react), [Phosphor’s React and SSR instructions](https://github.com/phosphor-icons/react#react-server-components-and-ssr)
+
+Import each icon from its public `@tabler/icons-react/icons/Icon…` entry. Use `AppIcon` for 16 px small controls, 18 px standard controls, or 22 px feature marks. Outline strokes are 1.8 px on the library’s 24 × 24 grid. Controls carry their accessible names, and the icons are hidden from assistive technology. Set `inline` for arrows that follow reading direction. Keep technical illustrations as their authored SVG, Canvas or 3D models.
+
+The desktop pass prioritizes the active lesson, visible stage timing, the model controls, and the next learner action. Profile choices explain what each opens, week links jump within the curriculum, and Progress links open the selected checkpoint. Graded questions, draft reflections and submitted evidence have separate visual treatments. The drawer uses labelled tabs and returns keyboard focus to its opener. Hero and panel motion is short, with the existing Lite and reduced-motion behavior.
+
+The paper and teal identity follows the course brief. The refinement used [Impeccable 4.13.1](https://github.com/pbakaus/impeccable/tree/150bd1753f44f6b4805e4437815e74edfe52836b) and [Taste 2.5.1](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0). Use the [desktop verification guide](desktop-verification.md) for the product flows.

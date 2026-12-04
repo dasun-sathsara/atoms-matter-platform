@@ -1,4 +1,5 @@
 "use client";
+import IconFilter from "@tabler/icons-react/icons/IconFilter";
 import { useState } from "react";
 import { useCourse, useLearner } from "@/lib/storage/store";
 import { Choices, Lab } from "../controls";
@@ -93,7 +94,7 @@ export default function SubstanceSortingGame() {
     count = cards.filter((_, i) => answers[`sort-${i}`] !== undefined).length;
   const situation = decisions[caseId];
   return (
-    <Lab title="Pure substance or mixture?">
+    <Lab title="Pure substance or mixture?" glyph={IconFilter}>
       <Choices
         label="Separation lab activity"
         values={modes}

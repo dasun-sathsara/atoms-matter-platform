@@ -7,11 +7,18 @@ import {
   peerChecklist,
   threads,
 } from "@content/seed-community";
-import { BookOpen, MessageSquarePlus, Plus, Search } from "lucide-react";
+import IconBook2 from "@tabler/icons-react/icons/IconBook2";
+import IconChevronRight from "@tabler/icons-react/icons/IconChevronRight";
+import IconMessageCirclePlus from "@tabler/icons-react/icons/IconMessageCirclePlus";
+import IconNotebook from "@tabler/icons-react/icons/IconNotebook";
+import IconPlus from "@tabler/icons-react/icons/IconPlus";
+import IconSearch from "@tabler/icons-react/icons/IconSearch";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { z } from "zod";
 import { TermCard } from "@/components/lesson/glossary";
 import { Overlay } from "@/components/ui/dialog";
+import { AppIcon } from "@/components/ui/icon";
 import { rubricDescriptions, soloLevels } from "@/lib/schemas/lesson";
 import { downloadLocal, prefix } from "@/lib/storage/adapter";
 import {
@@ -87,7 +94,7 @@ export function GlossaryPanel({
     <>
       <div className="community-tools">
         <label className="search-field">
-          <Search size={19} aria-hidden />
+          <AppIcon glyph={IconSearch} />
           <input
             type="search"
             value={query}
@@ -123,7 +130,7 @@ export function GlossaryPanel({
               setOpen(true);
             }}
           >
-            <Plus size={19} /> Add Glossary Term
+            <AppIcon glyph={IconPlus} /> Add Glossary Term
           </button>
         )}
       </div>
@@ -136,7 +143,19 @@ export function GlossaryPanel({
         ))}
       </div>
       {results.length === 0 && (
-        <p className="empty">Try a different word or choose All units.</p>
+        <div className="empty glossary-empty">
+          <p>No terms match these filters.</p>
+          <button
+            type="button"
+            className="button secondary"
+            onClick={() => {
+              setQuery("");
+              setUnit(0);
+            }}
+          >
+            Clear glossary filters
+          </button>
+        </div>
       )}
       <Overlay
         open={open}
@@ -314,7 +333,7 @@ export function ForumThread({ threadId }: { threadId: string }) {
         </label>
         <div className="actions">
           <button className="button primary" type="submit">
-            <MessageSquarePlus size={18} /> Post reply
+            <AppIcon glyph={IconMessageCirclePlus} /> Post reply
           </button>
           <small role="status">{status}</small>
         </div>
@@ -337,8 +356,11 @@ export function ForumsPage() {
                 aria-pressed={thread === item.id}
                 onClick={() => setThread(item.id)}
               >
-                <small>Lesson {item.lesson}</small>
-                {item.title}
+                <span>
+                  <small>Lesson {item.lesson}</small>
+                  {item.title}
+                </span>
+                <AppIcon glyph={IconChevronRight} size="small" inline />
               </button>
             ))}
           </div>
@@ -364,7 +386,9 @@ export function JournalEditor({
   return (
     <section className="journal-editor">
       <div className="section-head">
-        <h3>Week {week} reflection</h3>
+        <h3>
+          <AppIcon glyph={IconNotebook} /> Week {week} reflection
+        </h3>
         <span className="private-label">On this browser</span>
       </div>
       {prompt && <p>{prompt}</p>}
@@ -419,7 +443,11 @@ export function JournalEditor({
     </section>
   );
 }
-export function ProgressPage({ authored = [] }: { authored?: string[] }) {
+export function ProgressPage({
+  authored,
+}: {
+  authored: Record<string, string>;
+}) {
   const learner = useLearner();
   const total = mastery(learner);
   const evidence = Object.values(learner.assessments).filter(
@@ -447,21 +475,30 @@ export function ProgressPage({ authored = [] }: { authored?: string[] }) {
           {["unit-1", "unit-2", "unit-3", "unit-4", "kcl-capstone"].map(
             (id, index) => {
               const attempt = learner.assessments[id];
-              const live = authored.includes(id);
+              const url = authored[id];
+              const label =
+                index < 4 ? `Unit ${index + 1} mastery` : "KCl Capstone";
               return (
                 <div className="score-row" key={id}>
                   <span>
-                    {index < 4 ? `Unit ${index + 1}` : "KCl Capstone"}
-                    <small>
-                      {live ? "Authored assessment" : "Awaiting course content"}
-                    </small>
+                    {url ? (
+                      <Link className="checkpoint-link" href={url}>
+                        {label}{" "}
+                        <AppIcon glyph={IconChevronRight} size="small" inline />
+                      </Link>
+                    ) : (
+                      label
+                    )}
+                    {attempt?.selfAssessment && (
+                      <small>SOLO: {attempt.selfAssessment}</small>
+                    )}
                   </span>
                   <strong>
                     {attempt?.status === "submitted"
                       ? `Submitted · ${attempt.score}%`
                       : attempt
                         ? "Provisional"
-                        : live
+                        : url
                           ? "Unassessed"
                           : "Unavailable"}
                   </strong>
@@ -495,7 +532,7 @@ export function ProgressPage({ authored = [] }: { authored?: string[] }) {
       </div>
       <section className="surface rubric" id="rubric">
         <h2>
-          <BookOpen size={23} /> SOLO rubric
+          <AppIcon glyph={IconBook2} size="feature" /> SOLO rubric
         </h2>
         <div className="rubric-grid">
           {soloLevels.map((level, i) => (

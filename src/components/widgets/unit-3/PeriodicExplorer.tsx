@@ -1,4 +1,5 @@
 "use client";
+import IconTable from "@tabler/icons-react/icons/IconTable";
 import { useState } from "react";
 import {
   elements,
@@ -17,7 +18,7 @@ export default function PeriodicExplorer() {
   const groupLabel = (group: (typeof mainGroups)[number]) =>
     mode === "IUPAC groups" ? group : romanGroups[mainGroups.indexOf(group)];
   return (
-    <Lab title="Periodic table explorer">
+    <Lab title="Periodic table explorer" glyph={IconTable}>
       <Choices
         label="Group headers"
         values={modes}

@@ -1,16 +1,17 @@
 "use client";
 
 import { peerChecklist } from "@content/seed-community";
-import {
-  ArrowLeft,
-  ArrowRight,
-  MessageSquare,
-  NotebookPen,
-  Pause,
-  Play,
-} from "lucide-react";
+import IconArrowLeft from "@tabler/icons-react/icons/IconArrowLeft";
+import IconArrowRight from "@tabler/icons-react/icons/IconArrowRight";
+import IconCircleCheck from "@tabler/icons-react/icons/IconCircleCheck";
+import IconClipboardCheck from "@tabler/icons-react/icons/IconClipboardCheck";
+import IconMessageCircle from "@tabler/icons-react/icons/IconMessageCircle";
+import IconNotebook from "@tabler/icons-react/icons/IconNotebook";
+import IconPlayerPause from "@tabler/icons-react/icons/IconPlayerPause";
+import IconPlayerPlay from "@tabler/icons-react/icons/IconPlayerPlay";
 import { useEffect, useState } from "react";
 import { useStaticMode } from "@/components/shell/preferences";
+import { AppIcon } from "@/components/ui/icon";
 import {
   type QuizQuestion,
   rubricDescriptions,
@@ -84,17 +85,19 @@ export function FormativeCheck({
   id,
   questions,
   onAttempt,
+  insideMastery = false,
 }: {
   id: string;
   questions: QuizQuestion[];
   onAttempt?: () => void;
+  insideMastery?: boolean;
 }) {
   const { lesson } = useLesson();
   const saved = useLearner().lessons[lesson.id]?.answers ?? {};
   const answer = useCourse((state) => state.answer);
   return (
     <section className="formative">
-      <h3>Check your explanation</h3>
+      {!insideMastery && <h3>Check your explanation</h3>}
       {questions.map((question) => {
         const key = `${id}-${question.id}`;
         const selected = saved[key];
@@ -191,55 +194,70 @@ export function MasteryCheck({
     });
   }
   return (
-    <section className="mastery-check">
-      <h3>
-        {title} · {unitWeight}% of course
-      </h3>
+    <section
+      className="mastery-check"
+      id={`checkpoint-${id}`}
+      aria-labelledby={`${id}-heading`}
+    >
+      <header className="assessment-head">
+        <AppIcon glyph={IconClipboardCheck} size="feature" />
+        <h3 id={`${id}-heading`} tabIndex={-1}>
+          {title}
+        </h3>
+        <span className="assessment-weight">{unitWeight}% of course</span>
+      </header>
       <FormativeCheck
         id={id}
+        insideMastery
         questions={questions}
         onAttempt={() => {
           if (!submitted)
             assess(id, { status: "provisional", score: 0, evidence: {} });
         }}
       />
-      <label>
-        {writtenPrompt}
-        <span className="small-note">
-          Saved in this browser. Keep personal details out of your response.
-        </span>
-        <textarea
-          rows={5}
-          maxLength={4000}
-          value={written}
-          onChange={(e) => save(id, e.target.value)}
-        />
-      </label>
-      <details>
-        <summary>SOLO rubric and examples</summary>
-        <dl>
-          {soloLevels.map((level, i) => (
-            <div key={level}>
-              <dt>{level}</dt>
-              <dd>{soloRubric[i]}</dd>
-              <dd>{examples[i]}</dd>
-            </div>
-          ))}
-        </dl>
-      </details>
-      <label>
-        My SOLO level (self-assessed)
-        <select
-          value={learner.written[`${id}-solo`] ?? ""}
-          onChange={(e) => save(`${id}-solo`, e.target.value)}
-        >
-          <option value="">Choose a level</option>
-          {soloLevels.map((level) => (
-            <option key={level}>{level}</option>
-          ))}
-        </select>
-      </label>
-      <p role="status">
+      <div className="assessment-reflection">
+        <h4>Written response</h4>
+        <label>
+          {writtenPrompt}
+          <span className="small-note">
+            Saved in this browser. Keep personal details out of your response.
+          </span>
+          <textarea
+            rows={5}
+            maxLength={4000}
+            value={written}
+            onChange={(e) => save(id, e.target.value)}
+          />
+        </label>
+        <details className="solo-examples">
+          <summary>SOLO rubric and examples</summary>
+          <dl>
+            {soloLevels.map((level, i) => (
+              <div key={level}>
+                <dt>{level}</dt>
+                <dd>{soloRubric[i]}</dd>
+                <dd>{examples[i]}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+        <label>
+          My SOLO level (self-assessed)
+          <select
+            value={learner.written[`${id}-solo`] ?? ""}
+            onChange={(e) => save(`${id}-solo`, e.target.value)}
+          >
+            <option value="">Choose a level</option>
+            {soloLevels.map((level) => (
+              <option key={level}>{level}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <p className="assessment-status" role="status">
+        {submitted?.status === "submitted" && (
+          <AppIcon glyph={IconCircleCheck} size="small" />
+        )}
         {submitted?.status === "submitted"
           ? `Last submitted multiple-choice score: ${submitted.score}%.`
           : selected.length
@@ -270,14 +288,14 @@ export function MasteryCheck({
         )}
       </div>
       {submitted?.selfAssessment && (
-        <details>
+        <details className="submitted-response">
           <summary>Last submitted reflection</summary>
           <p>SOLO self-assessment: {submitted.selfAssessment}</p>
           <p>{submitted.writtenResponse}</p>
         </details>
       )}
 
-      <p>
+      <p className="small-note assessment-note">
         Multiple-choice answers are auto-scored. Your written response and SOLO
         level are self-assessed.
       </p>
@@ -323,7 +341,7 @@ export function AnimatedDiagram({
           aria-label="Previous diagram"
           onClick={() => setStep((step + steps.length - 1) % steps.length)}
         >
-          <ArrowLeft size={18} />
+          <AppIcon glyph={IconArrowLeft} inline />
         </button>
         <button
           className="icon-button"
@@ -331,7 +349,11 @@ export function AnimatedDiagram({
           aria-label={playing ? "Pause diagram" : "Play diagram"}
           onClick={() => setPlaying(!playing)}
         >
-          {playing ? <Pause size={18} /> : <Play size={18} />}
+          {playing ? (
+            <AppIcon glyph={IconPlayerPause} />
+          ) : (
+            <AppIcon glyph={IconPlayerPlay} />
+          )}
         </button>
         <button
           className="icon-button"
@@ -339,7 +361,7 @@ export function AnimatedDiagram({
           aria-label="Next diagram"
           onClick={() => setStep((step + 1) % steps.length)}
         >
-          <ArrowRight size={18} />
+          <AppIcon glyph={IconArrowRight} inline />
         </button>
       </div>
     </figure>
@@ -418,7 +440,7 @@ export function ForumPrompt({
         type="button"
         onClick={() => open("forum", threadId)}
       >
-        <MessageSquare size={18} /> Open discussion
+        <AppIcon glyph={IconMessageCircle} /> Open discussion
       </button>
     </aside>
   );
@@ -440,7 +462,7 @@ export function JournalPrompt({
         type="button"
         onClick={() => open("journal")}
       >
-        <NotebookPen size={18} /> Open My Journal
+        <AppIcon glyph={IconNotebook} /> Open My Journal
       </button>
     </aside>
   );
@@ -506,7 +528,7 @@ export function VideoEmbed({
               type="button"
               onClick={() => setActive(true)}
             >
-              <Play size={17} /> Load and play video
+              <AppIcon glyph={IconPlayerPlay} /> Load and play video
             </button>
           )}
         </>

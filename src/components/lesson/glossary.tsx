@@ -2,9 +2,10 @@
 
 import { glossary } from "@content/glossary";
 import * as Popover from "@radix-ui/react-popover";
-import { Volume2 } from "lucide-react";
+import IconVolume2 from "@tabler/icons-react/icons/IconVolume2";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useStaticMode } from "@/components/shell/preferences";
+import { AppIcon } from "@/components/ui/icon";
 import { type Term, useCourse } from "@/lib/storage/store";
 
 export function SayTerm({ term }: { term: Term }) {
@@ -37,7 +38,7 @@ export function SayTerm({ term }: { term: Term }) {
           else speak();
         }}
       >
-        <Volume2 size={19} />
+        <AppIcon glyph={IconVolume2} />
       </button>
       {status && <small role="status">{status}</small>}
     </>

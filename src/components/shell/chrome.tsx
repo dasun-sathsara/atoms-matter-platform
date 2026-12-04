@@ -1,11 +1,18 @@
 "use client";
 
 import * as Menu from "@radix-ui/react-dropdown-menu";
-import { Atom, ChevronDown } from "lucide-react";
+import IconAtom from "@tabler/icons-react/icons/IconAtom";
+import IconBook2 from "@tabler/icons-react/icons/IconBook2";
+import IconChartBar from "@tabler/icons-react/icons/IconChartBar";
+import IconChevronDown from "@tabler/icons-react/icons/IconChevronDown";
+import IconListDetails from "@tabler/icons-react/icons/IconListDetails";
+import IconMessageCircle from "@tabler/icons-react/icons/IconMessageCircle";
+import IconNotebook from "@tabler/icons-react/icons/IconNotebook";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { Overlay } from "@/components/ui/dialog";
+import { AppIcon } from "@/components/ui/icon";
 import { guest, useCourse } from "@/lib/storage/store";
 import { LiteToggle } from "./preferences";
 
@@ -13,7 +20,7 @@ export function Brand({ href = "/" }: { href?: string }) {
   return (
     <Link href={href} className="brand">
       <span className="brand-icon">
-        <Atom size={22} aria-hidden />
+        <AppIcon glyph={IconAtom} size="feature" />
       </span>
       <span>
         Atoms <small>&amp;</small> Matter
@@ -41,12 +48,12 @@ export function MarketingNav() {
   );
 }
 const links = [
-  ["/course", "Curriculum"],
-  ["/course/glossary", "Glossary"],
-  ["/course/forums", "Forums"],
-  ["/course/journal", "Journal"],
-  ["/course/progress", "Progress"],
-];
+  ["/course", "Curriculum", IconListDetails],
+  ["/course/glossary", "Glossary", IconBook2],
+  ["/course/forums", "Forums", IconMessageCircle],
+  ["/course/journal", "Journal", IconNotebook],
+  ["/course/progress", "Progress", IconChartBar],
+] as const;
 export function CourseNav() {
   const pathname = usePathname(),
     router = useRouter();
@@ -62,15 +69,22 @@ export function CourseNav() {
       <div className="wrap nav-inner course-nav">
         <Brand href="/course" />
         <nav className="course-links" aria-label="Course tools">
-          {links.map(([href, label]) => (
-            <Link
-              href={href}
-              key={href}
-              aria-current={pathname === href ? "page" : undefined}
-            >
-              {label}
-            </Link>
-          ))}
+          {links.map(([href, label, glyph]) => {
+            const inLesson =
+              href === "/course" && pathname.startsWith("/course/unit-");
+            return (
+              <Link
+                href={href}
+                key={href}
+                aria-current={
+                  pathname === href ? "page" : inLesson ? "location" : undefined
+                }
+              >
+                <AppIcon glyph={glyph} size="small" />
+                {label}
+              </Link>
+            );
+          })}
         </nav>
         <div className="nav-actions">
           <LiteToggle />
@@ -86,7 +100,7 @@ export function CourseNav() {
                   .map((word) => word[0])
                   .join("")}
               </span>
-              <ChevronDown size={15} aria-hidden />
+              <AppIcon glyph={IconChevronDown} size="small" />
             </Menu.Trigger>
             <Menu.Portal>
               <Menu.Content align="end" className="menu" sideOffset={8}>

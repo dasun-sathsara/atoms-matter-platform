@@ -2,15 +2,15 @@
 
 import { threads } from "@content/seed-community";
 import * as Tabs from "@radix-ui/react-tabs";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  Download,
-  Library,
-  MessageSquare,
-  NotebookPen,
-} from "lucide-react";
+import IconArrowLeft from "@tabler/icons-react/icons/IconArrowLeft";
+import IconArrowRight from "@tabler/icons-react/icons/IconArrowRight";
+import IconBook2 from "@tabler/icons-react/icons/IconBook2";
+import IconCheck from "@tabler/icons-react/icons/IconCheck";
+import IconCircleCheck from "@tabler/icons-react/icons/IconCircleCheck";
+import IconClock from "@tabler/icons-react/icons/IconClock";
+import IconDownload from "@tabler/icons-react/icons/IconDownload";
+import IconMessageCircle from "@tabler/icons-react/icons/IconMessageCircle";
+import IconNotebook from "@tabler/icons-react/icons/IconNotebook";
 import Link from "next/link";
 import {
   createContext,
@@ -26,6 +26,7 @@ import {
   JournalEditor,
 } from "@/components/shell/community";
 import { Overlay } from "@/components/ui/dialog";
+import { AppIcon } from "@/components/ui/icon";
 import {
   type Lesson,
   type Stage,
@@ -86,6 +87,15 @@ export function Workspace({
       save(lesson.id, { stage: requested });
     else if (!record) save(lesson.id, { stage: 0 });
   }, [lesson.id, profile.id, ready, save]);
+  useEffect(() => {
+    if (!ready || current !== 3) return;
+    const hash = window.location.hash;
+    if (!hash.startsWith("#checkpoint-")) return;
+    const section = document.getElementById(hash.slice(1));
+    if (!section) return;
+    section.querySelector("h3")?.focus({ preventScroll: true });
+    section.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [current, ready]);
   function go(index: number) {
     save(lesson.id, { stage: index });
     requestAnimationFrame(() =>
@@ -107,57 +117,76 @@ export function Workspace({
       <main className="wrap lesson-layout" id="main-content">
         <aside className="lesson-rail">
           <Link href="/course" className="back-link">
-            <ArrowLeft size={16} /> Curriculum
+            <AppIcon glyph={IconArrowLeft} size="small" inline /> Curriculum
           </Link>
+          <div className="rail-context">
+            <span>
+              Week {lesson.week} · Lesson {lesson.lessonNumber}
+            </span>
+            <p aria-hidden="true">{lesson.title}</p>
+          </div>
           <nav className="stage-stepper" aria-label="Lesson stages">
             {stages.map((stage, i) => (
               <button
                 key={stage}
                 type="button"
-                aria-label={`${i + 1}. ${titles[i]} · ${stageLabels[i]}`}
+                aria-label={`${i + 1}. ${titles[i]} · ${stageLabels[i]} · ${lesson.stageMinutes[i]} minutes`}
                 aria-current={current === i ? "step" : undefined}
                 aria-controls={`stage-${stage}`}
                 onClick={() => go(i)}
               >
-                <span className="step-number">{i + 1}</span>
-                {titles[i]}
+                <span className="step-number" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <span className="step-title">{titles[i]}</span>
+                <span className="step-minutes" aria-hidden="true">
+                  {lesson.stageMinutes[i]}m
+                </span>
               </button>
             ))}
           </nav>
+          {finished && (
+            <p className="rail-finished">
+              <AppIcon glyph={IconCircleCheck} size="small" /> Lesson completed
+            </p>
+          )}
           {sibling && (
             <Link className="sibling-link" href={href(sibling)}>
-              Lesson {sibling.lessonNumber} <ArrowRight size={16} />
+              Lesson {sibling.lessonNumber}{" "}
+              <AppIcon glyph={IconArrowRight} size="small" inline />
             </Link>
           )}
         </aside>
         <div className="lesson-center">
           <div className="lesson-breadcrumb">
-            <span>
-              Week {lesson.week} · Lesson {lesson.lessonNumber}
+            <span className="lesson-duration">
+              <AppIcon glyph={IconClock} size="small" />{" "}
+              {lesson.durationMinutes} min
             </span>
-            <div className="lesson-tools">
+            <fieldset className="lesson-tools">
+              <legend className="sr-only">Open lesson tools</legend>
               <button
                 type="button"
                 className="button ghost"
                 onClick={() => open("forum")}
               >
-                <MessageSquare size={17} /> Forum
+                <AppIcon glyph={IconMessageCircle} /> Forum
               </button>
               <button
                 type="button"
                 className="button ghost"
                 onClick={() => open("glossary")}
               >
-                <Library size={17} /> Glossary
+                <AppIcon glyph={IconBook2} /> Glossary
               </button>
               <button
                 type="button"
                 className="button ghost"
                 onClick={() => open("journal")}
               >
-                <NotebookPen size={17} /> Journal
+                <AppIcon glyph={IconNotebook} /> Journal
               </button>
-            </div>
+            </fieldset>
           </div>
           <header className="lesson-header">
             <h1>{lesson.title}</h1>
@@ -167,7 +196,7 @@ export function Workspace({
               ))}
             </ul>
             <details className="lesson-metadata">
-              <summary>Lesson details</summary>
+              <summary>Syllabus and outcomes</summary>
               <p>
                 {lesson.nieAnchor} · {lesson.durationMinutes} min
               </p>
@@ -189,7 +218,7 @@ export function Workspace({
                     disabled={!actionable || finished}
                     onClick={() => save(lesson.id, { complete: true })}
                   >
-                    <Check size={18} />
+                    <AppIcon glyph={IconCheck} />
                     {finished ? "Lesson finished" : "Finish lesson"}
                   </button>
                   {!actionable && (
@@ -206,7 +235,8 @@ export function Workspace({
                   className="button primary"
                   onClick={() => go(current + 1)}
                 >
-                  Continue to {titles[current + 1]} <ArrowRight size={18} />
+                  Continue to {titles[current + 1]}{" "}
+                  <AppIcon glyph={IconArrowRight} inline />
                 </button>
               )}
             </div>
@@ -214,12 +244,12 @@ export function Workspace({
           <footer className="lesson-footer">
             {previous && (
               <Link className="button secondary" href={href(previous)}>
-                <ArrowLeft size={17} /> Previous lesson
+                <AppIcon glyph={IconArrowLeft} inline /> Previous lesson
               </Link>
             )}
             {next && (
               <Link className="button secondary" href={href(next)}>
-                Next lesson <ArrowRight size={17} />
+                Next lesson <AppIcon glyph={IconArrowRight} inline />
               </Link>
             )}
             <button
@@ -246,7 +276,7 @@ export function Workspace({
                 }
               }}
             >
-              <Download size={17} /> Download lesson
+              <AppIcon glyph={IconDownload} /> Download lesson
             </button>
             <small role="status">{offlineStatus}</small>
           </footer>
@@ -260,13 +290,20 @@ export function Workspace({
         description={`Lesson ${lesson.lessonNumber}`}
       >
         <Tabs.Root
+          className="lesson-tool-tabs"
           value={tool}
           onValueChange={(value) => setTool(value as Tool)}
         >
           <Tabs.List className="drawer-tabs" aria-label="Lesson tools">
-            <Tabs.Trigger value="forum">Forum</Tabs.Trigger>
-            <Tabs.Trigger value="glossary">Glossary</Tabs.Trigger>
-            <Tabs.Trigger value="journal">Journal</Tabs.Trigger>
+            <Tabs.Trigger value="forum">
+              <AppIcon glyph={IconMessageCircle} size="small" /> Forum
+            </Tabs.Trigger>
+            <Tabs.Trigger value="glossary">
+              <AppIcon glyph={IconBook2} size="small" /> Glossary
+            </Tabs.Trigger>
+            <Tabs.Trigger value="journal">
+              <AppIcon glyph={IconNotebook} size="small" /> Journal
+            </Tabs.Trigger>
           </Tabs.List>
           <Tabs.Content value="forum">
             <ForumThread threadId={thread} />

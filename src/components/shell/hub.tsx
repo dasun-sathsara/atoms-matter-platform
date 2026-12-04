@@ -1,18 +1,17 @@
 "use client";
 
 import { units } from "@content/course.meta";
-import {
-  ArrowRight,
-  BookOpen,
-  CheckCircle2,
-  Circle,
-  Clock3,
-  FileText,
-  Target,
-} from "lucide-react";
+import IconArrowRight from "@tabler/icons-react/icons/IconArrowRight";
+import IconBook2 from "@tabler/icons-react/icons/IconBook2";
+import IconCircle from "@tabler/icons-react/icons/IconCircle";
+import IconCircleCheck from "@tabler/icons-react/icons/IconCircleCheck";
+import IconClock from "@tabler/icons-react/icons/IconClock";
+import IconNotes from "@tabler/icons-react/icons/IconNotes";
+import IconTargetArrow from "@tabler/icons-react/icons/IconTargetArrow";
 import Link from "next/link";
 import { useState } from "react";
 import { Overlay } from "@/components/ui/dialog";
+import { AppIcon } from "@/components/ui/icon";
 import { type Lesson, stageLabels } from "@/lib/schemas/lesson";
 import {
   canFinish,
@@ -58,63 +57,72 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
         )}
       </div>
       {profile.id === examiner.id && <ExaminerTour reference={lessons[0]} />}
-      <section className="resume">
-        <div>
-          <p className="week-label">
-            {entry ? "Continue where you left off" : "Your next lesson"}
-          </p>
-          <h2>
-            Lesson {next.lessonNumber} · {next.title}
-          </h2>
-          <p>
-            Stage {stage + 1} of 4 · {stageLabels[stage]}{" "}
-            <span className="resume-time">
-              ·{" "}
-              {next.stageMinutes
-                .slice(stage)
-                .reduce((sum, value) => sum + value, 0)}{" "}
-              min scheduled
+      <div className="course-overview">
+        <section className="resume" aria-label="Next lesson">
+          <div>
+            <p className="week-label">
+              {entry ? "Continue where you left off" : "Your next lesson"}
+            </p>
+            <h2>
+              Lesson {next.lessonNumber} · {next.title}
+            </h2>
+            <p>
+              Stage {stage + 1} of 4 · {stageLabels[stage]}{" "}
+              <span className="resume-time">
+                ·{" "}
+                {next.stageMinutes
+                  .slice(stage)
+                  .reduce((sum, value) => sum + value, 0)}{" "}
+                min scheduled
+              </span>
+            </p>
+          </div>
+          <Link className="button primary" href={href(next)}>
+            {entry?.complete
+              ? "Review Lesson"
+              : entry
+                ? "Resume Lesson"
+                : "Start Lesson"}{" "}
+            <AppIcon glyph={IconArrowRight} inline />
+          </Link>
+        </section>
+        <section className="stats" aria-label="Your course record">
+          <div>
+            <AppIcon glyph={IconBook2} />
+            <span>
+              Lessons completed<strong>{complete} / 8</strong>
             </span>
-          </p>
-        </div>
-        <Link className="button primary" href={href(next)}>
-          {entry?.complete
-            ? "Review Lesson"
-            : entry
-              ? "Resume Lesson"
-              : "Start Lesson"}{" "}
-          <ArrowRight size={19} />
-        </Link>
-      </section>
-      <div className="stats">
-        <div>
-          <BookOpen />
-          <span>
-            Lessons completed<strong>{complete} / 8</strong>
-          </span>
-        </div>
-        <div>
-          <Target />
-          <span>
-            Mastery
-            <strong>{score === null ? "Unassessed" : `${score}%`}</strong>
-          </span>
-        </div>
-        <div>
-          <FileText />
-          <span>
-            Journal entries
-            <strong>
-              {
-                Object.values(learner.journal).filter((item) =>
-                  item.text.trim(),
-                ).length
-              }{" "}
-              / 4
-            </strong>
-          </span>
-        </div>
+          </div>
+          <div>
+            <AppIcon glyph={IconTargetArrow} />
+            <span>
+              Mastery
+              <strong>{score === null ? "Unassessed" : `${score}%`}</strong>
+            </span>
+          </div>
+          <div>
+            <AppIcon glyph={IconNotes} />
+            <span>
+              Journal entries
+              <strong>
+                {
+                  Object.values(learner.journal).filter((item) =>
+                    item.text.trim(),
+                  ).length
+                }{" "}
+                / 4
+              </strong>
+            </span>
+          </div>
+        </section>
       </div>
+      <nav className="unit-jumps" aria-label="Jump to a week">
+        {units.map((unit) => (
+          <a href={`#${unit.slug}`} key={unit.slug}>
+            Week {unit.week}
+          </a>
+        ))}
+      </nav>
       <div className="unit-list">
         {units.map((unit) => {
           const members = lessons.filter((l) => l.unitSlug === unit.slug);
@@ -158,18 +166,27 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
                   <div className="lesson-row" key={l.id}>
                     <span className="row-icon">
                       {p?.complete ? (
-                        <CheckCircle2 aria-label="Completed" />
+                        <>
+                          <AppIcon glyph={IconCircleCheck} />
+                          <span className="sr-only">Completed</span>
+                        </>
                       ) : p ? (
-                        <Clock3 aria-label="In progress" />
+                        <>
+                          <AppIcon glyph={IconClock} />
+                          <span className="sr-only">In progress</span>
+                        </>
                       ) : (
-                        <Circle aria-label="Not started" />
+                        <>
+                          <AppIcon glyph={IconCircle} />
+                          <span className="sr-only">Not started</span>
+                        </>
                       )}
                     </span>
                     <div>
+                      <h3>{l.title}</h3>
                       <p className="small-note">
                         Lesson {l.lessonNumber} · {l.durationMinutes} min
                       </p>
-                      <h3>{l.title}</h3>
                     </div>
                     <Link
                       className="button secondary"
@@ -177,7 +194,7 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
                       aria-label={`${p?.complete ? "Review" : p ? "Resume" : "Start"} lesson ${l.lessonNumber}`}
                     >
                       {p?.complete ? "Review" : p ? "Resume" : "Start"}{" "}
-                      <ArrowRight size={17} />
+                      <AppIcon glyph={IconArrowRight} inline />
                     </Link>
                   </div>
                 );

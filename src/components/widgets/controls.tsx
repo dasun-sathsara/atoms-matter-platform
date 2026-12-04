@@ -1,16 +1,25 @@
 "use client";
+import type { TablerIcon } from "@tabler/icons-react";
+import IconMinus from "@tabler/icons-react/icons/IconMinus";
+import IconPlus from "@tabler/icons-react/icons/IconPlus";
 import { type ReactNode, useId, useState } from "react";
+import { AppIcon } from "@/components/ui/icon";
 export function Lab({
   title,
+  glyph,
   children,
 }: {
   title: string;
+  glyph: TablerIcon;
   children: ReactNode;
 }) {
   const id = useId();
   return (
     <section className="course-lab" aria-labelledby={id}>
       <header>
+        <span className="lab-heading-icon">
+          <AppIcon glyph={glyph} size="feature" />
+        </span>
         <h3 id={id}>{title}</h3>
       </header>
       {children}
@@ -29,7 +38,7 @@ export function Choices<T extends string>({
   onChange: (value: T) => void;
 }) {
   return (
-    <fieldset className="lab-choices">
+    <fieldset className="lab-choices lab-switcher">
       <legend className="sr-only">{label}</legend>
       {values.map((value) => (
         <button
@@ -68,7 +77,7 @@ export function Counter({
         disabled={value <= min}
         onClick={() => onChange(value - 1)}
       >
-        −
+        <AppIcon glyph={IconMinus} size="small" />
       </button>
       <output aria-label={label}>{value}</output>
       <button
@@ -78,7 +87,7 @@ export function Counter({
         disabled={value >= max}
         onClick={() => onChange(value + 1)}
       >
-        +
+        <AppIcon glyph={IconPlus} size="small" />
       </button>
     </div>
   );

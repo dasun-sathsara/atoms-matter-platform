@@ -1,9 +1,11 @@
 import { units } from "@content/course.meta";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import IconArrowDown from "@tabler/icons-react/icons/IconArrowDown";
+import IconArrowRight from "@tabler/icons-react/icons/IconArrowRight";
 import Link from "next/link";
 import { HeroLab, SaltExplorer } from "@/components/landing/labs";
 import { Diagram } from "@/components/lesson/interactive";
 import { Footer, MarketingNav } from "@/components/shell/chrome";
+import { AppIcon } from "@/components/ui/icon";
 import { lessonOverview } from "@/lib/content";
 
 export default function Home() {
@@ -14,16 +16,18 @@ export default function Home() {
       <main id="main-content">
         <section className="hero wrap">
           <div className="hero-copy">
-            <h1>See inside matter.</h1>
+            <h1>
+              See inside <span>matter.</span>
+            </h1>
             <p className="course-label">
               Sri Lankan G.C.E. O/L Science · Grade 9 to 10
             </p>
             <div className="actions">
               <Link className="button primary" href="/course">
-                Open course <ArrowRight size={18} />
+                Open course <AppIcon glyph={IconArrowRight} inline />
               </Link>
               <a className="button secondary" href="#curriculum">
-                View curriculum <ArrowDown size={17} />
+                View curriculum <AppIcon glyph={IconArrowDown} />
               </a>
             </div>
             <div className="hero-facts">4 weeks · 8 lessons · 45 min each</div>
@@ -67,7 +71,7 @@ export default function Home() {
                     src={`/images/${["particles", "shells", "periodic", "lattice"][i]}.svg`}
                     alt=""
                   />
-                  <ArrowRight size={20} />
+                  <AppIcon glyph={IconArrowRight} inline />
                 </div>
               </Link>
             ))}
