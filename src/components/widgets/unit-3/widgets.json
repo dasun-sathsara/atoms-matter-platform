@@ -3,11 +3,11 @@
   "widgets": [
     {
       "id": "periodic-table-explorer",
-      "component": null
+      "component": "PeriodicExplorer"
     },
     {
       "id": "valency-formula-builder",
-      "component": null
+      "component": "ValencyFormulaGame"
     }
   ]
 }

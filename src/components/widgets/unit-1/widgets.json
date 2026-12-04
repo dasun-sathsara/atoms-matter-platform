@@ -7,7 +7,7 @@
     },
     {
       "id": "substance-sorting",
-      "component": null
+      "component": "SubstanceSortingGame"
     }
   ]
 }

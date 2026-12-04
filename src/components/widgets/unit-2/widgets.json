@@ -3,11 +3,11 @@
   "widgets": [
     {
       "id": "bohr-atom-builder",
-      "component": null
+      "component": "BohrAtomBuilder"
     },
     {
       "id": "atom-builder-shells",
-      "component": null
+      "component": "ShellMode"
     }
   ]
 }

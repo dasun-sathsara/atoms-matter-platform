@@ -3,11 +3,11 @@
   "widgets": [
     {
       "id": "bonding-simulator",
-      "component": null
+      "component": "BondingSimulator"
     },
     {
       "id": "bond-property-lab",
-      "component": null
+      "component": "BondPropertyLab"
     }
   ]
 }

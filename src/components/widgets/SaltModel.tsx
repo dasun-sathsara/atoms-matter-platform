@@ -115,6 +115,7 @@ export default function SaltModel({
   aqueous,
   angle,
   step = 0,
+  scale = 1,
   fallback,
   onReady,
   onFailure,
@@ -122,6 +123,7 @@ export default function SaltModel({
   aqueous: boolean;
   angle: readonly [number, number];
   step?: number;
+  scale?: number;
   fallback: React.ReactNode;
   onReady: () => void;
   onFailure: () => void;
@@ -137,10 +139,12 @@ export default function SaltModel({
       onReady={onReady}
       onFailure={onFailure}
     >
-      <Rotation angle={angle}>
-        <Ions aqueous={aqueous} step={aqueous ? step : 0} sodium />
-        <Ions aqueous={aqueous} step={aqueous ? step : 0} sodium={false} />
-      </Rotation>
+      <group scale={scale}>
+        <Rotation angle={angle}>
+          <Ions aqueous={aqueous} step={aqueous ? step : 0} sodium />
+          <Ions aqueous={aqueous} step={aqueous ? step : 0} sodium={false} />
+        </Rotation>
+      </group>
     </Scene3D>
   );
 }

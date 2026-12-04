@@ -453,7 +453,7 @@ export function ProgressPage({ authored = [] }: { authored?: string[] }) {
                   <span>
                     {index < 4 ? `Unit ${index + 1}` : "KCl Capstone"}
                     <small>
-                      {live ? "Authored assessment" : "Teammate scaffold"}
+                      {live ? "Authored assessment" : "Awaiting course content"}
                     </small>
                   </span>
                   <strong>
@@ -463,7 +463,7 @@ export function ProgressPage({ authored = [] }: { authored?: string[] }) {
                         ? "Provisional"
                         : live
                           ? "Unassessed"
-                          : "Pending authoring"}
+                          : "Unavailable"}
                   </strong>
                 </div>
               );

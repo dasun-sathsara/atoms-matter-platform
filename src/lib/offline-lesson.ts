@@ -2,8 +2,14 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { glossary } from "@content/glossary";
 import { compile } from "@mdx-js/mdx";
+import { bingo, chant } from "./chemistry/study-activities";
 import { type Ast, properties } from "./mdx-structure";
-import type { Lesson, QuizQuestion } from "./schemas/lesson";
+import {
+  type Lesson,
+  type QuizQuestion,
+  rubricDescriptions,
+  soloLevels,
+} from "./schemas/lesson";
 
 const escapeHtml = (value: unknown) =>
   String(value ?? "").replace(
@@ -27,6 +33,26 @@ function picture(path: string, alt: string) {
   );
   return `<img alt="${escapeHtml(alt)}" src="data:${mime};base64,${encoded}">`;
 }
+function table(caption: string, headers: string[], rows: string[][]) {
+  const heading = headers
+    .map((label) => `<th scope="col">${escapeHtml(label)}</th>`)
+    .join("");
+  const body = rows
+    .map(
+      ([label, ...values]) =>
+        `<tr><th scope="row">${escapeHtml(label)}</th>${values.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`,
+    )
+    .join("");
+  return `<table><caption>${escapeHtml(caption)}</caption><thead><tr>${heading}</tr></thead><tbody>${body}</tbody></table>`;
+}
+function quiz(questions: QuizQuestion[]) {
+  return questions
+    .map(
+      (question) =>
+        `<p>${escapeHtml(question.question)}</p><ul>${question.options.map((option) => `<li>${escapeHtml(option.label)}</li>`).join("")}</ul><details><summary>Check your answer</summary><p>${escapeHtml(question.options.find((option) => option.correct)?.feedback)}</p></details>`,
+    )
+    .join("");
+}
 function render(node: Ast): string {
   const children = () => node.children?.map(render).join("") ?? "";
   const wrap = (tag: string) => `<${tag}>${children()}</${tag}>`;
@@ -46,21 +72,24 @@ function render(node: Ast): string {
       return `<section><h2>${escapeHtml(p.title)} · ${escapeHtml(p.minutes)} min</h2>${children()}</section>`;
     case "Diagram":
       return picture(p.src, p.alt);
+    case "LessonTable":
+      return table(p.caption, p.headers, p.rows);
     case "InteractiveSlot":
-      return `<h3>${escapeHtml(p.fallbackTitle)}</h3>${picture(p.fallbackImage, p.fallbackTitle)}<p>${escapeHtml(p.fallbackSummary)}</p><table><thead><tr>${p.fallbackHeaders.map((label: string) => `<th scope="col">${escapeHtml(label)}</th>`).join("")}</tr></thead><tbody>${p.fallbackTable.map((row: string[]) => `<tr>${row.map((cell, i) => (i ? `<td>${escapeHtml(cell)}</td>` : `<th scope="row">${escapeHtml(cell)}</th>`)).join("")}</tr>`).join("")}</tbody></table>`;
+      return `<h3>${escapeHtml(p.fallbackTitle)}</h3>${picture(p.fallbackImage, p.fallbackAlt ?? p.fallbackTitle)}<p>${escapeHtml(p.fallbackSummary)}</p>${p.fallbackTask ? `<p>${escapeHtml(p.fallbackTask)}</p>` : ""}${table(p.fallbackTitle, p.fallbackHeaders, p.fallbackTable)}`;
     case "DiagnosticProbe":
       return `<p>${escapeHtml(p.question)}</p><ul>${p.options.map((option: string) => `<li>${escapeHtml(option)}</li>`).join("")}</ul><p>${escapeHtml(p.revealNote)}</p>`;
     case "FormativeCheck":
-    case "MasteryCheck":
-      return (
-        p.questions
-          .map(
-            (question: QuizQuestion) =>
-              `<p>${escapeHtml(question.question)}</p><ul>${question.options.map((option) => `<li>${escapeHtml(option.label)}</li>`).join("")}</ul><details><summary>Check your answer</summary><p>${escapeHtml(question.options.find((option) => option.correct)?.feedback)}</p></details>`,
-          )
-          .join("") +
-        (p.writtenPrompt ? `<p>${escapeHtml(p.writtenPrompt)}</p>` : "")
-      );
+      return quiz(p.questions);
+    case "MasteryCheck": {
+      const descriptions = p.soloRubric ?? rubricDescriptions;
+      const rubric = soloLevels
+        .map(
+          (level, i) =>
+            `<div><dt>${level}</dt><dd>${escapeHtml(descriptions[i])}</dd><dd>${escapeHtml(p.examples[i])}</dd></div>`,
+        )
+        .join("");
+      return `<h3>${escapeHtml(p.title ?? "Mastery check")} · ${escapeHtml(p.unitWeight)}% of course</h3>${quiz(p.questions)}<p>${escapeHtml(p.writtenPrompt)}</p><details><summary>SOLO rubric and examples</summary><dl>${rubric}</dl></details>`;
+    }
     case "AnimatedDiagram":
       return p.steps
         .map(
@@ -88,6 +117,24 @@ function render(node: Ast): string {
           )
           .join("")
       );
+    case "RhythmCard":
+      return (
+        "<h3>First-20 elements rhythm song</h3><ol>" +
+        chant.map((line) => `<li>${escapeHtml(line)}</li>`).join("") +
+        "</ol>"
+      );
+    case "PatternBingo":
+      return (
+        "<h3>Periodic table scavenger bingo</h3>" +
+        bingo
+          .map(
+            ([clue, answer]) =>
+              `<details><summary>${escapeHtml(clue)}</summary><p>${escapeHtml(answer)}</p></details>`,
+          )
+          .join("")
+      );
+    case "CompletionBadge":
+      return "<p>After submitting all five checkpoints in the course, download your completion badge in Lesson 4.2.</p>";
     case "VideoEmbed":
       return `<h3>${escapeHtml(p.title)} · transcript</h3><p>${escapeHtml(p.transcriptFallback)}</p>`;
     case "PracticeEvidence":

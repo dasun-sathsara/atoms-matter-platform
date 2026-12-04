@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 292" role="img" aria-labelledby="title description">
+  <title id="title">Transfer, lattice and shared pairs</title>
+  <desc id="description">Neutral sodium transfers an electron to chlorine. A labelled sodium chloride lattice follows. In the water drawing two bonding pairs each contain a dot and cross, and there are four non-bonding dots. The methane drawing shows four bonding pairs, each with one dot and one cross.</desc>
+  <defs>
+    <g id="pair">
+      <rect x="-10" y="-7" width="20" height="14" rx="7" fill="#fff" stroke="#879f96"/>
+      <circle cx="-4" r="2.3" fill="#0e6b6b"/>
+      <path d="m2-3 6 6m0-6-6 6" stroke="#795019" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <rect width="520" height="292" rx="12" fill="#f4f3ec"/>
+  <g font-family="sans-serif" text-anchor="middle" fill="#18352e">
+    <path d="M260 18v258M14 139h492" stroke="#abbdb2"/>
+    <text x="133" y="32" font-size="15">1 · Neutral atoms</text>
+    <text x="386" y="32" font-size="15">2 · Ion lattice</text>
+    <text x="133" y="162" font-size="15">3 · Water: two shared pairs</text>
+    <text x="386" y="162" font-size="15">4 · Methane: four shared pairs</text>
+    <text x="133" y="80" font-size="23">Na → e⁻ → Cl</text>
+    <text x="133" y="106" font-size="14">Na: 2, 8, 1    Cl: 2, 8, 7</text>
+      <circle cx="327" cy="57" r="12" fill="#efd1a0"/><text x="327" y="61" font-size="9">Na⁺</text>
+      <circle cx="362" cy="57" r="12" fill="#c3e5d7"/><text x="362" y="61" font-size="9">Cl⁻</text>
+      <circle cx="397" cy="57" r="12" fill="#efd1a0"/><text x="397" y="61" font-size="9">Na⁺</text>
+      <circle cx="432" cy="57" r="12" fill="#c3e5d7"/><text x="432" y="61" font-size="9">Cl⁻</text>
+      <circle cx="327" cy="84" r="12" fill="#c3e5d7"/><text x="327" y="88" font-size="9">Cl⁻</text>
+      <circle cx="362" cy="84" r="12" fill="#efd1a0"/><text x="362" y="88" font-size="9">Na⁺</text>
+      <circle cx="397" cy="84" r="12" fill="#c3e5d7"/><text x="397" y="88" font-size="9">Cl⁻</text>
+      <circle cx="432" cy="84" r="12" fill="#efd1a0"/><text x="432" y="88" font-size="9">Na⁺</text>
+      <circle cx="327" cy="111" r="12" fill="#efd1a0"/><text x="327" y="115" font-size="9">Na⁺</text>
+      <circle cx="362" cy="111" r="12" fill="#c3e5d7"/><text x="362" y="115" font-size="9">Cl⁻</text>
+      <circle cx="397" cy="111" r="12" fill="#efd1a0"/><text x="397" y="115" font-size="9">Na⁺</text>
+      <circle cx="432" cy="111" r="12" fill="#c3e5d7"/><text x="432" y="115" font-size="9">Cl⁻</text>
+    <g fill="#0e6b6b">
+      <circle cx="112" cy="182" r="2.4"/><circle cx="120" cy="179" r="2.4"/>
+      <circle cx="141" cy="179" r="2.4"/><circle cx="149" cy="182" r="2.4"/>
+    </g>
+    <text x="130" y="208" font-size="23">O</text>
+    <text x="69" y="249" font-size="18">H</text><text x="191" y="249" font-size="18">H</text>
+    <text x="385" y="229" font-size="22">C</text>
+    <text x="328" y="225" font-size="16">H</text><text x="445" y="225" font-size="16">H</text>
+    <text x="385" y="187" font-size="16">H</text><text x="385" y="273" font-size="16">H</text>
+      <use href="#pair" x="100" y="225"/>
+      <use href="#pair" x="162" y="225"/>
+      <use href="#pair" x="352" y="219"/>
+      <use href="#pair" x="419" y="219"/>
+      <use href="#pair" x="385" y="201"/>
+      <use href="#pair" x="385" y="246"/>
+  </g>
+</svg>

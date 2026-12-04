@@ -1,3 +1,3 @@
 # Unit 3 widgets
 
-Place the periodic table explorer and valency formula builder here. The two MDX lessons currently show their static diagrams and reference tables.
+PeriodicExplorer uses the shared first-20 element data for period and group highlights and both numbering conventions. ValencyFormulaGame checks slot counts, simplest ratios and the particle explanation before accepting a formula.

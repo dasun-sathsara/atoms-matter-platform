@@ -28,28 +28,187 @@
 }
 ---
 
-<KolbStage stage="concrete" title="Start with an observation" minutes={10}>
+<KolbStage stage="concrete" title="Two gases, one unusual clue" minutes={8}>
 
-Find helium on a periodic table. Compare its position with neon.
+Think of a helium balloon and a neon sign. Helium atoms have two electrons and neon atoms have ten. They appear in the same periodic column, although their electron totals are different.
+
+<DiagnosticProbe
+  id="helium-position"
+  question="Where should helium go in the first-20 chart?"
+  options={[
+    "Group 2, because it has two electrons",
+    "Group 18, because its first shell is full",
+    "Group 1, because one shell is occupied"
+  ]}
+  revealNote="A full first shell needs two electrons. Helium shares the full outer-shell pattern of the noble gases."
+/>
 
 </KolbStage>
 
-<KolbStage stage="reflective" title="Make a prediction" minutes={8}>
+<KolbStage stage="reflective" title="Predict row and column" minutes={7}>
 
-Why is helium in Group 18 even though it has two electrons?
+Read 2, 8, 6. Count how many occupied levels appear in the list. Look at the last number. Decide which clue should tell you the row and which should help you find the main-group column.
 
-</KolbStage>
-
-<KolbStage stage="abstract" title="Compare your prediction with the model" minutes={15}>
-
-<InteractiveSlot widgetId="periodic-table-explorer" title="Periodic Table Explorer" height={300} fallbackTitle="Reading the Periodic Table Through Shells: model notes" fallbackImage="/images/periodic.svg" fallbackSummary={"A period gives the number of occupied shells. Helium’s first shell is full with two electrons, placing it with the noble gases in Group 18."} fallbackHeaders={["Element", "Period", "Group"]} fallbackTable={[["Helium","Period 1","Group 18"],["Neon","Period 2","Group 18"],["Sodium","Period 3","Group 1"],["Sulfur","Period 3","Group 16"]]} />
+<WriteResponse id="period-group-prediction" prompt="Predict the period and group of 2, 8, 6 and explain your two clues before opening the chart." />
 
 </KolbStage>
 
-<KolbStage stage="active" title="Explain the pattern" minutes={12}>
+<KolbStage stage="abstract" title="Use two independent clues" minutes={12}>
 
-Use the diagram and table to write one prediction and explain it with particles, symbols, or both. Revisit your first idea and name one thing you would change.
+**Period** is the horizontal row. For the first 20 neutral atoms, count occupied shells to get the period. **Group** is the vertical column. Groups 1 and 2 have one and two outer electrons. For the remaining main groups in this chart, count from Group 13 for three outer electrons to Group 18 for eight. Helium’s full shell with two is the exception.
 
-<JournalPrompt week={3} prompt="What changed in your explanation after looking at the model?" />
+<LessonTable
+  caption="Main-group labels and outer electrons"
+  headers={["Outer electrons", "Modern main group", "Older label"]}
+  rows={[
+    ["1, 2", "1, 2", "I, II"],
+    ["3, 4, 5", "13, 14, 15", "III, IV, V"],
+    ["6, 7, 8", "16, 17, 18", "VI, VII, VIII"]
+  ]}
+/>
+
+**Worked example:** 2, 8, 6 has three occupied shells and six outer electrons, so it is Period 3, Group 16. The sum 16 identifies sulfur. Sodium and potassium share one outer electron while having three and four occupied shells respectively.
+
+Metals dominate the left of this chart, non-metals are mostly on the right, and boron and silicon are metalloids. Hydrogen is a non-metal in Group 1. The display is a first-20 excerpt, so empty cells can contain later elements in the full table.
+
+<AudioGlossaryStrip termIds={["period","group","outer-electron","metalloid"]} />
+
+</KolbStage>
+
+<KolbStage stage="active" title="Follow patterns across the first 20" minutes={18}>
+
+Choose helium and neon, then sodium and potassium. Track the highlighted row and column and compare their shell lists. Switch to Roman numerals to see how the same column names change.
+
+<InteractiveSlot
+  widgetId="periodic-table-explorer"
+  title="First-20 periodic table explorer"
+  height={420}
+  fallbackTitle="First-20 periodic table explorer · Lite worksheet"
+  fallbackImage="/images/periodic-first20.svg"
+  fallbackAlt="First 20 elements shown at their actual main-group positions, with helium in Group 18"
+  fallbackSummary="Match the number of occupied shells to a row and the outer count to a column."
+  fallbackHeaders={[
+    "Clue",
+    "Period or group",
+    "Check"
+  ]}
+  fallbackTable={[
+    ["He · 2", "Period 1 · Group 18 / VIII", "Full K shell"],
+    ["Ne · 2, 8", "Period 2 · Group 18 / VIII", "Full L shell"],
+    ["Na · 2, 8, 1", "Period 3 · Group 1 / I", "Same group as K"],
+    ["S · 2, 8, 6", "Period 3 · Group 16 / VI", "Non-metal"],
+    ["Si · 2, 8, 4", "Period 3 · Group 14 / IV", "Metalloid"]
+  ]}
+  fallbackTask="Locate the five clues on the static chart. Explain helium’s position, then find two elements with equal outer-electron counts and different periods."
+/>
+
+<FormativeCheck
+  id="find-element"
+  questions={[
+    {
+      "id": "sulfur",
+      "question": "An unknown neutral element is 2, 8, 6. Which position fits?",
+      "options": [
+        {
+          "label": "Period 6, Group 13",
+          "feedback": "Six is the outer count, not the period."
+        },
+        {
+          "label": "Period 3, Group 6",
+          "feedback": "The first-20 main-group IUPAC labels skip 3–12. Six outer electrons corresponds to Group 16."
+        },
+        {
+          "label": "Period 3, Group 16",
+          "correct": true,
+          "feedback": "Three occupied shells and six outer electrons place it in Group 16."
+        }
+      ]
+    },
+    {
+      "id": "lithium",
+      "question": "An unknown atom with 2, 1 is in which group?",
+      "options": [
+        {
+          "label": "Group 13",
+          "feedback": "Group 13 corresponds to three outer electrons in this model."
+        },
+        {
+          "label": "Group 1",
+          "correct": true,
+          "feedback": "One electron is in the outer shell."
+        },
+        {
+          "label": "Group 2",
+          "feedback": "Two is the first-shell count, not the outer count here."
+        }
+      ]
+    },
+    {
+      "id": "argon",
+      "question": "A list reads 2, 8, 8. Which element matches?",
+      "options": [
+        {
+          "label": "Chlorine",
+          "feedback": "Chlorine is one electron short of this total: 2, 8, 7."
+        },
+        {
+          "label": "Calcium",
+          "feedback": "Calcium contains 20 electrons in four occupied shells."
+        },
+        {
+          "label": "Argon",
+          "correct": true,
+          "feedback": "The total is 18 and all three shown shells are filled in the first-20 model."
+        }
+      ]
+    },
+    {
+      "id": "beryllium",
+      "question": "An unknown atom shows 2, 2. Which position fits?",
+      "options": [
+        {
+          "label": "Period 2, Group 2",
+          "correct": true,
+          "feedback": "The two entries show two occupied shells; the final entry shows two outer electrons."
+        },
+        {
+          "label": "Period 1, Group 18",
+          "feedback": "Helium is in Period 1 with a single full shell."
+        },
+        {
+          "label": "Period 4, Group 2",
+          "feedback": "The atomic number is 4, but the period is the number of occupied shells."
+        }
+      ]
+    },
+    {
+      "id": "phosphorus",
+      "question": "A neutral atom shows 2, 8, 5. Which element is it?",
+      "options": [
+        {
+          "label": "Silicon",
+          "feedback": "Silicon is 2, 8, 4 with atomic number 14."
+        },
+        {
+          "label": "Phosphorus",
+          "correct": true,
+          "feedback": "The sum is 15. Three occupied shells and five outer electrons place it in Period 3, Group 15."
+        },
+        {
+          "label": "Nitrogen",
+          "feedback": "Nitrogen has the same outer count but two occupied shells."
+        }
+      ]
+    }
+  ]}
+/>
+
+<PatternBingo  />
+
+Add a Period 2 or 3 element to the [Shared Glossary Wiki](/course/glossary). Use a Sri Lankan everyday example and compare a peer entry with the chart.
+
+<ForumPrompt threadId="element-use" title="Element use in Sri Lanka" prompt="Name a Period 2 or 3 element, give an everyday use, and verify the period and group in one peer’s entry." />
+
+<JournalPrompt week={3} prompt="Explain how two different clues identify the position of one neutral atom." />
 
 </KolbStage>

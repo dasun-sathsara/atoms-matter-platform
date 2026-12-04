@@ -4,7 +4,11 @@ import { glossary } from "@content/glossary";
 import { threads } from "@content/seed-community";
 import { compile } from "@mdx-js/mdx";
 import { getLessons } from "@/lib/content";
-import { type BlockName, blockSchemas } from "@/lib/lesson-blocks";
+import {
+  type BlockName,
+  blockSchemas,
+  checkpoints as requiredCheckpoints,
+} from "@/lib/lesson-blocks";
 import { type Ast, properties, walk } from "@/lib/mdx-structure";
 import { stages } from "@/lib/schemas/lesson";
 import { getWidgetEntries } from "../../scripts/widgets.mjs";
@@ -42,7 +46,7 @@ async function validate() {
     };
     const declared = entries.find((entry) => entry.id === lesson.widgetId);
     if (
-      !declared ||
+      !declared?.path ||
       declared.unit !== lesson.week ||
       declared.owner !== lesson.owner.name ||
       lesson.filename !== `${lesson.id}.mdx`
@@ -100,6 +104,7 @@ async function validate() {
                 if (
                   !entries.some(
                     (entry) =>
+                      entry.path &&
                       entry.id === props.widgetId &&
                       entry.unit === lesson.week &&
                       entry.owner === lesson.owner.name,
@@ -163,6 +168,8 @@ async function validate() {
         `${file}: Expected four ordered Kolb stages and the lesson widget fallback.`,
       );
   }
+  if (requiredCheckpoints.some((id) => !checkpoints.has(id)))
+    throw Error("Each of the five weighted checkpoints must be present.");
   console.log(
     `Validated ${lessons.length} lessons and ${entries.length} unit-owned widgets.`,
   );

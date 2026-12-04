@@ -26,6 +26,23 @@ export const threads = [
     ],
   },
   {
+    id: "home-mixtures",
+    lesson: "1.2",
+    title: "Matter in my home",
+    question:
+      "What household mixture can be separated, and which physical difference makes your method work?",
+    posts: [
+      [
+        "Sample · Senuri",
+        "I strain loose tea leaves. The leaves are insoluble and larger than the openings in the strainer.",
+      ],
+      [
+        "Sample · Nuwan",
+        "Would a strainer also remove sugar after it has dissolved?",
+      ],
+    ],
+  },
+  {
     id: "fake-isotope",
     lesson: "2.1",
     title: "Spot the Fake Isotope",
@@ -49,6 +66,23 @@ export const threads = [
       [
         "Fazil",
         "That is chlorine. What does the number of entries tell us about its position?",
+      ],
+    ],
+  },
+  {
+    id: "element-use",
+    lesson: "3.1",
+    title: "Elements in Sri Lanka",
+    question:
+      "Name a Period 2 or 3 element in an everyday context. Check one peer entry against the chart.",
+    posts: [
+      [
+        "Sample · Malini",
+        "Aluminium in cookware is in Period 3, Group 13. Its arrangement is 2, 8, 3.",
+      ],
+      [
+        "Sample · Imran",
+        "Silicon is in Period 3, Group 14. I would distinguish pure silicon from compounds containing silicon in sand.",
       ],
     ],
   },

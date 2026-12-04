@@ -9,7 +9,18 @@ import {
 const text = z.string().trim().min(1);
 const id = text.regex(/^[a-z0-9-]+$/);
 const image = text.regex(/^\/images\/[\w/-]+\.(svg|png|webp|jpe?g)$/i);
-const quiz = { id, questions: z.array(questionSchema).min(1) };
+const quiz = {
+  id,
+  questions: z
+    .array(questionSchema)
+    .min(1)
+    .refine(
+      (questions) =>
+        new Set(questions.map((question) => question.id)).size ===
+        questions.length,
+      "Question IDs must be unique.",
+    ),
+};
 export const checkpoints = [
   "unit-1",
   "unit-2",
@@ -28,6 +39,19 @@ export const blockSchemas = {
     alt: text,
     className: text.optional(),
   }),
+  LessonTable: z
+    .strictObject({
+      caption: text,
+      headers: z.array(text).min(2),
+      rows: z.array(z.array(text).min(2)).min(1),
+    })
+    .refine(
+      ({ headers, rows }) =>
+        new Set(headers).size === headers.length &&
+        new Set(rows.map(([label]) => label)).size === rows.length &&
+        rows.every((row) => row.length === headers.length),
+      "Use unique column and row labels and the same number of cells per row.",
+    ),
   DiagnosticProbe: diagnosticSchema.strict(),
   Prediction: z.strictObject({ prompt: text }),
   InteractiveSlot: fallbackSchema.strict(),
@@ -42,6 +66,7 @@ export const blockSchemas = {
       ...quiz,
       id: z.enum(checkpoints),
       unitWeight: z.literal(20),
+      title: text.optional(),
       writtenPrompt: text,
       soloRubric: z.tuple([text, text, text]).optional(),
       examples: z.tuple([text, text, text]),
@@ -101,5 +126,9 @@ export const blockSchemas = {
     ),
   PracticeEvidence: z.strictObject({}),
   TransferCheck: z.strictObject({}),
+  WriteResponse: z.strictObject({ id, prompt: text }),
+  RhythmCard: z.strictObject({}),
+  PatternBingo: z.strictObject({}),
+  CompletionBadge: z.strictObject({}),
 };
 export type BlockName = keyof typeof blockSchemas;

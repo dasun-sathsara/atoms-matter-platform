@@ -28,28 +28,202 @@
 }
 ---
 
-<KolbStage stage="concrete" title="Start with an observation" minutes={10}>
+<KolbStage stage="concrete" title="Read a label on magnesium" minutes={8}>
 
-Look at the 24 and the 12 in magnesium-24 notation.
+Magnesium ribbon and chlorine in a swimming-pool treatment label name elements. For a single atom, a nuclide symbol describes the nucleus. A sample label giving ²⁴₁₂Mg identifies an atom with proton number 12 and mass number 24.
+
+<DiagnosticProbe
+  id="mg-neutral"
+  question="A neutral ²⁴₁₂Mg atom has how many protons and electrons?"
+  options={[
+    "12 protons and 12 electrons",
+    "24 protons and 12 electrons",
+    "12 protons and 24 electrons"
+  ]}
+  revealNote="The lower number is the proton number. Equal positive and negative charge explains neutrality."
+/>
 
 </KolbStage>
 
-<KolbStage stage="reflective" title="Make a prediction" minutes={8}>
+<KolbStage stage="reflective" title="Keep the element, change the nucleus" minutes={8}>
 
-Which number tells you the element? What stays fixed across its isotopes?
+Two carbon atoms can both have six protons. One has six neutrons and the other has eight. Predict which numbers in their symbols will match, and which will change.
 
-</KolbStage>
+<WriteResponse id="isotope-prediction" prompt="Write the two carbon labels, then predict whether removing an electron would change either mass number." />
 
-<KolbStage stage="abstract" title="Compare your prediction with the model" minutes={15}>
-
-<InteractiveSlot widgetId="bohr-atom-builder" title="Bohr-Style Atom Builder" height={300} fallbackTitle="Inside the Atom and Isotopes: model notes" fallbackImage="/images/isotope.svg" fallbackSummary={"Atomic number counts protons. Mass number adds protons and neutrons. Carbon-12 and carbon-14 both have six protons."} fallbackHeaders={["Isotope", "Protons", "Neutrons"]} fallbackTable={[["Carbon-12","6 protons","6 neutrons"],["Carbon-14","6 protons","8 neutrons"],["Magnesium-24","12 protons","12 neutrons"]]} />
+Neutrons contribute to the mass number without affecting charge. You will vary one count at a time in the builder.
 
 </KolbStage>
 
-<KolbStage stage="active" title="Explain the pattern" minutes={12}>
+<KolbStage stage="abstract" title="Decode the nucleus and charge" minutes={12}>
 
-Use the diagram and table to write one prediction and explain it with particles, symbols, or both. Revisit your first idea and name one thing you would change.
+The **atomic number Z** is the proton count. The **mass number A** counts protons and neutrons. Subtract to find neutrons: A − Z. Calculate net charge separately: protons − electrons. In a neutral atom the result is zero.
 
-<JournalPrompt week={2} prompt="What changed in your explanation after looking at the model?" />
+<Diagram src="/images/isotope.svg" alt="Carbon-12 and carbon-14 each contain six protons; they contain six and eight neutrons respectively." />
+
+<LessonTable
+  caption="Particle counts in neutral isotopes"
+  headers={["Nuclide", "Protons", "Neutrons", "Neutral electrons"]}
+  rows={[
+    ["¹²₆C", "6", "6", "6"],
+    ["¹⁴₆C", "6", "8", "6"],
+    ["³⁵₁₇Cl", "17", "18", "17"],
+    ["³⁷₁₇Cl", "17", "20", "17"]
+  ]}
+/>
+
+Isotopes are atoms of the same element with different neutron counts. A chloride ion still has 17 protons after gaining an electron. Changing electron count does not produce a new isotope.
+
+<AudioGlossaryStrip termIds={["nucleus","nucleon","atomic-number","mass-number","isotope"]} />
+
+</KolbStage>
+
+<KolbStage stage="active" title="Build atoms and test the count" minutes={17}>
+
+Start with magnesium. Raise the neutron count while keeping protons and electrons fixed. Then use **Compare isotopes** to build each carbon and chlorine pair. Give chlorine-37 one extra electron and read all three numbers again.
+
+<InteractiveSlot
+  widgetId="bohr-atom-builder"
+  title="Bohr-style atom builder"
+  height={420}
+  fallbackTitle="Bohr-style atom builder · Lite worksheet"
+  fallbackImage="/images/isotope.svg"
+  fallbackAlt="Two carbon nuclei with the same proton count and different neutron counts"
+  fallbackSummary="Cover the third column. Calculate the particle counts yourself, then compare. An arbitrary model need not correspond to a stable atom."
+  fallbackHeaders={[
+    "Nuclide or ion",
+    "Given numbers",
+    "Counts to check"
+  ]}
+  fallbackTable={[
+    ["Carbon-12", "Z=6, A=12, neutral", "6 p / 6 n / 6 e"],
+    ["Carbon-14", "Z=6, A=14, neutral", "6 p / 8 n / 6 e"],
+    ["Chlorine-35", "Z=17, A=35, neutral", "17 p / 18 n / 17 e"],
+    ["Chloride-37", "Z=17, A=37, −1", "17 p / 20 n / 18 e"]
+  ]}
+  fallbackTask="Build the four paper atoms. Circle the counts that stay unchanged within each isotope pair. Then change only the chlorine electron count."
+/>
+
+<FormativeCheck
+  id="decode-nuclide"
+  questions={[
+    {
+      "id": "magnesium-neutrons",
+      "question": "How many neutrons are in ²⁴₁₂Mg?",
+      "options": [
+        {
+          "label": "12",
+          "correct": true,
+          "feedback": "Subtract the proton number from the mass number: 24 − 12 = 12."
+        },
+        {
+          "label": "24",
+          "feedback": "24 counts both kinds of nucleon."
+        },
+        {
+          "label": "36",
+          "feedback": "Adding the two counts would count the protons twice."
+        }
+      ]
+    },
+    {
+      "id": "same-element",
+      "question": "Which count must carbon-12 and carbon-14 share?",
+      "options": [
+        {
+          "label": "Six neutrons",
+          "feedback": "Carbon-14 has eight neutrons."
+        },
+        {
+          "label": "Twelve nucleons",
+          "feedback": "The different mass numbers count different totals."
+        },
+        {
+          "label": "Six protons",
+          "correct": true,
+          "feedback": "Six protons fixes the element as carbon."
+        }
+      ]
+    },
+    {
+      "id": "neutral-chlorine",
+      "question": "What counts are in a neutral ³⁷₁₇Cl atom?",
+      "options": [
+        {
+          "label": "17 protons, 37 neutrons, 17 electrons",
+          "feedback": "The 37 includes protons and neutrons."
+        },
+        {
+          "label": "20 protons, 17 neutrons, 17 electrons",
+          "feedback": "The lower number is Z, not the number of neutrons."
+        },
+        {
+          "label": "17 protons, 20 neutrons, 17 electrons",
+          "correct": true,
+          "feedback": "Z = 17, N = 37 − 17, and p = e for neutrality."
+        }
+      ]
+    },
+    {
+      "id": "negative-ion",
+      "question": "A chlorine particle has 17 protons and 18 electrons. What is its net charge?",
+      "options": [
+        {
+          "label": "+1",
+          "feedback": "Extra electrons make the charge more negative."
+        },
+        {
+          "label": "0",
+          "feedback": "Neutrality requires equal proton and electron counts."
+        },
+        {
+          "label": "−1",
+          "correct": true,
+          "feedback": "One extra electron makes the net charge −1."
+        }
+      ]
+    },
+    {
+      "id": "change-protons",
+      "question": "A particle has 7 protons and 7 neutrons. Is it carbon-14?",
+      "options": [
+        {
+          "label": "Yes, if it gains an electron.",
+          "feedback": "Changing electrons changes charge, not proton number."
+        },
+        {
+          "label": "No. Seven protons means nitrogen.",
+          "correct": true,
+          "feedback": "Mass number 14 alone does not identify the element."
+        },
+        {
+          "label": "Yes. Any mass number 14 means carbon.",
+          "feedback": "Several elements can have nuclides with the same mass number."
+        }
+      ]
+    }
+  ]}
+/>
+
+<WriteResponse id="carbon-explanation" prompt="In one or two sentences, explain why both carbon-12 and carbon-14 are carbon. What extra fact would tell you their net charge?" />
+
+<EnjoymentCard
+  kind="game"
+  title="Build a mystery atom"
+  items={[
+    {
+      "question": "A neutral atom has 12 protons and mass number 24. Name it and count its electrons.",
+      "options": [
+        "Magnesium, 12 electrons",
+        "Carbon, 24 electrons"
+      ],
+      "note": "Z=12 is magnesium. Neutrality requires 12 electrons. Find two more riddles under Mystery atom in the live builder."
+    }
+  ]}
+/>
+
+<ForumPrompt threadId="fake-isotope" title="Spot the fake isotope" prompt="Offer two nuclides with the same mass number and different proton numbers. Ask a partner to decide whether they share an element." />
+
+<JournalPrompt week={2} prompt="Compare isotope identity with charge. Which particle count answers each question?" />
 
 </KolbStage>

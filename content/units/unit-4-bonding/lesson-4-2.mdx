@@ -28,28 +28,399 @@
 }
 ---
 
-<KolbStage stage="concrete" title="Start with an observation" minutes={10}>
+<KolbStage stage="concrete" title="When does a salt circuit light?" minutes={6}>
 
-Compare dry salt and salt water in a virtual circuit.
+Compare three samples in a virtual circuit: a dry salt crystal, molten sodium chloride, and salt water. Each sample has sodium and chloride in it. Decide what could make the bulb behave differently.
+
+<DiagnosticProbe
+  id="bulb-prediction"
+  question="Which samples are expected to light the virtual bulb?"
+  options={[
+    "Solid alone",
+    "Molten salt and salt water",
+    "All three because each contains ions"
+  ]}
+  revealNote="Compare where the charged particles are and whether they can travel through each sample."
+/>
 
 </KolbStage>
 
-<KolbStage stage="reflective" title="Make a prediction" minutes={8}>
+<KolbStage stage="reflective" title="Predict the carrier" minutes={6}>
 
-Which sample lets charge move through it?
+Think back to the zoomed-out sodium chloride lattice. Its ions can vibrate while retained in fixed positions. Write predictions for solid salt, molten salt, salt water, distilled water and sugar solution. Name the particles you expect to carry charge.
 
-</KolbStage>
-
-<KolbStage stage="abstract" title="Compare your prediction with the model" minutes={15}>
-
-<InteractiveSlot widgetId="bond-property-lab" title="Virtual Bond-Property Lab" height={300} fallbackTitle="Bonding, Conductivity, and Capstone Check: model notes" fallbackImage="/images/conductivity.svg" fallbackSummary={"Solid salt has fixed ions. Molten and dissolved salt can conduct because ions can move. For the KCl capstone, connect shells, group and period, formula, and conductivity."} fallbackHeaders={["Sample", "Ions", "Circuit result"]} fallbackTable={[["Solid NaCl","Fixed ions","Bulb off"],["Molten NaCl","Mobile ions","Bulb on"],["Salt water","Mobile ions","Bulb on"],["Distilled water","Very few ions","Bulb off"],["Sugar solution","No added mobile ions","Bulb off"]]} />
+<WriteResponse id="five-bulb-predictions" prompt="Predict on or off for all five samples. For each one, name the particle that could carry charge, or explain why the bulb stays off." />
 
 </KolbStage>
 
-<KolbStage stage="active" title="Explain the pattern" minutes={12}>
+<KolbStage stage="abstract" title="Compare what can move" minutes={9}>
 
-Use the diagram and table to write one prediction and explain it with particles, symbols, or both. Revisit your first idea and name one thing you would change.
+Current through a salt sample requires mobile charged particles. In solid NaCl the ions cannot travel across the crystal, so the bulb stays off. In the melt the same kinds of ions are free to move. In water, dissolved sodium and chloride ions can move through solution.
 
-<JournalPrompt week={4} prompt="What changed in your explanation after looking at the model?" />
+**Worked comparison:** Salt water and sugar solution can both look clear. Salt supplies mobile ions. Sucrose dissolves as neutral molecules and the model bulb stays off. Distilled water still contains a very small concentration of ions; a simple classroom bulb remains off.
+
+<Diagram src="/images/conductivity.svg" alt="An unlit bulb for fixed ions in solid NaCl, and a lit bulb when ions can move." />
+
+In the melting-point table compare the named examples. Use the temperatures to identify when each named substance can melt under the stated conditions, rather than making a single melting-point rule for all compounds.
+
+<LessonTable
+  caption="Selected melting points from Table 10.5"
+  headers={["Named substance", "Melting point as printed, °C"]}
+  rows={[
+    ["Sodium chloride", "801"],
+    ["Potassium chloride", "776"],
+    ["Water", "0"],
+    ["Ammonia", "−78"],
+    ["Oxygen", "−218"],
+    ["Ethanol", "−117"],
+    ["Sulfur dioxide", "−73"]
+  ]}
+/>
+
+[Grade 10 Science, Table 10.5, p. 185](https://e-thaksalawa.moe.gov.lk/lcms/pluginfile.php/46037/mod_resource/content/2/Chap%2010%20-%20Chemical%20Bonds.compressed.pdf#page=18). These are selected textbook entries and rounded values as printed.
+
+<AudioGlossaryStrip termIds={["conductivity","mobile-ion","dissolved","molten"]} />
+
+</KolbStage>
+
+<KolbStage stage="active" title="Test five samples and transfer to KCl" minutes={24}>
+
+Test each sample in the virtual lab. Compare the lamp result with the ion view, then open Melting points. In Lite Mode use the same five samples from the table and draw the carriers before checking.
+
+<InteractiveSlot
+  widgetId="bond-property-lab"
+  title="Virtual bond-property lab"
+  height={420}
+  fallbackTitle="Virtual bond-property lab · Lite worksheet"
+  fallbackImage="/images/conductivity.svg"
+  fallbackAlt="Two circuits: a solid ionic sample with an unlit bulb and an ion solution with a lit bulb"
+  fallbackSummary="Use model bulb results; very weak conductivity in distilled water is below the visible threshold of this exercise."
+  fallbackHeaders={[
+    "Sample",
+    "Which particles can carry charge?",
+    "Bulb"
+  ]}
+  fallbackTable={[
+    ["Dry NaCl", "Ions fixed in lattice", "Off"],
+    ["Molten NaCl", "Mobile Na⁺ and Cl⁻", "On"],
+    ["Salt water", "Mobile Na⁺ and Cl⁻ in water", "On"],
+    ["Distilled water", "Very few ions; weak conductivity", "Off"],
+    ["Sugar solution", "Mostly water and neutral dissolved sugar", "Off"]
+  ]}
+  fallbackTask="Predict each result, then reveal the result column. Draw fixed ions for dry salt and mobile ions for the melt. Explain why two clear solutions can give different results."
+/>
+
+<FormativeCheck
+  id="nacl-revision"
+  questions={[
+    {
+      "id": "revise",
+      "question": "Which change explains the NaCl circuit result after melting?",
+      "options": [
+        {
+          "label": "Ion mobility increases",
+          "correct": true,
+          "feedback": "The melt still contains sodium and chloride ions and they can carry charge."
+        },
+        {
+          "label": "NaCl turns to water",
+          "feedback": "Melting salt produces a liquid salt; water is not required."
+        },
+        {
+          "label": "The ions vanish",
+          "feedback": "The charges are still carried by sodium and chloride ions."
+        }
+      ]
+    }
+  ]}
+/>
+
+<MasteryCheck
+  id="unit-4"
+  unitWeight={20}
+  questions={[
+    {
+      "id": "transfer",
+      "question": "What happens to sodium in the NaCl transfer model?",
+      "options": [
+        {
+          "label": "It loses one proton",
+          "feedback": "The proton count stays fixed, so the element is still sodium."
+        },
+        {
+          "label": "It loses one electron to form Na⁺",
+          "correct": true,
+          "feedback": "A neutral sodium atom losing one electron has one more proton than electron."
+        },
+        {
+          "label": "It gains one electron",
+          "feedback": "Gaining an electron would form a negative ion."
+        }
+      ]
+    },
+    {
+      "id": "pair",
+      "question": "What does an O–H bond represent in the water model?",
+      "options": [
+        {
+          "label": "A lone pair that belongs to H only",
+          "feedback": "A lone pair is not shared in an O–H bond."
+        },
+        {
+          "label": "A pair of electrons shared by O and H",
+          "correct": true,
+          "feedback": "The dot and cross mark contributions to one shared pair."
+        },
+        {
+          "label": "A fixed O²⁻ and H⁺ neighbour in a lattice",
+          "feedback": "The water model shows discrete covalent molecules."
+        }
+      ]
+    },
+    {
+      "id": "solid",
+      "question": "Why does the bulb stay off for solid NaCl?",
+      "options": [
+        {
+          "label": "It contains only neutral molecules",
+          "feedback": "NaCl is an ionic lattice, not a set of neutral NaCl molecules."
+        },
+        {
+          "label": "The lattice ions cannot move through the sample",
+          "correct": true,
+          "feedback": "Charged ions exist but cannot carry charge from one electrode to the other."
+        },
+        {
+          "label": "There are no ions in solid salt",
+          "feedback": "The solid lattice is made of ions."
+        }
+      ]
+    },
+    {
+      "id": "molten",
+      "question": "Which particles carry current in molten sodium chloride?",
+      "options": [
+        {
+          "label": "Electrons released into the liquid by boiling off water",
+          "feedback": "Molten means melted salt. No water is needed."
+        },
+        {
+          "label": "Neutral sodium chloride molecules",
+          "feedback": "Neutral particles do not carry net charge through the sample."
+        },
+        {
+          "label": "Mobile sodium and chloride ions",
+          "correct": true,
+          "feedback": "Melting frees existing ions to move through the liquid."
+        }
+      ]
+    },
+    {
+      "id": "sugar",
+      "question": "Why is the sugar solution bulb off while the salt solution bulb is on?",
+      "options": [
+        {
+          "label": "Sugar dissolves as neutral molecules; salt supplies mobile ions",
+          "correct": true,
+          "feedback": "Dissolving can release ions or disperse neutral molecules depending on the material."
+        },
+        {
+          "label": "Nothing dissolves in the sugar sample",
+          "feedback": "A solution contains dissolved sugar, but that does not make it ionic."
+        },
+        {
+          "label": "All clear liquids conduct equally",
+          "feedback": "Appearance does not determine the availability of mobile charge."
+        }
+      ]
+    }
+  ]}
+  writtenPrompt="Explain the circuit results for solid NaCl, molten NaCl and sugar solution. Link the kind of particle present and its ability to travel through the sample."
+  soloRubric={[
+    "States one correct bulb result or names ions.",
+    "Distinguishes mobile ions in the melt from fixed ions in the lattice.",
+    "Links fixed ions, moving ions, and neutral dissolved molecules to all three observations."
+  ]}
+  examples={[
+    "The solid salt does not light the bulb.",
+    "The solid has fixed ions, and the melt has ions that can move, so only the melt lights in that comparison.",
+    "Dry salt contains fixed ions. Molten salt lets those ions carry charge and lights the bulb. Sugar dissolves as neutral molecules, so that solution does not provide enough charge carriers."
+  ]}
+  evidence={{
+    "transfer": "CLO5",
+    "pair": "CLO5",
+    "solid": "CLO6",
+    "molten": "CLO6",
+    "sugar": "CLO6"
+  }}
+  title="Unit 4 mastery check"
+/>
+
+### Transfer case: potassium chloride
+
+A sealed teaching kit has an unlabelled salt known to contain potassium and chlorine only. It shows the same bulb pattern as the solid and molten salt comparison. Use the periodic and bonding models to make a particle-level case for KCl.
+
+<MasteryCheck
+  id="kcl-capstone"
+  unitWeight={20}
+  questions={[
+    {
+      "id": "potassium-z",
+      "question": "Which shell list is for neutral potassium before any electron transfer?",
+      "options": [
+        {
+          "label": "2, 8, 8, 1",
+          "correct": true,
+          "feedback": "Potassium has 19 electrons, beginning the fourth shell."
+        },
+        {
+          "label": "2, 8, 7",
+          "feedback": "This is neutral chlorine, with 17 electrons."
+        },
+        {
+          "label": "2, 8, 8, 2",
+          "feedback": "That totals 20, calcium."
+        }
+      ]
+    },
+    {
+      "id": "chlorine-position",
+      "question": "Where is chlorine (2, 8, 7) in the first-20 table?",
+      "options": [
+        {
+          "label": "Period 3, Group 17",
+          "correct": true,
+          "feedback": "Three occupied shells and seven outer electrons fit Group 17."
+        },
+        {
+          "label": "Period 7, Group 3",
+          "feedback": "Seven is the outer count, not the period."
+        },
+        {
+          "label": "Period 3, Group 7",
+          "feedback": "In modern main-group numbering seven outer electrons maps to Group 17."
+        }
+      ]
+    },
+    {
+      "id": "ion-pair",
+      "question": "Which ions are formed in the KCl model?",
+      "options": [
+        {
+          "label": "K⁻ and Cl⁺",
+          "feedback": "This reverses the direction of transfer."
+        },
+        {
+          "label": "K²⁺ and Cl²⁻",
+          "feedback": "The modeled transfer is one electron, not two."
+        },
+        {
+          "label": "K⁺ and Cl⁻",
+          "correct": true,
+          "feedback": "Potassium loses one electron; chlorine gains one."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "question": "What formula and structure fit the charge-balanced solid?",
+      "options": [
+        {
+          "label": "KCl₂ molecules",
+          "feedback": "One K⁺ does not balance two chloride ions."
+        },
+        {
+          "label": "KCl, a repeating 1:1 ion lattice",
+          "correct": true,
+          "feedback": "One positive charge balances one negative charge and the pattern repeats."
+        },
+        {
+          "label": "K₂Cl, isolated ionic pairs",
+          "feedback": "Two K⁺ give +2 against one Cl⁻ at −1, and a lattice is extended."
+        }
+      ]
+    },
+    {
+      "id": "predict-conductivity",
+      "question": "Which prediction fits the same KCl sample before and after melting?",
+      "options": [
+        {
+          "label": "Solid bulb off; molten bulb on",
+          "correct": true,
+          "feedback": "Its ions are fixed in the solid and mobile in the melt."
+        },
+        {
+          "label": "Both off, because ions disappear on melting",
+          "feedback": "Melting does not remove the charged particles."
+        },
+        {
+          "label": "Both on, because charged particles alone guarantee conduction",
+          "feedback": "Charged particles must also move through the sample."
+        }
+      ]
+    },
+    {
+      "id": "carrier",
+      "question": "What crosses the molten KCl sample and carries charge?",
+      "options": [
+        {
+          "label": "Moving K⁺ and Cl⁻ ions",
+          "correct": true,
+          "feedback": "Both kinds of ion can carry charge in the melt."
+        },
+        {
+          "label": "Free electrons moving between neutral KCl molecules",
+          "feedback": "This does not describe the mobile species in molten ionic KCl."
+        },
+        {
+          "label": "Only water molecules",
+          "feedback": "A molten salt is a liquid produced by melting. It need not contain water."
+        }
+      ]
+    }
+  ]}
+  writtenPrompt="Write your KCl case: give both neutral shell arrangements, period and group for each, the direction of electron transfer, the ion ratio and lattice, and why the bulb behaves differently in solid and molten KCl."
+  soloRubric={[
+    "Identifies a relevant shell count, ion, formula or bulb result.",
+    "Connects outer electrons to the 1:1 formula and predicts both bulb results.",
+    "Connects neutral shells, positions, electron transfer and lattice to movement of charge in both states."
+  ]}
+  examples={[
+    "Potassium chloride has formula KCl; the solid does not light the bulb.",
+    "Potassium loses one outer electron to chlorine. K⁺ and Cl⁻ occur in a 1:1 ratio. The solid bulb is off and the molten bulb is on.",
+    "K is 2, 8, 8, 1 (Period 4, Group 1). Cl is 2, 8, 7 (Period 3, Group 17). One electron moves from K to Cl, so K⁺ and Cl⁻ repeat 1:1. Fixed solid ions cannot carry charge through the sample, while ions can move through the melt."
+  ]}
+  evidence={{
+    "potassium-z": "CLO3",
+    "chlorine-position": "CLO4",
+    "ion-pair": "CLO5",
+    "formula": "CLO5",
+    "predict-conductivity": "CLO6",
+    "carrier": "CLO6"
+  }}
+  title="KCl transfer capstone"
+/>
+
+<EnjoymentCard
+  kind="poll"
+  title="Chemistry journey poll"
+  items={[
+    {
+      "question": "Which explanation now feels strongest?",
+      "options": [
+        "The way ions move",
+        "The way electron counts predict an ion",
+        "The way a ratio describes a lattice"
+      ],
+      "note": "Choose a topic and give one piece of evidence from your lab or capstone."
+    }
+  ]}
+/>
+
+<CompletionBadge  />
+
+<ForumPrompt threadId="kcl-review" title="KCl peer review" prompt="Share your KCl explanation without copying the model answer. Identify one correct shell, symbol or particle link in a peer reply, and ask one clarifying question." />
+
+<JournalPrompt week={4} prompt="What connects particle counts, bonding, and electrical conduction? Give one example you can now explain." />
 
 </KolbStage>

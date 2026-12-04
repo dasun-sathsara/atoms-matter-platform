@@ -28,28 +28,186 @@
 }
 ---
 
-<KolbStage stage="concrete" title="Start with an observation" minutes={10}>
+<KolbStage stage="concrete" title="Look closer at a grain of salt" minutes={8}>
 
-Look closely at a grain of kitchen salt.
+A grain of table salt looks like a small crystal. NaCl is written on a bottle as a simple formula. At the particle level, ask whether a grain is made of separate one-to-one pairs or a pattern that carries on in three dimensions.
+
+<DiagnosticProbe
+  id="nacl-picture"
+  question="Which sketch best represents solid NaCl?"
+  options={[
+    "Separate NaCl molecules",
+    "Alternating sodium and chloride ions in a repeating lattice",
+    "Uncharged sodium and chlorine atoms in random positions"
+  ]}
+  revealNote="We will zoom out after forming a pair of oppositely charged ions. Compare the ratio with the way particles are arranged."
+/>
 
 </KolbStage>
 
-<KolbStage stage="reflective" title="Make a prediction" minutes={8}>
+<KolbStage stage="reflective" title="Predict where the electrons go" minutes={7}>
 
-Does NaCl describe one isolated pair, or a pattern that repeats?
+Neutral sodium starts with 2, 8, 1; neutral chlorine starts with 2, 8, 7. Predict what changes if one outer electron moves from sodium to chlorine. Compare with a water molecule, where the oxygen and hydrogen atoms share electrons.
 
-</KolbStage>
-
-<KolbStage stage="abstract" title="Compare your prediction with the model" minutes={15}>
-
-<InteractiveSlot widgetId="bonding-simulator" title="Electron Transfer and Sharing Simulator" height={300} fallbackTitle="Electron Transfer and Shared Pairs: model notes" fallbackImage="/images/lattice.svg" fallbackSummary={"Electron transfer produces ions. Oppositely charged ions attract in a repeating lattice. In covalent molecules, atoms share electron pairs."} fallbackHeaders={["Substance", "Bonding", "Particle model"]} fallbackTable={[["NaCl","Ionic","Repeating 1:1 lattice"],["H₂O","Covalent","Two shared pairs between O and H"],["CH₄","Covalent","Four shared pairs between C and H"]]} />
+<WriteResponse id="transfer-prediction" prompt="Write both resulting ion charges and explain what would happen to their proton counts. Sketch one shared pair in water." />
 
 </KolbStage>
 
-<KolbStage stage="active" title="Explain the pattern" minutes={12}>
+<KolbStage stage="abstract" title="Transfer and sharing describe different models" minutes={13}>
 
-Use the diagram and table to write one prediction and explain it with particles, symbols, or both. Revisit your first idea and name one thing you would change.
+An ionic model describes transfer and attraction. Na loses one outer electron and becomes Na⁺ (2, 8); Cl gains it and becomes Cl⁻ (2, 8, 8). Opposite charges attract. In solid salt, each ion has neighbours in more than one direction. NaCl is the simplest 1:1 ratio.
 
-<JournalPrompt week={4} prompt="What changed in your explanation after looking at the model?" />
+<Diagram src="/images/lattice.svg" alt="Alternating sodium and chloride ions shown in a repeating pattern." />
+
+A covalent model represents a bond as a shared pair of electrons. In H₂O, oxygen shares one pair with each hydrogen and has two unshared pairs. The water molecule is bent. In CH₄, carbon shares four pairs with four hydrogen atoms. In three dimensions methane is tetrahedral; a flat dot-and-cross drawing records counts rather than angles.
+
+For comparison only, Mg loses two electrons and oxygen gains two in the simple MgO model. The resulting Mg²⁺ and O²⁻ make a charge-balanced 1:1 ratio. In a dot-and-cross picture, symbols identify the origin of electrons; the electrons themselves are alike.
+
+<AudioGlossaryStrip termIds={["cation","anion","ionic-lattice","shared-pair","molecule"]} />
+
+</KolbStage>
+
+<KolbStage stage="active" title="Build both kinds of bond" minutes={17}>
+
+Transfer one electron in the salt model. Zoom out and compare the repeating 2D slice with the optional 3D lattice. Build two shared pairs for water, then four for methane. Compare the dot-and-cross count with the 3D shape.
+
+<InteractiveSlot
+  widgetId="bonding-simulator"
+  title="Electron transfer and sharing"
+  height={420}
+  fallbackTitle="Electron transfer and sharing · Lite worksheet"
+  fallbackImage="/images/bond-storyboard.svg"
+  fallbackAlt="Four panels show sodium transferring an electron to chlorine, the repeating Na⁺ and Cl⁻ lattice, two dot-and-cross pairs and two lone pairs in water, and four dot-and-cross pairs in methane"
+  fallbackSummary="Read the storyboard in order. Use the named particles and charges to explain what the dots and crosses represent."
+  fallbackHeaders={[
+    "Step",
+    "Record",
+    "Check"
+  ]}
+  fallbackTable={[
+    ["1 · Starting atoms", "Na: 2, 8, 1; Cl: 2, 8, 7", "Proton counts fixed"],
+    ["2 · Transfer and zoom out", "Na⁺ and Cl⁻ → extended lattice", "1:1 is a ratio"],
+    ["3 · Water", "Two O–H shared pairs and two oxygen lone pairs", "Bent"],
+    ["4 · Methane", "Four C–H shared pairs", "Tetrahedral"]
+  ]}
+  fallbackTask="For each panel, draw the electron’s location and label whether it is transferred, shared, or unshared. Explain why the salt formula describes a ratio."
+/>
+
+<FormativeCheck
+  id="bond-models"
+  questions={[
+    {
+      "id": "nacl-lattice",
+      "question": "When you zoom out from one Na⁺/Cl⁻ neighbour pair, what should you see?",
+      "options": [
+        {
+          "label": "Many separate NaCl molecules",
+          "feedback": "Ions attract multiple neighbours. The line between two ions is not the boundary of a molecule."
+        },
+        {
+          "label": "Separate sodium and chlorine atoms",
+          "feedback": "The lattice contains charged ions, not neutral atoms."
+        },
+        {
+          "label": "An alternating lattice extending in three dimensions",
+          "correct": true,
+          "feedback": "NaCl indicates the 1:1 ion ratio in the lattice."
+        }
+      ]
+    },
+    {
+      "id": "water-pairs",
+      "question": "In a dot-and-cross model of water, how many pairs are shared with hydrogen?",
+      "options": [
+        {
+          "label": "Four shared pairs",
+          "feedback": "Four is the total of shared and lone pairs around oxygen in this drawing."
+        },
+        {
+          "label": "None; all electrons move to oxygen",
+          "feedback": "The drawing shows covalent sharing, not complete transfer."
+        },
+        {
+          "label": "Two shared pairs",
+          "correct": true,
+          "feedback": "Each of the two O–H bonds has one shared pair. Oxygen also has two lone pairs."
+        }
+      ]
+    },
+    {
+      "id": "methane-bonds",
+      "question": "What does the finished methane model show?",
+      "options": [
+        {
+          "label": "Four C–H shared pairs arranged tetrahedrally",
+          "correct": true,
+          "feedback": "Four hydrogen atoms surround carbon in three dimensions."
+        },
+        {
+          "label": "Two shared pairs and a bent shape",
+          "feedback": "That describes water’s two O–H bonds; methane has four C–H bonds."
+        },
+        {
+          "label": "Four separate H⁺ ions stuck to carbon",
+          "feedback": "The model represents one covalent molecule with shared electrons."
+        }
+      ]
+    },
+    {
+      "id": "mgo",
+      "question": "In a simple MgO bonding model, what are the charged particles?",
+      "options": [
+        {
+          "label": "Neutral atoms joined by one shared pair",
+          "feedback": "The metal–nonmetal example is represented as an ionic lattice."
+        },
+        {
+          "label": "Mg²⁺ and O²⁻ in a 1:1 ratio",
+          "correct": true,
+          "feedback": "Loss of two and gain of two gives opposite charges of equal size."
+        },
+        {
+          "label": "Mg⁺ and O⁻",
+          "feedback": "The modeled transfer involves two electrons."
+        }
+      ]
+    }
+  ]}
+/>
+
+<EnjoymentCard
+  kind="game"
+  title="Share or give"
+  items={[
+    {
+      "question": "One electron moves from sodium to chlorine.",
+      "options": [
+        "Give / transfer",
+        "Share a pair"
+      ],
+      "note": "Match this to ionic transfer. Opposite ions attract."
+    },
+    {
+      "question": "Two neighbours both use a pair, as O and H do.",
+      "options": [
+        "Share a pair",
+        "Give / transfer"
+      ],
+      "note": "Match this to covalent bonding. The pair is part of the bond."
+    },
+    {
+      "question": "Now zoom out from one neighbour pair in salt.",
+      "options": [
+        "A repeating ionic arrangement",
+        "A single molecule"
+      ],
+      "note": "The NaCl lattice repeats in three dimensions."
+    }
+  ]}
+/>
+
+<ForumPrompt threadId="one-pair" title="One pair or a crowd?" prompt="Describe what appears as you zoom out. In a peer response, check what the 1:1 ratio counts." />
+
+<JournalPrompt week={4} prompt="Explain the distinction between an ion ratio and an atom count in one molecule." />
 
 </KolbStage>

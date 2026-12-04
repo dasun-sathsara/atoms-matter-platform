@@ -30,7 +30,21 @@ export function getLessons() {
         throw Error(
           `${unit.slug}/${filename}: lesson placement or stage durations do not match the frontmatter.`,
         );
-      return { ...lesson, stageMinutes, source, filename, lineOffset };
+      const checkpointIds = [
+        ...source.matchAll(/<MasteryCheck\s[^>]*?\bid="([a-z0-9-]+)"/gs),
+      ].map((match) => match[1]);
+      const formativeIds = [
+        ...source.matchAll(/<FormativeCheck\s[^>]*?\bid="([a-z0-9-]+)"/gs),
+      ].map((match) => match[1]);
+      return {
+        ...lesson,
+        stageMinutes,
+        checkpointIds,
+        formativeIds,
+        source,
+        filename,
+        lineOffset,
+      };
     });
   });
 }

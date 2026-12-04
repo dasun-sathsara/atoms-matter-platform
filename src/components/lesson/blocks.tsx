@@ -135,6 +135,7 @@ export function FormativeCheck({
 export function MasteryCheck({
   id,
   unitWeight,
+  title = "Mastery check",
   questions,
   writtenPrompt,
   soloRubric = rubricDescriptions,
@@ -143,6 +144,7 @@ export function MasteryCheck({
 }: {
   id: string;
   unitWeight: number;
+  title?: string;
   questions: QuizQuestion[];
   writtenPrompt: string;
   soloRubric?: string[];
@@ -153,6 +155,7 @@ export function MasteryCheck({
   const learner = useLearner();
   const save = useCourse((state) => state.writing);
   const assess = useCourse((state) => state.assess);
+  const retake = useCourse((state) => state.beginRetake);
   const answers = learner.lessons[lesson.id]?.answers ?? {};
   const written = learner.written[id] ?? "";
   const selected = questions.filter(
@@ -175,11 +178,23 @@ export function MasteryCheck({
           (100 * group.filter(correct).length) / group.length,
         );
     }
-    assess(id, { status: "submitted", score, evidence: byOutcome });
+    const selfAssessment = soloLevels.find(
+      (level) => level === learner.written[`${id}-solo`],
+    );
+    if (!selfAssessment) return;
+    assess(id, {
+      status: "submitted",
+      score,
+      evidence: byOutcome,
+      writtenResponse: written,
+      selfAssessment,
+    });
   }
   return (
     <section className="mastery-check">
-      <h3>Mastery check · {unitWeight}% of course</h3>
+      <h3>
+        {title} · {unitWeight}% of course
+      </h3>
       <FormativeCheck
         id={id}
         questions={questions}
@@ -190,6 +205,9 @@ export function MasteryCheck({
       />
       <label>
         {writtenPrompt}
+        <span className="small-note">
+          Saved in this browser. Keep personal details out of your response.
+        </span>
         <textarea
           rows={5}
           maxLength={4000}
@@ -197,9 +215,6 @@ export function MasteryCheck({
           onChange={(e) => save(id, e.target.value)}
         />
       </label>
-      <p className="small-note">
-        Saved in this browser. Keep personal details out of your response.
-      </p>
       <details>
         <summary>SOLO rubric and examples</summary>
         <dl>
@@ -231,18 +246,37 @@ export function MasteryCheck({
             ? `Draft: ${selected.length} of ${questions.length} answered.`
             : "Unassessed."}
       </p>
-      <button
-        className="button primary"
-        type="button"
-        disabled={
-          selected.length !== questions.length ||
-          !written.trim() ||
-          !learner.written[`${id}-solo`]
-        }
-        onClick={submit}
-      >
-        Submit checkpoint
-      </button>
+      <div className="assessment-actions">
+        <button
+          className="button primary"
+          type="button"
+          disabled={
+            selected.length !== questions.length ||
+            !written.trim() ||
+            !learner.written[`${id}-solo`]
+          }
+          onClick={submit}
+        >
+          Submit checkpoint
+        </button>
+        {submitted?.status === "submitted" && (
+          <button
+            type="button"
+            className="button secondary"
+            onClick={() => retake(lesson.id, id)}
+          >
+            Clear draft for retake
+          </button>
+        )}
+      </div>
+      {submitted?.selfAssessment && (
+        <details>
+          <summary>Last submitted reflection</summary>
+          <p>SOLO self-assessment: {submitted.selfAssessment}</p>
+          <p>{submitted.writtenResponse}</p>
+        </details>
+      )}
+
       <p>
         Multiple-choice answers are auto-scored. Your written response and SOLO
         level are self-assessed.

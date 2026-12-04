@@ -28,28 +28,253 @@
 }
 ---
 
-<KolbStage stage="concrete" title="Start with an observation" minutes={10}>
+<KolbStage stage="concrete" title="One Cl₂ and two Cl₂ molecules" minutes={7}>
 
-Read the formula MgCl₂ on a sample label.
+A chlorine molecule is Cl₂: two chlorine atoms joined in one molecule. Writing 2Cl₂ describes two such molecules, or four chlorine atoms in all. In MgCl₂ the 2 belongs to chloride in an ionic ratio.
+
+<DiagnosticProbe
+  id="subscript-vs-coefficient"
+  question="How many chlorine atoms are represented by 2Cl₂?"
+  options={[
+    "Two",
+    "Four",
+    "One"
+  ]}
+  revealNote="Read the coefficient as the number of whole groups and the subscript as the count within each group."
+/>
 
 </KolbStage>
 
-<KolbStage stage="reflective" title="Make a prediction" minutes={8}>
+<KolbStage stage="reflective" title="Match the combining slots" minutes={7}>
 
-What does the small 2 count? How does that differ from a coefficient?
+Imagine one magnesium tile with two slots and chloride tiles with one slot each. Decide how to fill all the slots and explain why adding more magnesium first makes the imbalance larger.
 
-</KolbStage>
-
-<KolbStage stage="abstract" title="Compare your prediction with the model" minutes={15}>
-
-<InteractiveSlot widgetId="valency-formula-builder" title="Valency Formula Builder Game" height={300} fallbackTitle="Valency and Building Chemical Formulae: model notes" fallbackImage="/images/ratio.svg" fallbackSummary={"The subscript gives the relative number of atoms or ions in a formula. MgCl₂ has one magnesium ion to two chloride ions."} fallbackHeaders={["Compound", "Formula", "Ratio"]} fallbackTable={[["Magnesium chloride","MgCl₂","1 : 2"],["Aluminium oxide","Al₂O₃","2 : 3"],["Methane","CH₄","1 : 4"]]} />
+<WriteResponse id="valency-prediction" prompt="Write the smallest Mg:Cl ratio that balances the slots. Then predict the ratio for two-slot oxygen and three-slot aluminium." />
 
 </KolbStage>
 
-<KolbStage stage="active" title="Explain the pattern" minutes={12}>
+<KolbStage stage="abstract" title="Build the simplest formula" minutes={12}>
 
-Use the diagram and table to write one prediction and explain it with particles, symbols, or both. Revisit your first idea and name one thing you would change.
+**Valency** is combining capacity. Use it to match the total number of slots. Write the smallest whole-number ratio, and leave out a subscript of 1. In an ionic compound, a check using charges must give zero net charge.
 
-<JournalPrompt week={3} prompt="What changed in your explanation after looking at the model?" />
+<Diagram src="/images/ratio.svg" alt="One Mg²⁺ balances two Cl⁻ ions in a 1 to 2 ratio." />
+
+<LessonTable
+  caption="Valency slots and formula ratios"
+  headers={["Pair", "Balanced counts", "Meaning"]}
+  rows={[
+    ["Mg (2), Cl (1)", "One Mg × 2 = two Cl × 1", "MgCl₂ has a 1:2 ion ratio"],
+    ["Al (3), O (2)", "Two Al × 3 = three O × 2", "Al₂O₃ has a 2:3 ion ratio"],
+    ["C (4), H (1)", "One C × 4 = four H × 1", "CH₄ is a molecule with four C–H bonds"]
+  ]}
+/>
+
+Crossing the two valencies is a shortcut. Check the totals, and reduce the ratio where possible for ionic formulae. A ratio alone cannot identify an actual molecular formula without information about which molecule is present. Here the covalent example is methane.
+
+<AudioGlossaryStrip termIds={["valency","subscript","formula-unit"]} />
+
+</KolbStage>
+
+<KolbStage stage="active" title="Balance formulas and defend the ratio" minutes={19}>
+
+Choose a pair. Add tiles until both slot totals match. Try a deliberately doubled pair to see why a valid ionic formula uses the smallest ratio. The builder accepts a formula after you identify the matching particle explanation.
+
+<InteractiveSlot
+  widgetId="valency-formula-builder"
+  title="Valency formula builder"
+  height={420}
+  fallbackTitle="Valency formula builder · Lite worksheet"
+  fallbackImage="/images/ratio.svg"
+  fallbackAlt="One magnesium ion and two chloride ions on a particle ratio sketch"
+  fallbackSummary="Draw slots for each tile and compare totals. Use the ratio as an ion count for salts and an atom count for the named methane molecule."
+  fallbackHeaders={[
+    "Pair",
+    "Slot totals that match",
+    "Smallest formula"
+  ]}
+  fallbackTable={[
+    ["Mg + Cl", "1 × 2 = 2 × 1", "MgCl₂"],
+    ["Al + O", "2 × 3 = 3 × 2", "Al₂O₃"],
+    ["C + H", "1 × 4 = 4 × 1", "CH₄"]
+  ]}
+  fallbackTask="Cover the formula column, draw the tiles and work out the three ratios. Explain why Al₄O₆ reduces to Al₂O₃ and why the subscript in MgCl₂ counts chloride ions."
+/>
+
+<MasteryCheck
+  id="unit-3"
+  unitWeight={20}
+  questions={[
+    {
+      "id": "unknown",
+      "question": "Where does the atom with shell notation 2, 8, 6 belong?",
+      "options": [
+        {
+          "label": "Period 6, Group 3",
+          "feedback": "Period comes from the number of entries, not the final value."
+        },
+        {
+          "label": "Period 2, Group 16",
+          "feedback": "There are three occupied shells."
+        },
+        {
+          "label": "Period 3, Group 16",
+          "correct": true,
+          "feedback": "The three entries represent occupied shells; six is the outer electron count."
+        }
+      ]
+    },
+    {
+      "id": "divalent",
+      "question": "What does valency 2 tell you?",
+      "options": [
+        {
+          "label": "The combining capacity is two for the example given",
+          "correct": true,
+          "feedback": "Valency is used when matching combining capacities in a formula."
+        },
+        {
+          "label": "There are always two electrons in the first shell",
+          "feedback": "First-shell occupation is a different property."
+        },
+        {
+          "label": "The element must be in Period 2",
+          "feedback": "A period counts occupied shells."
+        }
+      ]
+    },
+    {
+      "id": "mgcl",
+      "question": "Magnesium has valency 2 and chlorine has valency 1. Which formula balances?",
+      "options": [
+        {
+          "label": "MgCl",
+          "feedback": "Two and one do not balance."
+        },
+        {
+          "label": "MgCl₂",
+          "correct": true,
+          "feedback": "One magnesium’s two slots match two chlorine slots."
+        },
+        {
+          "label": "Mg₂Cl",
+          "feedback": "Two magnesium tiles require four chlorine slots."
+        }
+      ]
+    },
+    {
+      "id": "al",
+      "question": "Which formula uses the simplest ratio for aluminium valency 3 and oxygen valency 2?",
+      "options": [
+        {
+          "label": "Al₃O₂",
+          "feedback": "Nine aluminium slots and four oxygen slots do not balance."
+        },
+        {
+          "label": "Al₄O₆",
+          "feedback": "This balances, but 4:6 simplifies to 2:3."
+        },
+        {
+          "label": "Al₂O₃",
+          "correct": true,
+          "feedback": "Two times three and three times two both make six."
+        }
+      ]
+    },
+    {
+      "id": "methane",
+      "question": "Carbon has valency 4 and hydrogen has valency 1 in methane. What is one molecule’s formula?",
+      "options": [
+        {
+          "label": "CH₄",
+          "correct": true,
+          "feedback": "One carbon makes bonds with four hydrogen atoms."
+        },
+        {
+          "label": "C₄H",
+          "feedback": "Four carbon atoms do not fit one hydrogen’s single slot."
+        },
+        {
+          "label": "CH₂",
+          "feedback": "Two hydrogen atoms only fill two carbon slots."
+        }
+      ]
+    },
+    {
+      "id": "subscript",
+      "question": "What does the small 2 in MgCl₂ mean?",
+      "options": [
+        {
+          "label": "Two whole MgCl₂ formula units",
+          "feedback": "A coefficient before a formula would multiply the entire formula."
+        },
+        {
+          "label": "Two electrons in every chloride ion",
+          "feedback": "An ionic formula subscript counts ions in the ratio, not electrons in each ion."
+        },
+        {
+          "label": "Two chloride ions for each magnesium ion",
+          "correct": true,
+          "feedback": "A subscript follows the species it counts. In a lattice, it gives the repeat ratio."
+        }
+      ]
+    }
+  ]}
+  writtenPrompt="In two sentences explain the subscript 2 in MgCl₂. Compare it with a large coefficient in front of the formula and use charge balance or valency slots to justify the ratio."
+  soloRubric={[
+    "Identifies a correct particle count.",
+    "Connects the count to the 1:2 ratio or a valency calculation.",
+    "Distinguishes coefficient and subscript, and justifies why the ionic lattice repeats a charge-balanced ratio."
+  ]}
+  examples={[
+    "There are two chloride ions.",
+    "For every magnesium ion, MgCl₂ needs two chloride ions to balance the slots.",
+    "One Mg²⁺ balances two Cl⁻, giving a 1:2 ratio repeated in the lattice. A coefficient multiplies both counts, while the subscript changes only the chloride count in the formula."
+  ]}
+  evidence={{
+    "unknown": "CLO4",
+    "divalent": "CLO4",
+    "mgcl": "CLO4",
+    "al": "CLO4",
+    "methane": "CLO4",
+    "subscript": "CLO4"
+  }}
+/>
+
+<Diagram src="/images/formula-comic.svg" alt="Formula Mix-up. Panel 1 shows one molecule with two H and one O. Panel 2 shows two separate copies. Panel 3 asks whether HO₂ fits the models." />
+
+<EnjoymentCard
+  kind="poll"
+  title="Formula Mix-up"
+  items={[
+    {
+      "question": "Panel 1 · A water molecule is drawn with two H atoms and one O atom.",
+      "options": [
+        "H₂O",
+        "HO₂"
+      ],
+      "note": "The 2 follows H. It counts two hydrogen atoms."
+    },
+    {
+      "question": "Panel 2 · A classmate draws two separate water molecules.",
+      "options": [
+        "2H₂O",
+        "H₄O"
+      ],
+      "note": "A coefficient multiplies the whole molecule. The atom total is four H and two O."
+    },
+    {
+      "question": "Panel 3 · A label says MgCl₂ beside a repeating lattice.",
+      "options": [
+        "One Mg²⁺ for every two Cl⁻",
+        "One isolated molecule for each pair of ions"
+      ],
+      "note": "The ion ratio fixes charge balance throughout the lattice."
+    }
+  ]}
+/>
+
+<ForumPrompt threadId="subscript" title="Explain the subscript" prompt="Explain MgCl₂ in plain English. In a peer reply, check what the 2 counts and ask about the coefficient." />
+
+<JournalPrompt week={3} prompt="Name one formula mistake you corrected and show how a tile or a ratio helped." />
 
 </KolbStage>

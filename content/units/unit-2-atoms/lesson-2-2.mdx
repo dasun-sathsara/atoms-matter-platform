@@ -28,28 +28,253 @@
 }
 ---
 
-<KolbStage stage="concrete" title="Start with an observation" minutes={10}>
+<KolbStage stage="concrete" title="From a nucleus count to a shell model" minutes={7}>
 
-Compare the shell patterns for chlorine and argon.
+Recall that a neutral sodium atom has 11 electrons because it has 11 protons. The shell diagram arranges those electrons by energy level. A ring is a way of showing an energy level and its electron count.
+
+<DiagnosticProbe
+  id="shell-meaning"
+  question="What does a ring in the shell diagram represent?"
+  options={[
+    "A fixed loop that each electron follows",
+    "An energy level used to group electrons",
+    "A wall that separates neighbouring atoms"
+  ]}
+  revealNote="Use the diagram to count electrons at different levels. It does not show a fixed path or draw an actual boundary."
+/>
 
 </KolbStage>
 
-<KolbStage stage="reflective" title="Make a prediction" minutes={8}>
+<KolbStage stage="reflective" title="Predict what happens after eighteen" minutes={7}>
 
-What changes when one electron is added to chlorine's arrangement?
+Argon has a shell count of 2, 8, 8. Potassium has one more electron. Sketch two possible layouts for the extra electron. Which one matches a new row of the periodic table?
 
-</KolbStage>
-
-<KolbStage stage="abstract" title="Compare your prediction with the model" minutes={15}>
-
-<InteractiveSlot widgetId="atom-builder-shells" title="Atom Builder Shell Mode" height={300} fallbackTitle="Electron Shells of the First 20 Elements: model notes" fallbackImage="/images/shells.svg" fallbackSummary={"Rings represent energy levels. They do not show fixed paths. In this first-20 model, potassium has the arrangement 2, 8, 8, 1."} fallbackHeaders={["Element", "Total electrons", "Shells"]} fallbackTable={[["Li","3 electrons","2, 1"],["O","8 electrons","2, 6"],["Ne","10 electrons","2, 8"],["Na","11 electrons","2, 8, 1"],["Cl","17 electrons","2, 8, 7"],["Ar","18 electrons","2, 8, 8"],["K","19 electrons","2, 8, 8, 1"],["Ca","20 electrons","2, 8, 8, 2"]]} />
+<WriteResponse id="potassium-prediction" prompt="Predict the shell notation of potassium and calcium. Write how many shells you expect to be occupied and count the total electrons." />
 
 </KolbStage>
 
-<KolbStage stage="active" title="Explain the pattern" minutes={12}>
+<KolbStage stage="abstract" title="Read the shorthand" minutes={12}>
 
-Use the diagram and table to write one prediction and explain it with particles, symbols, or both. Revisit your first idea and name one thing you would change.
+Count in order from the lowest occupied energy level. For this set of neutral atoms the simple school shorthand fills K to 2 and L to 8, puts up to 8 in M through argon, then starts N for potassium and calcium. This is a pattern for the first 20 elements. It is not a statement that the third shell can only ever hold eight electrons.
 
-<JournalPrompt week={2} prompt="What changed in your explanation after looking at the model?" />
+<AnimatedDiagram
+  steps={[
+    {
+      "image": "/images/shell-step-he.svg",
+      "caption": "Helium: K contains 2."
+    },
+    {
+      "image": "/images/shell-step-ne.svg",
+      "caption": "Neon: 2, 8. A second level is occupied."
+    },
+    {
+      "image": "/images/shell-step-ar.svg",
+      "caption": "Argon: 2, 8, 8."
+    },
+    {
+      "image": "/images/shell-step-k.svg",
+      "caption": "Pause at potassium: 2, 8, 8, 1. N begins."
+    },
+    {
+      "image": "/images/shell-step-ca.svg",
+      "caption": "Calcium: 2, 8, 8, 2."
+    }
+  ]}
+/>
+
+**Worked example:** Chlorine is 2, 8, 7. The three entries mean three occupied shells; the total is 17. Argon has the same number of occupied shells and one more outer electron.
+
+Both a ring drawing and a list record the same counts. The drawing simplifies atom size and electron behaviour. Use it to compare counts rather than to estimate where an electron is at any instant.
+
+</KolbStage>
+
+<KolbStage stage="active" title="Switch views and compare atoms" minutes={19}>
+
+Use the shell builder to compare Li, O, Ne, Na, Cl, and Ca. Switch from rings to comma notation for each one. Count entries before counting outer electrons. In Lite Mode use the same examples in the reference table.
+
+<InteractiveSlot
+  widgetId="atom-builder-shells"
+  title="Atom builder shell mode"
+  height={420}
+  fallbackTitle="Atom builder shell mode · Lite worksheet"
+  fallbackImage="/images/shell-step-k.svg"
+  fallbackAlt="Potassium shell model with 2, 8, 8, 1 electrons"
+  fallbackSummary="Read the table from K to N. Empty fourth levels are omitted."
+  fallbackHeaders={[
+    "Atom or range",
+    "Shell notation",
+    "What to check"
+  ]}
+  fallbackTable={[
+    ["Hydrogen, helium", "1 ; 2", "Only K occupied"],
+    ["Lithium to neon", "2, 1 to 2, 8", "L fills across Period 2"],
+    ["Sodium to argon", "2, 8, 1 to 2, 8, 8", "M fills to eight across Period 3"],
+    ["Potassium", "2, 8, 8, 1", "Fourth shell starts"],
+    ["Calcium", "2, 8, 8, 2", "Two electrons in N"],
+    ["Li", "2, 1", "3 electrons"],
+    ["Be", "2, 2", "4 electrons"],
+    ["B", "2, 3", "5 electrons"],
+    ["C", "2, 4", "6 electrons"],
+    ["N", "2, 5", "7 electrons"],
+    ["O", "2, 6", "8 electrons"],
+    ["F", "2, 7", "9 electrons"],
+    ["Ne", "2, 8", "10 electrons"],
+    ["Na", "2, 8, 1", "11 electrons"],
+    ["Mg", "2, 8, 2", "12 electrons"],
+    ["Al", "2, 8, 3", "13 electrons"],
+    ["Si", "2, 8, 4", "14 electrons"],
+    ["P", "2, 8, 5", "15 electrons"],
+    ["S", "2, 8, 6", "16 electrons"],
+    ["Cl", "2, 8, 7", "17 electrons"],
+    ["Ar", "2, 8, 8", "18 electrons"]
+  ]}
+  fallbackTask="Write the shell counts for Li, O, Ne, Na, Cl and Ca. Circle each outer count, then compare argon and potassium."
+/>
+
+<MasteryCheck
+  id="unit-2"
+  unitWeight={20}
+  questions={[
+    {
+      "id": "hydrogen",
+      "question": "What is the shell notation for neutral hydrogen?",
+      "options": [
+        {
+          "label": "1",
+          "correct": true,
+          "feedback": "A neutral hydrogen atom has one electron, in the first shell."
+        },
+        {
+          "label": "2",
+          "feedback": "Two is the first shell’s capacity, not hydrogen’s electron count."
+        },
+        {
+          "label": "0, 1",
+          "feedback": "Fill the first shell before showing a second."
+        }
+      ]
+    },
+    {
+      "id": "neon",
+      "question": "What is neutral neon’s shell arrangement?",
+      "options": [
+        {
+          "label": "2, 8",
+          "correct": true,
+          "feedback": "Ten electrons are represented as 2 in K and 8 in L."
+        },
+        {
+          "label": "10",
+          "feedback": "The first shell cannot hold ten electrons."
+        },
+        {
+          "label": "2, 7, 1",
+          "feedback": "Fill the second shell before starting the third in this model."
+        }
+      ]
+    },
+    {
+      "id": "isotopes",
+      "question": "Which change makes another isotope of chlorine?",
+      "options": [
+        {
+          "label": "Keep 17 neutrons and add a proton",
+          "feedback": "Changing proton number changes the element."
+        },
+        {
+          "label": "Keep the nucleus fixed and add an electron",
+          "feedback": "Changing electrons forms an ion, not another isotope."
+        },
+        {
+          "label": "Keep 17 protons and change neutron count",
+          "correct": true,
+          "feedback": "Same Z and different N identifies another chlorine isotope."
+        }
+      ]
+    },
+    {
+      "id": "potassium",
+      "question": "Which shorthand represents neutral potassium (Z = 19)?",
+      "options": [
+        {
+          "label": "2, 8, 9",
+          "feedback": "This misses the first occupation of the fourth shell."
+        },
+        {
+          "label": "2, 8, 8, 2",
+          "feedback": "That total is 20, the count for calcium."
+        },
+        {
+          "label": "2, 8, 8, 1",
+          "correct": true,
+          "feedback": "The nineteenth electron starts the fourth shell in this first-20 model."
+        }
+      ]
+    },
+    {
+      "id": "calcium",
+      "question": "When moving from neutral potassium to neutral calcium, what happens to shell notation?",
+      "options": [
+        {
+          "label": "A fifth shell begins",
+          "feedback": "The fourth shell already contains one electron in potassium."
+        },
+        {
+          "label": "The fourth entry increases from 1 to 2",
+          "correct": true,
+          "feedback": "Calcium has one more electron, in the fourth shell."
+        },
+        {
+          "label": "The third entry becomes 9",
+          "feedback": "The extra electron is in the fourth shell in this shorthand."
+        }
+      ]
+    },
+    {
+      "id": "sulfur",
+      "question": "Which configuration fits neutral sulfur (Z = 16)?",
+      "options": [
+        {
+          "label": "2, 8, 8",
+          "feedback": "This totals 18, giving argon."
+        },
+        {
+          "label": "2, 6, 8",
+          "feedback": "The second shell fills to eight before the third is occupied."
+        },
+        {
+          "label": "2, 8, 6",
+          "correct": true,
+          "feedback": "2 + 8 + 6 = 16."
+        }
+      ]
+    }
+  ]}
+  writtenPrompt="Compare Cl (2, 8, 7) and Ar (2, 8, 8). Name what the number of entries tells you, what the final entry counts, and why they are different elements."
+  soloRubric={[
+    "Names a configuration or one correct count.",
+    "Interprets occupied shells and compares outer electron counts.",
+    "Connects shell counts and total electrons to atomic number for the two neutral atoms."
+  ]}
+  examples={[
+    "Chlorine has seven outer electrons.",
+    "Both have three occupied shells. Chlorine has seven outer electrons and argon has eight.",
+    "The three entries are occupied energy levels. Cl has 17 electrons and Ar has 18, so their neutral atomic numbers are 17 and 18. Their outer counts are seven and eight."
+  ]}
+  evidence={{
+    "hydrogen": "CLO3",
+    "neon": "CLO3",
+    "isotopes": "CLO3",
+    "potassium": "CLO3",
+    "calcium": "CLO3",
+    "sulfur": "CLO3"
+  }}
+/>
+
+<RhythmCard  />
+
+<ForumPrompt threadId="reciprocal" title="Reciprocal questioning" prompt="Post one question about a shell list. Solve one classmate’s question and explain how you checked the total." />
+
+<JournalPrompt week={2} prompt="Give your own example of a shell diagram’s useful feature and a limitation." />
 
 </KolbStage>

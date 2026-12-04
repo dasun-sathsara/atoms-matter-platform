@@ -7,7 +7,7 @@
 | 3    | Bandara J.G.J.M.R.K. | content/units/unit-3-periodic | src/components/widgets/unit-3 |
 | 4    | Silva U.S.D.         | content/units/unit-4-bonding  | src/components/widgets/unit-4 |
 
-Edit your own unit’s content and widget files. Add unit-prefixed assets to public/images. Add a widget ID with its component basename (or null for a scaffold) to that unit’s widgets.json. The generator scans the independent manifests and creates the ignored client registry with explicit lazy imports. Two unit contributors can add widgets without editing a shared registry. Next generates the registry on startup and build, and typecheck generates it for a fresh checkout.
+Edit your own unit’s content and widget files. Add unit-prefixed assets to public/images. Add a widget ID with its component basename to that unit’s widgets.json. The generator scans the independent manifests and creates the ignored client registry with explicit lazy imports. Two unit contributors can add widgets without editing a shared registry. Next generates the registry on startup and build, and typecheck generates it for a fresh checkout.
 
 Use Lesson 1.1 as the template. Keep JSON frontmatter and four ordered stages whose minutes add up to the lesson duration. Use JSON-literal props and clear language for a Grade 9 reader. Validate that worked examples, illustrations, and symbolic notation explain the same relationship. Use the [desktop checklist](docs/desktop-verification.md) before opening a PR.
 
@@ -21,8 +21,10 @@ An ice cube changes as it warms.
 </KolbStage>
 
 <Diagram src="/images/particles.svg" alt="Three particle states" />
+<LessonTable caption="Two particle states" headers={["Phase","Spacing"]} rows={[["Solid","Close"],["Gas","Far apart"]]} />
 <DiagnosticProbe id="first-idea" question="Where are the gaps?" options={["Between dots","Inside each dot"]} revealNote="Keep your first choice for comparison." />
 <Prediction prompt="Predict what will happen to the gaps." />
+<WriteResponse id="model-evidence" prompt="Use your two readings to explain what happened to the particle gaps." />
 <InteractiveSlot widgetId="particle-simulator" title="Particle model" height={360} fallbackTitle="Particle states" fallbackImage="/images/particles.svg" fallbackSummary="The same material can exist in different states." fallbackHeaders={["Phase","Spacing","Motion"]} fallbackTable={[["Solid","Close","Vibrate in place"]]} />
 <AnimatedDiagram steps={[{"image":"/images/particles.svg","caption":"Compare the three arrangements."}]} />
 <GlossaryTerm termId="particulate">particulate</GlossaryTerm>
@@ -36,6 +38,8 @@ An ice cube changes as it warms.
 <TransferCheck />
 <VideoEmbed src="/videos/lesson-sample.mp4" poster="/images/particles.svg" title="Reading the particle model" duration="1 min" transcriptFallback="Describe what is said and all essential visual changes here." captionTrack="/videos/lesson-sample.en.vtt" captionLanguage="en" />
 ```
+
+Use `fallbackTask` to add a static activity with a comparison column learners can reveal. Use `fallbackAlt` when the widget title does not describe the diagram. `WriteResponse` autosaves lesson practice without adding to the course grade.
 
 Checkpoint IDs are unit-1, unit-2, unit-3, unit-4 and kcl-capstone. Map each question to one CLO. The examples should answer the written prompt at each SOLO level. Multiple-choice answers are auto-scored after explicit submission. Written responses and the recorded SOLO level are self-assessed.
 

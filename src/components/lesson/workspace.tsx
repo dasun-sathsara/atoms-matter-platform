@@ -99,8 +99,9 @@ export function Workspace({
     setTool(nextTool);
     setDrawer(true);
   }
-  const finished = entry?.complete && canFinish(lesson.id, entry);
-  const actionable = canFinish(lesson.id, entry);
+  const finished =
+    entry?.complete && canFinish(lesson, entry, learner.assessments);
+  const actionable = canFinish(lesson, entry, learner.assessments);
   return (
     <LessonContext.Provider value={{ lesson, current, open }}>
       <main className="wrap lesson-layout" id="main-content">
@@ -193,7 +194,9 @@ export function Workspace({
                   </button>
                   {!actionable && (
                     <p className="small-note">
-                      Attempt a formative question to finish this lesson.
+                      {lesson.checkpointIds.length
+                        ? "Submit the required checkpoints to finish this lesson."
+                        : "Attempt a formative question to finish this lesson."}
                     </p>
                   )}
                 </>

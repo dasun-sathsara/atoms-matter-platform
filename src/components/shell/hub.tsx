@@ -45,7 +45,8 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
   const entry = learner.lessons[next.id];
   const complete = lessons.filter(
     (l) =>
-      learner.lessons[l.id]?.complete && canFinish(l.id, learner.lessons[l.id]),
+      learner.lessons[l.id]?.complete &&
+      canFinish(l, learner.lessons[l.id], learner.assessments),
   ).length;
   const stage = entry?.stage ?? 0;
   return (

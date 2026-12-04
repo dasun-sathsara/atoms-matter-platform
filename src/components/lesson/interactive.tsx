@@ -1,10 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import { useStaticMode } from "@/components/shell/preferences";
-import { widgetOwners, widgetRegistry } from "@/components/widgets/generated";
+import { widgetRegistry } from "@/components/widgets/generated";
 
 export type Fallback = {
   fallbackTitle: string;
+  fallbackAlt?: string;
+  fallbackTask?: string;
   fallbackImage: string;
   fallbackSummary: string;
   fallbackTable: string[][];
@@ -44,22 +47,40 @@ export function Diagram({
 }
 export function StaticModel({
   fallbackTitle,
+  fallbackAlt,
+  fallbackTask,
   fallbackImage,
   fallbackSummary,
   fallbackTable,
   fallbackHeaders,
 }: Fallback) {
+  const [comparisonOpen, setComparisonOpen] = useState(!fallbackTask);
   return (
     <div className="static-model">
       <h3>{fallbackTitle}</h3>
-      <Diagram src={fallbackImage} alt={fallbackTitle} />
+      <Diagram src={fallbackImage} alt={fallbackAlt ?? fallbackTitle} />
       <p>{fallbackSummary}</p>
+      {fallbackTask && <p className="practice-callout">{fallbackTask}</p>}
+      {fallbackTask && (
+        <button
+          type="button"
+          className="button secondary"
+          aria-expanded={comparisonOpen}
+          onClick={() => setComparisonOpen((open) => !open)}
+        >
+          {comparisonOpen ? "Hide comparison column" : "Show comparison column"}
+        </button>
+      )}
       <table>
         <caption className="sr-only">{fallbackTitle} comparison</caption>
         <thead>
           <tr>
-            {fallbackHeaders.map((label) => (
-              <th key={label} scope="col">
+            {fallbackHeaders.map((label, column) => (
+              <th
+                key={label}
+                scope="col"
+                hidden={column === 2 && !comparisonOpen}
+              >
                 {label}
               </th>
             ))}
@@ -69,8 +90,13 @@ export function StaticModel({
           {fallbackTable.map((row) => (
             <tr key={row[0]}>
               <th scope="row">{row[0]}</th>
-              {row.slice(1).map((cell) => (
-                <td key={cell}>{cell}</td>
+              {row.slice(1).map((cell, column) => (
+                <td
+                  key={fallbackHeaders[column + 1]}
+                  hidden={column === 1 && !comparisonOpen}
+                >
+                  {cell}
+                </td>
               ))}
             </tr>
           ))}
@@ -87,13 +113,9 @@ export function InteractiveSlot({
 }: Fallback & { widgetId: string; title: string; height: number }) {
   const staticMode = useStaticMode();
   const Widget = widgetRegistry[widgetId as keyof typeof widgetRegistry];
-  const owner = widgetOwners[widgetId];
   if (staticMode || !Widget)
     return (
       <section className="widget-slot" aria-label={title}>
-        {!Widget && owner && (
-          <p className="widget-note">Widget in progress (Owner: {owner})</p>
-        )}
         <StaticModel {...fallback} />
       </section>
     );

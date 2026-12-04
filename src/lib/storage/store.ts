@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { create } from "zustand";
+import type { Lesson } from "@/lib/schemas/lesson";
 import {
   downloadLocal,
   prefix,
@@ -32,6 +33,8 @@ const lessonSchema = z.object({
 });
 const journalSchema = z.object({ text: z.string(), updatedAt: integer });
 const assessmentSchema = z.object({
+  writtenResponse: z.string().optional(),
+  selfAssessment: z.enum(["Developing", "Proficient", "Strong"]).optional(),
   score: integer.max(100),
   status: z.enum(["provisional", "submitted"]),
   evidence: z.record(z.string(), integer.max(100)).default({}),
@@ -133,6 +136,7 @@ type State = {
   journal: (week: number, text: string) => void;
   flush: () => void;
   assess: (id: string, value: Assessment) => void;
+  beginRetake: (lessonId: string, checkpointId: string) => void;
   writing: (id: string, value: string) => void;
   addTerm: (term: Term) => void;
   reply: (reply: Reply) => void;
@@ -522,6 +526,18 @@ export const useCourse = create<State>((set, get) => {
       update(journalKey(profile, week), value, 350);
     },
     assess: (name, value) => update(own("assessment", name), value),
+    beginRetake: (lessonId, checkpointId) => {
+      editLesson(lessonId, (value) => ({
+        ...value,
+        answers: Object.fromEntries(
+          Object.entries(value.answers).filter(
+            ([id]) => !id.startsWith(`${checkpointId}-`),
+          ),
+        ),
+      }));
+      update(own("written", checkpointId), "");
+      update(own("written", `${checkpointId}-solo`), "");
+    },
     writing: (name, value) => update(own("written", name), value),
     addTerm: (term) =>
       update(`${prefix}term:${term.id}`, {
@@ -546,10 +562,19 @@ export function mastery(learner: Learner) {
     ? Math.round(submitted.reduce((sum, item) => sum + item.score / 5, 0))
     : null;
 }
-export function canFinish(name: string, progress?: LessonProgress) {
+export function canFinish(
+  lesson: Pick<Lesson, "checkpointIds" | "formativeIds">,
+  progress: LessonProgress | undefined,
+  assessments: Learner["assessments"],
+) {
   if (!progress?.visited?.includes(3)) return false;
-  return (
-    name !== "lesson-1-1" ||
-    Object.keys(progress.answers).some((key) => key.startsWith("motion-check-"))
+  if (lesson.checkpointIds.length)
+    return lesson.checkpointIds.every(
+      (id) => assessments[id]?.status === "submitted",
+    );
+  return lesson.formativeIds.some((formative) =>
+    Object.keys(progress.answers).some((key) =>
+      key.startsWith(`${formative}-`),
+    ),
   );
 }

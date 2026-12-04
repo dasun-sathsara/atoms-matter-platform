@@ -28,30 +28,280 @@
 }
 ---
 
-<KolbStage stage="concrete" title="Start with an observation" minutes={10}>
+<KolbStage stage="concrete" title="Four samples on the bench" minutes={6}>
 
-Compare a glass of salt water with a glass of muddy water.
+Imagine four samples from a classroom near the coast: clear salt water, muddy water, copper wire, and distilled water. The two clear liquids look alike. One contains dissolved salt. The other is modelled as water alone.
 
-<TransferCheck />
+<Diagram src="/images/samples-photo.webp" alt="From left: clear salt solution, muddy water with sediment, copper wire, and distilled water. The two clear samples look alike." />
+
+<DiagnosticProbe
+  id="clarity"
+  question="What does a clear liquid’s appearance tell you by itself?"
+  options={[
+    "It is a pure substance.",
+    "It can be pure water or a uniform mixture.",
+    "It cannot contain salt."
+  ]}
+  revealNote="Look at the two clear samples. A particle model or another observation is needed to decide what they contain."
+/>
+
+<TransferCheck  />
 
 </KolbStage>
 
-<KolbStage stage="reflective" title="Make a prediction" minutes={8}>
+<KolbStage stage="reflective" title="Choose what to recover" minutes={6}>
 
-Can you see every material in a clear sample?
+At the shore, sand and dry salt crystals can be the same colour. In class we can model their separation with a mixture of clean sand and table salt. Adding water dissolves the salt; the sand does not dissolve.
 
-</KolbStage>
+<WriteResponse id="separation-plan" prompt="Predict the first useful action, then sketch a plan that recovers both dry sand and salt. Which liquid must you keep?" />
 
-<KolbStage stage="abstract" title="Compare your prediction with the model" minutes={15}>
-
-<InteractiveSlot widgetId="substance-sorting" title="Substance Sorting Game" height={300} fallbackTitle="Pure Substances, Mixtures, and Separation: model notes" fallbackImage="/images/mixture.svg" fallbackSummary={"One type of particle can represent an element or compound. A mixture contains more than one substance. In a coastal sand and salt mixture, water dissolves the salt. Filter the sand and evaporate the water to recover the salt."} fallbackHeaders={["Sample", "Classification", "Particle evidence"]} fallbackTable={[["Copper wire","Element","One type of atom"],["Pure water","Compound","One type of molecule"],["Salt water","Mixture","Water and dissolved ions"],["Muddy water","Mixture","Filter suspended particles"]]} />
+Discuss these goals separately: collecting sand, collecting salt, and collecting water. One piece of equipment does not meet all three goals.
 
 </KolbStage>
 
-<KolbStage stage="active" title="Explain the pattern" minutes={12}>
+<KolbStage stage="abstract" title="Read the particles and the process" minutes={12}>
 
-Use the diagram and table to write one prediction and explain it with particles, symbols, or both. Revisit your first idea and name one thing you would change.
+An **element** has one kind of atom. Copper is an element; O₂ is also an element even though each oxygen molecule has two atoms. A **compound** has different elements chemically combined in a fixed proportion, such as H₂O. A **mixture** can contain several substances in variable proportions.
 
-<JournalPrompt week={1} prompt="What changed in your explanation after looking at the model?" />
+<LessonTable
+  caption="Samples and particle explanations"
+  headers={["Sample", "Visible evidence", "Particle explanation"]}
+  rows={[
+    ["Copper wire", "A shiny reddish solid", "Model it with one kind of atom, Cu"],
+    ["Distilled water", "A clear liquid", "Water molecules only in the classroom model"],
+    ["Salt water", "A clear solution", "Water molecules plus dispersed sodium and chloride ions"],
+    ["Muddy water", "Cloudiness or settling grains", "Water plus suspended material"]
+  ]}
+/>
+
+Filtration uses insolubility and particle size at the filter; it won’t remove dissolved salt. Evaporation leaves salt. Distillation collects the water vapour as condensed liquid. Paper chromatography compares how soluble dyes travel, and magnetism removes iron from a nonmagnetic mixture.
+
+<AudioGlossaryStrip termIds={["particulate","solution","filtration","chromatography"]} />
+
+</KolbStage>
+
+<KolbStage stage="active" title="Sort, separate, and explain" minutes={21}>
+
+Classify all 12 samples and justify each bin using particles. Then use the decision chart to choose a separation method for each goal. If you use Lite Mode, cover the answers, classify the samples, and compare with the matrix before opening the checkpoint.
+
+<InteractiveSlot
+  widgetId="substance-sorting"
+  title="Pure-substance vs. mixture sorting"
+  height={420}
+  fallbackTitle="Pure-substance vs. mixture sorting · Lite worksheet"
+  fallbackImage="/images/mixture.svg"
+  fallbackAlt="One repeated particle type and a mixture of two particle types"
+  fallbackSummary="Use both the sample description and the particle evidence. For separation, identify the difference you can use before choosing a method."
+  fallbackHeaders={[
+    "Sample or goal",
+    "Particle clue or property",
+    "Class or method"
+  ]}
+  fallbackTable={[
+    ["Copper wire; oxygen gas; aluminium foil", "One kind of atom; O₂ pairs still contain one element", "Elements"],
+    ["Water; carbon dioxide; sucrose", "One type of particle with different elements in set ratios", "Compounds"],
+    ["Salt solution; dry air; sugar solution", "More than one substance evenly distributed", "Uniform mixtures"],
+    ["Sand and water; iron and sulfur; muddy water", "Different regions or visible solids", "Non-uniform mixtures"],
+    ["Remove suspended mud", "Insoluble particles are retained", "Filtration"],
+    ["Recover salt", "Water evaporates; salt stays", "Evaporation"],
+    ["Recover the liquid water", "Boil water then condense and collect it", "Distillation"],
+    ["Separate ink dyes", "Dyes travel different distances on paper", "Chromatography"],
+    ["Separate iron from sulfur", "Only iron is attracted by a magnet", "Magnetism"]
+  ]}
+  fallbackTask="Classify the 12 samples, then choose a method for each of the five goals. Explain why two clear liquids can have different particle models."
+/>
+
+<FormativeCheck
+  id="bulk-or-particles"
+  questions={[
+    {
+      "id": "bulk",
+      "question": "Can two clear liquids have different particle patterns?",
+      "options": [
+        {
+          "label": "No, clear always means water only",
+          "feedback": "Clear salt water still contains ions."
+        },
+        {
+          "label": "Only if one is boiling",
+          "feedback": "The difference can exist at the same temperature."
+        },
+        {
+          "label": "Yes, dissolved material may be invisible",
+          "correct": true,
+          "feedback": "Uniform appearance does not identify what particles are present."
+        }
+      ]
+    },
+    {
+      "id": "grain",
+      "question": "Which observation distinguishes a sand suspension from salt solution?",
+      "options": [
+        {
+          "label": "Both solids settle after a minute",
+          "feedback": "Dissolved salt does not settle like sand."
+        },
+        {
+          "label": "A clear filtrate must always be pure",
+          "feedback": "The filtrate can still contain dissolved salt."
+        },
+        {
+          "label": "Sand settles and can be trapped by a filter",
+          "correct": true,
+          "feedback": "The suspended grains are insoluble. Dissolved ions pass through ordinary filter paper."
+        }
+      ]
+    }
+  ]}
+/>
+
+<MasteryCheck
+  id="unit-1"
+  unitWeight={20}
+  questions={[
+    {
+      "id": "clear-water",
+      "question": "A clear liquid is known to contain water and dissolved salt. What is it?",
+      "options": [
+        {
+          "label": "A compound",
+          "feedback": "A compound has fixed composition. Salt solutions can have different concentrations."
+        },
+        {
+          "label": "An element",
+          "feedback": "Water and dissolved salt each contain more than one element."
+        },
+        {
+          "label": "A uniform mixture",
+          "correct": true,
+          "feedback": "Dissolved ions are distributed through the water. A clear appearance does not show that a liquid is pure."
+        }
+      ]
+    },
+    {
+      "id": "recover-two",
+      "question": "Which order separates clean sand and salt from their dry mixture?",
+      "options": [
+        {
+          "label": "Dissolve in water, filter, then evaporate the filtrate",
+          "correct": true,
+          "feedback": "Only salt dissolves. Sand remains on the filter. Evaporation removes water from the salt solution."
+        },
+        {
+          "label": "Filter the dry grains, then boil the sand",
+          "feedback": "Filtration needs a fluid to carry dissolved salt through the paper. Boiling sand cannot recover the salt trapped with it."
+        },
+        {
+          "label": "Evaporate the dry mixture first",
+          "feedback": "There is no solvent to evaporate before adding water."
+        }
+      ]
+    },
+    {
+      "id": "pure-copper",
+      "question": "What happens to the water particles when salt water boils?",
+      "options": [
+        {
+          "label": "Heating changes water particles into salt particles",
+          "feedback": "The water and the dissolved salt remain different substances."
+        },
+        {
+          "label": "Each water particle expands until it leaves",
+          "feedback": "In the particle model, spacing and motion change; particle size does not."
+        },
+        {
+          "label": "Water particles move into the gas while keeping their identity",
+          "correct": true,
+          "feedback": "Heating allows water particles to leave as vapour. They are still water particles."
+        }
+      ]
+    },
+    {
+      "id": "recover-liquid",
+      "question": "A class needs to collect water from a salt solution. Which method keeps the water?",
+      "options": [
+        {
+          "label": "Filtration",
+          "feedback": "Ordinary filter paper passes dissolved salt and water together."
+        },
+        {
+          "label": "Distillation",
+          "correct": true,
+          "feedback": "Boil the water, then cool and collect its vapour as liquid. The salt remains."
+        },
+        {
+          "label": "Evaporation in an open dish",
+          "feedback": "Open evaporation lets the vapour leave, useful when the salt is the product."
+        }
+      ]
+    },
+    {
+      "id": "ink-travel",
+      "question": "Which property lets paper chromatography separate the colours in a water-soluble ink?",
+      "options": [
+        {
+          "label": "A magnet pulls darker dyes",
+          "feedback": "Colour alone says nothing about magnetic response."
+        },
+        {
+          "label": "The dye particles are caught in filter-paper holes",
+          "feedback": "The dyes move with the solvent. They are not collected by sieving."
+        },
+        {
+          "label": "Different dyes travel at different rates",
+          "correct": true,
+          "feedback": "The dyes interact differently with the paper and moving solvent."
+        }
+      ]
+    }
+  ]}
+  writtenPrompt="Plan how to recover dry sand and clean salt from clean coastal sand mixed with salt. Describe what passes through the filter, what stays behind, and how solubility and boiling support your method."
+  soloRubric={[
+    "Names at least one plausible action or sample.",
+    "Orders dissolution and filtration, and identifies the sand and salt solution.",
+    "Connects both recoveries to particle evidence, solubility, and water leaving during evaporation."
+  ]}
+  examples={[
+    "Add water and use a filter.",
+    "Dissolve the salt in water and filter. Sand is trapped; salt water passes through.",
+    "Dissolve salt in water, filter out the insoluble sand and dry it, then heat the collected salt solution so water evaporates and salt remains. Filtering cannot trap dissolved salt."
+  ]}
+  evidence={{
+    "clear-water": "CLO2",
+    "recover-two": "CLO2",
+    "pure-copper": "CLO1",
+    "recover-liquid": "CLO2",
+    "ink-travel": "CLO2"
+  }}
+/>
+
+<EnjoymentCard
+  kind="board"
+  title="Matter in my home"
+  items={[
+    {
+      "question": "Tea strained before serving",
+      "options": [
+        "Filtration",
+        "Magnetism"
+      ],
+      "note": "A strainer holds back tea leaves. Share another safe household example."
+    },
+    {
+      "question": "Rice mixed with small stones",
+      "options": [
+        "A non-uniform mixture",
+        "A compound"
+      ],
+      "note": "The visible pieces remain separate. Compare the evidence with a classmate’s example."
+    }
+  ]}
+/>
+
+<ForumPrompt threadId="home-mixtures" title="Matter in my home" prompt="Post an example of a household mixture, name its parts, then explain how you would separate it. Read a peer example and suggest one improvement." />
+
+Add a separation term with a familiar example to the [Shared Glossary Wiki](/course/glossary).
+
+<JournalPrompt week={1} prompt="Explain how your view of clear salt water changed. Name the property that helped you separate your sample." />
 
 </KolbStage>
