@@ -1,0 +1,57 @@
+{
+  "name": "atoms-matter-platform",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "build:analyze": "next build --analyze",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "validate-content": "node --import tsx src/scripts/validate-content.ts",
+    "prebuild": "npm run validate-content"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5",
+    "@mdx-js/mdx": "^3",
+    "@react-three/drei": "^10",
+    "@react-three/fiber": "^9",
+    "gray-matter": "^4",
+    "@radix-ui/react-dialog": "^1",
+    "@radix-ui/react-popover": "^1",
+    "@radix-ui/react-tabs": "^1",
+    "@radix-ui/react-dropdown-menu": "^2",
+    "@fontsource-variable/inter": "^5",
+    "@fontsource-variable/plus-jakarta-sans": "^5",
+    "@fontsource-variable/jetbrains-mono": "^5",
+    "lucide-react": "^0.577",
+    "motion": "^12",
+    "next": "16.5.0",
+    "react": "^19.2",
+    "react-dom": "^19.2",
+    "react-hook-form": "^7",
+    "three": "^0.180",
+    "zod": "^4",
+    "zustand": "^5"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2",
+    "@tailwindcss/postcss": "^4",
+    "@types/mdx": "^2",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.180",
+    "tailwindcss": "^4",
+    "tsx": "^4",
+    "typescript": "^5.9"
+  },
+  "type": "module"
+}

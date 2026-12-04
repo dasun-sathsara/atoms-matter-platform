@@ -1,0 +1,158 @@
+---
+{
+  "id": "lesson-1-1",
+  "unitSlug": "unit-1-matter",
+  "lessonSlug": "heating-cooling-particle-motion",
+  "lessonNumber": "1.1",
+  "title": "Heating, Cooling, and Particle Motion",
+  "week": 1,
+  "durationMinutes": 45,
+  "subtopics": [
+    "1.1"
+  ],
+  "outcomes": [
+    {
+      "code": "ULO1.1",
+      "statement": "Use the particle model to explain heating, cooling, and compression.",
+      "bloom": "Understand, Apply",
+      "solo": "Multistructural to Relational"
+    }
+  ],
+  "owner": {
+    "name": "Bandara H.M.D.S."
+  },
+  "nieAnchor": "Grade 8 Unit 4 · Grade 9 Unit 3 §§3.1–3.3",
+  "widgetId": "particle-simulator",
+  "widget": "Particle Simulator",
+  "enjoyment": "Kitchen State Detective"
+}
+---
+
+<KolbStage stage="concrete" title="Three changes you can see" minutes={10}>
+
+An ice cube melts on a plate. Water boils in a kettle. A capped syringe gets harder to press. Each change can be explained by thinking about particles.
+
+<Diagram src="/images/observations.svg" alt="An ice cube melting, a kettle boiling, and the plunger of a sealed air syringe being pressed." />
+
+<DiagnosticProbe id="gas-gaps" question="What fills the gaps between particles in a sample of air?" options={["Other particles always fill every gap.", "The gaps are empty space.", "A liquid fills the gaps."]} revealNote="Keep your first idea for comparison. In the model, look at the area between the dots." />
+
+<DiagnosticProbe id="gas-shrink" question="Do the particles themselves get smaller when you press the plunger?" options={["Yes, each particle gets smaller.", "No, but their arrangement can change.", "Some particles disappear."]} revealNote="Your guess is saved. Later, compare the diameter and count readings before and after pressing the plunger." />
+
+</KolbStage>
+
+<KolbStage stage="reflective" title="Predict what compression will do" minutes={8}>
+
+Picture the plunger halfway down with the tip sealed. There is no opening for the air to escape. In this model, each dot represents one particle.
+
+<Prediction prompt="What do you think will change: the gaps, the count, or the diameter? Explain your prediction in one sentence." />
+
+<Diagram src="/images/compression.svg" alt="Two sealed syringe chambers both contain eight equal circles. The chamber with its plunger pressed in has half the space and smaller gaps." />
+
+Use the diagram for an initial comparison. In the simulator, check the same three quantities yourself.
+
+</KolbStage>
+
+<KolbStage stage="abstract" title="Read the particle model" minutes={12}>
+
+Matter is <GlossaryTerm termId="particulate">particulate</GlossaryTerm>. In a solid, particles stay near fixed positions and show <GlossaryTerm termId="vibration">vibration</GlossaryTerm>. In a liquid, particles stay close and slide past their neighbours. In a gas, particles move freely with much larger gaps.
+
+<Diagram src="/images/particles.svg" alt="Solid particles are arranged in rows, liquid particles are closely packed without fixed rows, and gas particles are spread across the container." />
+
+Warming increases motion on average. During <GlossaryTerm termId="compression">compression</GlossaryTerm> of a sealed gas, the amount of <GlossaryTerm termId="empty-space">empty space</GlossaryTerm> between particles decreases. The count and diameter stay fixed. The dots are a model: sizes and distances on-screen are drawn for comparison.
+
+<AudioGlossaryStrip termIds={["particulate","vibration","compression","empty-space"]} />
+
+</KolbStage>
+
+<KolbStage stage="active" title="Change the temperature and test your idea" minutes={15}>
+
+Try 0 °C, room temperature, and 105 °C. At 105 °C, compress the syringe. Compare count, diameter and occupied space before and after.
+
+<InteractiveSlot widgetId="particle-simulator" title="Temperature-Controlled Particle Simulator" height={360} fallbackTitle="Particle states and compression" fallbackImage="/images/particles.svg" fallbackSummary="Heating changes motion. In a sealed syringe, halving the volume leaves the same particle count and diameter, with less space between particles." fallbackTable={[["Solid","Close","Vibrate in place"],["Liquid","Close","Slide past neighbouring particles"],["Gas","Far apart","Move freely"],["Sealed gas at half volume","Same count and diameter","Smaller gaps"]]} />
+
+<FormativeCheck id="motion-check" questions={[
+  {
+    "id": "cooling",
+    "question": "What happens to particles when warm water cools?",
+    "options": [
+      {
+        "label": "Particles vanish one by one.",
+        "feedback": "The closed sample keeps the same particle count."
+      },
+      {
+        "label": "They move less rapidly on average.",
+        "feedback": "Cooling reduces motion. Lower the temperature and compare average speed.",
+        "correct": true
+      },
+      {
+        "label": "Each particle gets smaller.",
+        "feedback": "The model diameter stays fixed while motion changes."
+      }
+    ]
+  },
+  {
+    "id": "compression",
+    "question": "What changes when you press a sealed air syringe?",
+    "options": [
+      {
+        "label": "The gaps get smaller.",
+        "feedback": "The same particles occupy half the volume. Compare their spacing.",
+        "correct": true
+      },
+      {
+        "label": "Some particles escape.",
+        "feedback": "A sealed tip traps the gas. Check that the count stays the same."
+      },
+      {
+        "label": "The particles themselves get smaller.",
+        "feedback": "Check the fixed 12 px model diameter before and after compression."
+      }
+    ]
+  },
+  {
+    "id": "shape",
+    "question": "Why can an ice cube keep its own shape?",
+    "options": [
+      {
+        "label": "Its particles never move.",
+        "feedback": "Look at the dots at 0 °C. They still vibrate."
+      },
+      {
+        "label": "Its particles slide past each other.",
+        "feedback": "Sliding is shown by the liquid model. Compare it with the solid arrangement."
+      },
+      {
+        "label": "Its particles vibrate near fixed positions.",
+        "feedback": "The solid arrangement stays in place as particles vibrate.",
+        "correct": true
+      }
+    ]
+  },
+  {
+    "id": "heating",
+    "question": "What evidence addresses the claim that each particle expands when heated?",
+    "options": [
+      {
+        "label": "The particle count increases.",
+        "feedback": "Check the fixed count on both sides of the change."
+      },
+      {
+        "label": "The fixed diameter stays the same as motion changes.",
+        "feedback": "Compare the diameter and spacing when liquid becomes gas.",
+        "correct": true
+      },
+      {
+        "label": "The gas is a new type of particle.",
+        "feedback": "The phase changes while the type of particle stays the same."
+      }
+    ]
+  }
+]} />
+
+<EnjoymentCard kind="poll" title="Kitchen State Detective" items={[{"question":"What makes the white cloud above a kettle visible?","options":["Liquid water droplets","Water vapour"],"note":"Water vapour is invisible. As some vapour cools, it condenses into visible droplets."},{"question":"Coconut oil solidifies on a cool morning. What changes?","options":["Average motion decreases","The sample loses particles"],"note":"Cooling reduces average motion. The same material stays in the jar."},{"question":"Camphor slowly shrinks in an open dish. Which change can explain it?","options":["Solid to gas","Solid to liquid first"],"note":"Camphor can change directly from solid to gas. This is sublimation."}]} />
+
+<ForumPrompt threadId="before-after" title="Before and After" prompt="Compare your first syringe guess with the simulator. Name one readout that changed your mind, then reply to a classmate." />
+
+<JournalPrompt week={1} prompt="Which idea about the syringe changed, and which observation helped you decide?" />
+
+</KolbStage>
