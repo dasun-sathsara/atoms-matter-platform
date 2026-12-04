@@ -83,11 +83,11 @@ export function DiagnosticProbe({
 export function FormativeCheck({
   id,
   questions,
-  onAnswer,
+  onAttempt,
 }: {
   id: string;
   questions: QuizQuestion[];
-  onAnswer?: (score: number) => void;
+  onAttempt?: () => void;
 }) {
   const { lesson } = useLesson();
   const saved = useLearner().lessons[lesson.id]?.answers ?? {};
@@ -111,15 +111,7 @@ export function FormativeCheck({
                     checked={selected === i}
                     onChange={() => {
                       answer(lesson.id, key, i);
-                      const correct = questions.filter(
-                        (q) =>
-                          q.options[
-                            q.id === question.id ? i : saved[`${id}-${q.id}`]
-                          ]?.correct,
-                      ).length;
-                      onAnswer?.(
-                        Math.round((correct / questions.length) * 100),
-                      );
+                      onAttempt?.();
                     }}
                   />
                   {option.label}
@@ -146,41 +138,115 @@ export function MasteryCheck({
   questions,
   writtenPrompt,
   soloRubric = rubricDescriptions,
+  examples,
+  evidence,
 }: {
   id: string;
   unitWeight: number;
   questions: QuizQuestion[];
   writtenPrompt: string;
   soloRubric?: string[];
+  examples: string[];
+  evidence: Record<string, string>;
 }) {
+  const { lesson } = useLesson();
   const learner = useLearner();
   const save = useCourse((state) => state.writing);
-  const score = useCourse((state) => state.score);
+  const assess = useCourse((state) => state.assess);
+  const answers = learner.lessons[lesson.id]?.answers ?? {};
+  const written = learner.written[id] ?? "";
+  const selected = questions.filter(
+    (question) => answers[`${id}-${question.id}`] !== undefined,
+  );
+  const correct = (question: QuizQuestion) =>
+    Boolean(question.options[answers[`${id}-${question.id}`]]?.correct);
+  const score = Math.round(
+    (100 * questions.filter(correct).length) / questions.length,
+  );
+  const submitted = learner.assessments[id];
+  function submit() {
+    const byOutcome: Record<string, number> = {};
+    for (const outcome of new Set(Object.values(evidence))) {
+      const group = questions.filter(
+        (question) => evidence[question.id] === outcome,
+      );
+      if (group.length)
+        byOutcome[outcome] = Math.round(
+          (100 * group.filter(correct).length) / group.length,
+        );
+    }
+    assess(id, { status: "submitted", score, evidence: byOutcome });
+  }
   return (
     <section className="mastery-check">
-      <h3>Mastery Check · {unitWeight}% of course</h3>
+      <h3>Mastery check · {unitWeight}% of course</h3>
       <FormativeCheck
         id={id}
         questions={questions}
-        onAnswer={(value) => score(id, value)}
+        onAttempt={() => {
+          if (!submitted)
+            assess(id, { status: "provisional", score: 0, evidence: {} });
+        }}
       />
       <label>
         {writtenPrompt}
         <textarea
           rows={5}
-          value={learner.written[id] ?? ""}
+          maxLength={4000}
+          value={written}
           onChange={(e) => save(id, e.target.value)}
         />
       </label>
-      <h4>Compare your response with the SOLO rubric</h4>
-      <dl>
-        {soloLevels.map((level, i) => (
-          <div key={level}>
-            <dt>{level}</dt>
-            <dd>{soloRubric[i]}</dd>
-          </div>
-        ))}
-      </dl>
+      <p className="small-note">
+        Saved in this browser. Keep personal details out of your response.
+      </p>
+      <details>
+        <summary>SOLO rubric and examples</summary>
+        <dl>
+          {soloLevels.map((level, i) => (
+            <div key={level}>
+              <dt>{level}</dt>
+              <dd>{soloRubric[i]}</dd>
+              <dd>{examples[i]}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
+      <label>
+        My SOLO level (self-assessed)
+        <select
+          value={learner.written[`${id}-solo`] ?? ""}
+          onChange={(e) => save(`${id}-solo`, e.target.value)}
+        >
+          <option value="">Choose a level</option>
+          {soloLevels.map((level) => (
+            <option key={level}>{level}</option>
+          ))}
+        </select>
+      </label>
+      <p role="status">
+        {submitted?.status === "submitted"
+          ? `Last submitted multiple-choice score: ${submitted.score}%.`
+          : selected.length
+            ? `Draft: ${selected.length} of ${questions.length} answered.`
+            : "Unassessed."}
+      </p>
+      <button
+        className="button primary"
+        type="button"
+        disabled={
+          selected.length !== questions.length ||
+          !written.trim() ||
+          !learner.written[`${id}-solo`]
+        }
+        onClick={submit}
+      >
+        Submit checkpoint
+      </button>
+      <p>
+        Multiple-choice answers are auto-scored. Your written response and SOLO
+        level are self-assessed.
+      </p>
     </section>
   );
 }
@@ -351,21 +417,28 @@ export function VideoEmbed({
   title,
   duration,
   transcriptFallback,
+  captionTrack,
+  captionLanguage,
+  externalCaptionsVerified,
 }: {
   src: string;
   poster: string;
   title: string;
   duration: string;
   transcriptFallback: string;
+  captionTrack?: string;
+  captionLanguage?: string;
+  externalCaptionsVerified?: true;
 }) {
   const [active, setActive] = useState(false);
   const staticMode = useStaticMode();
   const local = /^\/(?!\/)[\w/.-]+\.mp4$/.test(src);
-  const allowed =
-    local ||
-    /^https:\/\/(www\.youtube-nocookie\.com\/embed\/|www\.youtube\.com\/embed\/|player\.vimeo\.com\/video\/)[\w-]+$/.test(
-      src,
-    );
+  const allowed = local
+    ? Boolean(captionTrack && captionLanguage)
+    : externalCaptionsVerified === true &&
+      /^https:\/\/(www\.youtube-nocookie\.com\/embed\/|player\.vimeo\.com\/video\/)[\w-]+$/.test(
+        src,
+      );
   return (
     <section className="video-block">
       <h3>
@@ -373,8 +446,15 @@ export function VideoEmbed({
       </h3>
       {active && !staticMode && allowed ? (
         local ? (
-          // biome-ignore lint/a11y/useMediaCaption: the supplied transcript appears directly below the supplementary video.
-          <video controls autoPlay src={src} />
+          <video controls autoPlay src={src}>
+            <track
+              kind="captions"
+              src={captionTrack}
+              srcLang={captionLanguage}
+              label="Captions"
+              default
+            />
+          </video>
         ) : (
           <iframe
             title={title}
@@ -392,12 +472,12 @@ export function VideoEmbed({
               type="button"
               onClick={() => setActive(true)}
             >
-              <Play size={17} /> Play supplementary clip
+              <Play size={17} /> Load and play video
             </button>
           )}
         </>
       )}
-      <details open={staticMode}>
+      <details open={staticMode || !active}>
         <summary>Transcript</summary>
         <p>{transcriptFallback}</p>
       </details>

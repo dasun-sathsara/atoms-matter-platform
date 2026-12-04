@@ -1,12 +1,12 @@
 "use client";
 
 import * as Menu from "@radix-ui/react-dropdown-menu";
-import { Atom, ChevronDown, Github } from "lucide-react";
+import { Atom, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { Overlay } from "@/components/ui/dialog";
-import { examiner, guest, useCourse } from "@/lib/storage/store";
+import { guest, useCourse } from "@/lib/storage/store";
 import { LiteToggle } from "./preferences";
 
 export function Brand({ href = "/" }: { href?: string }) {
@@ -27,17 +27,13 @@ export function MarketingNav() {
       <div className="wrap nav-inner">
         <Brand />
         <nav aria-label="Page sections" className="marketing-links">
+          <a href="#how-it-works">Salt explorer</a>
           <a href="#curriculum">Curriculum</a>
-          <a href="#how-it-works">How It Works</a>
-          <a href="#study">Built for Sri Lanka</a>
         </nav>
         <div className="nav-actions">
           <LiteToggle />
           <Link className="button ghost" href="/login">
-            Log in
-          </Link>
-          <Link className="button primary hide-small" href="/signup">
-            Start Learning
+            Choose profile
           </Link>
         </div>
       </div>
@@ -46,18 +42,21 @@ export function MarketingNav() {
 }
 const links = [
   ["/course", "Curriculum"],
-  ["/course/glossary", "Glossary Wiki"],
+  ["/course/glossary", "Glossary"],
   ["/course/forums", "Forums"],
-  ["/course/journal", "My Journal"],
+  ["/course/journal", "Journal"],
   ["/course/progress", "Progress"],
 ];
 export function CourseNav() {
-  const pathname = usePathname();
-  const router = useRouter();
+  const pathname = usePathname(),
+    router = useRouter();
   const profile = useCourse((state) => state.profile);
-  const signIn = useCourse((state) => state.signIn);
-  const reset = useCourse((state) => state.reset);
+  const signIn = useCourse((state) => state.signIn),
+    reset = useCourse((state) => state.reset);
+  const exportData = useCourse((state) => state.exportData);
+  const setHelper = useCourse((state) => state.setHelper);
   const [confirm, setConfirm] = useState(false);
+  const [settings, setSettings] = useState(false);
   return (
     <header className="site-nav">
       <div className="wrap nav-inner course-nav">
@@ -84,7 +83,7 @@ export function CourseNav() {
                 {profile.name
                   .split(" ")
                   .slice(0, 2)
-                  .map((n) => n[0])
+                  .map((word) => word[0])
                   .join("")}
               </span>
               <ChevronDown size={15} aria-hidden />
@@ -93,15 +92,19 @@ export function CourseNav() {
               <Menu.Content align="end" className="menu" sideOffset={8}>
                 <Menu.Label>
                   <strong>{profile.name}</strong>
-                  <br />
-                  <small>{profile.grade}</small>
                 </Menu.Label>
                 <Menu.Separator />
                 <Menu.Item onSelect={() => router.push("/login")}>
-                  Switch Demo Profile
+                  Switch profile
+                </Menu.Item>
+                <Menu.Item onSelect={() => setSettings(true)}>
+                  Glossary language
+                </Menu.Item>
+                <Menu.Item onSelect={exportData}>
+                  Export this profile’s work
                 </Menu.Item>
                 <Menu.Item onSelect={() => setConfirm(true)}>
-                  Reset Progress
+                  Delete this profile’s work
                 </Menu.Item>
                 <Menu.Item
                   onSelect={() => {
@@ -109,7 +112,7 @@ export function CourseNav() {
                     router.push("/login");
                   }}
                 >
-                  Sign out
+                  Close profile
                 </Menu.Item>
               </Menu.Content>
             </Menu.Portal>
@@ -117,10 +120,30 @@ export function CourseNav() {
         </div>
       </div>
       <Overlay
+        open={settings}
+        onOpenChange={setSettings}
+        title="Glossary language"
+        description="Choose which translation appears first when one is available."
+      >
+        <label>
+          Preferred language
+          <select
+            value={profile.helper}
+            onChange={(event) =>
+              setHelper(event.target.value as typeof profile.helper)
+            }
+          >
+            <option>English only</option>
+            <option>English + Sinhala</option>
+            <option>English + Tamil</option>
+          </select>
+        </label>
+      </Overlay>
+      <Overlay
         open={confirm}
         onOpenChange={setConfirm}
-        title="Reset this profile’s progress?"
-        description="This clears this learner’s lesson answers, mastery and journal on this browser."
+        title="Delete this profile’s work?"
+        description={`Deletes saved responses, notes and contributions authored in the current version by ${profile.name}. Anyone using this browser can reopen any profile.`}
       >
         <div className="actions">
           <button
@@ -132,29 +155,23 @@ export function CourseNav() {
           </button>
           <button
             type="button"
+            className="button secondary"
+            onClick={exportData}
+          >
+            Export first
+          </button>
+          <button
+            type="button"
             className="button danger"
             onClick={() => {
-              reset();
-              setConfirm(false);
+              if (reset()) setConfirm(false);
             }}
           >
-            Reset progress
+            Delete work
           </button>
         </div>
       </Overlay>
     </header>
-  );
-}
-export function ExaminerLink() {
-  const signIn = useCourse((state) => state.signIn);
-  return (
-    <Link
-      href="/course"
-      className="button secondary"
-      onClick={() => signIn(examiner)}
-    >
-      Sign in as Examiner
-    </Link>
   );
 }
 export function Footer() {
@@ -163,29 +180,11 @@ export function Footer() {
       <div className="wrap footer-grid">
         <div>
           <Brand />
-          <p className="muted">
-            IS 4000 Educational Technology
-            <br />
-            Group 08 · University of Moratuwa
-          </p>
+          <p className="muted">IS 4000 · Group 08 · University of Moratuwa</p>
         </div>
-        <div>
-          <strong>Course</strong>
-          <Link href="/course">Four-week curriculum</Link>
-          <Link href="/course/progress">Mastery &amp; progress</Link>
-        </div>
-        <div>
-          <strong>Community tools</strong>
-          <Link href="/course/glossary">Glossary Wiki</Link>
-          <Link href="/course/forums">Forums</Link>
-          <Link href="/course/journal">My Journal</Link>
-        </div>
-        <div>
-          <strong>Project</strong>
-          <span className="muted footer-project">
-            <Github size={17} aria-hidden /> Local source repository
-          </span>
-        </div>
+        <Link href="/course">Course curriculum</Link>
+        <Link href="/course/glossary">Glossary</Link>
+        <Link href="/login">Demo profiles</Link>
       </div>
     </footer>
   );

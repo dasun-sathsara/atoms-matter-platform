@@ -7,31 +7,31 @@ import {
   peerChecklist,
   threads,
 } from "@content/seed-community";
-import {
-  BookOpen,
-  LockKeyhole,
-  MessageSquarePlus,
-  Plus,
-  Search,
-} from "lucide-react";
-import { useState } from "react";
+import { BookOpen, MessageSquarePlus, Plus, Search } from "lucide-react";
+import { useRef, useState } from "react";
 import { z } from "zod";
 import { TermCard } from "@/components/lesson/glossary";
 import { Overlay } from "@/components/ui/dialog";
 import { rubricDescriptions, soloLevels } from "@/lib/schemas/lesson";
-import { mastery, useCourse, useLearner } from "@/lib/storage/store";
+import { downloadLocal, prefix } from "@/lib/storage/adapter";
+import {
+  journalKey,
+  mastery,
+  useCourse,
+  useLearner,
+} from "@/lib/storage/store";
 
 export function PageHeading({
   title,
   children,
 }: {
   title: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }) {
   return (
     <div className="page-head">
       <h1>{title}</h1>
-      <p>{children}</p>
+      {children && <p>{children}</p>}
     </div>
   );
 }
@@ -54,12 +54,34 @@ export function GlossaryPanel({
   const [error, setError] = useState("");
   const terms = useCourse((state) => state.terms);
   const all = [...glossary, ...terms];
+  const normalize = (value: string) =>
+    value
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/[\s-]+/g, " ")
+      .trim();
+  const aliases: Record<string, string> = {
+    "sodium chloride": "table salt nacl",
+    "electronic configuration": "electron configuration",
+    isotope: "isotopes radioisotope",
+    ion: "ions ionic",
+    atom: "atoms atomic",
+  };
   const results = all.filter(
     (term) =>
       (!unit || term.unit === unit) &&
-      `${term.title} ${term.definition} ${term.example}`
-        .toLowerCase()
-        .includes(query.trim().toLowerCase()),
+      normalize(
+        [
+          term.title,
+          term.definition,
+          term.example,
+          term.si,
+          term.ta,
+          aliases[term.title.toLowerCase()],
+        ]
+          .filter(Boolean)
+          .join(" "),
+      ).includes(normalize(query)),
   );
   return (
     <>
@@ -120,7 +142,7 @@ export function GlossaryPanel({
         open={open}
         onOpenChange={setOpen}
         title="Add a glossary term"
-        description="Write a plain-English definition and give an everyday example. Contributions are saved in this browser."
+        description="Learner contributions are visible to anyone using this browser. Keep personal details out."
       >
         <form
           className="form-stack"
@@ -139,7 +161,7 @@ export function GlossaryPanel({
             if (
               all.some(
                 (term) =>
-                  term.title.toLowerCase() === result.data.title.toLowerCase(),
+                  normalize(term.title) === normalize(result.data.title),
               )
             ) {
               setError("There is already an entry for this term.");
@@ -194,8 +216,11 @@ export function GlossaryPanel({
 export function ForumThread({ threadId }: { threadId: string }) {
   const thread = threads.find((t) => t.id === threadId);
   const replies = useCourse((state) => state.replies);
+  const profile = useCourse((state) => state.profile.id);
+  const remove = useCourse((state) => state.removeContribution);
   const [text, setText] = useState("");
   const [status, setStatus] = useState("");
+  const draftId = useRef<string | null>(null);
   if (!thread) return <p>No discussion is scheduled for this lesson.</p>;
   return (
     <section className="thread">
@@ -208,6 +233,7 @@ export function ForumThread({ threadId }: { threadId: string }) {
             <span className="avatar">{author[0]}</span>
             <div>
               <strong>{author}</strong>
+              <small className="post-source">Sample</small>
               <p>{text}</p>
             </div>
           </article>
@@ -218,8 +244,18 @@ export function ForumThread({ threadId }: { threadId: string }) {
             <article key={reply.id}>
               <span className="avatar">{reply.author.charAt(0)}</span>
               <div>
-                <strong>{reply.author}</strong>
+                <strong>{reply.author}</strong>{" "}
+                <small className="post-source">This browser</small>
                 <p>{reply.text}</p>
+                {reply.ownerId === profile && (
+                  <button
+                    className="button ghost"
+                    type="button"
+                    onClick={() => remove("reply", reply.id)}
+                  >
+                    Remove my reply
+                  </button>
+                )}
               </div>
             </article>
           ))}
@@ -234,18 +270,30 @@ export function ForumThread({ threadId }: { threadId: string }) {
             return;
           }
           const state = useCourse.getState();
+          const id = draftId.current ?? crypto.randomUUID();
+          draftId.current = id;
           state.reply({
-            id: crypto.randomUUID(),
+            id,
             thread: threadId,
             author: state.profile.name,
             text: clean,
             date: Date.now(),
           });
-          setText("");
-          setStatus("Reply saved in this browser.");
+          if (useCourse.getState().status[`${prefix}reply:${id}`] === "Saved") {
+            draftId.current = null;
+            setText("");
+            setStatus("Reply saved in this browser.");
+          } else
+            setStatus(
+              "Reply is open in this tab. Browser storage did not save it.",
+            );
         }}
       >
         <h3>Reply to the discussion</h3>
+        <p className="small-note">
+          Anyone using this browser can read your reply. Keep personal details
+          out.
+        </p>
         <ol>
           {peerChecklist.map((item) => (
             <li key={item}>{item}</li>
@@ -278,22 +326,9 @@ export function ForumsPage() {
   const [thread, setThread] = useState(threads[0].id);
   return (
     <main id="main-content" className="wrap app-page">
-      <PageHeading title="Discussion forums">
-        Share a particle explanation and ask a classmate one clarifying
-        question. This demo saves replies locally.
-      </PageHeading>
+      <PageHeading title="Discussion forums" />
       <div className="forum-layout">
         <nav aria-label="Lesson threads" className="thread-nav">
-          <label className="mobile-thread-select">
-            Filter by lesson
-            <select value={thread} onChange={(e) => setThread(e.target.value)}>
-              {threads.map((item) => (
-                <option key={item.id} value={item.id}>
-                  L{item.lesson} {item.title}
-                </option>
-              ))}
-            </select>
-          </label>
           <div className="desktop-thread-list">
             {threads.map((item) => (
               <button
@@ -321,17 +356,22 @@ export function JournalEditor({
   prompt?: string;
 }) {
   const { journal } = useLearner();
+  const profile = useCourse((state) => state.profile.id);
   const save = useCourse((state) => state.journal);
+  const flush = useCourse((state) => state.flush);
+  const status = useCourse((state) => state.status[journalKey(profile, week)]);
   const entry = journal[week];
   return (
-    <div className="journal-editor">
+    <section className="journal-editor">
       <div className="section-head">
         <h3>Week {week} reflection</h3>
-        <span className="private-label">
-          <LockKeyhole size={16} /> Private on this device
-        </span>
+        <span className="private-label">On this browser</span>
       </div>
       {prompt && <p>{prompt}</p>}
+      <p className="small-note">
+        Anyone using this browser can reopen this note. Keep personal details
+        out.
+      </p>
       <ul>
         {journalPrompts.map((item) => (
           <li key={item}>{item}</li>
@@ -343,73 +383,119 @@ export function JournalEditor({
           rows={5}
           maxLength={4000}
           value={entry?.text ?? ""}
-          onChange={(e) => save(week, e.target.value)}
-          placeholder="Write three short sentences."
+          onBlur={flush}
+          onChange={(event) => save(week, event.target.value)}
         />
       </label>
-      <p className="small-note">
-        {entry
-          ? `Saved ${new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(entry.updatedAt)} UTC`
-          : "Changes save as you type."}
-      </p>
-    </div>
+      <div className="actions journal-actions">
+        <p className="small-note" role="status">
+          {status === "Not saved"
+            ? "Not saved · keep this tab open"
+            : (status ??
+              (entry
+                ? profile === "demo-student" &&
+                  entry.updatedAt <= Date.UTC(2026, 11, 1)
+                  ? "Sample note"
+                  : "Saved"
+                : "No note yet"))}
+        </p>
+        {status === "Not saved" && (
+          <button className="button secondary" type="button" onClick={flush}>
+            Retry save
+          </button>
+        )}
+        {entry?.text && (
+          <button
+            className="button secondary"
+            type="button"
+            onClick={() =>
+              downloadLocal(`atoms-matter-week-${week}.txt`, entry.text)
+            }
+          >
+            Export note
+          </button>
+        )}
+      </div>
+    </section>
   );
 }
-export function ProgressPage() {
+export function ProgressPage({ authored = [] }: { authored?: string[] }) {
   const learner = useLearner();
   const total = mastery(learner);
+  const evidence = Object.values(learner.assessments).filter(
+    (attempt) => attempt.status === "submitted",
+  );
+  const references = Object.keys(
+    learner.lessons["lesson-1-1"]?.answers ?? {},
+  ).filter((key) => key.startsWith("motion-check-")).length;
   return (
     <main id="main-content" className="wrap app-page">
-      <PageHeading title="Mastery and progress">
-        Checkpoints use five equally weighted assessments and the SOLO rubric.
-      </PageHeading>
+      <PageHeading title="Mastery and progress" />
       <section className="mastery-overview">
         <div className="section-head">
-          <h2>Overall mastery</h2>
-          <strong>{total}%</strong>
+          <h2>Submitted mastery</h2>
+          <strong>{total === null ? "Unassessed" : `${total}%`}</strong>
         </div>
-        <progress max={100} value={total} aria-label="Overall mastery" />
+        {total !== null && (
+          <progress max={100} value={total} aria-label="Submitted mastery" />
+        )}
+        <p>{evidence.length} of 5 checkpoints submitted · 20% each</p>
       </section>
       <div className="progress-grid">
         <section className="surface">
-          <h2>Graded checkpoints</h2>
+          <h2>Checkpoints</h2>
           {["unit-1", "unit-2", "unit-3", "unit-4", "kcl-capstone"].map(
-            (id, i) => (
-              <div className="score-row" key={id}>
-                <span>
-                  {i < 4 ? `Unit ${i + 1} Mastery Check` : "KCl Capstone"}
-                  <small>20% of final mastery</small>
-                </span>
-                <strong>
-                  {learner.scores[id] === undefined
-                    ? "Pending"
-                    : `${learner.scores[id]}%`}
-                </strong>
-              </div>
-            ),
+            (id, index) => {
+              const attempt = learner.assessments[id];
+              const live = authored.includes(id);
+              return (
+                <div className="score-row" key={id}>
+                  <span>
+                    {index < 4 ? `Unit ${index + 1}` : "KCl Capstone"}
+                    <small>
+                      {live ? "Authored assessment" : "Teammate scaffold"}
+                    </small>
+                  </span>
+                  <strong>
+                    {attempt?.status === "submitted"
+                      ? `Submitted · ${attempt.score}%`
+                      : attempt
+                        ? "Provisional"
+                        : live
+                          ? "Unassessed"
+                          : "Pending authoring"}
+                  </strong>
+                </div>
+              );
+            },
           )}
         </section>
         <section className="surface">
           <h2>Course learning outcomes</h2>
-          {course.outcomes.map(([id, statement, unit]) => (
-            <div className="score-row" key={id}>
-              <span>
-                <strong>{id}</strong> · {statement}
-                <small>
-                  {learner.scores[`unit-${unit}`] === undefined
-                    ? "Awaiting checkpoint"
-                    : learner.scores[`unit-${unit}`] >= 70
-                      ? "Checkpoint threshold met"
-                      : "Practise and retry checkpoint"}
-                </small>
-              </span>
-            </div>
-          ))}
+          {course.outcomes.map(([id, statement]) => {
+            const results = evidence.flatMap((attempt) =>
+              attempt.evidence[id] === undefined ? [] : [attempt.evidence[id]],
+            );
+            return (
+              <div className="score-row" key={id}>
+                <span>
+                  <strong>{id}</strong> · {statement}
+                  <small>
+                    {results.length
+                      ? `Submitted evidence: ${results.map((result) => `${result}%`).join(", ")}`
+                      : id === "CLO1" && references
+                        ? `Formative practice · ${references} of 4 items attempted`
+                        : "Unassessed"}
+                  </small>
+                </span>
+              </div>
+            );
+          })}
         </section>
       </div>
-      <section className="surface rubric">
+      <section className="surface rubric" id="rubric">
         <h2>
-          <BookOpen size={23} /> SOLO grading rubric
+          <BookOpen size={23} /> SOLO rubric
         </h2>
         <div className="rubric-grid">
           {soloLevels.map((level, i) => (

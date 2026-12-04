@@ -6,23 +6,41 @@ import { type Lesson, lessonSchema } from "./schemas/lesson";
 
 const root = join(process.cwd(), "content", "units");
 export function getLessons() {
-  return units.flatMap((unit) =>
-    readdirSync(join(root, unit.slug))
+  return units.flatMap((unit) => {
+    const files = readdirSync(join(root, unit.slug))
       .filter((file) => file.endsWith(".mdx"))
-      .sort()
-      .map((file) => {
-        const { data, content } = matter(
-          readFileSync(join(root, unit.slug, file), "utf8"),
+      .sort();
+    if (files.length !== 2) throw Error(`${unit.slug}: expected two lessons.`);
+    return files.map((filename) => {
+      const raw = readFileSync(join(root, unit.slug, filename), "utf8");
+      const { data, content: source } = matter(raw);
+      const lesson = lessonSchema.parse(data);
+      const lineOffset =
+        raw.slice(0, raw.length - source.length).split("\n").length - 1;
+      const stageMinutes = [
+        ...source.matchAll(/<KolbStage\s[^>]*?\bminutes=\{(\d+)\}/gs),
+      ].map((match) => Number(match[1]));
+      if (
+        lesson.unitSlug !== unit.slug ||
+        lesson.week !== unit.week ||
+        stageMinutes.length !== 4 ||
+        stageMinutes.reduce((n, value) => n + value, 0) !==
+          lesson.durationMinutes
+      )
+        throw Error(
+          `${unit.slug}/${filename}: lesson placement or stage durations do not match the frontmatter.`,
         );
-        return { ...lessonSchema.parse(data), source: content, filename: file };
-      }),
-  );
-}
-export function lessonPath(lesson: Pick<Lesson, "unitSlug" | "lessonSlug">) {
-  return `/course/${lesson.unitSlug}/${lesson.lessonSlug}`;
+      return { ...lesson, stageMinutes, source, filename, lineOffset };
+    });
+  });
 }
 export function lessonOverview() {
   return getLessons().map(
-    ({ source: _source, filename: _filename, ...lesson }) => lesson,
+    ({
+      source: _source,
+      filename: _filename,
+      lineOffset: _lineOffset,
+      ...lesson
+    }) => lesson satisfies Lesson,
   );
 }

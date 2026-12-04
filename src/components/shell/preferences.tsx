@@ -2,21 +2,54 @@
 
 import { Feather } from "lucide-react";
 import { useReducedMotion } from "motion/react";
-import { useEffect } from "react";
-import { useCourse } from "@/lib/storage/store";
+import { useEffect, useState } from "react";
+import { observeStorage, useCourse } from "@/lib/storage/store";
 
 export function Preferences() {
   const lite = useCourse((state) => state.lite);
+  const ready = useCourse((state) => state.ready);
+  const warning = useCourse((state) => state.warning);
+  const exportData = useCourse((state) => state.exportData);
+  const [online, setOnline] = useState(true);
+  useEffect(observeStorage, []);
   useEffect(() => {
-    void useCourse.persist.rehydrate();
+    if (ready) document.documentElement.dataset.lite = String(lite);
+  }, [lite, ready]);
+  useEffect(() => {
+    const update = () => setOnline(navigator.onLine);
+    update();
+    window.addEventListener("online", update);
+    window.addEventListener("offline", update);
+    return () => {
+      window.removeEventListener("online", update);
+      window.removeEventListener("offline", update);
+    };
   }, []);
-  useEffect(() => {
-    document.documentElement.dataset.lite = String(lite);
-  }, [lite]);
-  return null;
+  return (
+    <>
+      {!online && (
+        <aside className="system-notice" role="status">
+          Offline. This open lesson and local drafts are available. Reconnect to
+          open new pages.
+        </aside>
+      )}
+      {warning && (
+        <aside className="system-notice" role="status">
+          {warning}{" "}
+          <button
+            type="button"
+            className="button secondary"
+            onClick={exportData}
+          >
+            Export this profile
+          </button>
+        </aside>
+      )}
+    </>
+  );
 }
 export function useStaticMode() {
-  const lite = useCourse((state) => state.lite);
+  const lite = useCourse((state) => state.lite || !state.ready);
   const reduced = useReducedMotion();
   return lite || Boolean(reduced);
 }

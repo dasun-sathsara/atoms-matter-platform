@@ -1,0 +1,111 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { glossary } from "@content/glossary";
+import { compile } from "@mdx-js/mdx";
+import { type Ast, properties } from "./mdx-structure";
+import type { Lesson, QuizQuestion } from "./schemas/lesson";
+
+const escapeHtml = (value: unknown) =>
+  String(value ?? "").replace(
+    /[&<>"']/g,
+    (char) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        char
+      ] ?? char,
+  );
+function picture(path: string, alt: string) {
+  if (!/^\/images\/[\w/-]+\.(svg|png|webp|jpe?g)$/i.test(path)) return "";
+  const extension = path.split(".").at(-1);
+  const mime =
+    extension === "svg"
+      ? "image/svg+xml"
+      : extension === "jpg"
+        ? "image/jpeg"
+        : `image/${extension}`;
+  const encoded = readFileSync(join(process.cwd(), "public", path)).toString(
+    "base64",
+  );
+  return `<img alt="${escapeHtml(alt)}" src="data:${mime};base64,${encoded}">`;
+}
+function render(node: Ast): string {
+  const children = () => node.children?.map(render).join("") ?? "";
+  const wrap = (tag: string) => `<${tag}>${children()}</${tag}>`;
+  if (node.type === "text" || node.type === "inlineCode")
+    return escapeHtml(node.value);
+  if (node.type === "image") return picture(node.url ?? "", node.alt ?? "");
+  if (node.type === "heading") return wrap("h3");
+  if (node.type === "paragraph") return wrap("p");
+  if (node.type === "list") return wrap("ul");
+  if (node.type === "listItem") return wrap("li");
+  if (node.type === "strong") return wrap("strong");
+  if (node.type === "emphasis") return wrap("em");
+  if (!node.name) return children();
+  const p = properties(node);
+  switch (node.name) {
+    case "KolbStage":
+      return `<section><h2>${escapeHtml(p.title)} · ${escapeHtml(p.minutes)} min</h2>${children()}</section>`;
+    case "Diagram":
+      return picture(p.src, p.alt);
+    case "InteractiveSlot":
+      return `<h3>${escapeHtml(p.fallbackTitle)}</h3>${picture(p.fallbackImage, p.fallbackTitle)}<p>${escapeHtml(p.fallbackSummary)}</p><table><thead><tr>${p.fallbackHeaders.map((label: string) => `<th scope="col">${escapeHtml(label)}</th>`).join("")}</tr></thead><tbody>${p.fallbackTable.map((row: string[]) => `<tr>${row.map((cell, i) => (i ? `<td>${escapeHtml(cell)}</td>` : `<th scope="row">${escapeHtml(cell)}</th>`)).join("")}</tr>`).join("")}</tbody></table>`;
+    case "DiagnosticProbe":
+      return `<p>${escapeHtml(p.question)}</p><ul>${p.options.map((option: string) => `<li>${escapeHtml(option)}</li>`).join("")}</ul><p>${escapeHtml(p.revealNote)}</p>`;
+    case "FormativeCheck":
+    case "MasteryCheck":
+      return (
+        p.questions
+          .map(
+            (question: QuizQuestion) =>
+              `<p>${escapeHtml(question.question)}</p><ul>${question.options.map((option) => `<li>${escapeHtml(option.label)}</li>`).join("")}</ul><details><summary>Check your answer</summary><p>${escapeHtml(question.options.find((option) => option.correct)?.feedback)}</p></details>`,
+          )
+          .join("") +
+        (p.writtenPrompt ? `<p>${escapeHtml(p.writtenPrompt)}</p>` : "")
+      );
+    case "AnimatedDiagram":
+      return p.steps
+        .map(
+          (step: { image: string; caption: string }) =>
+            `<figure>${picture(step.image, step.caption)}<figcaption>${escapeHtml(step.caption)}</figcaption></figure>`,
+        )
+        .join("");
+    case "GlossaryTerm":
+    case "AudioGlossaryStrip":
+      return (p.termIds ?? [p.termId])
+        .map((id: string) => {
+          const term = glossary.find((item) => item.id === id);
+          return term
+            ? `<span>${escapeHtml(term.title)} (${escapeHtml(term.definition)}) </span>`
+            : "";
+        })
+        .join("");
+    case "EnjoymentCard":
+      return (
+        `<h3>${escapeHtml(p.title)}</h3>` +
+        p.items
+          .map(
+            (item: { question: string; note: string }) =>
+              `<details><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.note)}</p></details>`,
+          )
+          .join("")
+      );
+    case "VideoEmbed":
+      return `<h3>${escapeHtml(p.title)} · transcript</h3><p>${escapeHtml(p.transcriptFallback)}</p>`;
+    case "PracticeEvidence":
+      return `<h3>Compare the chambers</h3>${picture("/images/syringe-evidence.svg", "Same 36 particles; occupied volume halves.")}<p>What changed when you pressed the plunger?</p>`;
+    case "TransferCheck":
+      return "<h3>Recall · air inside a football</h3><p>What changes when a sealed football is pressed against the floor?</p>";
+    default:
+      return p.prompt ? `<p>${escapeHtml(p.prompt)}</p>` : children();
+  }
+}
+export async function offlineLesson(lesson: Lesson & { source: string }) {
+  let body = "";
+  await compile(lesson.source, {
+    remarkPlugins: [
+      () => (tree: Ast) => {
+        body = render(tree);
+      },
+    ],
+  });
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(lesson.title)}</title><style>body{margin:2rem auto;width:min(68ch,calc(100% - 2rem));font:1.05rem/1.62 system-ui;color:#161b22;background:#faf9f5}img{max-width:100%}table{border-collapse:collapse}th,td{padding:.5rem;border:1px solid #a4a69d;text-align:left}details,section{margin-block:1rem}h2{color:#0a5454}</style><main><h1>${escapeHtml(lesson.title)}</h1><p>Offline reading copy. Write responses separately and return to the online course to save progress.</p>${body}</main></html>`;
+}

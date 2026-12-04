@@ -1,0 +1,13 @@
+{
+  "owner": "Bandara J.G.J.M.R.K.",
+  "widgets": [
+    {
+      "id": "periodic-table-explorer",
+      "component": null
+    },
+    {
+      "id": "valency-formula-builder",
+      "component": null
+    }
+  ]
+}

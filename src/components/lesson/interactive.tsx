@@ -1,20 +1,20 @@
 "use client";
 
 import { useStaticMode } from "@/components/shell/preferences";
-import { widgets } from "@/components/widgets/manifest";
-import { widgetRegistry } from "@/components/widgets/registry";
+import { widgetOwners, widgetRegistry } from "@/components/widgets/generated";
 
 export type Fallback = {
   fallbackTitle: string;
   fallbackImage: string;
   fallbackSummary: string;
   fallbackTable: string[][];
+  fallbackHeaders: [string, string, string];
 };
-export const particleFallback = {
+export const particleFallback: Fallback = {
   fallbackTitle: "Particle states",
   fallbackImage: "/images/particles.svg",
-  fallbackSummary:
-    "Heating changes particle motion. In a sealed syringe, compressing a gas reduces the gaps. Particle count and diameter stay the same.",
+  fallbackSummary: "Water phases at normal atmospheric pressure.",
+  fallbackHeaders: ["Phase", "Spacing", "Motion"],
   fallbackTable: [
     ["Solid", "Close together", "Vibrate near fixed positions"],
     ["Liquid", "Close together", "Slide past one another"],
@@ -47,6 +47,7 @@ export function StaticModel({
   fallbackImage,
   fallbackSummary,
   fallbackTable,
+  fallbackHeaders,
 }: Fallback) {
   return (
     <div className="static-model">
@@ -55,6 +56,15 @@ export function StaticModel({
       <p>{fallbackSummary}</p>
       <table>
         <caption className="sr-only">{fallbackTitle} comparison</caption>
+        <thead>
+          <tr>
+            {fallbackHeaders.map((label) => (
+              <th key={label} scope="col">
+                {label}
+              </th>
+            ))}
+          </tr>
+        </thead>
         <tbody>
           {fallbackTable.map((row) => (
             <tr key={row[0]}>
@@ -77,14 +87,12 @@ export function InteractiveSlot({
 }: Fallback & { widgetId: string; title: string; height: number }) {
   const staticMode = useStaticMode();
   const Widget = widgetRegistry[widgetId as keyof typeof widgetRegistry];
-  const info = widgets[widgetId as keyof typeof widgets];
+  const owner = widgetOwners[widgetId];
   if (staticMode || !Widget)
     return (
       <section className="widget-slot" aria-label={title}>
-        {!Widget && info && (
-          <p className="widget-note">
-            Widget in progress (Owner: {info.owner})
-          </p>
+        {!Widget && owner && (
+          <p className="widget-note">Widget in progress (Owner: {owner})</p>
         )}
         <StaticModel {...fallback} />
       </section>

@@ -1,0 +1,13 @@
+{
+  "owner": "Bandara H.M.D.S.",
+  "widgets": [
+    {
+      "id": "particle-simulator",
+      "component": "ParticleSimulator"
+    },
+    {
+      "id": "substance-sorting",
+      "component": null
+    }
+  ]
+}

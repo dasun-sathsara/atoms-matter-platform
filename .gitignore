@@ -6,3 +6,5 @@ next-env.d.ts
 .env*
 .taste-skill/
 screenshots/
+
+/src/components/widgets/generated.tsx

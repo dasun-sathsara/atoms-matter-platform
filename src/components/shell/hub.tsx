@@ -11,13 +11,24 @@ import {
   Target,
 } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
+import { Overlay } from "@/components/ui/dialog";
 import { type Lesson, stageLabels } from "@/lib/schemas/lesson";
-import { mastery, useLearner } from "@/lib/storage/store";
+import {
+  canFinish,
+  examiner,
+  mastery,
+  student,
+  useCourse,
+  useLearner,
+} from "@/lib/storage/store";
 
 const href = (lesson: Lesson) =>
   `/course/${lesson.unitSlug}/${lesson.lessonSlug}`;
 export function Hub({ lessons }: { lessons: Lesson[] }) {
   const learner = useLearner();
+  const profile = useCourse((state) => state.profile);
+  const score = mastery(learner);
   const latest = lessons
     .filter(
       (lesson) =>
@@ -33,15 +44,19 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
     lessons[0];
   const entry = learner.lessons[next.id];
   const complete = lessons.filter(
-    (l) => learner.lessons[l.id]?.complete,
+    (l) =>
+      learner.lessons[l.id]?.complete && canFinish(l.id, learner.lessons[l.id]),
   ).length;
   const stage = entry?.stage ?? 0;
   return (
     <main className="wrap app-page" id="main-content">
       <div className="page-head">
         <h1>Course curriculum</h1>
-        <p>Atoms, Molecules, and Matter · Grade 9 to 10 science bridge</p>
+        {profile.id === student.id && (
+          <p className="small-note">Sample learner profile</p>
+        )}
       </div>
+      {profile.id === examiner.id && <ExaminerTour reference={lessons[0]} />}
       <section className="resume">
         <div>
           <p className="week-label">
@@ -53,7 +68,11 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
           <p>
             Stage {stage + 1} of 4 · {stageLabels[stage]}{" "}
             <span className="resume-time">
-              · {[45, 35, 27, 8][stage]} min left
+              ·{" "}
+              {next.stageMinutes
+                .slice(stage)
+                .reduce((sum, value) => sum + value, 0)}{" "}
+              min scheduled
             </span>
           </p>
         </div>
@@ -76,7 +95,8 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
         <div>
           <Target />
           <span>
-            Mastery score<strong>{mastery(learner)}%</strong>
+            Mastery
+            <strong>{score === null ? "Unassessed" : `${score}%`}</strong>
           </span>
         </div>
         <div>
@@ -100,7 +120,7 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
           const pct =
             (members.reduce((sum, l) => {
               const p = learner.lessons[l.id];
-              return sum + (p?.complete ? 1 : (p?.stage ?? 0) / 2);
+              return sum + (p?.visited?.length ?? (p ? 1 : 0)) / 4;
             }, 0) /
               members.length) *
             100;
@@ -115,7 +135,7 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
                   </p>
                 </div>
                 <div className="unit-progress">
-                  <strong>{Math.min(pct, 100)}% viewed</strong>
+                  <strong>{Math.round(pct)}% stages visited</strong>
                   <progress
                     value={Math.min(pct, 100)}
                     max={100}
@@ -129,12 +149,7 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
                     <span key={t}>{t}</span>
                   ))}
                 </div>
-                <p className="muted">
-                  Designed by {unit.owner}
-                  {unit.week > 1 && (
-                    <span> · Recommended after Unit {unit.week - 1}</span>
-                  )}
-                </p>
+                <p className="muted">{unit.owner}</p>
               </div>
               {members.map((l) => {
                 const p = learner.lessons[l.id];
@@ -154,9 +169,6 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
                         Lesson {l.lessonNumber} · {l.durationMinutes} min
                       </p>
                       <h3>{l.title}</h3>
-                      <p className="muted">
-                        {l.widget} · {l.enjoyment}
-                      </p>
                     </div>
                     <Link
                       className="button secondary"
@@ -174,5 +186,72 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
         })}
       </div>
     </main>
+  );
+}
+function ExaminerTour({ reference }: { reference: Lesson }) {
+  const [restart, setRestart] = useState(false);
+  const reset = useCourse((state) => state.reset);
+  return (
+    <section className="examiner-tour surface" id="examiner-tour">
+      <div className="section-head">
+        <div>
+          <h2>Examiner tour</h2>
+          <p className="small-note">
+            Use this profile for the demonstration. Sample records are labelled.
+          </p>
+        </div>
+        <button
+          type="button"
+          className="button secondary"
+          onClick={() => setRestart(true)}
+        >
+          Restart tour
+        </button>
+      </div>
+      <ol className="tour-steps">
+        <li>
+          <Link href={href(reference)}>1 · Reference lesson</Link>
+        </li>
+        <li>
+          <Link href={`${href(reference)}?stage=active`}>
+            2 · Practice and Lite Mode
+          </Link>
+        </li>
+        <li>
+          <Link href="/#how-it-works">3 · Salt explorer</Link>
+        </li>
+        <li>
+          <Link href="/course/forums">4 · Sample discussion</Link>
+        </li>
+        <li>
+          <Link href="/course/progress#rubric">5 · SOLO rubric</Link>
+        </li>
+      </ol>
+      <Overlay
+        open={restart}
+        onOpenChange={setRestart}
+        title="Restart this examiner tour?"
+        description="This clears the examiner profile’s local demonstration work."
+      >
+        <div className="actions">
+          <button
+            type="button"
+            className="button secondary"
+            onClick={() => setRestart(false)}
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            className="button danger"
+            onClick={() => {
+              if (reset()) setRestart(false);
+            }}
+          >
+            Clear examiner work
+          </button>
+        </div>
+      </Overlay>
+    </section>
   );
 }

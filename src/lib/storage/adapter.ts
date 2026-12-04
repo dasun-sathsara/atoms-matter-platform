@@ -1,32 +1,27 @@
-import type { StateStorage } from "zustand/middleware";
+import { z } from "zod";
 
-export const browserStorage: StateStorage = {
-  getItem: (key) =>
-    typeof window === "undefined" ? null : window.localStorage.getItem(key),
-  setItem: (key, value) => window.localStorage.setItem(key, value),
-  removeItem: (key) => window.localStorage.removeItem(key),
-};
+export const prefix = "atoms-matter:v2:";
+const envelope = z.object({ version: z.literal(2), value: z.unknown() });
 
-export async function passwordVerifier(password: string, salt: string) {
-  const encoder = new TextEncoder();
-  const key = await crypto.subtle.importKey(
-    "raw",
-    encoder.encode(password),
-    "PBKDF2",
-    false,
-    ["deriveBits"],
-  );
-  const hash = await crypto.subtle.deriveBits(
-    {
-      name: "PBKDF2",
-      salt: encoder.encode(salt),
-      iterations: 600000,
-      hash: "SHA-256",
-    },
-    key,
-    256,
-  );
-  return Array.from(new Uint8Array(hash), (byte) =>
-    byte.toString(16).padStart(2, "0"),
-  ).join("");
+export function readStored(key: string) {
+  const raw = localStorage.getItem(key);
+  return raw === null ? null : envelope.parse(JSON.parse(raw)).value;
+}
+export function writeStored(key: string, value: unknown) {
+  localStorage.setItem(key, JSON.stringify({ version: 2, value }));
+}
+export function storageKeys() {
+  return Object.keys(localStorage).filter((key) => key.startsWith(prefix));
+}
+export function downloadLocal(
+  name: string,
+  value: string,
+  mime = "text/plain",
+) {
+  const url = URL.createObjectURL(new Blob([value], { type: mime }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

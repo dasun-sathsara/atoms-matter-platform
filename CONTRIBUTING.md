@@ -7,26 +7,38 @@
 | 3    | Bandara J.G.J.M.R.K. | content/units/unit-3-periodic | src/components/widgets/unit-3 |
 | 4    | Silva U.S.D.         | content/units/unit-4-bonding  | src/components/widgets/unit-4 |
 
-Open a PR from your own branch. Edit your content and widget folders and add the matching manifest and dynamic registry entries. Add diagrams under public/images with a unit-prefixed filename. Coordinate shared component changes with Dasun. Keep every MDX route reachable throughout the PR.
+Edit your own unit’s content and widget files. Add unit-prefixed assets to public/images. Add a widget ID with its component basename (or null for a scaffold) to that unit’s widgets.json. The generator scans the independent manifests and creates the ignored client registry with explicit lazy imports. Two unit contributors can add widgets without editing a shared registry. Next generates the registry on startup and build, and typecheck generates it for a fresh checkout.
 
-Use Lesson 1.1 as a writing example. Keep the JSON frontmatter, four ordered stages and a total of 45 minutes. Props are JSON literals. Write for Grade 9 readers and use examples familiar to Sri Lankan students. Keep contextual chemical equations and notation in text when a visual depends on them.
+Use Lesson 1.1 as the template. Keep JSON frontmatter and four ordered stages whose minutes add up to the lesson duration. Use JSON-literal props and clear language for a Grade 9 reader. Validate that worked examples, illustrations, and symbolic notation explain the same relationship. Use the [desktop checklist](docs/desktop-verification.md) before opening a PR.
 
-| Block                             | Main props                                                                            |
-| --------------------------------- | ------------------------------------------------------------------------------------- |
-| KolbStage                         | stage, title, minutes                                                                 |
-| DiagnosticProbe                   | id, question, options, revealNote                                                     |
-| Prediction                        | prompt                                                                                |
-| Diagram                           | src, alt                                                                              |
-| InteractiveSlot                   | widgetId, title, height, fallbackTitle, fallbackImage, fallbackSummary, fallbackTable |
-| AnimatedDiagram                   | steps of image and caption                                                            |
-| GlossaryTerm / AudioGlossaryStrip | termId / termIds                                                                      |
-| FormativeCheck                    | id, questions, with option labels, distinct feedback, and one correct option each     |
-| MasteryCheck                      | id, unitWeight, questions, writtenPrompt, optional soloRubric                         |
-| EnjoymentCard                     | kind, title, items of question, options and note                                      |
-| ForumPrompt                       | threadId, title, prompt, optional checklist                                           |
-| JournalPrompt                     | week, prompt                                                                          |
-| VideoEmbed                        | src, poster, title, duration, transcriptFallback                                      |
+## MDX block fixtures
 
-Mastery checkpoint IDs are unit-1, unit-2, unit-3, unit-4, and kcl-capstone. Keep written responses visible alongside the SOLO rubric. Every widget needs a static diagram, meaningful explanation, three-column comparison table, and support for touch, keyboard access, reduced motion, and Lite Mode. Use a relative SVG path in public/images for the fallback. Prefer a diagram to media. Supplementary videos accept local MP4 or approved YouTube/Vimeo embed URLs and always need a transcript.
+These use the existing sample assets and vocabulary. Put the blocks in the correct stage for your lesson. For local media, supply the actual MP4 and caption track before adding the VideoEmbed example.
 
-Check your PR at 390px and desktop with keyboard and Lite Mode, then run lint, format:check, typecheck, validate-content and build. Do not add a unit test framework.
+```mdx
+<KolbStage stage="concrete" title="Observe ice" minutes={10}>
+An ice cube changes as it warms.
+</KolbStage>
+
+<Diagram src="/images/particles.svg" alt="Three particle states" />
+<DiagnosticProbe id="first-idea" question="Where are the gaps?" options={["Between dots","Inside each dot"]} revealNote="Keep your first choice for comparison." />
+<Prediction prompt="Predict what will happen to the gaps." />
+<InteractiveSlot widgetId="particle-simulator" title="Particle model" height={360} fallbackTitle="Particle states" fallbackImage="/images/particles.svg" fallbackSummary="The same material can exist in different states." fallbackHeaders={["Phase","Spacing","Motion"]} fallbackTable={[["Solid","Close","Vibrate in place"]]} />
+<AnimatedDiagram steps={[{"image":"/images/particles.svg","caption":"Compare the three arrangements."}]} />
+<GlossaryTerm termId="particulate">particulate</GlossaryTerm>
+<AudioGlossaryStrip termIds={["particulate","compression"]} />
+<FormativeCheck id="spacing-check" questions={[{"id":"spacing","question":"What changes on pressing the plunger?","options":[{"label":"Gaps","correct":true,"feedback":"The same particles take up less space."},{"label":"Particle diameter","feedback":"Compare the unchanged marker diameter."}]}]} />
+<MasteryCheck id="unit-1" unitWeight={20} questions={[{"id":"spacing","question":"What changes on pressing the plunger?","options":[{"label":"Gaps","correct":true,"feedback":"The same particles take up less space."},{"label":"Particle diameter","feedback":"Compare the unchanged marker diameter."}]}]} writtenPrompt="Use both chamber readings in your explanation." examples={["The chamber gets smaller.","The gaps get smaller, with the same particle count.","The chamber volume halves at fixed temperature and count, so smaller gaps account for the change."]} evidence={{"spacing":"CLO1"}} />
+<EnjoymentCard kind="poll" title="A kettle question" items={[{"question":"What makes the cloud visible?","options":["Droplets","Water vapour"],"note":"The visible cloud is made of droplets."}]} />
+<ForumPrompt threadId="before-after" title="Compare your ideas" prompt="Use one model reading in your explanation." />
+<JournalPrompt week={1} prompt="What changed in your explanation?" />
+<PracticeEvidence />
+<TransferCheck />
+<VideoEmbed src="/videos/lesson-sample.mp4" poster="/images/particles.svg" title="Reading the particle model" duration="1 min" transcriptFallback="Describe what is said and all essential visual changes here." captionTrack="/videos/lesson-sample.en.vtt" captionLanguage="en" />
+```
+
+Checkpoint IDs are unit-1, unit-2, unit-3, unit-4 and kcl-capstone. Map each question to one CLO. The examples should answer the written prompt at each SOLO level. Multiple-choice answers are auto-scored after explicit submission. Written responses and the recorded SOLO level are self-assessed.
+
+Provide a local poster, transcript with essential visual description, and synchronized WebVTT captions for MP4. For a YouTube privacy-enhanced or Vimeo embed, verify the provider’s synchronized captions and declare externalCaptionsVerified={true}. Explain the external request before activation when appropriate. Lite Mode shows the transcript first.
+
+Keep curriculum exclusions, meaningful static fallbacks, desktop zoom reflow, keyboard access, Lite Mode and reduced motion. Keep unit-test frameworks and unit-test files out of the repository.

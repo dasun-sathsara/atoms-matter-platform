@@ -48,17 +48,26 @@ export function Glosses({ term }: { term: Term }) {
   const labels = [
     { value: term.si, name: "Sinhala", lang: "si" },
     { value: term.ta, name: "Tamil", lang: "ta" },
-  ];
-  if (helper === "English + Tamil") labels.reverse();
+  ].filter((language) => language.value);
+  if (!labels.length) return null;
+  const preferred = labels.find(
+    (language) => helper === `English + ${language.name}`,
+  );
   return (
     <>
-      {labels
-        .filter((item) => item.value)
-        .map((item) => (
-          <span className="gloss" key={item.lang}>
-            {item.name} <span lang={item.lang}>{item.value}</span>
+      {preferred && (
+        <span className="gloss">
+          {preferred.name} <span lang={preferred.lang}>{preferred.value}</span>
+        </span>
+      )}
+      <details className="translations">
+        <summary>Translations</summary>
+        {labels.map((language) => (
+          <span className="gloss" key={language.lang}>
+            {language.name} <span lang={language.lang}>{language.value}</span>
           </span>
         ))}
+      </details>
     </>
   );
 }
@@ -160,6 +169,8 @@ export function AudioGlossaryStrip({ termIds }: { termIds: string[] }) {
   );
 }
 export function TermCard({ term }: { term: Term }) {
+  const owner = useCourse((state) => state.profile.id);
+  const remove = useCourse((state) => state.removeContribution);
   return (
     <article className="term-card">
       <div className="section-head">
@@ -170,8 +181,22 @@ export function TermCard({ term }: { term: Term }) {
       <p className="muted">{term.example}</p>
       <Glosses term={term} />
       <p className="small-note">
-        Unit {term.unit} · {term.contributor}
+        Unit {term.unit} ·{" "}
+        {term.ownerId
+          ? "Learner entry · unreviewed"
+          : term.contributor === "Course team"
+            ? "Course glossary"
+            : "Earlier local entry · unreviewed"}
       </p>
+      {term.ownerId === owner && (
+        <button
+          className="button ghost"
+          type="button"
+          onClick={() => remove("term", term.id)}
+        >
+          Remove my entry
+        </button>
+      )}
     </article>
   );
 }

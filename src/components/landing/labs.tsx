@@ -1,15 +1,13 @@
 "use client";
 
-import { ArrowRight, Box, CircuitBoard, Layers3, RotateCw } from "lucide-react";
 import { motion } from "motion/react";
-import { useState } from "react";
-import { GlossaryTerm } from "@/components/lesson/glossary";
+import { useCallback, useState } from "react";
 import {
   Diagram,
   particleFallback,
   StaticModel,
 } from "@/components/lesson/interactive";
-import { LiteToggle, useStaticMode } from "@/components/shell/preferences";
+import { useStaticMode } from "@/components/shell/preferences";
 import { ParticleSimulator, SaltModel } from "@/components/widgets/registry";
 
 export function HeroLab() {
@@ -20,53 +18,58 @@ export function HeroLab() {
     <ParticleSimulator compact />
   );
 }
+const views = {
+  Front: [0, 0],
+  Top: [-Math.PI / 2, 0],
+  Angled: [0.45, -0.55],
+} as const;
 export function SaltExplorer() {
   const [aqueous, setAqueous] = useState(false);
-  const [show, setShow] = useState(false);
-  const [angle, setAngle] = useState(0);
+  const [mode, setMode] = useState<"diagram" | "loading" | "live" | "failed">(
+    "diagram",
+  );
+  const [revision, setRevision] = useState(0);
+  const [view, setView] = useState<keyof typeof views>("Angled");
   const [step, setStep] = useState(0);
   const staticMode = useStaticMode();
+  const ready = useCallback(() => setMode("live"), []);
+  const failure = useCallback(() => setMode("failed"), []);
   const fallback = (
     <Diagram
       src={aqueous ? "/images/aqueous.svg" : "/images/lattice.svg"}
       alt={
         aqueous
-          ? "Two kinds of dissolved ions spread through water"
-          : "Repeating pattern of alternating sodium and chloride ions"
+          ? "Separate sodium and chloride ions dispersed through water."
+          : "Alternating sodium and chloride ions in a repeating lattice."
       }
     />
   );
+  const showing = !staticMode && (mode === "live" || mode === "loading");
   return (
     <>
       <fieldset className="segmented">
         <legend className="sr-only">Salt sample</legend>
-        <button
-          type="button"
-          aria-pressed={!aqueous}
-          onClick={() => setAqueous(false)}
-        >
-          {!aqueous && !staticMode && (
-            <motion.span layoutId="salt-selection" className="salt-selection" />
-          )}
-          <span>Solid salt</span>
-        </button>
-        <button
-          type="button"
-          aria-pressed={aqueous}
-          onClick={() => setAqueous(true)}
-        >
-          {aqueous && !staticMode && (
-            <motion.span layoutId="salt-selection" className="salt-selection" />
-          )}
-          <span>Salt water</span>
-        </button>
+        {[false, true].map((wet) => (
+          <button
+            key={String(wet)}
+            type="button"
+            aria-pressed={aqueous === wet}
+            onClick={() => setAqueous(wet)}
+          >
+            {aqueous === wet && !staticMode && (
+              <motion.span
+                layoutId="salt-selection"
+                className="salt-selection"
+                transition={{ type: "spring", stiffness: 440, damping: 35 }}
+              />
+            )}
+            <span>{wet ? "Salt water" : "Solid salt"}</span>
+          </button>
+        ))}
       </fieldset>
       <div className="bridge-grid">
         <article>
-          <div className="field-index">
-            <CircuitBoard size={18} /> What you see
-          </div>
-          <h3>{aqueous ? "Clear solution" : "Salt crystals"}</h3>
+          <h3>What you see</h3>
           <div className="bridge-visual">
             <Diagram
               src={
@@ -76,127 +79,108 @@ export function SaltExplorer() {
               }
               alt={
                 aqueous
-                  ? "Salt water completes the circuit and the bulb lights."
-                  : "Solid salt is in the circuit and the bulb stays off."
+                  ? "The bulb lights in the salt-water circuit."
+                  : "The bulb stays off in the solid-salt circuit."
               }
             />
           </div>
           <p>
             {aqueous
-              ? "The bulb lights when dissolved ions can carry charge."
-              : "The bulb stays off when the dry salt is in the circuit."}
+              ? "The bulb lights because dissolved ions carry charge."
+              : "The bulb stays off because the ions are held in place."}
           </p>
         </article>
         <article>
-          <div className="field-index">
-            <Box size={18} /> Particle view
-          </div>
-          <h3>
-            {aqueous ? "Ions spread through water" : "A repeating ion lattice"}
-          </h3>
+          <h3>Particles</h3>
           <div className="bridge-visual">
-            {show && !staticMode ? (
+            {showing ? (
               <SaltModel
+                key={revision}
                 aqueous={aqueous}
-                angle={angle}
+                angle={views[view]}
                 step={step}
                 fallback={fallback}
+                onReady={ready}
+                onFailure={failure}
               />
             ) : (
               fallback
             )}
           </div>
-          <div className="actions">
+          <div className="actions salt-actions">
             <button
               className="button secondary"
               type="button"
               disabled={staticMode}
-              onClick={() => setShow(!show)}
+              onClick={() => {
+                if (showing) setMode("diagram");
+                else {
+                  setRevision(revision + 1);
+                  setMode("loading");
+                }
+              }}
             >
-              {show && !staticMode ? "Show diagram" : "Open 3D model"}
+              {showing
+                ? "Show diagram"
+                : mode === "failed"
+                  ? "Retry 3D"
+                  : "Open 3D model"}
             </button>
-            {show && !staticMode && (
-              <button
-                className="icon-button"
-                type="button"
-                aria-label="Turn model a quarter turn"
-                onClick={() => setAngle(angle + Math.PI / 2)}
-              >
-                <RotateCw size={17} />
-              </button>
+            {mode === "live" && !staticMode && (
+              <fieldset className="segmented view-controls">
+                <legend className="sr-only">3D orientation</legend>
+                {Object.keys(views).map((option) => (
+                  <button
+                    type="button"
+                    key={option}
+                    aria-pressed={view === option}
+                    onClick={() => setView(option as keyof typeof views)}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </fieldset>
             )}
-            {show && !staticMode && aqueous && (
+            {mode === "live" && !staticMode && aqueous && (
               <button
-                className="button secondary"
                 type="button"
+                className="button secondary"
                 onClick={() => setStep(step + 1)}
               >
                 Move ions
               </button>
             )}
           </div>
+          <p className="small-note" role="status">
+            {staticMode
+              ? "Static diagram."
+              : mode === "failed"
+                ? "3D unavailable. The diagram shows the same particles."
+                : mode === "loading"
+                  ? "Opening 3D…"
+                  : mode === "live"
+                    ? `${view} view.`
+                    : ""}
+          </p>
           <p className="chem-key">
             <span className="key-sodium" /> Na⁺{" "}
             <span className="key-chloride" /> Cl⁻
           </p>
         </article>
         <article>
-          <div className="field-index">
-            <Layers3 size={18} /> Symbol view
-          </div>
-          <h3>{aqueous ? "Mobile ions" : "A 1 : 1 ratio"}</h3>
+          <h3>Symbols</h3>
           <div className="formula">
-            <span>{aqueous ? "NaCl(s)" : "Na (2, 8, 1)"}</span>
-            <ArrowRight size={18} aria-hidden />
-            <span>{aqueous ? "Na⁺(aq) + Cl⁻(aq)" : "Cl (2, 8, 7)"}</span>
-            {!aqueous && <strong>NaCl</strong>}
+            <strong>
+              {aqueous ? "NaCl(s) → Na⁺(aq) + Cl⁻(aq)" : "Na⁺ : Cl⁻ = 1 : 1"}
+            </strong>
           </div>
           <p>
             {aqueous
-              ? "The (aq) label means the ion is in water."
-              : "One sodium ion for every chloride ion in the crystal."}
+              ? "(aq) means the ions are dispersed in water."
+              : "The 1:1 ratio repeats throughout the solid lattice."}
           </p>
         </article>
       </div>
     </>
-  );
-}
-export function StudyTools() {
-  const staticMode = useStaticMode();
-  return (
-    <div className="study-grid">
-      <article>
-        <h3>15-minute resumable blocks</h3>
-        <p>Pick up at the stage you last opened.</p>
-        <div className="study-demo">
-          <strong>Heating, Cooling, and Particle Motion</strong>
-          <progress value={2} max={4} aria-label="Stage 2 of 4" />
-          <small>Stage 2 of 4 · Predict</small>
-        </div>
-      </article>
-      <article>
-        <h3>One-tap Lite Mode</h3>
-        <p>Switch between live models and diagrams.</p>
-        <div className="study-demo">
-          <LiteToggle />{" "}
-          <span className="muted" role="status">
-            {staticMode ? "Static diagrams" : "Live models"}
-          </span>
-          {staticMode && (
-            <Diagram
-              src="/images/particles.svg"
-              alt="Three static particle states"
-            />
-          )}
-        </div>
-      </article>
-      <article>
-        <h3>Plain English + local glossary</h3>
-        <p>Tap a word to hear it and check its meaning.</p>
-        <div className="study-demo">
-          <GlossaryTerm termId="isotope" />
-        </div>
-      </article>
-    </div>
   );
 }

@@ -1,0 +1,13 @@
+{
+  "owner": "Silva U.S.D.",
+  "widgets": [
+    {
+      "id": "bonding-simulator",
+      "component": null
+    },
+    {
+      "id": "bond-property-lab",
+      "component": null
+    }
+  ]
+}

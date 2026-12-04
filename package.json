@@ -16,7 +16,8 @@
     "format": "biome format --write .",
     "format:check": "biome format .",
     "validate-content": "node --import tsx src/scripts/validate-content.ts",
-    "prebuild": "npm run validate-content"
+    "prebuild": "npm run validate-content",
+    "pretypecheck": "node scripts/generate-widgets.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5",

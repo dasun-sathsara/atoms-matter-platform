@@ -11,9 +11,11 @@ import {
   Prediction,
   VideoEmbed,
 } from "@/components/lesson/blocks";
+import { PracticeEvidence, TransferCheck } from "@/components/lesson/evidence";
 import { AudioGlossaryStrip, GlossaryTerm } from "@/components/lesson/glossary";
 import { Diagram, InteractiveSlot } from "@/components/lesson/interactive";
 import { KolbStage } from "@/components/lesson/workspace";
+import type { BlockName } from "./lesson-blocks";
 
 const components = {
   Diagram,
@@ -30,7 +32,9 @@ const components = {
   JournalPrompt,
   VideoEmbed,
   Prediction,
-};
+  PracticeEvidence,
+  TransferCheck,
+} satisfies Record<BlockName, unknown>;
 export async function renderLesson(source: string) {
   const module = await evaluate(source, runtime);
   return <module.default components={components} />;

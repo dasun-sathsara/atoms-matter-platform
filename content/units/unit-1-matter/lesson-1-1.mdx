@@ -66,9 +66,11 @@ Warming increases motion on average. During <GlossaryTerm termId="compression">c
 
 <KolbStage stage="active" title="Change the temperature and test your idea" minutes={15}>
 
-Try 0 °C, room temperature, and 105 °C. At 105 °C, compress the syringe. Compare count, diameter and occupied space before and after.
+In **Heat water**, compare 0 °C, 20 °C and 105 °C. In **Compress air**, record the chamber at 100% and again after pressing the plunger. Compare count, diameter, volume and temperature. If you use the diagrams, read the same values below.
 
-<InteractiveSlot widgetId="particle-simulator" title="Temperature-Controlled Particle Simulator" height={360} fallbackTitle="Particle states and compression" fallbackImage="/images/particles.svg" fallbackSummary="Heating changes motion. In a sealed syringe, halving the volume leaves the same particle count and diameter, with less space between particles." fallbackTable={[["Solid","Close","Vibrate in place"],["Liquid","Close","Slide past neighbouring particles"],["Gas","Far apart","Move freely"],["Sealed gas at half volume","Same count and diameter","Smaller gaps"]]} />
+<InteractiveSlot widgetId="particle-simulator" title="Temperature-Controlled Particle Simulator" height={360} fallbackTitle="Particle states and compression" fallbackImage="/images/particles.svg" fallbackSummary="Heating changes motion. In a sealed syringe, halving the volume leaves the same particle count and diameter, with less space between particles." fallbackHeaders={["Observation", "Spacing or volume", "Motion or control"]} fallbackTable={[["Solid","Close","Vibrate in place"],["Liquid","Close","Slide past neighbouring particles"],["Gas","Far apart","Move freely"],["Sealed gas at half volume","Same count and diameter","Smaller gaps"]]} />
+
+<PracticeEvidence />
 
 <FormativeCheck id="motion-check" questions={[
   {

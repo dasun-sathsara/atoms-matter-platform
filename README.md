@@ -1,6 +1,6 @@
 # Atoms & Matter
 
-A browser-based Grade 9 to Grade 10 Sri Lankan science course baseline for IS 4000 Educational Technology, Group 08, University of Moratuwa.
+A desktop-first Grade 9 to Grade 10 Sri Lankan science course for IS 4000 Educational Technology, Group 08, University of Moratuwa.
 
 ## Run locally
 
@@ -10,11 +10,11 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. Use **Start Unit 1 Free** to explore as a guest, or go to **Log in** for the prefilled Demo Student and Examiner profiles. In Lesson 1.1, open **Practice** for the temperature and compression simulator. On the landing page, open **How It Works** and choose **Open 3D model** for the procedural salt lattice.
+Open http://localhost:3000. **Choose profile** offers a guest, a sample learner, the five-stop examiner tour, and local aliases. In Lesson 1.1, open **Practice** for separate water-heating and air-compression experiments. The landing page has a salt explorer with an optional 3D model. Download a lesson for a self-contained offline reading copy.
 
-Profiles, progress, glossary entries, replies, and journal entries are browser-local. The demo student and example posts are fictional. Local registration uses a salted verifier and requires localhost or HTTPS. Use a throwaway password. A person who controls the browser can access its stored data.
+Profiles, notes and contributions stay in this browser and can be read by anyone with access to it. Use an alias. The profile menu can export or delete the active profile’s work. Local records are stored independently. For concurrent edits to the same journal week, the last successful save wins and other open tabs receive the updated record. Data from the previous version is migrated when readable, with stored email and password material omitted. The examiner and learner examples are fictional.
 
-Lesson 1.1 is complete. The other seven routes include outcomes, timed stages, worked tables, illustrations, and prompts. Unit assessment content and new interactive widgets are owned by their respective contributors. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Lesson 1.1 is authored. Seven other lesson routes provide timed stages, worked tables, illustrations and prompts for teammate PRs. See [Contributor guide](CONTRIBUTING.md), [Desktop verification](docs/desktop-verification.md), and [Audit coverage](docs/audit-coverage.md).
 
 ## Checks
 
@@ -27,8 +27,6 @@ npm run build
 npm run build:analyze
 ```
 
-Next.js 16.5.0 is the stable release used for this build. Google’s Inter, Plus Jakarta Sans, and JetBrains Mono are bundled locally through Fontsource for reproducible builds. Some practical defaults include guest access to all lessons, no optional third-party media on the initial page, and explicit 3D activation.
+Next.js 16.5.0 bundles Inter, Plus Jakarta Sans, and JetBrains Mono locally. The paper and teal interface follows the course brief and guidance from [Impeccable 4.13.1](https://github.com/pbakaus/impeccable/tree/63469aab280ac4e0829ef97f85f7a224c85569ca) and [Taste 2.5.1](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0).
 
-The design follows the brief’s warm paper and teal system. Upstream design references were Impeccable 4.13.1 ([source](https://github.com/pbakaus/impeccable/tree/63469aab280ac4e0829ef97f85f7a224c85569ca)) and Taste 2.5.1 ([source](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0)). The live particle lab leads the landing page, course tools use a restrained reading and operation layout, and page checks cover keyboard and touch sizes.
-
-The repository starts without a remote. Activate automatic GitHub reviews by replacing the organizational comments in CODEOWNERS with the team’s verified handles when the project is published.
+The GitHub URL and automatic CODEOWNERS review assignments require the project’s verified repository and handles.

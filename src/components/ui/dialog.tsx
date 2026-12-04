@@ -34,7 +34,9 @@ export function Overlay({
           }}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
-            opener.current?.focus();
+            if (opener.current?.isConnected) opener.current.focus();
+            else
+              document.querySelector<HTMLElement>(".profile-button")?.focus();
           }}
         >
           <header className="section-head">

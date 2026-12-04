@@ -28,7 +28,7 @@ export const stageLabels = [
   "Active Experimentation",
 ];
 export type Stage = (typeof stages)[number];
-export type Lesson = z.infer<typeof lessonSchema>;
+export type Lesson = z.infer<typeof lessonSchema> & { stageMinutes: number[] };
 export const fallbackSchema = z.object({
   widgetId: slug,
   title: text,
@@ -36,6 +36,7 @@ export const fallbackSchema = z.object({
   fallbackTitle: text,
   fallbackImage: text.regex(/^\/images\/[\w-]+\.svg$/),
   fallbackSummary: text,
+  fallbackHeaders: z.tuple([text, text, text]),
   fallbackTable: z.array(z.array(text).length(3)).min(1),
 });
 export const questionSchema = z

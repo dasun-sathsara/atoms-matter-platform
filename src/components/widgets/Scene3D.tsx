@@ -1,66 +1,91 @@
 "use client";
 
 import { OrbitControls } from "@react-three/drei";
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useThree } from "@react-three/fiber";
 import { Component, type ReactNode, useEffect, useState } from "react";
-import { useStaticMode } from "@/components/shell/preferences";
 
 class SceneBoundary extends Component<
-  { fallback: ReactNode; children: ReactNode },
+  { fallback: ReactNode; children: ReactNode; onFailure: () => void },
   { failed: boolean }
 > {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
   }
+  componentDidCatch() {
+    this.props.onFailure();
+  }
   render() {
     return this.state.failed ? this.props.fallback : this.props.children;
   }
+}
+function ContextEvents({
+  onReady,
+  onFailure,
+}: {
+  onReady: () => void;
+  onFailure: () => void;
+}) {
+  const canvas = useThree((state) => state.gl.domElement);
+  useEffect(() => {
+    const lost = (event: Event) => {
+      event.preventDefault();
+      onFailure();
+    };
+    onReady();
+    canvas.addEventListener("webglcontextlost", lost);
+    return () => canvas.removeEventListener("webglcontextlost", lost);
+  }, [canvas, onReady, onFailure]);
+  return null;
 }
 export default function Scene3D({
   children,
   fallback,
   label,
+  onReady,
+  onFailure,
 }: {
   children: ReactNode;
   fallback: ReactNode;
   label: string;
+  onReady: () => void;
+  onFailure: () => void;
 }) {
-  const staticMode = useStaticMode();
-  const [capability, setCapability] = useState({ webgl: false, mouse: false });
+  const [ready, setReady] = useState(false);
   useEffect(() => {
-    if (staticMode) return;
     try {
-      const context = document.createElement("canvas").getContext("webgl2");
-      setCapability({
-        webgl: Boolean(context),
-        mouse: window.matchMedia("(pointer: fine)").matches,
-      });
-      context?.getExtension("WEBGL_lose_context")?.loseContext();
+      const canvas = document.createElement("canvas"),
+        context = canvas.getContext("webgl2");
+      if (!context) {
+        onFailure();
+        return;
+      }
+      context.getExtension("WEBGL_lose_context")?.loseContext();
+      setReady(true);
     } catch {
-      setCapability({ webgl: false, mouse: false });
+      onFailure();
     }
-  }, [staticMode]);
-  if (staticMode || !capability.webgl) return fallback;
+  }, [onFailure]);
+  if (!ready) return fallback;
   return (
-    <SceneBoundary fallback={fallback}>
+    <SceneBoundary fallback={fallback} onFailure={onFailure}>
       <div className="scene" role="img" aria-label={label}>
         <Canvas
           frameloop="demand"
-          camera={{ position: [5, 4, 6], fov: 40 }}
+          camera={{ position: [0, 0, 8], fov: 36 }}
           dpr={[1, 1.5]}
           fallback={fallback}
         >
+          <ContextEvents onReady={onReady} onFailure={onFailure} />
           <ambientLight intensity={1.7} />
           <directionalLight position={[3, 6, 5]} intensity={2.2} />
           {children}
-          {capability.mouse && (
-            <OrbitControls
-              enableZoom={false}
-              enablePan={false}
-              enableDamping={false}
-            />
-          )}
+          <OrbitControls
+            enableZoom={false}
+            enablePan={false}
+            enableDamping
+            dampingFactor={0.12}
+          />
         </Canvas>
       </div>
     </SceneBoundary>

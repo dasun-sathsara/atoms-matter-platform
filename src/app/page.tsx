@@ -1,9 +1,9 @@
 import { units } from "@content/course.meta";
-import { ArrowDown, ArrowRight, Atom, BookOpen, Clock3 } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { HeroLab, SaltExplorer, StudyTools } from "@/components/landing/labs";
+import { HeroLab, SaltExplorer } from "@/components/landing/labs";
 import { Diagram } from "@/components/lesson/interactive";
-import { ExaminerLink, Footer, MarketingNav } from "@/components/shell/chrome";
+import { Footer, MarketingNav } from "@/components/shell/chrome";
 import { lessonOverview } from "@/lib/content";
 
 export default function Home() {
@@ -12,54 +12,37 @@ export default function Home() {
     <>
       <MarketingNav />
       <main id="main-content">
-        <section className="hero wrap" data-enter>
+        <section className="hero wrap">
           <div className="hero-copy">
-            <p className="hero-context">
-              <Atom size={17} aria-hidden /> Sri Lankan G.C.E. O/L Science ·
-              Grade 9 to 10
-            </p>
-            <h1>See inside matter before Grade 10 starts.</h1>
-            <p className="lede">
-              Four visual units on particles, atoms, periodic patterns and
-              chemical bonds. Built for phones, shared devices and slow mobile
-              data.
+            <h1>See inside matter.</h1>
+            <p className="course-label">
+              Sri Lankan G.C.E. O/L Science · Grade 9 to 10
             </p>
             <div className="actions">
               <Link className="button primary" href="/course">
-                Start Unit 1 Free <ArrowRight size={18} />
+                Open course <ArrowRight size={18} />
               </Link>
               <a className="button secondary" href="#curriculum">
-                Browse 4-Week Plan <ArrowDown size={17} />
+                View curriculum <ArrowDown size={17} />
               </a>
             </div>
-            <div className="hero-facts">
-              <span>
-                <BookOpen size={16} /> 4 units · 8 lessons
-              </span>
-              <span>
-                <Clock3 size={16} /> 45 min each
-              </span>
-              <span>Free &amp; open source</span>
-            </div>
+            <div className="hero-facts">4 weeks · 8 lessons · 45 min each</div>
           </div>
-          <div className="hero-lab" data-visual>
+          <div className="hero-lab">
             <HeroLab />
           </div>
         </section>
         <section id="how-it-works" className="paper-section">
           <div className="wrap">
             <div className="section-intro">
-              <h2>
-                Connect what you see, how particles move, and what symbols mean.
-              </h2>
-              <p>Try all three views with a familiar sample: kitchen salt.</p>
+              <h2>Kitchen salt, three ways</h2>
             </div>
             <SaltExplorer />
           </div>
         </section>
         <section id="curriculum" className="landing-section wrap">
           <div className="section-intro">
-            <h2>Four equal units following the NIE syllabus.</h2>
+            <h2>Four-week curriculum</h2>
           </div>
           <div className="curriculum-grid">
             {units.map((unit, i) => (
@@ -71,17 +54,13 @@ export default function Home() {
                 <div>
                   <p className="week-label">Week {unit.week}</p>
                   <h3>{unit.title}</h3>
-                  <p className="muted">{unit.nie}</p>
                   <ol>
                     {lessons
-                      .filter((l) => l.unitSlug === unit.slug)
-                      .map((l) => (
-                        <li key={l.id}>{l.title}</li>
+                      .filter((lesson) => lesson.unitSlug === unit.slug)
+                      .map((lesson) => (
+                        <li key={lesson.id}>{lesson.title}</li>
                       ))}
                   </ol>
-                  <small>
-                    {lessons.find((l) => l.unitSlug === unit.slug)?.widget}
-                  </small>
                 </div>
                 <div className="motif">
                   <Diagram
@@ -93,28 +72,13 @@ export default function Home() {
               </Link>
             ))}
           </div>
-          <p className="scope-note">
-            The course covers particle models, shells, formulae and basic
-            bonding. It excludes Grade 10 Unit 7 calculations, Unit 10
-            §§10.3–10.4, quantitative periodic trends and oxide chemistry.
-          </p>
-        </section>
-        <section id="study" className="paper-section">
-          <div className="wrap">
-            <div className="section-intro">
-              <h2>Works on a shared phone and slow mobile data.</h2>
-            </div>
-            <StudyTools />
-          </div>
-        </section>
-        <section className="wrap closing">
-          <h2>Ready to bridge Grade 9 to Grade 10?</h2>
-          <div className="actions">
-            <Link className="button primary" href="/course">
-              Open Course Hub <ArrowRight size={17} />
-            </Link>
-            <ExaminerLink />
-          </div>
+          <details className="scope-note">
+            <summary>NIE syllabus scope</summary>
+            <p>
+              Excludes Grade 10 Unit 7 calculations, Unit 10 §§10.3–10.4,
+              quantitative periodic trends, and oxide chemistry.
+            </p>
+          </details>
         </section>
       </main>
       <Footer />

@@ -1,151 +1,173 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { units } from "@content/course.meta";
 import { glossary } from "@content/glossary";
 import { threads } from "@content/seed-community";
 import { compile } from "@mdx-js/mdx";
-import { widgets } from "@/components/widgets/manifest";
 import { getLessons } from "@/lib/content";
-import {
-  diagnosticSchema,
-  fallbackSchema,
-  questionSchema,
-  stages,
-} from "@/lib/schemas/lesson";
+import { type BlockName, blockSchemas } from "@/lib/lesson-blocks";
+import { type Ast, properties, walk } from "@/lib/mdx-structure";
+import { stages } from "@/lib/schemas/lesson";
+import { getWidgetEntries } from "../../scripts/widgets.mjs";
 
-type Ast = {
-  type: string;
-  name?: string;
-  attributes?: {
-    type: string;
-    name?: string;
-    value?: string | { value: string } | null;
-  }[];
-  children?: Ast[];
-};
-function properties(node: Ast) {
-  return Object.fromEntries(
-    (node.attributes ?? []).map((attribute) => {
-      if (attribute.type !== "mdxJsxAttribute" || !attribute.name)
-        throw new Error("Use named MDX props.");
-      const { value } = attribute;
-      if (value === null || typeof value === "string")
-        return [attribute.name, value];
-      return [attribute.name, value ? JSON.parse(value.value) : undefined];
-    }),
-  );
+function asset(value: string) {
+  if (
+    value.includes("..") ||
+    !value.startsWith("/") ||
+    !existsSync(join(process.cwd(), "public", value))
+  )
+    throw Error(`Missing local asset ${value}`);
 }
 async function validate() {
+  const entries = getWidgetEntries();
   const lessons = getLessons();
-  const ids = new Set<string>();
-  const routes = new Set<string>();
-  for (const unit of units)
-    if (lessons.filter((lesson) => lesson.unitSlug === unit.slug).length !== 2)
-      throw new Error(`${unit.slug} must have two lessons.`);
+  const ids = new Set<string>(),
+    paths = new Set<string>(),
+    checkpoints = new Set<string>();
   for (const lesson of lessons) {
-    try {
-      const route = `${lesson.unitSlug}/${lesson.lessonSlug}`;
-      if (ids.has(lesson.id) || routes.has(route))
-        throw new Error("Duplicate lesson ID or route.");
-      ids.add(lesson.id);
-      routes.add(route);
-      const unit = units.find((unit) => unit.slug === lesson.unitSlug);
-      if (
-        !unit ||
-        lesson.week !== unit.week ||
-        lesson.owner.name !== unit.owner ||
-        lesson.filename !== `${lesson.id}.mdx`
-      )
-        throw new Error("Lesson metadata does not match its unit or file.");
-      const foundStages: string[] = [];
-      const questionIds = new Set<string>();
-      let widgetFound = false;
-      let duration = 0;
-      const uniqueQuestion = (id: string) => {
-        if (questionIds.has(id)) throw new Error(`Duplicate question ${id}.`);
-        questionIds.add(id);
-      };
-      function walk(node: Ast) {
-        if (
-          node.type === "mdxjsEsm" ||
-          node.type === "mdxFlowExpression" ||
-          node.type === "mdxTextExpression"
-        )
-          throw new Error("Use MDX prose and named JSON-literal block props.");
-        if (node.name === "KolbStage") {
-          const props = properties(node);
-          if (
-            !Number.isInteger(props.minutes) ||
-            Number(props.minutes) < 1 ||
-            typeof props.title !== "string" ||
-            !props.title.trim()
-          )
-            throw new Error(
-              "Every Kolb stage needs a title and positive integer duration.",
-            );
-          foundStages.push(String(props.stage));
-          duration += Number(props.minutes);
-        }
-        if (node.name === "InteractiveSlot") {
-          const props = fallbackSchema.parse(properties(node));
-          if (!Object.hasOwn(widgets, props.widgetId))
-            throw new Error(`Unknown widget ${props.widgetId}.`);
-          if (!existsSync(join(process.cwd(), "public", props.fallbackImage)))
-            throw new Error(`Missing fallback asset ${props.fallbackImage}.`);
-          widgetFound ||= props.widgetId === lesson.widgetId;
-        }
-        if (node.name === "DiagnosticProbe")
-          uniqueQuestion(diagnosticSchema.parse(properties(node)).id);
-        if (node.name === "FormativeCheck" || node.name === "MasteryCheck") {
-          const props = properties(node);
-          if (
-            typeof props.id !== "string" ||
-            !props.id ||
-            !Array.isArray(props.questions) ||
-            !props.questions.length
-          )
-            throw new Error("A quiz needs an ID and at least one question.");
-          for (const item of props.questions)
-            uniqueQuestion(`${props.id}-${questionSchema.parse(item).id}`);
-        }
-        if (
-          node.name === "GlossaryTerm" &&
-          !glossary.some((term) => term.id === properties(node).termId)
-        )
-          throw new Error("Unknown glossary term.");
-        if (
-          node.name === "ForumPrompt" &&
-          !threads.some((thread) => thread.id === properties(node).threadId)
-        )
-          throw new Error("Unknown forum thread.");
-        for (const child of node.children ?? []) walk(child);
-      }
-      await compile(lesson.source, {
-        remarkPlugins: [
-          () => (tree: Ast) => {
-            walk(tree);
-          },
-        ],
-      });
-      if (
-        foundStages.join() !== stages.join() ||
-        duration !== lesson.durationMinutes ||
-        !widgetFound
-      )
-        throw new Error(
-          "Use all four ordered Kolb stages, with matching duration and a fallback for the lesson widget.",
-        );
-    } catch (error) {
-      throw new Error(
-        `${lesson.filename}: ${error instanceof Error ? error.message : String(error)}`,
+    const path = `content/units/${lesson.unitSlug}/${lesson.filename}`;
+    const route = `/course/${lesson.unitSlug}/${lesson.lessonSlug}`;
+    if (paths.has(route) || ids.has(lesson.id))
+      throw Error(`${path}: Duplicate lesson or route.`);
+    ids.add(lesson.id);
+    paths.add(route);
+  }
+  for (const lesson of lessons) {
+    const file = `content/units/${lesson.unitSlug}/${lesson.filename}`;
+    const foundStages: string[] = [];
+    const widgetIds = new Set<string>();
+    const idsInLesson = new Set<string>();
+    const checkId = (id: string) => {
+      if (idsInLesson.has(id)) throw Error(`Duplicate block item ID ${id}.`);
+      idsInLesson.add(id);
+    };
+    const declared = entries.find((entry) => entry.id === lesson.widgetId);
+    if (
+      !declared ||
+      declared.unit !== lesson.week ||
+      declared.owner !== lesson.owner.name ||
+      lesson.filename !== `${lesson.id}.mdx`
+    )
+      throw Error(
+        `${file}: Lesson widget, contributor or filename does not match the unit manifest.`,
       );
-    }
+    await compile(lesson.source, {
+      remarkPlugins: [
+        () => (tree: Ast) => {
+          for (const node of walk(tree)) {
+            try {
+              if (
+                ["mdxjsEsm", "mdxFlowExpression", "mdxTextExpression"].includes(
+                  node.type,
+                )
+              )
+                throw Error("Use named JSON-literal component props.");
+              if (node.type === "image" && node.url) asset(node.url);
+              if (node.type === "link" && node.url?.startsWith("/")) {
+                const href = node.url.split("#")[0];
+                if (
+                  !paths.has(href) &&
+                  ![
+                    "/",
+                    "/login",
+                    "/signup",
+                    "/course",
+                    "/course/forums",
+                    "/course/journal",
+                    "/course/progress",
+                    "/course/glossary",
+                  ].includes(href)
+                )
+                  throw Error(`Unknown route ${href}`);
+              }
+              if (!node.name) continue;
+              if (!Object.hasOwn(blockSchemas, node.name))
+                throw Error(`Unknown MDX block ${node.name}.`);
+              const props = properties(node);
+              blockSchemas[node.name as BlockName].parse(props);
+              if (node.name === "KolbStage") foundStages.push(props.stage);
+              if (
+                node.name === "DiagnosticProbe" ||
+                node.name === "FormativeCheck" ||
+                node.name === "MasteryCheck"
+              )
+                checkId(props.id);
+              if (node.name === "MasteryCheck") {
+                if (checkpoints.has(props.id))
+                  throw Error(`Duplicate mastery checkpoint ${props.id}`);
+                checkpoints.add(props.id);
+              }
+              if (node.name === "InteractiveSlot") {
+                if (
+                  !entries.some(
+                    (entry) =>
+                      entry.id === props.widgetId &&
+                      entry.unit === lesson.week &&
+                      entry.owner === lesson.owner.name,
+                  )
+                )
+                  throw Error(
+                    `Unknown widget or owner mismatch: ${props.widgetId}`,
+                  );
+                asset(props.fallbackImage);
+                widgetIds.add(props.widgetId);
+              }
+              if (node.name === "Diagram") asset(props.src);
+              if (node.name === "AnimatedDiagram")
+                for (const step of props.steps) asset(step.image);
+              if (
+                node.name === "GlossaryTerm" ||
+                node.name === "AudioGlossaryStrip"
+              )
+                for (const term of props.termIds ?? [props.termId]) {
+                  if (!glossary.some((item) => item.id === term))
+                    throw Error(`Unknown glossary term ${term}`);
+                }
+              if (node.name === "JournalPrompt" && props.week !== lesson.week)
+                throw Error("Journal week must match this lesson.");
+              if (
+                node.name === "ForumPrompt" &&
+                !threads.some(
+                  (thread) =>
+                    thread.id === props.threadId &&
+                    thread.lesson === lesson.lessonNumber,
+                )
+              )
+                throw Error("Forum thread must belong to this lesson.");
+              if (node.name === "VideoEmbed") {
+                asset(props.poster);
+                if (props.src.startsWith("/")) {
+                  asset(props.src);
+                  asset(props.captionTrack);
+                  if (
+                    !/^\uFEFF?WEBVTT|^WEBVTT/.test(
+                      readFileSync(
+                        join(process.cwd(), "public", props.captionTrack),
+                        "utf8",
+                      ),
+                    )
+                  )
+                    throw Error("Caption file must be valid WebVTT.");
+                }
+              }
+            } catch (error) {
+              throw Error(
+                `${file}:${lesson.lineOffset + (node.position?.start.line ?? 1)}: ${error instanceof Error ? error.message : String(error)}`,
+              );
+            }
+          }
+        },
+      ],
+    });
+    if (foundStages.join() !== stages.join() || !widgetIds.has(lesson.widgetId))
+      throw Error(
+        `${file}: Expected four ordered Kolb stages and the lesson widget fallback.`,
+      );
   }
   console.log(
-    `Validated ${lessons.length} lessons, ordered stages, widget fallbacks and quizzes.`,
+    `Validated ${lessons.length} lessons and ${entries.length} unit-owned widgets.`,
   );
 }
 validate().catch((error) => {
-  console.error(error);
+  console.error(error.message);
   process.exitCode = 1;
 });

@@ -1,8 +1,8 @@
 "use client";
 
-import { useThree } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { useLayoutEffect, useMemo, useRef } from "react";
-import { type InstancedMesh, Object3D } from "three";
+import { type Group, type InstancedMesh, Object3D } from "three";
 import Scene3D from "./Scene3D";
 
 function Ions({
@@ -83,30 +83,64 @@ function Ions({
     </>
   );
 }
+function Rotation({
+  angle,
+  children,
+}: {
+  angle: readonly [number, number];
+  children: React.ReactNode;
+}) {
+  const group = useRef<Group>(null);
+  const wake = useThree((state) => state.invalidate);
+  useLayoutEffect(() => {
+    if (
+      group.current?.rotation.x !== angle[0] ||
+      group.current?.rotation.y !== angle[1]
+    )
+      wake();
+  }, [angle, wake]);
+  useFrame((_state, dt) => {
+    const object = group.current;
+    if (!object) return;
+    const factor = 1 - Math.exp(-12 * dt);
+    const dx = angle[0] - object.rotation.x,
+      dy = angle[1] - object.rotation.y;
+    object.rotation.x += dx * factor;
+    object.rotation.y += dy * factor;
+    if (Math.abs(dx) + Math.abs(dy) > 0.001) wake();
+  });
+  return <group ref={group}>{children}</group>;
+}
 export default function SaltModel({
   aqueous,
-  angle = 0,
+  angle,
   step = 0,
   fallback,
+  onReady,
+  onFailure,
 }: {
   aqueous: boolean;
-  angle?: number;
+  angle: readonly [number, number];
   step?: number;
   fallback: React.ReactNode;
+  onReady: () => void;
+  onFailure: () => void;
 }) {
   return (
     <Scene3D
       fallback={fallback}
       label={
         aqueous
-          ? "Procedural 3D model of dispersed, hydrated sodium and chloride ions"
+          ? "Three-dimensional model of dissolved and hydrated ions"
           : "Rotatable cubic lattice of alternating sodium and chloride ions"
       }
+      onReady={onReady}
+      onFailure={onFailure}
     >
-      <group rotation={[0, angle, 0]}>
+      <Rotation angle={angle}>
         <Ions aqueous={aqueous} step={aqueous ? step : 0} sodium />
         <Ions aqueous={aqueous} step={aqueous ? step : 0} sodium={false} />
-      </group>
+      </Rotation>
     </Scene3D>
   );
 }

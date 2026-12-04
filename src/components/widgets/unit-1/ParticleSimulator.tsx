@@ -2,7 +2,6 @@
 
 import {
   FlaskConical,
-  Maximize2,
   Minimize2,
   Pause,
   Play,
@@ -10,151 +9,175 @@ import {
   Thermometer,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import {
+  airTemperature,
+  markerDiameter,
+  particleCount,
+  phases,
+  waterPhase,
+} from "@/lib/particle-model";
+import { useCourse } from "@/lib/storage/store";
 
-const count = 36;
-const diameter = 12;
-const modelWidth = 640;
-const modelHeight = 305;
-const phases = {
-  solid: {
-    title: "Solid",
-    spacing: "Close · fixed pattern",
-    detail: "Vibrate around fixed positions.",
-  },
-  liquid: {
-    title: "Liquid",
-    spacing: "Close · free to slide",
-    detail: "Stay close and slide past each other.",
-  },
-  gas: {
-    title: "Gas",
-    spacing: "Far apart · random motion",
-    detail: "Move freely in all directions.",
-  },
-};
-
-function seed(index: number, offset: number) {
-  return ((index * 193 + offset * 37 + index * index * 11) % 997) / 997;
+const width = 640;
+const height = 275;
+function seed(index: number, channel: number) {
+  // Mix independent streams for each coordinate and direction.
+  let value =
+    Math.imul(index + 1, 0x9e3779b1) ^ Math.imul(channel + 1, 0x85ebca77);
+  value = Math.imul(value ^ (value >>> 16), 0x7feb352d);
+  value = Math.imul(value ^ (value >>> 15), 0x846ca68b);
+  return ((value ^ (value >>> 16)) >>> 0) / 2 ** 32;
 }
-
+function bounded(value: number, limit: number) {
+  const period = 2 * limit;
+  const position = ((value % period) + period) % period;
+  return position <= limit ? position : period - position;
+}
 export default function ParticleSimulator({
   compact = false,
 }: {
   compact?: boolean;
 }) {
-  const [temperature, setTemperature] = useState(compact ? 24 : 20);
+  const [experiment, setExperiment] = useState<"water" | "air">("water");
+  const [temperature, setTemperature] = useState(20);
   const [compressed, setCompressed] = useState(false);
   const [running, setRunning] = useState(true);
+  const [announcement, setAnnouncement] = useState("");
   const canvas = useRef<HTMLCanvasElement>(null);
-  const stage =
-    temperature <= 0 ? "solid" : temperature < 100 ? "liquid" : "gas";
-  const phase = phases[stage];
-  const squeeze = compressed && stage === "gas";
-  const range = squeeze ? modelWidth / 2 : modelWidth;
+  const time = useRef(0);
+  const wall = useRef(width);
+  const air = experiment === "air";
+  const degrees = air ? airTemperature : temperature;
+  const phase = air ? "gas" : waterPhase(temperature);
+  const volume = air && compressed ? 50 : 100;
+  const movement = degrees <= 15 ? "Low" : degrees <= 65 ? "Medium" : "High";
 
   useEffect(() => {
-    const element = canvas.current;
-    const context = element?.getContext("2d");
-    if (!element || !context) return;
-    const particles = Array.from({ length: count }, (_, i) => ({
-      x: 21 + seed(i, 3) * (range - 42),
-      y: 22 + seed(i, 7) * (modelHeight - 44),
-      vx: 2 * seed(i, 11) - 1,
-      vy: 2 * seed(i, 17) - 1,
-    }));
+    const context = canvas.current?.getContext("2d");
+    if (!context) return;
     let frame = 0;
     let last = 0;
-    let time = 0;
-    function draw(timestamp: number, ctx: CanvasRenderingContext2D) {
-      const dt = last ? Math.min((timestamp - last) / 16.7, 2) : 0;
-      last = timestamp;
-      time += (dt * (temperature + 40)) / 70;
-      ctx.clearRect(0, 0, modelWidth, modelHeight);
-      if (squeeze) {
-        ctx.fillStyle = "#103c40";
-        ctx.fillRect(range + 2, 0, modelWidth - range, modelHeight);
+    const target = (width * volume) / 100;
+    function draw(now: number, ctx: CanvasRenderingContext2D) {
+      const elapsed = last ? Math.min((now - last) / 1000, 0.045) : 0;
+      last = now;
+      if (running) time.current += elapsed * (0.45 + degrees / 80);
+      const t = time.current;
+      wall.current += (target - wall.current) * (1 - Math.exp(-18 * elapsed));
+      if (!running || Math.abs(target - wall.current) < 0.4)
+        wall.current = target;
+      ctx.clearRect(0, 0, width, height);
+      if (air) {
+        ctx.fillStyle = "#224448";
+        ctx.fillRect(wall.current, 0, width - wall.current, height);
         ctx.strokeStyle = "#e2bd79";
-        ctx.lineWidth = 4;
-        ctx.strokeRect(range - 2, 0, 6, modelHeight);
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(wall.current - 2, 0);
+        ctx.lineTo(wall.current - 2, height);
+        ctx.stroke();
       }
-      for (const [i, p] of particles.entries()) {
+      for (let i = 0; i < particleCount; i++) {
         let x: number;
         let y: number;
-        if (stage === "gas") {
-          p.x += p.vx * dt * 4.7;
-          p.y += p.vy * dt * 4.7;
-          if (p.x < 12 || p.x > range - 12) {
-            p.vx *= -1;
-            p.x = Math.max(12, Math.min(p.x, range - 12));
-          }
-          if (p.y < 12 || p.y > modelHeight - 12) {
-            p.vy *= -1;
-            p.y = Math.max(12, Math.min(p.y, modelHeight - 12));
-          }
-          x = p.x;
-          y = p.y;
-        } else {
-          const column = i % 12;
-          const row = Math.floor(i / 12);
-          const amplitude = stage === "solid" ? 2 : 12;
-          const liquid = stage === "liquid";
+        if (phase === "gas") {
+          const gasWidth = wall.current - 24;
           x =
-            104 +
-            column * 39 +
-            Math.sin(time * 0.05 + i * 2.2) * amplitude +
-            (liquid ? Math.sin(i * 6) * 9 : 0);
+            12 +
+            bounded(
+              seed(i, 3) * gasWidth + t * (46 + seed(i, 11) * 98),
+              gasWidth,
+            );
           y =
-            134 +
-            row * 34 +
-            Math.cos(time * 0.06 + i * 1.7) * amplitude +
-            (liquid ? Math.cos(i * 5) * 13 : 0);
+            15 +
+            bounded(
+              seed(i, 7) * (height - 34) + t * (38 + seed(i, 17) * 72),
+              height - 34,
+            );
+        } else if (phase === "liquid") {
+          x =
+            100 + bounded(seed(i, 3) * 440 + t * (14 + seed(i, 11) * 40), 440);
+          y = 126 + bounded(seed(i, 7) * 115 + t * (9 + seed(i, 17) * 25), 115);
+        } else {
+          x = 109 + (i % 12) * 38 + Math.sin(t * 6 + i) * 2.3;
+          y = 148 + Math.floor(i / 12) * 33 + Math.cos(t * 7 + i * 1.7) * 2.3;
         }
         ctx.beginPath();
-        ctx.arc(x, y, diameter / 2, 0, Math.PI * 2);
-        ctx.fillStyle = i % 5 ? "#a4e6d9" : "#e9bc72";
+        ctx.arc(x, y, markerDiameter / 2, 0, 2 * Math.PI);
+        ctx.fillStyle = "#a4e6d9";
         ctx.fill();
-        ctx.strokeStyle = i % 5 ? "#d0f5ec" : "#f6d6a0";
+        ctx.strokeStyle = "#d0f5ec";
         ctx.lineWidth = 1;
         ctx.stroke();
       }
-      if (running) frame = requestAnimationFrame((t) => draw(t, ctx));
+      if (running)
+        frame = requestAnimationFrame((timestamp) => draw(timestamp, ctx));
     }
     draw(0, context);
     return () => cancelAnimationFrame(frame);
-  }, [temperature, stage, range, squeeze, running]);
+  }, [air, degrees, phase, running, volume]);
 
+  function choose(next: "water" | "air") {
+    setExperiment(next);
+    wall.current = next === "air" && compressed ? width / 2 : width;
+    setAnnouncement(
+      next === "air"
+        ? `Trapped air at fixed ${airTemperature} °C. Chamber volume ${compressed ? 50 : 100} percent.`
+        : `Water at ${temperature} °C. ${phases[waterPhase(temperature)].name}.`,
+    );
+  }
+  function record() {
+    const state = useCourse.getState();
+    const key = air
+      ? compressed
+        ? "air-after"
+        : "air-before"
+      : "water-observation";
+    state.writing(
+      `lesson-1-1-${key}`,
+      air
+        ? `${volume}% volume · ${airTemperature} °C · ${particleCount} particles · ${markerDiameter} px markers`
+        : `${degrees} °C · ${phases[phase].name} · ${movement.toLowerCase()} relative speed`,
+    );
+    setAnnouncement("Observation recorded.");
+  }
   return (
-    <section
-      className="lab"
-      aria-label="Temperature and particle motion simulator"
-    >
-      <div className="lab-top">
+    <section className="lab" aria-label="Particle experiments">
+      <header className="lab-top">
         <div className="lab-name">
           <span>
             <FlaskConical size={19} aria-hidden />
           </span>
-          <div>
-            <strong>Particle motion lab</strong>
-            <small>
-              {compact ? "Interactive preview" : "Water and trapped air"}
-            </small>
-          </div>
+          <strong>Particle experiments</strong>
         </div>
         <span className="lab-indicator">
-          <i /> {running ? "Live model" : "Paused"}
+          <i /> {running ? "Live" : "Paused"}
         </span>
-      </div>
+      </header>
+      <fieldset className="segmented experiment-tabs">
+        <legend className="sr-only">Choose an experiment</legend>
+        <button
+          type="button"
+          aria-pressed={!air}
+          onClick={() => choose("water")}
+        >
+          Heat water
+        </button>
+        <button type="button" aria-pressed={air} onClick={() => choose("air")}>
+          Compress air
+        </button>
+      </fieldset>
       <div className="lab-view">
         <div className="lab-view-label">
-          <span>{stage === "gas" ? "TRAPPED GAS" : "WATER SAMPLE"}</span>
-          <strong>{phase.title}</strong>
+          <span>{air ? "SEALED SYRINGE" : "WATER SAMPLE"}</span>
+          <strong>{phases[phase].name}</strong>
         </div>
         <canvas
           ref={canvas}
-          width={modelWidth}
-          height={modelHeight}
+          width={width}
+          height={height}
           role="img"
-          aria-label={`${count} ${phase.title.toLowerCase()} particles. ${phase.detail} ${squeeze ? "The gas occupies half the chamber." : ""}`}
+          aria-label={`${phases[phase].name} model. ${particleCount} equal-sized markers. ${phases[phase].movement}.`}
         />
         <div className="lab-scale">
           <span /> model view
@@ -163,51 +186,68 @@ export default function ParticleSimulator({
       <div className="lab-data">
         <div>
           <small>Particle count</small>
-          <strong>{count}</strong>
+          <strong>{particleCount}</strong>
         </div>
         <div>
           <small>Model diameter</small>
-          <strong>{diameter} px</strong>
+          <strong>{markerDiameter} px</strong>
         </div>
         <div>
-          <small>{squeeze ? "Chamber volume" : "Particle spacing"}</small>
-          <strong>{squeeze ? "50%" : phase.spacing}</strong>
+          <small>{air ? "Chamber volume" : "Relative speed"}</small>
+          <strong>{air ? `${volume}%` : movement}</strong>
         </div>
       </div>
       <div className="lab-controls">
-        <label className="temperature-label">
-          <Thermometer size={19} aria-hidden /> Temperature{" "}
-          <output>{temperature} °C</output>
-          <input
-            type="range"
-            min={0}
-            max={120}
-            value={temperature}
-            onChange={(event) => {
-              const next = Number(event.target.value);
-              setTemperature(next);
-              if (next < 100) setCompressed(false);
-            }}
-          />
-        </label>
-        <div className="range-ends" aria-hidden="true">
-          <span>0 °C · Solid</span>
-          <span>100 °C · Gas</span>
-          <span>120 °C</span>
-        </div>
+        {air ? (
+          <p className="model-assumption">
+            <Thermometer size={16} aria-hidden />{" "}
+            <strong>{airTemperature} °C</strong> held constant in this model.
+          </p>
+        ) : (
+          <>
+            <label className="temperature-label">
+              <Thermometer size={19} aria-hidden /> Water temperature{" "}
+              <output aria-hidden="true">{temperature} °C</output>
+              <input
+                type="range"
+                aria-label="Water temperature"
+                min={0}
+                max={120}
+                value={temperature}
+                aria-valuetext={`${temperature} degrees Celsius, ${phases[phase].name.toLowerCase()}, ${movement.toLowerCase()} relative speed`}
+                onChange={(event) => setTemperature(Number(event.target.value))}
+              />
+            </label>
+            <p className="model-assumption">
+              Simplified water phases at normal atmospheric pressure. Mixed
+              phases at the boundaries are omitted.
+            </p>
+          </>
+        )}
         <div className="lab-actions">
-          <button
-            type="button"
-            className="button secondary"
-            aria-pressed={squeeze}
-            onClick={() => {
-              if (stage !== "gas") setTemperature(105);
-              setCompressed(!squeeze);
-            }}
-          >
-            {squeeze ? <Maximize2 size={16} /> : <Minimize2 size={16} />}
-            {squeeze ? "Release syringe" : "Compress syringe"}
-          </button>
+          {air && (
+            <button
+              type="button"
+              className="button secondary"
+              aria-pressed={compressed}
+              onClick={() => {
+                const next = !compressed;
+                setCompressed(next);
+                setAnnouncement(
+                  `Volume ${next ? "halved to 50" : "restored to 100"} percent. Temperature remains ${airTemperature} °C. Particle count and diameter stay fixed.`,
+                );
+              }}
+            >
+              <Minimize2 size={17} />
+              {compressed ? "Release plunger" : "Press plunger"}
+            </button>
+          )}
+          {!compact && (
+            <button type="button" className="button secondary" onClick={record}>
+              Record observation
+            </button>
+          )}
+          <span className="lab-spacer" />
           <button
             type="button"
             className="icon-button"
@@ -219,16 +259,23 @@ export default function ParticleSimulator({
           <button
             type="button"
             className="icon-button"
-            aria-label="Reset model"
+            aria-label="Reset experiment"
             onClick={() => {
-              setTemperature(compact ? 24 : 20);
-              setCompressed(false);
+              if (air) setCompressed(false);
+              else setTemperature(20);
               setRunning(true);
+              setAnnouncement("Experiment reset.");
             }}
           >
             <RotateCcw size={17} />
           </button>
         </div>
+        <p className="model-state" role="status">
+          {announcement ||
+            (air
+              ? "The same particles move through the chamber."
+              : `${phases[phase].movement}.`)}
+        </p>
       </div>
     </section>
   );
