@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useStaticMode } from "@/components/shell/preferences";
 import { widgetRegistry } from "@/components/widgets/generated";
-import { withBasePath } from "@/lib/base-path";
 
 export type Fallback = {
   fallbackTitle: string;
@@ -37,7 +36,7 @@ export function Diagram({
   return (
     // biome-ignore lint/performance/noImgElement: local SVG diagrams are already optimized.
     <img
-      src={withBasePath(src)}
+      src={src}
       alt={alt}
       loading="lazy"
       width={520}

@@ -2248,7 +2248,7 @@ html[data-lite="true"] *::after {
   aspect-ratio: 1;
   margin: 0 auto 8px;
   border-radius: 10px;
-  background: #eeebe4 url("../../public/images/sorting-samples.webp") no-repeat;
+  background: #eeebe4 url("/images/sorting-samples.webp") no-repeat;
   background-size: 400% 300%;
   box-shadow: 0 0 0 1px #d4cec0;
 }
