@@ -4,11 +4,11 @@ Every lesson has four chapters: Observe, Explain, Worked examples and Lab guide.
 
 ## Playback and offline use
 
-Choose **Listen to lesson** to start the recording. Open the narration link in the stage rail to listen from the displayed stage. The link brings the controls into view while the active recording keeps its place. Opening the lesson or expanding its transcript makes no audio request. Use the native player to pause or resume and the chapter buttons to seek. Playback stays paused when a chapter is selected in a paused player. Leaving the lesson stops its audio. The course does not save a listening record.
+Choose **Listen to lesson** to start the recording. The stage rail brings the player into view. You can start from the displayed chapter or listen from the beginning. The player has Play and Pause, a seek slider, chapter choices and speeds from 0.75× to 1.5×. The slider accepts arrow keys, Home, End and pointer dragging. A chapter jump keeps a paused recording paused. Switching reading stages keeps the current audio position. Leaving a lesson stops its audio.
 
-If a file fails to load, the player announces the error and offers a retry. If the file has loaded its chapter information but playback has yet to start, the player keeps its native controls and offers Play or Retry audio.
+Opening a lesson or its transcript makes no audio request. If audio fails to load, the player announces the error and offers a retry. A stall during startup keeps the controls available. Press Play or choose Retry audio. With JavaScript disabled, the course page offers separate HTML and MP3 downloads for every lesson. The transcript disclosure works in the downloaded HTML.
 
-The narration panel offers **Download lesson (HTML)** and **Download narration (MP3)** together. The standalone HTML includes the full transcript and identifies its matching MP3. Open that file in any local audio player.
+Use **Download HTML** and **Download MP3** to keep both files offline. The HTML includes the full transcript and identifies its matching MP3. Open that file in any local audio player.
 
 ## Voice and reproduction
 

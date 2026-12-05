@@ -54,3 +54,7 @@ The Grade 9 chapter and Grade 10 §§3.1–3.4 set the level and vocabulary. Rea
 - Each new SVG has an intrinsic title and description. The separation and magnesium comparisons give each alternative its own branch. Reduced motion and the standalone lesson show both branches with the same starting plate. Full transcripts and audio provenance are in [Lesson narration](narration.md).
 
 Lesson and narration drafts were checked using [p-stack Unslop at 2851634](https://github.com/Cloeille/pstack/blob/2851634301aa82903e11a84dfe3666f37d3daba5/skills/unslop/SKILL.md). The review kept each worked example tied to a count, observation or decision, and removed signposting that did not help the learner make that comparison.
+
+## Reading pass
+
+The first four lessons retain their stage order, worked examples, labs and review IDs. The shortened passages remove repeated descriptions. Lesson 1.1 now identifies the occupied syringe chamber and its fixed particle count and size in 28 words, down from 58. Lesson 1.2 compares the two collection routes in 29 words, down from 53, and keeps the drinking-water caveat. Lesson 2.2 gives the neutral sodium count in 25 words, down from 48. The narration still covers the same science.

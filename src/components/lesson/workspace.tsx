@@ -172,7 +172,7 @@ export function Workspace({
       setOfflineStatus("Offline copy downloaded.");
     } catch {
       setOfflineStatus(
-        "Download failed. Reconnect and select Download lesson (HTML) again.",
+        "Download failed. Reconnect and select Download HTML again.",
       );
     }
   }
@@ -309,8 +309,26 @@ export function Workspace({
             narration={narration}
             stage={current}
             offlineLesson={
-              <Button variant="ghost" onClick={downloadOfflineLesson}>
-                <AppIcon glyph={IconDownload} /> Download lesson (HTML)
+              <Button asChild variant="ghost">
+                <a
+                  href={`${href(lesson)}/offline`}
+                  download={`atoms-matter-${lesson.id}.html`}
+                  aria-label="Download HTML lesson"
+                  onClick={(event) => {
+                    if (
+                      event.metaKey ||
+                      event.ctrlKey ||
+                      event.shiftKey ||
+                      event.altKey ||
+                      event.button !== 0
+                    )
+                      return;
+                    event.preventDefault();
+                    void downloadOfflineLesson();
+                  }}
+                >
+                  <AppIcon glyph={IconDownload} /> Download HTML
+                </a>
               </Button>
             }
             offlineStatus={offlineStatus}
