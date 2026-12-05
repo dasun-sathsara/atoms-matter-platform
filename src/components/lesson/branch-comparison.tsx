@@ -64,13 +64,16 @@ function BranchTrace({
   setStep,
 }: {
   branch: Branch;
-  step: number;
-  setStep: (step: number) => void;
+  step: number | null;
+  setStep: (step: number | null) => void;
 }) {
   const forward = useRef<HTMLButtonElement>(null);
   const steps = branch.trace;
-  const current = steps[Math.max(0, step)];
-  const done = step === steps.length - 1;
+  const hasFrames = "image" in steps[0];
+  const firstStep = hasFrames ? 0 : -1;
+  const activeStep = step ?? firstStep;
+  const current = steps[Math.max(0, activeStep)];
+  const done = activeStep === steps.length - 1;
   return (
     <>
       {"image" in current ? (
@@ -80,10 +83,13 @@ function BranchTrace({
         </>
       ) : (
         <>
-          <Plate plate={branch} mark={step >= 0 ? current : undefined} />
+          <Plate plate={branch} mark={activeStep >= 0 ? current : undefined} />
           <ol className="branch-trace">
             {steps.map(({ text }, index) => (
-              <li key={text} aria-current={index === step ? "step" : undefined}>
+              <li
+                key={text}
+                aria-current={index === activeStep ? "step" : undefined}
+              >
                 {text}
               </li>
             ))}
@@ -95,25 +101,29 @@ function BranchTrace({
           ref={forward}
           aria-disabled={done || undefined}
           onClick={() => {
-            if (!done) setStep(step + 1);
+            if (!done) setStep(activeStep + 1);
           }}
         >
-          {step < 0 ? "Trace this branch" : "Next step"}
+          {activeStep < 0 ? "Trace this branch" : "Next step"}
         </Button>
         <Button
           variant="ghost"
-          disabled={step < 0}
+          disabled={activeStep === firstStep}
           onClick={() => {
             forward.current?.focus({ preventScroll: true });
-            setStep(-1);
+            setStep(null);
           }}
         >
           Rewind trace
         </Button>
+        {hasFrames && (
+          <span className="small-note" aria-hidden="true">
+            {activeStep + 1} / {steps.length}
+          </span>
+        )}
         <span className="sr-only" role="status">
-          {step < 0
-            ? ""
-            : `Step ${step + 1} of ${steps.length}. ${current.text}`}
+          {activeStep >= 0 &&
+            `Step ${activeStep + 1} of ${steps.length}. ${current.text}`}
         </span>
       </div>
     </>
@@ -129,7 +139,7 @@ export function BranchComparison({
   const id = useId();
   const staticMode = useStaticMode();
   const [selected, setSelected] = useState(branches[0].id);
-  const [step, setStep] = useState(-1);
+  const [step, setStep] = useState<number | null>(null);
   const region = useRef<HTMLElement>(null);
   const focused = useRef<HTMLElement | null>(null);
 
@@ -203,7 +213,7 @@ export function BranchComparison({
           value={selected}
           onValueChange={(next) => {
             setSelected(next);
-            setStep(-1);
+            setStep(null);
           }}
           activationMode="manual"
         >
