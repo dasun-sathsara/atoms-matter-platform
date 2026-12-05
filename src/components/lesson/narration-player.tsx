@@ -1,7 +1,7 @@
 "use client";
 
 import IconHeadphones from "@tabler/icons-react/icons/IconHeadphones";
-import { useEffect, useId, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Disclosure } from "@/components/ui/collapsible";
@@ -13,66 +13,108 @@ function time(seconds: number) {
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
 }
 
-export function NarrationPlayer({ narration }: { narration: Narration }) {
-  const [loaded, setLoaded] = useState(false);
-  const [ready, setReady] = useState(false);
-  const [error, setError] = useState(false);
+type Status = "idle" | "loading" | "ready" | "error";
+
+export function NarrationPlayer({
+  narration,
+  stage,
+  offlineLesson,
+  offlineStatus,
+}: {
+  narration: Narration;
+  stage: number;
+  offlineLesson: ReactNode;
+  offlineStatus: string;
+}) {
+  const [status, setStatus] = useState<Status>("idle");
+  const [blocked, setBlocked] = useState(false);
   const [position, setPosition] = useState(0);
   const audio = useRef<HTMLAudioElement>(null);
-  const load = useRef<HTMLButtonElement>(null);
+  const retry = useRef<HTMLButtonElement>(null);
   const moveFocus = useRef(false);
+  const attempt = useRef(0);
+  const resumeAt = useRef(0);
   const id = useId();
+  const currentChapter = narration.chapters[stage];
   const active = narration.chapters.findLast(
     (chapter) => chapter.start <= position,
   );
+  const showPlayer = status === "loading" || status === "ready";
 
   useEffect(() => {
-    if (loaded && !error && moveFocus.current && audio.current) {
-      audio.current.focus();
+    if (showPlayer && moveFocus.current) {
+      audio.current?.focus();
       moveFocus.current = false;
     }
-    if (error) load.current?.focus();
-  }, [error, loaded]);
+    if (status === "error") retry.current?.focus();
+  }, [showPlayer, status]);
 
   useEffect(() => {
-    if (!loaded) return;
-    const pauseNarration = (event: Event) => {
-      if (
-        event.target instanceof HTMLMediaElement &&
-        event.target !== audio.current
-      )
-        audio.current?.pause();
+    const media = audio.current;
+    if (!media) return;
+    const pauseForMedia = (event: Event) => {
+      if (event.target instanceof HTMLMediaElement && event.target !== media)
+        media.pause();
     };
-    document.addEventListener("play", pauseNarration, true);
+    const pauseForPronunciation = () => media.pause();
+    document.addEventListener("play", pauseForMedia, true);
     document.addEventListener("glossary-pronunciation", pauseForPronunciation);
-    function pauseForPronunciation() {
-      audio.current?.pause();
-    }
     return () => {
-      document.removeEventListener("play", pauseNarration, true);
+      attempt.current++;
+      document.removeEventListener("play", pauseForMedia, true);
       document.removeEventListener(
         "glossary-pronunciation",
         pauseForPronunciation,
       );
+      media.pause();
+      if (media.hasAttribute("src")) {
+        media.removeAttribute("src");
+        media.load();
+      }
     };
-  }, [loaded]);
+  }, []);
 
   useEffect(() => {
-    if (!loaded || ready || error) return;
-    const timer = window.setTimeout(() => setError(true), 15000);
+    if (status !== "loading") return;
+    const timer = window.setTimeout(() => {
+      attempt.current++;
+      const media = audio.current;
+      media?.pause();
+      media?.removeAttribute("src");
+      media?.load();
+      setStatus("error");
+    }, 15000);
     return () => window.clearTimeout(timer);
-  }, [error, loaded, ready]);
+  }, [status]);
 
-  function prepare() {
+  function listen(start: number) {
+    const media = audio.current;
+    if (!media) return;
+    const request = ++attempt.current;
     moveFocus.current = true;
-    setError(false);
-    setReady(false);
-    setLoaded(true);
-    setPosition(0);
+    resumeAt.current = start;
+    setPosition(start);
+    setBlocked(false);
+    setStatus("loading");
+    media.src = narration.url;
+    if (status === "error") media.load();
+    media.currentTime = start;
+    // Keep the play request inside the user's click or key activation.
+    void media.play().catch((cause: unknown) => {
+      if (request !== attempt.current) return;
+      if (cause instanceof DOMException && cause.name === "NotAllowedError")
+        setBlocked(true);
+      else setStatus("error");
+    });
   }
 
   return (
-    <section className="lesson-narration" aria-labelledby={id}>
+    <section
+      id="lesson-narration"
+      className="lesson-narration"
+      tabIndex={-1}
+      aria-labelledby={id}
+    >
       <div className="narration-heading">
         <h2 id={id}>
           <AppIcon glyph={IconHeadphones} /> Lesson narration
@@ -83,69 +125,95 @@ export function NarrationPlayer({ narration }: { narration: Narration }) {
         <a href="https://underdog.ai">Voice by Underdog Woof</a>
         {" · "}Synthetic English audio for noncommercial education
       </p>
-      <div className="narration-actions">
-        {(!loaded || error) && (
-          <Button ref={load} onClick={prepare}>
-            {error ? "Retry audio" : "Load audio"}
+      {status === "idle" && (
+        <div className="narration-actions">
+          <Button variant="primary" onClick={() => listen(0)}>
+            Listen to lesson
           </Button>
-        )}
-        <Button asChild variant="ghost">
-          <a href={narration.url} download={narration.filename}>
-            Download narration (MP3)
-          </a>
-        </Button>
-      </div>
-      {error && (
-        <Alert role="alert">
-          Audio could not load. Retry when connected or read the transcript.
-        </Alert>
+          {stage > 0 && (
+            <Button
+              variant="secondary"
+              onClick={() => listen(currentChapter.start)}
+            >
+              Listen from {currentChapter.title}
+            </Button>
+          )}
+        </div>
       )}
-      {loaded && !error && (
+      {status === "error" && (
         <>
-          {/* biome-ignore lint/a11y/useMediaCaption: The full audio-only transcript follows the controls. */}
-          <audio
-            ref={audio}
-            controls
-            preload="metadata"
-            src={narration.url}
-            aria-label="Lesson narration audio"
-            tabIndex={0}
-            onLoadedMetadata={() => setReady(true)}
-            onTimeUpdate={(event) =>
-              setPosition(event.currentTarget.currentTime)
-            }
-            onError={() => setError(true)}
-            onPlay={(event) => {
-              for (const player of document.querySelectorAll("audio, video")) {
-                if (
-                  player instanceof HTMLMediaElement &&
-                  player !== event.currentTarget
-                )
-                  player.pause();
-              }
-              window.speechSynthesis?.cancel();
-            }}
-          />
-          <ol className="narration-chapters" aria-label="Narration chapters">
-            {narration.chapters.map((chapter) => (
-              <li key={chapter.title}>
-                <Button
-                  variant="ghost"
-                  disabled={!ready}
-                  aria-current={active === chapter ? "true" : undefined}
-                  onClick={() => {
-                    if (audio.current)
-                      audio.current.currentTime = chapter.start;
-                    setPosition(chapter.start);
-                  }}
-                >
-                  <span>{chapter.title}</span>
-                  <span>{time(chapter.start)}</span>
-                </Button>
-              </li>
-            ))}
-          </ol>
+          <Alert role="alert">
+            Audio could not load. Retry when connected or read the transcript.
+          </Alert>
+          <Button ref={retry} onClick={() => listen(resumeAt.current)}>
+            Retry audio
+          </Button>
         </>
+      )}
+      {showPlayer && blocked && (
+        <Alert>Playback was blocked. Press Play in the audio controls.</Alert>
+      )}
+      {status === "loading" && !blocked && (
+        <span className="sr-only" role="status">
+          Loading narration.
+        </span>
+      )}
+      {/* biome-ignore lint/a11y/useMediaCaption: The full audio-only transcript follows the controls. */}
+      <audio
+        ref={audio}
+        controls
+        preload="metadata"
+        hidden={!showPlayer}
+        aria-label="Lesson narration audio"
+        tabIndex={0}
+        onLoadedMetadata={() =>
+          setStatus((current) => (current === "loading" ? "ready" : current))
+        }
+        onTimeUpdate={(event) => {
+          if (event.currentTarget.readyState < HTMLMediaElement.HAVE_METADATA)
+            return;
+          resumeAt.current = event.currentTarget.currentTime;
+          setPosition(resumeAt.current);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && !event.defaultPrevented)
+            event.currentTarget.pause();
+        }}
+        onError={() => {
+          if (audio.current?.hasAttribute("src")) setStatus("error");
+        }}
+        onPlay={(event) => {
+          setBlocked(false);
+          for (const player of document.querySelectorAll("audio, video")) {
+            if (
+              player instanceof HTMLMediaElement &&
+              player !== event.currentTarget
+            )
+              player.pause();
+          }
+          window.speechSynthesis?.cancel();
+        }}
+      />
+      {showPlayer && (
+        <ol className="narration-chapters" aria-label="Narration chapters">
+          {narration.chapters.map((chapter) => (
+            <li key={chapter.title}>
+              <Button
+                variant="ghost"
+                disabled={status !== "ready"}
+                aria-current={active === chapter ? "true" : undefined}
+                onClick={() => {
+                  if (audio.current) audio.current.currentTime = chapter.start;
+                  resumeAt.current = chapter.start;
+                  setPosition(chapter.start);
+                }}
+              >
+                <span>{chapter.title}</span>
+                <span>{time(chapter.start)}</span>
+              </Button>
+            </li>
+          ))}
+        </ol>
       )}
       <Disclosure
         className="narration-transcript"
@@ -160,6 +228,18 @@ export function NarrationPlayer({ narration }: { narration: Narration }) {
           </section>
         ))}
       </Disclosure>
+      <div className="narration-downloads">
+        <p>Download both files to read and listen offline.</p>
+        <div className="narration-actions">
+          {offlineLesson}
+          <Button asChild variant="ghost">
+            <a href={narration.url} download={narration.filename}>
+              Download narration (MP3)
+            </a>
+          </Button>
+        </div>
+        <small role="status">{offlineStatus}</small>
+      </div>
     </section>
   );
 }

@@ -4,9 +4,9 @@ Every lesson has four chapters: Observe, Explain, Worked examples and Lab guide.
 
 ## Playback and offline use
 
-Choose **Load audio** to open the native audio player. Loading an ordinary lesson or opening its transcript makes no audio request. Use the player to play or pause and the chapter buttons to seek. Playback stays paused when a chapter is selected in a paused player. Switching stages keeps the current audio position. Leaving the lesson unloads the player. The course does not save a listening record.
+Choose **Listen to lesson** to start the recording. Open the narration link in the stage rail to listen from the displayed stage. The link brings the controls into view while the active recording keeps its place. Opening the lesson or expanding its transcript makes no audio request. Use the native player to pause or resume and the chapter buttons to seek. Playback stays paused when a chapter is selected in a paused player. Leaving the lesson stops its audio. The course does not save a listening record.
 
-The standalone HTML lesson includes the full transcript. To listen without a connection, also save **Download narration (MP3)** from that lesson. The HTML identifies the matching file. Open the MP3 in any local audio player. Keeping the audio separate makes the reading copy smaller and gives learners a choice of which files to keep.
+The narration panel offers **Download lesson (HTML)** and **Download narration (MP3)** together. The standalone HTML includes the full transcript and identifies its matching MP3. Open that file in any local audio player.
 
 ## Voice and reproduction
 

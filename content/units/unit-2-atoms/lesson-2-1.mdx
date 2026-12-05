@@ -54,12 +54,57 @@ To find neutrons, subtract the atomic number from the mass number. The lower lef
 
 Neutral chlorine-37 has 17 electrons, one fewer than the chloride ion. Changing that count leaves the 17 protons and 20 neutrons alone. Charge in units of the proton charge is the proton count minus the electron count. In a magnesium ion with 12 protons and 10 electrons, the extra positive charges make <Chem formula="Mg^{2+}" label="magnesium ion, charge plus two" />.
 
-<AnimatedDiagram
-  steps={[
-    {"image": "/images/atom-count-neutral.svg", "caption": "Start at neutral magnesium-24. Twelve protons and twelve electrons balance."},
-    {"image": "/images/atom-count-isotope.svg", "caption": "Add a neutron. The mass number becomes 25. The proton count and charge stay the same."},
-    {"image": "/images/atom-count-ion.svg", "caption": "Return to magnesium-24 and remove two electrons. The charge becomes plus two. The nucleus stays the same."}
-  ]}
+<BranchComparison
+  title={"Change one count at a time"}
+  instruction={"Compare each result with the same neutral magnesium-24 atom above."}
+  baseline={{
+  "heading": "Before either change · neutral magnesium-24",
+  "image": "/images/atom-count-neutral.svg",
+  "alt": "Magnesium-24 has 12 protons, 12 neutrons and 12 electrons. Mass number 24. Net charge zero.",
+  "caption": "12 protons · 12 neutrons · 12 electrons"
+}}
+  branches={[
+  {
+    "id": "neutron",
+    "label": "Add a neutron",
+    "heading": "After adding a neutron to magnesium-24",
+    "image": "/images/atom-count-isotope.svg",
+    "alt": "Magnesium-25 has 12 protons, 13 neutrons and 12 electrons. Mass number 25. Net charge zero.",
+    "caption": "12 protons · 13 neutrons · 12 electrons",
+    "trace": [
+      {
+        "text": "The neutron count rises from 12 to 13. The proton count stays at 12.",
+        "x": 70.5,
+        "y": 58.8
+      },
+      {
+        "text": "The mass number rises from 24 to 25. The net charge stays zero.",
+        "x": 10.2,
+        "y": 93.5
+      }
+    ]
+  },
+  {
+    "id": "electrons",
+    "label": "Remove electrons",
+    "heading": "After removing two electrons from magnesium-24",
+    "image": "/images/atom-count-ion.svg",
+    "alt": "Magnesium-24 with charge plus two has 12 protons, 12 neutrons and 10 electrons. Mass number 24.",
+    "caption": "12 protons · 12 neutrons · 10 electrons",
+    "trace": [
+      {
+        "text": "The electron count falls from 12 to 10. Both counts in the nucleus stay at 12.",
+        "x": 65,
+        "y": 73
+      },
+      {
+        "text": "The net charge changes from zero to plus two. The mass number stays 24.",
+        "x": 25.7,
+        "y": 93.5
+      }
+    ]
+  }
+]}
 />
 
 <Diagram src="/images/isotope.svg" alt="Carbon-12 and carbon-14 each contain six protons and have six and eight neutrons respectively." caption="The rows help you count the nucleus particles. They do not show positions inside the nucleus." />
@@ -122,7 +167,7 @@ Neutral chlorine-37 has 17 electrons, one fewer than the chloride ion. Changing 
   revealNote="The lower number is the proton number. Equal positive and negative charge explains neutrality."
 />
 
-<WriteResponse id="isotope-prediction" prompt="Write the carbon-12 and carbon-14 nuclide labels. Show the neutron count for each. Remove one electron from each neutral atom and explain why the two mass numbers stay different while both charges change in the same way." />
+<WriteResponse id="isotope-prediction" prompt="Oxygen has atomic number 8. Write the nuclide labels for oxygen-16 and oxygen-18 and work out their neutron counts. Remove one electron from each neutral atom. Check that your nucleus counts still add to the labelled mass numbers before you compare the charges." />
 
 <FormativeCheck
   id="decode-nuclide"
@@ -225,7 +270,7 @@ Neutral chlorine-37 has 17 electrons, one fewer than the chloride ion. Changing 
   ]}
 />
 
-<WriteResponse id="carbon-explanation" prompt="Carbon-14 and nitrogen-14 share a mass number. Explain how you know they are different elements. What extra count determines each atom’s net charge?" />
+<WriteResponse id="carbon-explanation" prompt="Oxygen-17 and fluorine-17 share a mass number. Oxygen has atomic number 8 and fluorine has atomic number 9. Explain whether they are isotopes of the same element. Which extra particle count would determine each one’s charge?" />
 
 <EnjoymentCard
   kind="game"

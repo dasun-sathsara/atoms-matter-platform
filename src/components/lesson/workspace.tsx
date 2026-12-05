@@ -156,6 +156,26 @@ export function Workspace({
     setTool(nextTool);
     setDrawer(true);
   }
+  async function downloadOfflineLesson() {
+    setOfflineStatus("Preparing the offline copy…");
+    try {
+      const response = await fetch(`${href(lesson)}/offline`, {
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!response.ok) throw Error();
+      const url = URL.createObjectURL(await response.blob());
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `atoms-matter-${lesson.id}.html`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setOfflineStatus("Offline copy downloaded.");
+    } catch {
+      setOfflineStatus(
+        "Download failed. Reconnect and select Download lesson (HTML) again.",
+      );
+    }
+  }
   const finished =
     entry?.complete && canFinish(lesson, entry, learner.assessments);
   const actionable = canFinish(lesson, entry, learner.assessments);
@@ -191,6 +211,23 @@ export function Workspace({
               </Button>
             ))}
           </nav>
+          <Button
+            variant="bare"
+            className="review-link narration-jump"
+            aria-controls="lesson-narration"
+            onClick={() => {
+              const narrationPanel =
+                document.getElementById("lesson-narration");
+              if (!narrationPanel) return;
+              narrationPanel.focus({ preventScroll: true });
+              narrationPanel.scrollIntoView({
+                block: "start",
+                behavior: "instant",
+              });
+            }}
+          >
+            Narration · {narration.chapters[current].title}
+          </Button>
           {current === 3 && (
             <a className="review-link" href="#lesson-review">
               Review questions
@@ -267,7 +304,17 @@ export function Workspace({
               ))}
             </Disclosure>
           </header>
-          <NarrationPlayer key={lesson.id} narration={narration} />
+          <NarrationPlayer
+            key={lesson.id}
+            narration={narration}
+            stage={current}
+            offlineLesson={
+              <Button variant="ghost" onClick={downloadOfflineLesson}>
+                <AppIcon glyph={IconDownload} /> Download lesson (HTML)
+              </Button>
+            }
+            offlineStatus={offlineStatus}
+          />
           <article className="lesson-stream" ref={activeHeading}>
             {children}
             <div className="stage-controls">
@@ -317,33 +364,6 @@ export function Workspace({
                 </Link>
               </Button>
             )}
-            <Button
-              type="button"
-              variant="ghost"
-              onClick={async () => {
-                setOfflineStatus("Preparing the offline copy…");
-                try {
-                  const response = await fetch(`${href(lesson)}/offline`, {
-                    signal: AbortSignal.timeout(10000),
-                  });
-                  if (!response.ok) throw Error();
-                  const url = URL.createObjectURL(await response.blob());
-                  const link = document.createElement("a");
-                  link.href = url;
-                  link.download = `atoms-matter-${lesson.id}.html`;
-                  link.click();
-                  setTimeout(() => URL.revokeObjectURL(url), 1000);
-                  setOfflineStatus("Offline copy downloaded.");
-                } catch {
-                  setOfflineStatus(
-                    "Download failed. Reconnect and select Download lesson again.",
-                  );
-                }
-              }}
-            >
-              <AppIcon glyph={IconDownload} /> Download lesson
-            </Button>
-            <small role="status">{offlineStatus}</small>
           </nav>
         </div>
       </main>

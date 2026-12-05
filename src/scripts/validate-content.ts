@@ -176,6 +176,10 @@ async function validate() {
                 widgetIds.add(props.widgetId);
               }
               if (node.name === "Diagram") asset(props.src);
+              if (node.name === "BranchComparison") {
+                asset(props.baseline.image);
+                for (const branch of props.branches) asset(branch.image);
+              }
               if (node.name === "AnimatedDiagram")
                 for (const step of props.steps) asset(step.image);
               if (

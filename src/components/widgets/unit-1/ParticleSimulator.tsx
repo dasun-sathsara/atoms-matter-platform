@@ -23,6 +23,8 @@ import { Choices } from "../controls";
 
 const width = 640;
 const height = 275;
+const referenceTemperature = 20;
+const modelMotionAt = (degrees: number) => 0.45 + degrees / 80;
 function seed(index: number, channel: number) {
   // Mix independent streams for each coordinate and direction.
   let value =
@@ -42,7 +44,7 @@ export default function ParticleSimulator({
   compact?: boolean;
 }) {
   const [experiment, setExperiment] = useState<"water" | "air">("water");
-  const [temperature, setTemperature] = useState(20);
+  const [temperature, setTemperature] = useState(referenceTemperature);
   const [compressed, setCompressed] = useState(false);
   const [running, setRunning] = useState(true);
   const [announcement, setAnnouncement] = useState("");
@@ -54,8 +56,10 @@ export default function ParticleSimulator({
   const degrees = air ? airTemperature : temperature;
   const phase = air ? "gas" : waterPhase(temperature);
   const volume = air && compressed ? 50 : 100;
-  const motionRate = 0.45 + degrees / 80;
-  const rateLabel = motionRate.toFixed(2);
+  const motionRate = modelMotionAt(degrees);
+  const rateLabel = (motionRate / modelMotionAt(referenceTemperature)).toFixed(
+    2,
+  );
 
   useEffect(() => {
     const context = canvas.current?.getContext("2d");
@@ -144,7 +148,7 @@ export default function ParticleSimulator({
       `lesson-1-1-${key}`,
       air
         ? `${volume}% volume · ${airTemperature} °C · ${particleCount} particles · ${markerDiameter} px markers`
-        : `${degrees} °C · ${phases[phase].name} · ${rateLabel}× model motion rate`,
+        : `${degrees} °C · ${phases[phase].name} · ${rateLabel}× motion index relative to 20 °C`,
     );
     setAnnouncement("Observation recorded.");
   }
@@ -195,7 +199,7 @@ export default function ParticleSimulator({
           <strong>{markerDiameter} px</strong>
         </div>
         <div>
-          <small>{air ? "Chamber volume" : "Model motion rate"}</small>
+          <small>{air ? "Chamber volume" : "Motion index"}</small>
           <strong>{air ? `${volume}%` : `${rateLabel}×`}</strong>
         </div>
       </div>
@@ -220,14 +224,15 @@ export default function ParticleSimulator({
                 onValueChange={setTemperature}
                 thumbProps={{
                   "aria-labelledby": temperatureLabel,
-                  "aria-valuetext": `${temperature} degrees Celsius, ${phases[phase].name.toLowerCase()}, ${rateLabel} times model motion rate`,
+                  "aria-valuetext": `${temperature} degrees Celsius, ${phases[phase].name.toLowerCase()}, ${rateLabel} times the model motion at 20 degrees Celsius`,
                 }}
               />
             </div>
             <p className="model-assumption">
               Simplified water phases at normal atmospheric pressure. Mixed
-              phases at the boundaries are omitted. Motion rate describes the
-              drawing, not a measured particle speed.
+              phases at the boundaries are omitted. The motion index is 1.00× at
+              20 °C. It describes how fast the animation runs. It does not
+              measure particle speed.
             </p>
           </>
         )}
@@ -273,7 +278,7 @@ export default function ParticleSimulator({
             aria-label="Reset experiment"
             onClick={() => {
               if (air) setCompressed(false);
-              else setTemperature(20);
+              else setTemperature(referenceTemperature);
               setRunning(true);
               setAnnouncement("Experiment reset.");
             }}

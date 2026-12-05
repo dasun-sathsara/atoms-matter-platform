@@ -11,6 +11,7 @@ import {
   Prediction,
   VideoEmbed,
 } from "@/components/lesson/blocks";
+import { BranchComparison } from "@/components/lesson/branch-comparison";
 import { PracticeEvidence, TransferCheck } from "@/components/lesson/evidence";
 import { AudioGlossaryStrip, GlossaryTerm } from "@/components/lesson/glossary";
 import { Diagram, InteractiveSlot } from "@/components/lesson/interactive";
@@ -108,6 +109,7 @@ const components = {
   DiagnosticProbe,
   InteractiveSlot,
   AnimatedDiagram,
+  BranchComparison,
   GlossaryTerm,
   AudioGlossaryStrip,
   FormativeCheck,

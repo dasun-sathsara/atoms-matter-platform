@@ -28,6 +28,42 @@ export const checkpoints = [
   "unit-4",
   "kcl-capstone",
 ] as const;
+const branchPlate = z.strictObject({
+  heading: text,
+  image,
+  alt: text,
+  caption: text,
+});
+const branchStep = z.strictObject({
+  text,
+  x: z.number().min(0).max(100),
+  y: z.number().min(0).max(100),
+});
+const branchComparisonSchema = z
+  .strictObject({
+    title: text,
+    instruction: text,
+    baseline: branchPlate,
+    branches: z.tuple([
+      branchPlate.extend({
+        id,
+        label: text,
+        trace: z.array(branchStep).min(2),
+      }),
+      branchPlate.extend({
+        id,
+        label: text,
+        trace: z.array(branchStep).min(2),
+      }),
+    ]),
+  })
+  .refine(
+    ({ branches: [first, second] }) =>
+      first.id !== second.id && first.label !== second.label,
+    "Give the two branches distinct IDs and labels.",
+  );
+export type BranchComparisonProps = z.infer<typeof branchComparisonSchema>;
+
 export const blockSchemas = {
   KolbStage: z.strictObject({
     stage: z.enum(stages),
@@ -94,6 +130,7 @@ export const blockSchemas = {
       instructions: z.array(text).min(1).optional(),
     })
     .strict(),
+  BranchComparison: branchComparisonSchema,
   AnimatedDiagram: z.strictObject({
     steps: z.array(z.strictObject({ image, caption: text })).min(1),
   }),

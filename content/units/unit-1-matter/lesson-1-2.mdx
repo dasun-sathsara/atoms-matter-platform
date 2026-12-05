@@ -54,12 +54,67 @@ Start with clean sand and dry salt. Add water and stir. The salt dissolves and t
 
 Choose the next step by deciding what you need to collect. Evaporation leaves salt behind as water vapour escapes. Distillation cools that vapour so the water can be collected in a different vessel. The salt stays in the heated vessel. Neither method shows that water from an unknown source is safe to drink.
 
-<AnimatedDiagram
-  steps={[
-    {"image": "/images/separation-filter.svg", "caption": "1. Dissolve the salt, then filter. Sand stays on the paper; clear salt solution passes through."},
-    {"image": "/images/separation-evaporate.svg", "caption": "2. To collect salt, let water leave as vapour. The solid salt stays in the dish."},
-    {"image": "/images/separation-distil.svg", "caption": "3. To collect water instead, cool and condense the vapour in a separate tube."}
-  ]}
+<BranchComparison
+  title={"Choose a product from the filtrate"}
+  instruction={"Both routes start at the clear filtrate. Choose the route for the product you want to keep."}
+  baseline={{
+  "heading": "Start · filter the sand and salt mixture",
+  "image": "/images/separation-filter.svg",
+  "alt": "Filter paper holds sand in the funnel. Drops of clear salt solution fall from the stem into the flask, with a gap between the stem and the flask.",
+  "caption": "Sand stays on the filter paper. The flask receives clear salt solution, the filtrate."
+}}
+  branches={[
+  {
+    "id": "salt",
+    "label": "Collect salt",
+    "heading": "Evaporate a portion of the filtrate",
+    "image": "/images/separation-evaporate.svg",
+    "alt": "Water vapour leaves an open dish. Solid salt stays in the dish.",
+    "caption": "The product is solid salt in the original dish.",
+    "trace": [
+      {
+        "text": "The dish starts with clear salt solution.",
+        "x": 48.6,
+        "y": 58.8
+      },
+      {
+        "text": "Water leaves the open dish as vapour.",
+        "x": 50,
+        "y": 32.2
+      },
+      {
+        "text": "Solid salt stays in the dish.",
+        "x": 52.6,
+        "y": 66
+      }
+    ]
+  },
+  {
+    "id": "water",
+    "label": "Collect water",
+    "heading": "Distil a portion of the filtrate",
+    "image": "/images/separation-distil.svg",
+    "alt": "Water vapour leaves the heated flask, cools in the sloped tube and drips as liquid water into a separate receiver. Salt remains in the first flask.",
+    "caption": "The product is liquid water in a separate receiver. Salt stays in the heated flask.",
+    "trace": [
+      {
+        "text": "Water vapour leaves the heated filtrate. Salt stays in the flask.",
+        "x": 38.7,
+        "y": 59.2
+      },
+      {
+        "text": "The vapour enters the cooling tube and condenses.",
+        "x": 51.8,
+        "y": 52.4
+      },
+      {
+        "text": "Liquid water drips into the receiver.",
+        "x": 62.6,
+        "y": 74.7
+      }
+    ]
+  }
+]}
 />
 
 Other mixtures give you different property clues. A magnet removes iron from a dry iron and sulfur mixture because it attracts iron strongly. In paper <GlossaryTerm termId="chromatography">chromatography</GlossaryTerm>, place a spot on a pencil line above the solvent. The rising solvent carries the dye components along the paper. Different components spend different amounts of time in the solvent and on the paper, so their spots can separate. Two spots are evidence of more than one component. One spot can also occur if two components travel together.
@@ -130,7 +185,7 @@ Add a separation term and a familiar example to the [glossary](/course/glossary)
 
 <TransferCheck  />
 
-<WriteResponse id="separation-plan" prompt="Sketch two branches from the same filtrate. One must collect solid salt, and the other must collect liquid water. Label the material you kept after filtering and where each product ends up." />
+<WriteResponse id="separation-plan" prompt="A classmate discards the clear liquid after filtering. Explain what they lose. Sketch separate routes to recover salt and water if they repeat the filtration. Check that each route names the product and where it is collected." />
 
 <FormativeCheck
   id="bulk-or-particles"

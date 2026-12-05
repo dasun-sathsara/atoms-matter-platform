@@ -6,7 +6,7 @@ The circles are an index to the counts, and their dots are markers. They do not 
 
 ## Explain
 
-Consider the lowest energy arrangements of the first twenty neutral elements. The first level, called the K shell, holds up to two electrons. The L shell is level two. It holds up to eight electrons. Hydrogen and helium occupy K alone. Lithium begins L and neon completes it. Sodium begins M, the third level. Argon has the pattern two, eight, eight. Potassium occupies a fourth level called N, even though an atom beyond this lesson can have more than eight in M. Use these patterns for the first twenty elements rather than treating eight as the permanent limit for every level.
+Consider the lowest energy arrangements of the first twenty neutral elements. The first level, called the K shell, holds up to two electrons. The L shell is level two. It holds up to eight electrons. Hydrogen and helium occupy K alone. Lithium begins L and neon completes it. Sodium begins M, the third level. Argon has the pattern two, eight, eight. Potassium starts the fourth level, called the N shell. For neutral potassium, the first available place in the fourth level has lower energy than the next empty place in the third. That is why the nineteenth electron goes to the fourth level. In atoms beyond the first twenty, the third level can hold more than eight electrons.
 
 A full outer level depends on which level you mean. Helium has two electrons in K. Neon has eight in L. Both outer levels are full. Count from the inside first to decide what the last number represents.
 
