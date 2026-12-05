@@ -1242,6 +1242,11 @@ h4 {
   margin: 0.35rem 0 0.6rem;
 }
 
+.narration-credit a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .lesson-narration audio {
   display: block;
   inline-size: min(100%, 26rem);

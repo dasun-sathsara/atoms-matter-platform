@@ -1,12 +1,12 @@
 ## Observe
 
-A neutral sodium atom has eleven protons and eleven electrons. A shell model sorts the electrons by energy level. Read the rings from the centre outward. The first occupied level contains two electrons, the second contains eight, and the third contains one. A comma list reads two, eight, one. Count the entries for occupied levels and the final entry for outer electrons.
+In a neutral atom, the electron count matches the proton count. For sodium, both counts equal eleven. A shell model sorts the electrons by energy level. Read the rings from the centre outward. The first occupied level contains two electrons, the second contains eight, and the third contains one. A comma list reads two, eight, one. Count the entries for occupied levels and the final entry for outer electrons.
 
 The circles are an index to the counts, and their dots are markers. They do not give actual electron paths or draw the atom to scale. Rearranging the markers around one ring would not change its count. An empty level should not be copied as an extra entry in the list.
 
 ## Explain
 
-For the first twenty neutral elements in their usual lowest energy arrangements, the K level is first and holds up to two electrons. The L level is next and holds up to eight. Hydrogen and helium occupy K alone. Lithium begins L and neon completes it. Sodium begins M, the third level. Argon has the pattern two, eight, eight. Potassium occupies a fourth level called N, even though an atom beyond this lesson can have more than eight in M. Use these patterns for the first twenty elements rather than treating eight as the permanent limit for every level.
+Consider the lowest energy arrangements of the first twenty neutral elements. The first level, called the K shell, holds up to two electrons. The L shell is level two. It holds up to eight electrons. Hydrogen and helium occupy K alone. Lithium begins L and neon completes it. Sodium begins M, the third level. Argon has the pattern two, eight, eight. Potassium occupies a fourth level called N, even though an atom beyond this lesson can have more than eight in M. Use these patterns for the first twenty elements rather than treating eight as the permanent limit for every level.
 
 A full outer level depends on which level you mean. Helium has two electrons in K. Neon has eight in L. Both outer levels are full. Count from the inside first to decide what the last number represents.
 
@@ -14,7 +14,7 @@ A full outer level depends on which level you mean. Helium has two electrons in 
 
 Compare chlorine and argon. The list two, eight, seven for chlorine totals seventeen electrons. The two and eight toward the centre agree with argon. The third level is the difference. Argon's list is two, eight, eight, which totals eighteen and still has three occupied levels.
 
-Now compare argon and potassium. Argon has three occupied levels. Potassium has nineteen electrons overall and begins a fourth occupied level. Write two, eight, eight, one. Calcium adds another electron to the fourth level. Write two, eight, eight, two. When the fourth level appears, the final entry changes from eight to one even though the total has increased. The final number belongs to a different level.
+Now compare argon and potassium. Argon has three occupied levels. Potassium has nineteen electrons overall and begins a fourth occupied level. Write two, eight, eight, one. For calcium, mark two electrons in the first level and eight in each of the next two. The fourth level contains two electrons. When the fourth level appears, the final entry changes from eight to one even though the total has increased. The final number belongs to a different level.
 
 For an independent check, find oxygen with atomic number eight. A neutral atom has eight electrons. Put two in K and read the remaining six in L. The sum is eight, the list has two entries, and the outer count is six. This gives separate checks for total, levels and outer count.
 

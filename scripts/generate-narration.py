@@ -40,6 +40,14 @@ def chapter_source(source):
             raise ValueError(f"{source.name}: expected {expected} and its transcript paragraphs")
         yield title, paragraphs
 
+
+def longest_pause(take, sample_rate):
+    window = sample_rate // 50
+    windows = take[: len(take) // window * window].reshape(-1, window)
+    voiced = np.flatnonzero(np.mean(windows ** 2, axis=1) >= 0.005 ** 2)
+    return float(np.max(np.diff(voiced))) / 50 if len(voiced) > 1 else float("inf")
+
+
 def generate(source, model_dir):
     sys.path.insert(0, str(model_dir))
     from underdog_woof import Woof
@@ -54,7 +62,13 @@ def generate(source, model_dir):
     for chapter_index, (title, paragraphs) in enumerate(chapter_source(source)):
         start = offset
         for paragraph_index, paragraph in enumerate(paragraphs):
-            take = tts(paragraph, seed=lesson_seed + chapter_index * 100 + paragraph_index)
+            seed = lesson_seed + chapter_index * 100 + paragraph_index
+            for retry in range(3):
+                take = tts(paragraph, seed=seed + retry * 100_000)
+                if longest_pause(take, tts.sr) < 1.5:
+                    break
+            else:
+                raise ValueError(f"{source.name} {title} paragraph {paragraph_index + 1}: prolonged silence")
             seconds = take.size / tts.sr
             peak = float(np.max(np.abs(take)))
             if not 0.06 < peak < 4 or not 0.22 < seconds / len(paragraph.split()) < 0.95:

@@ -1,10 +1,10 @@
 ## Observe
 
-A grain of table salt is a crystal. The formula N A C L identifies sodium and chloride in the crystal and gives a one to one count ratio. Start with a small square in the model and then look beyond it. Each ion has several neighbours. The pattern continues in all three dimensions. You cannot divide one full grain into a set of individual sodium chloride molecules.
+A grain of table salt is a crystal. Read the letters N and A for sodium, then C and L for chlorine. The formula gives a one to one ratio of sodium ions to chloride ions. Start with a small square in the model and then look beyond it. Each ion has several neighbours. The pattern continues in all three dimensions. You cannot divide one full grain into a set of individual sodium chloride molecules.
 
 ## Explain
 
-Neutral sodium has the shell list two, eight, one. Neutral chlorine has two, eight, seven. In the transfer model, sodium loses one electron and becomes a positive sodium ion, called a cation. Chlorine gains that electron and becomes a negative chloride ion, called an anion. Both nuclei keep their original proton counts, so the identities of the elements stay the same.
+Neutral sodium has two electrons in the first shell, eight in the second, and one in the third. Neutral chlorine has two, eight, and seven. In the transfer model, sodium loses one electron and becomes a positive sodium ion, called a cation. Chlorine gains that electron and becomes a negative chloride ion, called an anion. Both nuclei keep their original proton counts, so the identities of the elements stay the same.
 
 The positive and negative ions attract throughout the repeating ionic lattice. The transfer picture helps track the electron and each charge. The zoomed out picture explains why a ratio is needed. For another example, a magnesium ion with charge plus two balances an oxide ion with charge minus two. That one to one ratio gives magnesium oxide, M G O.
 
@@ -16,6 +16,6 @@ The flat diagrams are good for counting shared and unshared pairs. The spatial d
 
 ## Lab guide
 
-Begin in electron transfer mode. Record both starting shell lists. Transfer one electron, observe both signs and then zoom out. Compare the alternating ions in the two dimensional slice with their positions in the three dimensional view. A change of viewing direction may hide an ion behind another. Use the full model or the labelled slice to identify the pattern.
+Start with the electron transfer model. Record both starting shell lists. Transfer one electron, observe both signs and then zoom out. Compare the alternating ions in the two dimensional slice with their positions in the three dimensional view. A change of viewing direction may hide an ion behind another. Use the full model or the labelled slice to identify the pattern.
 
 Next build water and methane in sharing mode. Count the shared pairs in each flat model, then switch views to compare directions. For a paper run, use the storyboard and draw where an electron goes. Label it transferred, shared or unshared. Close with two sentences explaining what one ratio in salt counts and what one subscript in a named molecule counts.
