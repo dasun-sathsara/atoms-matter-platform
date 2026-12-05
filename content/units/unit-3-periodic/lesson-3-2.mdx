@@ -64,9 +64,8 @@ The <GlossaryTerm termId="subscript">subscript</GlossaryTerm> 2 in <Chem formula
 
 <KolbStage stage="active" title="Balance formulas and defend the ratio" minutes={19}>
 
-Choose a pair in the builder and add tiles until both slot totals match. Try doubling both quantities to see why the smallest ratio is enough for an ionic formula. Choose the particle explanation to complete each of the three examples.
-
 <InteractiveSlot
+  instructions={["Choose a pair in the builder and add tiles until both slot totals match. Try doubling both quantities to see why the smallest ratio is enough for an ionic formula. Choose the particle explanation to complete each of the three examples."]}
   widgetId="valency-formula-builder"
   title="Valency formula builder"
   height={420}
@@ -77,14 +76,14 @@ Choose a pair in the builder and add tiles until both slot totals match. Try dou
   fallbackHeaders={[
     "Pair",
     "Slot totals that match",
-    "Smallest formula"
+    "Smallest formulas"
   ]}
   fallbackTable={[
     ["Mg + Cl", "1 × 2 = 2 × 1", "MgCl₂"],
     ["Al + O", "2 × 3 = 3 × 2", "Al₂O₃"],
     ["C + H", "1 × 4 = 4 × 1", "CH₄"]
   ]}
-  fallbackTask="Cover the formula column, draw the tiles and work out the three ratios. Explain why Al₄O₆ reduces to Al₂O₃ and why the subscript in MgCl₂ counts chloride ions."
+  fallbackTask="Draw the tiles and work out the three ratios before revealing the formulas. Explain why Al₄O₆ reduces to Al₂O₃ and why the subscript in MgCl₂ counts chloride ions."
 />
 
 <ForumPrompt threadId="subscript" title="Explain the subscript" prompt="Explain MgCl₂ in plain English. In a peer reply, check what the 2 counts and ask about the coefficient." />

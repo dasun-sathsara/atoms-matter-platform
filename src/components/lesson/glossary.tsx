@@ -52,22 +52,18 @@ export function Glosses({ term }: { term: Term }) {
   const preferred = labels.find(
     (language) => helper === `English + ${language.name}`,
   );
+  const ordered = preferred
+    ? [preferred, ...labels.filter((language) => language !== preferred)]
+    : labels;
   return (
-    <>
-      {preferred && (
-        <span className="gloss">
-          {preferred.name} <span lang={preferred.lang}>{preferred.value}</span>
-        </span>
-      )}
-      <details className="translations">
-        <summary>Translations</summary>
-        {labels.map((language) => (
-          <span className="gloss" key={language.lang}>
-            {language.name} <span lang={language.lang}>{language.value}</span>
-          </span>
-        ))}
-      </details>
-    </>
+    <dl className="translation-list" aria-label="Translations">
+      {ordered.map((language) => (
+        <div key={language.lang}>
+          <dt>{language.name}</dt>
+          <dd lang={language.lang}>{language.value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 export function GlossaryTerm({

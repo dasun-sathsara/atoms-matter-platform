@@ -138,11 +138,13 @@ export function Workspace({
     url.hash = "";
     window.history.replaceState(null, "", url);
     save(lesson.id, { stage: index });
-    requestAnimationFrame(() =>
-      activeHeading.current
-        ?.querySelector<HTMLElement>(`#heading-${stages[index]}`)
-        ?.focus(),
-    );
+    requestAnimationFrame(() => {
+      const heading = activeHeading.current?.querySelector<HTMLElement>(
+        `#heading-${stages[index]}`,
+      );
+      heading?.focus({ preventScroll: true });
+      heading?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
   }
   function open(nextTool: Tool, threadId?: string) {
     if (threadId) setThread(threadId);
@@ -170,13 +172,14 @@ export function Workspace({
                 onClick={() => go(i)}
               >
                 <span className="step-number" aria-hidden="true">
-                  {current !== i && entry?.visited?.includes(i) ? (
-                    <AppIcon glyph={IconCheck} size="small" />
-                  ) : (
-                    i + 1
+                  {i + 1}
+                </span>
+                <span className="step-title">
+                  {titles[i]}
+                  {current !== i && entry?.visited?.includes(i) && (
+                    <small>Viewed</small>
                   )}
                 </span>
-                <span className="step-title">{titles[i]}</span>
                 <span className="step-minutes" aria-hidden="true">
                   {lesson.stageMinutes[i]}m
                 </span>
@@ -195,7 +198,7 @@ export function Workspace({
           )}
           {sibling && (
             <Link className="sibling-link" href={href(sibling)}>
-              Lesson {sibling.lessonNumber}{" "}
+              Also in Week {lesson.week} · Lesson {sibling.lessonNumber}{" "}
               <AppIcon glyph={IconArrowRight} size="small" inline />
             </Link>
           )}
@@ -210,7 +213,7 @@ export function Workspace({
               <span>Lesson {lesson.lessonNumber}</span>
               <span className="lesson-duration">
                 <AppIcon glyph={IconClock} size="small" />{" "}
-                {lesson.durationMinutes} min
+                {lesson.durationMinutes} min total
               </span>
             </div>
             <fieldset className="lesson-tools">
@@ -395,7 +398,7 @@ export function KolbStage({
             <h2 id={`heading-${stage}`} tabIndex={-1}>
               {title}
             </h2>
-            <span>{minutes} min</span>
+            <span>{minutes} min for this stage</span>
           </div>
           <div className="prose">{children}</div>
         </div>

@@ -5,6 +5,7 @@ import IconCube from "@tabler/icons-react/icons/IconCube";
 import IconLayersIntersect from "@tabler/icons-react/icons/IconLayersIntersect";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  AirComparison,
   Diagram,
   particleFallback,
   StaticModel,
@@ -32,19 +33,36 @@ export function ParticleLab() {
     observer.observe(target);
     return () => observer.disconnect();
   }, []);
+  const showLab = !staticMode && nearby;
   return (
     <div ref={element} className="field-particle-model">
-      {staticMode || !nearby ? (
-        <StaticModel {...particleFallback} />
+      {showLab ? (
+        <>
+          <p className="field-lab-instruction">
+            Change the water temperature. Then press the plunger on a sealed air
+            sample and compare the particle spacing.
+          </p>
+          <ParticleSimulator compact />
+        </>
       ) : (
-        <ParticleSimulator compact />
+        <>
+          <p className="field-lab-instruction">
+            Compare water in three states, then compare the air readings before
+            and after pressing.
+          </p>
+          <StaticModel {...particleFallback} />
+          <section className="landing-air-comparison">
+            <h3>Air in a sealed syringe</h3>
+            <AirComparison />
+          </section>
+        </>
       )}
     </div>
   );
 }
 const views = {
   Front: [0, 0],
-  Top: [-Math.PI / 2, 0],
+  "Oblique top": [-1.03, 0.38],
   Angled: [0.45, -0.55],
 } as const;
 export function SaltExplorer() {
@@ -60,7 +78,11 @@ export function SaltExplorer() {
   const failure = useCallback(() => setMode("failed"), []);
   const fallback = (
     <Diagram
-      src={aqueous ? "/images/aqueous.svg" : "/images/lattice.svg"}
+      src={
+        aqueous
+          ? "/images/salt-aqueous-panel.svg"
+          : "/images/salt-slice-panel.svg"
+      }
       alt={
         aqueous
           ? "Separate sodium and chloride ions dispersed through water."
@@ -97,8 +119,8 @@ export function SaltExplorer() {
               }
               alt={
                 aqueous
-                  ? "The bulb lights in the salt-water circuit."
-                  : "The bulb stays off in the solid-salt circuit."
+                  ? "Electrodes reach into salt water. The bulb lights."
+                  : "Electrodes touch the solid salt. The bulb stays off."
               }
             />
           </div>
@@ -110,6 +132,16 @@ export function SaltExplorer() {
         </section>
         <section aria-labelledby="salt-particles-label">
           <h3 id="salt-particles-label">Particle model</h3>
+          <ul className="field-ion-key field-salt-key" aria-label="Ion key">
+            <li>
+              <span data-ion="sodium" aria-hidden="true" /> Sodium ion{" "}
+              <b>Na⁺</b>
+            </li>
+            <li>
+              <span data-ion="chloride" aria-hidden="true" /> Chloride ion{" "}
+              <b>Cl⁻</b>
+            </li>
+          </ul>
           <div className="field-salt-visual">
             {showing ? (
               <SaltModel
@@ -174,7 +206,7 @@ export function SaltExplorer() {
               </Button>
             )}
           </div>
-          <p className="small-note" role="status">
+          <p className="small-note salt-mode-status" role="status">
             {staticMode
               ? "Static diagram."
               : mode === "failed"
@@ -185,9 +217,12 @@ export function SaltExplorer() {
                     ? `${view} view.`
                     : ""}
           </p>
-          <p className="chem-key">
-            <span className="key-sodium" /> Na⁺{" "}
-            <span className="key-chloride" /> Cl⁻
+          <p className="small-note">
+            {showing && aqueous
+              ? "Ions share the depth of the view. Where markers overlap, the ions are still separate."
+              : aqueous
+                ? "The shaded area represents water."
+                : "Small positive and large negative ions alternate in the lattice."}
           </p>
         </section>
       </div>

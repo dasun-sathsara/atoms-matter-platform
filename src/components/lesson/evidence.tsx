@@ -67,7 +67,7 @@ export function PracticeEvidence() {
         </p>
       )}
       <label htmlFor="syringe-explanation">
-        What changed when you pressed the plunger? Use the evidence above.
+        What changed between the two readings? Use the evidence above.
       </label>
       <p className="small-note">
         Saved in this browser. Keep personal details out of your response.

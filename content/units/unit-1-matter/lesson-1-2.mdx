@@ -67,9 +67,8 @@ Evaporation leaves the salt behind. Distillation also cools the vapour so the li
 
 <KolbStage stage="active" title="Classify samples and select a method" minutes={21}>
 
-Classify all 12 samples in the sorter. After choosing a category, match it to a reason about the particles. Then open **Choose a separation method**. Check which part you can collect with each method, especially when the goal changes from recovering salt to recovering water.
-
 <InteractiveSlot
+  instructions={["Classify all 12 samples in the sorter. After choosing a category, match it to a reason about the particles. Then open Choose a separation method. Check which part you can collect with each method, especially when the goal changes from recovering salt to recovering water."]}
   widgetId="substance-sorting"
   title="Pure-substance vs. mixture sorting"
   height={420}
@@ -80,7 +79,7 @@ Classify all 12 samples in the sorter. After choosing a category, match it to a 
   fallbackHeaders={[
     "Sample or goal",
     "Particle clue or property",
-    "Class or method"
+    "Classifications and methods"
   ]}
   fallbackTable={[
     ["Copper wire; oxygen gas; aluminium foil", "One kind of atom; O₂ pairs still contain one element", "Elements"],
@@ -93,7 +92,7 @@ Classify all 12 samples in the sorter. After choosing a category, match it to a 
     ["Separate ink dyes", "Dyes travel different distances on paper", "Chromatography"],
     ["Separate iron from sulfur", "Only iron is attracted by a magnet", "Magnetism"]
   ]}
-  fallbackTask="Classify the 12 samples, then choose a method for each of the five goals. Explain why two clear liquids can have different particle models."
+  fallbackTask="Classify the 12 samples, then choose a method for each of the five goals. Explain why two clear liquids can have different particle models, then reveal the classifications and methods."
 />
 
 <ForumPrompt threadId="home-mixtures" title="Matter in my home" prompt="Post an example of a household mixture, name its parts, then explain how you would separate it. Read a peer example and suggest one improvement." />

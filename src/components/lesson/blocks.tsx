@@ -426,14 +426,17 @@ export function ForumPrompt({
 }) {
   const { open } = useLesson();
   return (
-    <aside className="practice-callout">
+    <aside className="practice-callout practice-followup">
       <h3>{title}</h3>
       <p>{prompt}</p>
-      <ol>
-        {checklist.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ol>
+      <details>
+        <summary>Peer review checklist</summary>
+        <ol>
+          {checklist.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ol>
+      </details>
       <Button
         variant="secondary"
         type="button"
@@ -453,11 +456,11 @@ export function JournalPrompt({
 }) {
   const { open } = useLesson();
   return (
-    <aside className="practice-callout">
+    <aside className="practice-callout practice-followup">
       <h3>Week {week} reflection</h3>
       <p>{prompt}</p>
       <Button variant="secondary" type="button" onClick={() => open("journal")}>
-        <AppIcon glyph={IconNotebook} /> Open My Journal
+        <AppIcon glyph={IconNotebook} /> Open journal
       </Button>
     </aside>
   );

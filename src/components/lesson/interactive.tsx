@@ -1,19 +1,21 @@
 "use client";
 
-import { type CSSProperties, useState } from "react";
+import { type CSSProperties, useId, useState } from "react";
 import { useStaticMode } from "@/components/shell/preferences";
 import { Button } from "@/components/ui/button";
 import { widgetRegistry } from "@/components/widgets/generated";
 import { figureSizes } from "@/lib/figure-sizes";
+import { airComparison } from "@/lib/particle-model";
 
 export type Fallback = {
   fallbackTitle: string;
   fallbackAlt?: string;
   fallbackTask?: string;
+  fallbackPlateAfterTable?: boolean;
   fallbackImage: string;
   fallbackSummary: string;
   fallbackTable: string[][];
-  fallbackHeaders: [string, string, string];
+  fallbackHeaders: string[];
 };
 export const particleFallback: Fallback = {
   fallbackTitle: "Particle states",
@@ -26,6 +28,19 @@ export const particleFallback: Fallback = {
     ["Gas", "Far apart", "Move freely in all directions"],
   ],
 };
+export function AirComparison() {
+  return (
+    <div className="worksheet-comparison">
+      <Diagram src={airComparison.image} alt={airComparison.alt} />
+      <ComparisonTable
+        id={useId()}
+        title="Sealed air readings"
+        headers={airComparison.headers}
+        rows={airComparison.rows}
+      />
+    </div>
+  );
+}
 export function Diagram({
   src,
   alt,
@@ -58,63 +73,88 @@ export function Diagram({
     image
   );
 }
+function ComparisonTable({
+  id,
+  title,
+  headers,
+  rows,
+  hideLast = false,
+}: {
+  id: string;
+  title: string;
+  headers: string[];
+  rows: string[][];
+  hideLast?: boolean;
+}) {
+  const visibleHeaders = hideLast ? headers.slice(0, -1) : headers;
+  return (
+    <table id={id}>
+      <caption className="sr-only">{title}</caption>
+      <thead>
+        <tr>
+          {visibleHeaders.map((label) => (
+            <th key={label} scope="col">
+              {label}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([label, ...cells]) => (
+          <tr key={label}>
+            <th scope="row">{label}</th>
+            {(hideLast ? cells.slice(0, -1) : cells).map((cell, column) => (
+              <td key={headers[column + 1]}>{cell}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
 export function StaticModel({
   fallbackTitle,
   fallbackAlt,
   fallbackTask,
+  fallbackPlateAfterTable,
   fallbackImage,
   fallbackSummary,
   fallbackTable,
   fallbackHeaders,
 }: Fallback) {
-  const [comparisonOpen, setComparisonOpen] = useState(!fallbackTask);
+  const tableId = useId();
+  const [comparisonOpen, setComparisonOpen] = useState(false);
+  const result = fallbackHeaders.at(-1)?.toLowerCase();
+  const plate = (
+    <Diagram src={fallbackImage} alt={fallbackAlt ?? fallbackTitle} />
+  );
   return (
     <div className="static-model">
       <h3>{fallbackTitle}</h3>
-      <Diagram src={fallbackImage} alt={fallbackAlt ?? fallbackTitle} />
       <p>{fallbackSummary}</p>
-      {fallbackTask && <p className="practice-callout">{fallbackTask}</p>}
+      {!fallbackPlateAfterTable && plate}
       {fallbackTask && (
-        <Button
-          type="button"
-          variant="secondary"
-          aria-expanded={comparisonOpen}
-          onClick={() => setComparisonOpen((open) => !open)}
-        >
-          {comparisonOpen ? "Hide comparison column" : "Show comparison column"}
-        </Button>
+        <div className="worksheet-prompt">
+          <p>{fallbackTask}</p>
+          <Button
+            type="button"
+            variant="secondary"
+            aria-expanded={comparisonOpen}
+            aria-controls={tableId}
+            onClick={() => setComparisonOpen((open) => !open)}
+          >
+            {comparisonOpen ? "Hide" : "Show"} {result}
+          </Button>
+        </div>
       )}
-      <table>
-        <caption className="sr-only">{fallbackTitle} comparison</caption>
-        <thead>
-          <tr>
-            {fallbackHeaders.map((label, column) => (
-              <th
-                key={label}
-                scope="col"
-                hidden={column === 2 && !comparisonOpen}
-              >
-                {label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {fallbackTable.map((row) => (
-            <tr key={row[0]}>
-              <th scope="row">{row[0]}</th>
-              {row.slice(1).map((cell, column) => (
-                <td
-                  key={fallbackHeaders[column + 1]}
-                  hidden={column === 1 && !comparisonOpen}
-                >
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <ComparisonTable
+        id={tableId}
+        title={fallbackTitle}
+        headers={fallbackHeaders}
+        rows={fallbackTable}
+        hideLast={Boolean(fallbackTask) && !comparisonOpen}
+      />
+      {fallbackPlateAfterTable && plate}
     </div>
   );
 }
@@ -122,8 +162,14 @@ export function InteractiveSlot({
   widgetId,
   title,
   height,
+  instructions,
   ...fallback
-}: Fallback & { widgetId: string; title: string; height: number }) {
+}: Fallback & {
+  widgetId: string;
+  title: string;
+  height: number;
+  instructions?: string[];
+}) {
   const staticMode = useStaticMode();
   const Widget = widgetRegistry[widgetId as keyof typeof widgetRegistry];
   if (staticMode || !Widget)
@@ -145,6 +191,11 @@ export function InteractiveSlot({
       aria-label={title}
       style={{ "--pending-lab-height": `${height}px` } as CSSProperties}
     >
+      {instructions?.map((instruction) => (
+        <p className="online-lab-instruction" key={instruction}>
+          {instruction}
+        </p>
+      ))}
       <Widget />
     </section>
   );

@@ -5,6 +5,7 @@ import { compile } from "@mdx-js/mdx";
 import { bingo, chant } from "./chemistry/study-activities";
 import { type Ast, properties } from "./mdx-structure";
 import { chemicalExpression, typeset } from "./notation";
+import { airComparison } from "./particle-model";
 import {
   type Lesson,
   type QuizQuestion,
@@ -147,8 +148,34 @@ function render(node: Ast): string {
     }
     case "LessonTable":
       return table(p.caption, p.headers, p.rows);
-    case "InteractiveSlot":
-      return `<h3>${escapeHtml(p.fallbackTitle)}</h3>${picture(p.fallbackImage, p.fallbackAlt ?? p.fallbackTitle)}<p>${escapeHtml(p.fallbackSummary)}</p>${p.fallbackTask ? `<p>${escapeHtml(p.fallbackTask)}</p>` : ""}${table(p.fallbackTitle, p.fallbackHeaders, p.fallbackTable)}`;
+    case "InteractiveSlot": {
+      const title = escapeHtml(p.fallbackTitle);
+      const plate = picture(p.fallbackImage, p.fallbackAlt ?? p.fallbackTitle);
+      const full = table(p.fallbackTitle, p.fallbackHeaders, p.fallbackTable);
+      const material = p.fallbackTask
+        ? "<p>" +
+          escapeHtml(p.fallbackTask) +
+          "</p>" +
+          table(
+            p.fallbackTitle,
+            p.fallbackHeaders.slice(0, -1),
+            p.fallbackTable.map((row: string[]) => row.slice(0, -1)),
+          ) +
+          "<details><summary>Show " +
+          escapeHtml(p.fallbackHeaders.at(-1).toLowerCase()) +
+          "</summary>" +
+          full +
+          "</details>"
+        : full;
+      return (
+        "<h3>" +
+        title +
+        "</h3><p>" +
+        escapeHtml(p.fallbackSummary) +
+        "</p>" +
+        (p.fallbackPlateAfterTable ? material + plate : plate + material)
+      );
+    }
     case "DiagnosticProbe":
       return `<p>${escapeHtml(p.question)}</p><ul>${p.options.map((option: string) => `<li>${escapeHtml(option)}</li>`).join("")}</ul><p>${escapeHtml(p.revealNote)}</p>`;
     case "FormativeCheck":
@@ -216,7 +243,16 @@ function render(node: Ast): string {
     case "VideoEmbed":
       return `<h3>${escapeHtml(p.title)} · transcript</h3><p>${escapeHtml(p.transcriptFallback)}</p>`;
     case "PracticeEvidence":
-      return `<h3>Compare the chambers</h3>${picture("/images/syringe-evidence.svg", "Same 36 particles; occupied volume halves.")}<p>What changed when you pressed the plunger?</p>`;
+      return (
+        "<h3>Compare the chamber readings</h3>" +
+        picture(airComparison.image, airComparison.alt) +
+        table(
+          "Sealed air readings",
+          airComparison.headers,
+          airComparison.rows,
+        ) +
+        "<p>What changed between the two readings? Use the evidence above.</p>"
+      );
     case "TransferCheck":
       return "<h3>Recall · air inside a football</h3><p>What changes when a sealed football is pressed against the floor?</p>";
     default:
@@ -232,5 +268,5 @@ export async function offlineLesson(lesson: Lesson & { source: string }) {
       },
     ],
   });
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(lesson.title)}</title><style>body{margin:2rem auto;width:min(68ch,calc(100% - 2rem));font:1.05rem/1.62 system-ui;color:#161b22;background:#faf9f5}img{max-width:100%}table{border-collapse:collapse}th,td{padding:.5rem;border:1px solid #a4a69d;text-align:left}details,section{margin-block:1rem}h2{color:#1f3e4e}figure{margin-inline:0}${body.includes('class="katex"') ? mathStyles() : ""}</style><main><h1>${escapeHtml(lesson.title)}</h1><p>Offline reading copy. Write responses separately and return to the online course to save progress.</p>${body}</main></html>`;
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(lesson.title)}</title><style>body{margin:2rem auto;width:min(68ch,calc(100% - 2rem));font:1.05rem/1.62 system-ui;color:#161b22;background:#faf9f5}img{max-width:100%}table{border-collapse:collapse;width:100%;font-size:.9em}caption{text-align:left;font-weight:650;margin-bottom:.25em}th,td{padding:.4rem;overflow-wrap:anywhere;border:1px solid #a4a69d;text-align:left}details,section{margin-block:1rem}h2{color:#1f3e4e}figure{margin-inline:0}${body.includes('class="katex"') ? mathStyles() : ""}</style><main><h1>${escapeHtml(lesson.title)}</h1><p>Offline reading copy. Write responses separately and return to the online course to save progress.</p>${body}</main></html>`;
 }

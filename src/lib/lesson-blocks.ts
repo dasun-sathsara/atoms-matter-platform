@@ -88,7 +88,12 @@ export const blockSchemas = {
     ),
   DiagnosticProbe: diagnosticSchema.strict(),
   Prediction: z.strictObject({ prompt: text }),
-  InteractiveSlot: fallbackSchema.strict(),
+  InteractiveSlot: fallbackSchema
+    .extend({
+      fallbackPlateAfterTable: z.boolean().optional(),
+      instructions: z.array(text).min(1).optional(),
+    })
+    .strict(),
   AnimatedDiagram: z.strictObject({
     steps: z.array(z.strictObject({ image, caption: text })).min(1),
   }),

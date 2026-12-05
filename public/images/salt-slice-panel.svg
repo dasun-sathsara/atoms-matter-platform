@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 474 162" role="img" aria-labelledby="title desc">
+  <title id="title">Ions in solid sodium chloride</title>
+  <desc id="desc">Small positive sodium ions and large negative chloride ions.</desc>
+  <rect x="0" y="0" width="474" height="162" fill="#f8f7f0" stroke="none" stroke-width="1" />
+  <g font-family="system-ui, sans-serif">
+    <path d="M69 31 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M69 31 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M69 73 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M69 73 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M69 115 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M111 31 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M111 31 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M111 73 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M111 73 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M111 115 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M153 31 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M153 31 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M153 73 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M153 73 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M153 115 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M195 31 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M195 31 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M195 73 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M195 73 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M195 115 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M237 31 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M237 31 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M237 73 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M237 73 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M237 115 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M279 31 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M279 31 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M279 73 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M279 73 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M279 115 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M321 31 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M321 31 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M321 73 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M321 73 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M321 115 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M363 31 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M363 73 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="69" cy="31" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
+    <text x="69" y="34.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text>
+    <circle cx="69" cy="73" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
+    <text x="69" y="77.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text>
+    <circle cx="69" cy="115" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
+    <text x="69" y="118.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text>
+    <circle cx="111" cy="31" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
+    <text x="111" y="35.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text>
+    <circle cx="111" cy="73" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
+    <text x="111" y="76.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text>
+    <circle cx="111" cy="115" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
+    <text x="111" y="119.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text>
+    <circle cx="153" cy="31" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
+    <text x="153" y="34.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text>
+    <circle cx="153" cy="73" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
+    <text x="153" y="77.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text>
+    <circle cx="153" cy="115" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
+    <text x="153" y="118.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text>
+    <circle cx="195" cy="31" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
+    <text x="195" y="35.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text>
+    <circle cx="195" cy="73" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
+    <text x="195" y="76.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text>
+    <circle cx="195" cy="115" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
+    <text x="195" y="119.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text>
+    <circle cx="237" cy="31" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
+    <text x="237" y="34.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text>
+    <circle cx="237" cy="73" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
+    <text x="237" y="77.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text>
+    <circle cx="237" cy="115" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
+    <text x="237" y="118.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text>
+    <circle cx="279" cy="31" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
+    <text x="279" y="35.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text>
+    <circle cx="279" cy="73" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
+    <text x="279" y="76.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text>
+    <circle cx="279" cy="115" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
+    <text x="279" y="119.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text>
+    <circle cx="321" cy="31" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
+    <text x="321" y="34.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text>
+    <circle cx="321" cy="73" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
+    <text x="321" y="77.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text>
+    <circle cx="321" cy="115" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
+    <text x="321" y="118.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text>
+    <circle cx="363" cy="31" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
+    <text x="363" y="35.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text>
+    <circle cx="363" cy="73" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
+    <text x="363" y="76.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text>
+    <circle cx="363" cy="115" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
+    <text x="363" y="119.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text>
+    <text x="234" y="145" font-size="15" fill="#456055" font-weight="520" text-anchor="middle">This order repeats in depth.</text>
+  </g>
+</svg>

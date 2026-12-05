@@ -121,13 +121,6 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
           </div>
         </section>
       </div>
-      <nav className="unit-jumps" aria-label="Jump to a week">
-        {units.map((unit) => (
-          <a href={`#${unit.slug}`} key={unit.slug}>
-            Week {unit.week}
-          </a>
-        ))}
-      </nav>
       <div className="unit-list">
         {units.map((unit) => {
           const members = lessons.filter((l) => l.unitSlug === unit.slug);
@@ -193,19 +186,17 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
                         </>
                       )}
                     </span>
-                    <div>
-                      <h3>{l.title}</h3>
-                      <p className="small-note">
-                        Lesson {l.lessonNumber} · {l.durationMinutes} min
-                      </p>
-                    </div>
-                    <Link
-                      className="button secondary"
-                      href={href(l)}
-                      aria-label={`${p?.complete ? "Review" : p ? "Resume" : "Start"} lesson ${l.lessonNumber}`}
-                    >
-                      {p?.complete ? "Review" : p ? "Resume" : "Start"}{" "}
-                      <AppIcon glyph={IconArrowRight} inline />
+                    <Link className="lesson-row-link" href={href(l)}>
+                      <div>
+                        <h3>{l.title}</h3>
+                        <p className="small-note">
+                          Lesson {l.lessonNumber} · {l.durationMinutes} min
+                        </p>
+                      </div>
+                      <span className="lesson-row-action">
+                        {p?.complete ? "Review" : p ? "Resume" : "Start"}{" "}
+                        <AppIcon glyph={IconArrowRight} inline />
+                      </span>
                     </Link>
                   </div>
                 );
@@ -221,48 +212,42 @@ function ExaminerTour({ reference }: { reference: Lesson }) {
   const [restart, setRestart] = useState(false);
   const reset = useCourse((state) => state.reset);
   return (
-    <section
-      className="examiner-tour surface"
-      id="examiner-tour"
-      tabIndex={-1}
-      aria-labelledby="examiner-heading"
-    >
-      <div className="section-head">
-        <div>
-          <h2 id="examiner-heading">Examiner tour</h2>
-          <p className="small-note">
-            Use this profile for the demonstration. Sample records are labelled.
-          </p>
-        </div>
-        <Button
-          type="button"
-          variant="secondary"
-          onClick={() => setRestart(true)}
-        >
-          Restart tour
-        </Button>
-      </div>
+    <section className="examiner-tour" aria-labelledby="examiner-tour">
+      <h2 id="examiner-tour" tabIndex={-1}>
+        Examiner tour
+      </h2>
+      <p className="small-note">
+        This profile keeps demonstration work separate from learner profiles.
+      </p>
       <ol className="tour-steps">
         <li>
           <Link href={`${href(reference)}?stage=concrete`}>
-            1 · Observe the reference lesson
+            Observe the reference lesson
           </Link>
         </li>
         <li>
           <Link href={`${href(reference)}?stage=active#lesson-lab`}>
-            2 · Run the particle lab
+            Run the particle lab
           </Link>
         </li>
         <li>
-          <Link href="/#how-it-works">3 · Salt explorer</Link>
+          <Link href="/#how-it-works">Salt explorer</Link>
         </li>
         <li>
-          <Link href="/course/forums">4 · Sample discussion</Link>
+          <Link href="/course/forums">Sample discussion</Link>
         </li>
         <li>
-          <Link href="/course/progress#rubric">5 · SOLO rubric</Link>
+          <Link href="/course/progress#rubric">SOLO rubric</Link>
         </li>
       </ol>
+      <Button
+        type="button"
+        variant="ghost"
+        className="tour-reset"
+        onClick={() => setRestart(true)}
+      >
+        Restart tour
+      </Button>
       <Overlay
         open={restart}
         onOpenChange={setRestart}

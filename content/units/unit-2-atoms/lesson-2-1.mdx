@@ -69,20 +69,19 @@ The table compares neutral atoms. Neutral chlorine-37 has 17 electrons, one fewe
 
 <KolbStage stage="active" title="Change one count at a time" minutes={17}>
 
-Start with magnesium. Add one neutron while keeping the proton and electron counts fixed. Read the new mass number and check the charge. In **Compare isotopes**, switch between the carbon pair and then the chlorine pair. Add one electron to chlorine-37 and compare all three counts. Use the same rules to check the mystery atom.
-
 <InteractiveSlot
+  instructions={["Start with magnesium. Add one neutron while keeping the proton and electron counts fixed. Read the new mass number and check the charge. In Compare isotopes, switch between the carbon pair and then the chlorine pair. Add one electron to chlorine-37 and compare all three counts. Use the same rules to check the mystery atom."]}
   widgetId="bohr-atom-builder"
   title="Bohr-style atom builder"
   height={420}
   fallbackTitle="Bohr-style atom builder worksheet"
   fallbackImage="/images/isotope.svg"
   fallbackAlt="Two carbon nuclei with the same proton count and different neutron counts"
-  fallbackSummary="Cover the third column. Calculate the particle counts yourself, then compare. An arbitrary model need not correspond to a stable atom."
+  fallbackSummary="Use the atomic number for protons. Subtract it from the mass number for neutrons."
   fallbackHeaders={[
     "Nuclide or ion",
     "Given numbers",
-    "Counts to check"
+    "Particle counts"
   ]}
   fallbackTable={[
     ["Carbon-12", "Z=6, A=12, neutral", "6 p / 6 n / 6 e"],
@@ -91,7 +90,7 @@ Start with magnesium. Add one neutron while keeping the proton and electron coun
     ["Chlorine-37", "Z=17, A=37, neutral", "17 p / 20 n / 17 e"],
     ["Chloride-37", "Z=17, A=37, −1", "17 p / 20 n / 18 e"]
   ]}
-  fallbackTask="Work out the four neutral atoms first. Compare the counts that stay unchanged within each isotope pair. Add one electron to chlorine-37 and check your result against the chloride row."
+  fallbackTask="Work out the four neutral atoms first. Compare the counts that stay unchanged within each isotope pair. Add one electron to chlorine-37 before revealing the particle counts."
 />
 
 <ForumPrompt threadId="fake-isotope" title="Spot the fake isotope" prompt="Offer two nuclides with the same mass number and different proton numbers. Ask a partner to decide whether they share an element." />

@@ -52,14 +52,15 @@
 .field-header nav a,
 .field-profile,
 .field-footer a {
-  font-size: 0.88rem;
-  font-weight: 580;
+  font-size: 0.9rem;
+  font-weight: 610;
   color: var(--field-ink);
   text-decoration: none;
 }
 .field-profile {
   justify-self: end;
   white-space: nowrap;
+  text-decoration: underline;
 }
 .field-guide
   :is(
@@ -81,7 +82,7 @@
   grid-template-columns: minmax(0, 0.99fr) minmax(0, 1.07fr);
   gap: clamp(35px, 5.1vw, 80px);
   align-items: center;
-  padding-block: clamp(42px, 5.25vw, 76px);
+  padding-block: clamp(36px, 4.3vw, 62px) clamp(26px, 3vw, 43px);
 }
 .field-label,
 .field-unit-week {
@@ -156,7 +157,7 @@
 }
 .field-specimen-view {
   position: relative;
-  padding: 30px 14px 5px;
+  padding: 27px 14px 3px;
 }
 .field-specimen-note {
   position: absolute;
@@ -172,7 +173,7 @@
   display: block;
   width: 100%;
   height: auto;
-  max-height: min(37vw, 475px);
+  max-height: min(32vw, 425px);
   object-fit: contain;
 }
 .field-specimen figcaption {
@@ -198,8 +199,7 @@
   align-items: center;
   gap: 6px;
 }
-.field-ion-key b,
-.field-model-ratio {
+.field-ion-key b {
   font: 650 0.8rem / 1.4 var(--mono);
   color: var(--field-ink);
 }
@@ -263,7 +263,7 @@
 }
 .field-salt-grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.15fr;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
   border: 1px solid var(--field-rule);
   background: #faf9f4;
 }
@@ -284,20 +284,32 @@
   margin-bottom: 10px;
 }
 .field-salt-visual {
-  flex: 1;
   display: grid;
-  align-content: center;
+  place-items: center;
   padding: 8px 0;
+  min-height: 221px;
   min-width: 0;
 }
 .field-salt-visual .diagram {
   display: block;
-  width: 100%;
+  width: min(100%, 510px);
   height: auto;
   border-radius: 0;
 }
 .field-salt-visual .scene {
+  width: 100%;
+  min-height: 200px;
   margin: 0;
+}
+.field-salt-key {
+  font-size: 0.89rem;
+  min-height: 1.35rem;
+}
+.field-salt-key b {
+  font-size: inherit;
+}
+.salt-mode-status:empty {
+  display: none;
 }
 .field-salt-grid p,
 .field-notation p {
@@ -306,9 +318,6 @@
 }
 .field-salt-grid .salt-actions {
   margin-block: 6px;
-}
-.field-salt-grid .chem-key {
-  margin-top: 6px;
 }
 .field-notation {
   display: grid;
@@ -329,11 +338,29 @@
 }
 .field-particle {
   display: grid;
-  grid-template-columns: minmax(0, 0.64fr) minmax(0, 1.36fr);
-  gap: 20px clamp(24px, 4.9vw, 73px);
+  gap: 17px;
 }
-.field-particle .field-section-head p {
-  margin-block: 13px 17px;
+.field-particle .field-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+}
+.field-lab-instruction {
+  margin-bottom: 12px;
+  max-width: 72ch;
+  color: var(--field-muted);
+}
+.landing-air-comparison {
+  padding-block: 15px 2px;
+  border-top: 1px solid var(--field-rule);
+}
+.field-particle-model .static-model {
+  margin-bottom: 16px;
+}
+.field-particle-model :is(.static-model, .landing-air-comparison) .diagram {
+  max-width: 720px;
 }
 .field-particle-model {
   min-width: 0;
@@ -344,9 +371,26 @@
   box-shadow: none;
   border-color: var(--field-rule);
 }
+.field-particle-model .lab {
+  max-width: 900px;
+  background: #faf9f4;
+}
+.field-particle-model .lab-name > span {
+  width: 30px;
+  height: 30px;
+  border-radius: 2px;
+}
+.field-particle-model .experiment-tabs {
+  border-radius: 2px;
+}
 .field-particle-model .lab-view {
   border-radius: 0;
-  background-color: #223b39;
+  border: 1px solid var(--field-rule);
+  background: #e6ede3;
+  color: var(--field-deep);
+}
+.field-particle-model .lab-scale span {
+  border-color: #526c5c;
 }
 .field-curriculum .field-section-head .field-text-link {
   justify-self: end;
@@ -386,8 +430,12 @@
   line-height: 1.4;
 }
 .field-unit-list ul a {
-  color: var(--field-muted);
-  font-size: 0.91rem;
+  color: var(--field-ink);
+  display: inline-block;
+  padding-block: 3px;
+  font-size: 0.96rem;
+  text-decoration: underline;
+  text-decoration-color: #829386;
 }
 .field-scope {
   margin-top: 13px;
@@ -396,7 +444,9 @@
   font-size: 0.88rem;
 }
 .field-scope summary {
-  min-height: auto;
+  min-height: 34px;
+  font-size: 0.94rem;
+  font-weight: 640;
 }
 .field-footer {
   padding-block: 22px 29px;
@@ -426,6 +476,13 @@
   .field-masthead {
     gap: 25px;
   }
+  .field-salt-grid {
+    grid-template-columns: 1fr;
+  }
+  .field-salt-grid > section + section {
+    border-left: 0;
+    border-top: 1px solid var(--field-rule);
+  }
   .field-masthead h1 {
     font-size: clamp(4rem, 9.1vw, 6rem);
   }
@@ -446,8 +503,7 @@
     grid-row: 2;
     grid-column: 1 / -1;
   }
-  .field-masthead,
-  .field-particle {
+  .field-masthead {
     grid-template-columns: 1fr;
   }
   .field-masthead h1 span {
@@ -456,9 +512,7 @@
   .field-specimen img {
     max-height: 390px;
   }
-  .field-salt-grid {
-    grid-template-columns: 1fr 1fr;
-  }
+
   .field-unit-list > li {
     grid-template-columns: 70px 1fr;
   }

@@ -78,22 +78,22 @@ Compare the melting points of the named substances in the textbook table. Each v
 
 <KolbStage stage="active" title="Test five samples and apply the model to KCl" minutes={24}>
 
-In the virtual circuit, test all five samples. Compare the lamp and the particle window for dry salt and molten salt, then compare salt water with sugar solution. Open **Melting points** to check the named substances against the textbook table.
-
 The capstone uses a different salt containing potassium and chlorine. Potassium has one outer electron and chlorine has seven. Apply the chain you used for sodium chloride, from neutral atoms to ions, the formula, and the solid and molten circuit results.
 
 <InteractiveSlot
+  instructions={["In the virtual circuit, test all five samples. Compare the lamp and the particle window for dry salt and molten salt, then compare salt water with sugar solution. Open Melting points to check the named substances against the textbook table."]}
   widgetId="bond-property-lab"
   title="Virtual bond-property lab"
   height={420}
   fallbackTitle="Virtual bond-property lab worksheet"
   fallbackImage="/images/conductivity.svg"
+  fallbackPlateAfterTable={true}
   fallbackAlt="Two circuits: a solid ionic sample with an unlit bulb and an ion solution with a lit bulb"
   fallbackSummary="Use model bulb results; very weak conductivity in distilled water is below the visible threshold of this exercise."
   fallbackHeaders={[
     "Sample",
     "Which particles can carry charge?",
-    "Bulb"
+    "Bulb results"
   ]}
   fallbackTable={[
     ["Dry NaCl", "Ions fixed in lattice", "Off"],
@@ -102,7 +102,7 @@ The capstone uses a different salt containing potassium and chlorine. Potassium 
     ["Distilled water", "Very few ions; weak conductivity", "Off"],
     ["Sugar solution", "Mostly water and neutral dissolved sugar", "Off"]
   ]}
-  fallbackTask="Predict each result, then reveal the result column. Draw fixed ions for dry salt and mobile ions for the melt. Explain why two clear solutions can give different results."
+  fallbackTask="Predict each result, then reveal the bulb results. Draw fixed ions for dry salt and mobile ions for the melt. Explain why two clear solutions can give different results."
 />
 
 <ForumPrompt threadId="kcl-review" title="KCl peer review" prompt="Share your KCl explanation without copying the model answer. Identify one correct shell, symbol or particle link in a peer reply, and ask one clarifying question." />

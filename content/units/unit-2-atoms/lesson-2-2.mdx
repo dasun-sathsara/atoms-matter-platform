@@ -77,27 +77,23 @@ The rings organise the counts. The drawing does not show fixed electron paths or
 
 <KolbStage stage="active" title="Switch views and compare atoms" minutes={19}>
 
-Use **Ring model** and **Comma notation** to compare lithium, oxygen, neon, sodium, chlorine and calcium. Check that the number of occupied levels and the outer count agree in the two views. Finish by comparing potassium and calcium. They differ by one electron in the fourth level.
-
 <InteractiveSlot
+  instructions={["Use Ring model and Comma notation to compare lithium, oxygen, neon, sodium, chlorine and calcium. Check that the number of occupied levels and the outer count agree in the two views. Finish by comparing potassium and calcium. They differ by one electron in the fourth level."]}
   widgetId="atom-builder-shells"
   title="Atom builder shell mode"
   height={420}
   fallbackTitle="Atom builder shell mode worksheet"
   fallbackImage="/images/shell-step-k.svg"
   fallbackAlt="Potassium shell model with 2, 8, 8, 1 electrons"
-  fallbackSummary="Read the table from K to N. Empty fourth levels are omitted."
+  fallbackSummary="Read shell notation from K to N. Hydrogen and helium occupy K only. L fills from lithium to neon, and M reaches eight from sodium to argon. Potassium and calcium start N."
   fallbackHeaders={[
-    "Atom or range",
+    "Atom",
     "Shell notation",
-    "What to check"
+    "Shell checks"
   ]}
   fallbackTable={[
-    ["Hydrogen, helium", "1 ; 2", "Only K occupied"],
-    ["Lithium to neon", "2, 1 to 2, 8", "L fills across Period 2"],
-    ["Sodium to argon", "2, 8, 1 to 2, 8, 8", "M fills to eight across Period 3"],
-    ["Potassium", "2, 8, 8, 1", "Fourth shell starts"],
-    ["Calcium", "2, 8, 8, 2", "Two electrons in N"],
+    ["H", "1", "1 electron in K"],
+    ["He", "2", "2 electrons in K"],
     ["Li", "2, 1", "3 electrons"],
     ["Be", "2, 2", "4 electrons"],
     ["B", "2, 3", "5 electrons"],
@@ -113,9 +109,11 @@ Use **Ring model** and **Comma notation** to compare lithium, oxygen, neon, sodi
     ["P", "2, 8, 5", "15 electrons"],
     ["S", "2, 8, 6", "16 electrons"],
     ["Cl", "2, 8, 7", "17 electrons"],
-    ["Ar", "2, 8, 8", "18 electrons"]
+    ["Ar", "2, 8, 8", "18 electrons"],
+    ["K", "2, 8, 8, 1", "19 electrons; fourth shell starts"],
+    ["Ca", "2, 8, 8, 2", "20 electrons; two in N"]
   ]}
-  fallbackTask="Write the shell counts for Li, O, Ne, Na, Cl and Ca. Circle each outer count, then compare argon and potassium."
+  fallbackTask="Write the shell counts for Li, O, Ne, Na, Cl and Ca. Circle each outer count. Compare argon and potassium, then reveal the checks."
 />
 
 <RhythmCard  />

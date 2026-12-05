@@ -26,8 +26,18 @@ All three app faces are from [Vercel Geist 1.9.2](https://github.com/vercel/geis
 | Lesson 4.1             | bond-storyboard                                                          | Transfer and a repeating slice next to dot-and-cross models of two covalent molecules.                               |
 | Landing and Lesson 4.2 | conductivity, solid-salt-circuit, salt-water-circuit                     | A common circuit scale and consistent power, bulb and sample symbols.                                                |
 
-OpenStax and Wikimedia plates were considered first. The lattice examples show the coordination and repeating geometry well, but the required local views needed ion labels, a common scale, and a comparable crystal and solution layout. The replacement geometries and line work are original. The earlier suitable water and methane structural figures are still credited in [Course design and figure sources](reading-redesign.md). The package does not load remote artwork.
+OpenStax and Wikimedia plates were considered first. The lattice examples show the coordination and repeating geometry well, but the required local views needed ion labels, a common scale, and a comparable crystal and solution layout. The replacement geometries and line work are original. The previous water and methane source figures are recorded in [Course design and figure sources](reading-redesign.md). The package does not load remote artwork.
 
 [OpenStax crystal lattice structures](https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids) · [Ionlattice-fcc.svg source and rights](https://commons.wikimedia.org/wiki/File:Ionlattice-fcc.svg) · [PhET States of Matter](https://phet.colorado.edu/en/simulations/states-of-matter) · [Sri Lankan Grade 10 Science, Unit 10](https://e-thaksalawa.moe.gov.lk/lcms/pluginfile.php/46037/mod_resource/content/2/Chap%2010%20-%20Chemical%20Bonds.compressed.pdf#page=18)
 
 The prose pass follows [p-stack Unslop](https://github.com/Cloeille/pstack/blob/main/skills/unslop/SKILL.md). It uses concrete actions on the landing page and leaves procedural explanations beside the control that needs them.
+
+## Visual QA follow-up
+
+The worksheets present a solvable task before an answer reveal. A printed-style version of the syringe lab compares 100% with 50% volume at 20 °C. The full and half chambers contain the same marker count and diameter. Both the stage worksheet and offline edition expose the readings in text or a table. Still views of water name the motion in all three states.
+
+The conductivity drawings distinguish electrodes touching solid salt from electrodes immersed in the solution. Both salt particle diagrams use the same ion size and charge cues. The new water and methane geometry pair uses original line work. The water drawing preserves the stated angle. The wedge-dash view describes the depth of methane bonds and labels their spatial angle.
+
+[OpenStax Molecular Structure and Polarity](https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity) · [OpenStax Electrolytes](https://openstax.org/books/chemistry/pages/11-2-electrolytes)
+
+Stage buttons move keyboard focus to the visible stage heading. Named lab, review, and checkpoint fragments and saved lesson positions still use the course navigation and storage rules.

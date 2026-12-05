@@ -65,40 +65,18 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
     <main id="main-content" className="auth-shell">
       <aside className="auth-aside">
         <Brand />
-        <div className="auth-art">
-          <svg
-            role="img"
-            aria-label="Three electron energy levels in a simplified atom model"
-            viewBox="0 0 480 300"
-          >
-            <defs>
-              <pattern
-                id="auth-grid"
-                width="24"
-                height="24"
-                patternUnits="userSpaceOnUse"
-              >
-                <path d="M24 0H0V24" stroke="#d4ddd0" fill="none" />
-              </pattern>
-            </defs>
-            <rect width="480" height="300" rx="12" fill="url(#auth-grid)" />
-            <g stroke="#0e6b6b" strokeWidth="2" fill="none">
-              <circle cx="240" cy="150" r="57" />
-              <circle cx="240" cy="150" r="91" />
-              <circle cx="240" cy="150" r="123" />
-            </g>
-            <g fill="#0e6b6b">
-              <circle cx="240" cy="150" r="18" />
-              <circle cx="297" cy="150" r="8" />
-              <circle cx="240" cy="93" r="8" />
-              <circle cx="149" cy="150" r="8" />
-            </g>
-            <g fill="#c26d1f">
-              <circle cx="363" cy="150" r="8" />
-              <circle cx="240" cy="241" r="8" />
-            </g>
-          </svg>
-        </div>
+        <figure className="auth-art">
+          {/* biome-ignore lint/performance/noImgElement: the local vector has intrinsic dimensions. */}
+          <img
+            src="/images/salt-specimen.svg"
+            alt=""
+            width="690"
+            height="568"
+          />
+          <figcaption>
+            Sodium chloride · 1 sodium ion per chloride ion
+          </figcaption>
+        </figure>
       </aside>
       <section className="auth-main">
         <div className="auth-card">
@@ -144,7 +122,7 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
             <div className="demo-actions">
               <Button
                 variant="bare"
-                className="profile-choice"
+                className="profile-choice profile-choice-primary"
                 aria-label="Continue as guest"
                 aria-describedby="profile-guest-help"
                 type="button"
@@ -182,7 +160,7 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
               </Button>
               <Button
                 variant="bare"
-                className="profile-choice"
+                className="profile-choice profile-choice-examiner"
                 id="examiner-preview"
                 aria-label="Start examiner tour"
                 aria-describedby="profile-examiner-help"

@@ -87,10 +87,9 @@ export default function Home() {
                   <span data-ion="chloride" /> Chloride ion <b>Cl⁻</b>
                 </li>
               </ul>
-              <span className="field-model-ratio">
-                <span aria-hidden="true">1 : 1</span>
-                <span className="sr-only">One sodium ion per chloride ion</span>
-              </span>
+              <a className="field-text-link" href="#how-it-works">
+                Test this salt in a circuit ↓
+              </a>
             </figcaption>
           </figure>
         </section>
@@ -117,10 +116,6 @@ export default function Home() {
         >
           <header className="field-section-head">
             <h2 id="field-particle-title">Heat and compress</h2>
-            <p>
-              Change the water temperature. Then press the plunger on a sealed
-              air sample and compare particle spacing.
-            </p>
             <Link
               className="field-text-link"
               href="/course/unit-1-matter/heating-cooling-particle-motion?stage=concrete"

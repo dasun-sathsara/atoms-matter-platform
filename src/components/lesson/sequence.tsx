@@ -34,9 +34,17 @@ export function ModelSequence({
           </li>
         ))}
       </ol>
-      <div className="sequence-frame" key={frame.name}>
-        <p>{frame.explanation}</p>
-        {frame.notation}
+      <div className="sequence-body">
+        {frames.map((item, index) => (
+          <div
+            className="sequence-frame"
+            key={item.name}
+            aria-hidden={step !== index}
+          >
+            <p>{item.explanation}</p>
+            {item.notation}
+          </div>
+        ))}
       </div>
       <p className="sr-only" role="status">
         {frame.name}. {frame.explanation}
@@ -60,6 +68,7 @@ export function ModelSequence({
           variant="ghost"
           onClick={() => setStep(0)}
           aria-label="Replay model sequence"
+          aria-disabled={step === 0}
         >
           <AppIcon glyph={IconRotate} /> Replay
         </Button>

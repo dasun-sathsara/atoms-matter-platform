@@ -1,96 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 238" role="img" aria-labelledby="title desc">
-  <title id="title">Water and methane shapes</title>
-  <desc id="desc">Two hydrogens and oxygen form a bent water molecule. Four hydrogen atoms point toward the corners of a tetrahedron around carbon.</desc>
-  <rect x="0" y="0" width="720" height="238" fill="#f2f5f2" stroke="none" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 281" role="img" aria-labelledby="title desc">
+  <title id="title">Water and methane geometry</title>
+  <desc id="desc">Water has a bent geometry with a hydrogen–oxygen–hydrogen angle of about 104.5 degrees. Methane is tetrahedral, with bond angles about 109.5 degrees. A solid wedge points towards the viewer. A hashed wedge points away.</desc>
+  <rect x="0" y="0" width="720" height="281" fill="#f8f7f0" stroke="none" stroke-width="1" />
   <g font-family="system-ui, sans-serif">
-    <rect x="12" y="12" width="342" height="213" fill="#ffffff" stroke="#b8cbc1" />
-    <rect x="366" y="12" width="342" height="213" fill="#ffffff" stroke="#b8cbc1" />
-    <text x="26" y="40" font-size="20" font-weight="700" text-anchor="start" fill="#203b39">Water · bent</text>
-    <text x="381" y="40" font-size="20" font-weight="700" text-anchor="start" fill="#203b39">Methane · tetrahedral</text>
-    <svg x="83" y="46" width="193" height="164" viewBox="0 0 500 360" xmlns:xlink="http://www.w3.org/1999/xlink">
-      <title>Bent water molecule</title>
-<radialGradient id="XMLID_11_" cx="308.7373" cy="227.0991" r="165.9884" gradientTransform="matrix(0.9936 0 0 0.9936 1.608 1.1033)" gradientUnits="userSpaceOnUse">
-	<stop  offset="0" style="stop-color:#FF8362"/>
-	<stop  offset="0.1754" style="stop-color:#FF7F5F"/>
-	<stop  offset="0.3503" style="stop-color:#FF7356"/>
-	<stop  offset="0.5251" style="stop-color:#FF5F47"/>
-	<stop  offset="0.7" style="stop-color:#FF4332"/>
-
-	<stop  offset="0.8732" style="stop-color:#FF1F17"/>
-	<stop  offset="1" style="stop-color:#FF0000"/>
-</radialGradient>
-<circle style="fill:url(#XMLID_11_);" cx="250.8" cy="172.1" r="155"/>
-<linearGradient id="XMLID_12_" gradientUnits="userSpaceOnUse" x1="152.6294" y1="73.9604" x2="201.3432" y2="122.6743">
-	<stop  offset="0" style="stop-color:#FFFFFF"/>
-	<stop  offset="1" style="stop-color:#FF0000"/>
-</linearGradient>
-<!--  3 wrong reflections deleted. If here are reflections, these parts have to be bright, too.
-<path style="fill:url(#XMLID_12_);" d="M124.6,211.9c0-91.7,74.3-166,166-166c6.2,0,12.3,0.3,18.3,1c-17.7-8.2-37.3-12.8-58.1-12.8
-	c-76.2,0-138,61.8-138,138c0,20.7,4.6,40.4,12.8,58.1C124.9,224.2,124.6,218.1,124.6,211.9z"/>
--->
-<g>
-	<defs>
-		<path id="XMLID_3_" d="M161,217.4c-24.6-48.8-51.8-84.9-61.4-81.7l0-0.1c-49.1,8.8-86.4,51.7-86.4,103.4c0,58,47,105,105,105
-			c27.9,0,53.3-10.9,72.2-28.7l0-0.1C198,308.6,185.2,265.6,161,217.4z"/>
-
-	</defs>
-	<clipPath id="XMLID_13_">
-		<use xlink:href="#XMLID_3_" />
-	</clipPath>
-	<g style="clip-path:url(#XMLID_13_);">
-		<radialGradient id="XMLID_14_" cx="157.0962" cy="275.9526" r="111.7229" gradientUnits="userSpaceOnUse">
-			<stop  offset="0" style="stop-color:#FFFFFF"/>
-			<stop  offset="0.2293" style="stop-color:#FBFBFB"/>
-			<stop  offset="0.4579" style="stop-color:#EFEFEF"/>
-
-			<stop  offset="0.6864" style="stop-color:#DBDBDB"/>
-			<stop  offset="0.9135" style="stop-color:#BFBFBF"/>
-			<stop  offset="1" style="stop-color:#B3B3B3"/>
-		</radialGradient>
-		<circle style="fill:url(#XMLID_14_);" cx="118.1" cy="239" r="105"/>
-		<linearGradient id="XMLID_15_" gradientUnits="userSpaceOnUse" x1="51.5962" y1="172.4526" x2="84.5962" y2="205.4526">
-			<stop  offset="0" style="stop-color:#FFFFFF"/>
-			<stop  offset="1" style="stop-color:#B3B3B3"/>
-		</linearGradient>
-
-<!--		<path style="fill:url(#XMLID_15_);" d="M32.6,265.9c0-62.1,50.3-112.5,112.5-112.5c4.2,0,8.3,0.2,12.4,0.7
-			c-12-5.6-25.3-8.7-39.3-8.7c-51.6,0-93.5,41.9-93.5,93.5c0,14.1,3.1,27.4,8.7,39.3C32.8,274.2,32.6,270.1,32.6,265.9z"/>
--->
-	</g>
-</g>
-<g>
-	<defs>
-		<path id="XMLID_7_" d="M401.5,135.5L401.5,135.5c-10.1-1.8-36.8,33.9-61,81.9c-23.8,47.3-36.5,89.4-29.7,97.4l0,0c0,0,0,0,0,0
-			c0.2,0.2,0.4,0.4,0.6,0.6c18.8,17.8,44.2,28.6,72.1,28.6c58,0,105-47,105-105C488.5,187.1,451,144,401.5,135.5z"/>
-	</defs>
-	<clipPath id="XMLID_16_">
-		<use xlink:href="#XMLID_7_" />
-	</clipPath>
-
-	<g style="clip-path:url(#XMLID_16_);">
-		<radialGradient id="XMLID_17_" cx="422.5273" cy="275.9526" r="111.7229" gradientUnits="userSpaceOnUse">
-			<stop  offset="0" style="stop-color:#FFFFFF"/>
-			<stop  offset="0.2293" style="stop-color:#FBFBFB"/>
-			<stop  offset="0.4579" style="stop-color:#EFEFEF"/>
-			<stop  offset="0.6864" style="stop-color:#DBDBDB"/>
-			<stop  offset="0.9135" style="stop-color:#BFBFBF"/>
-			<stop  offset="1" style="stop-color:#B3B3B3"/>
-		</radialGradient>
-
-		<circle style="fill:url(#XMLID_17_);" cx="383.5" cy="239" r="105"/>
-		<linearGradient id="XMLID_18_" gradientUnits="userSpaceOnUse" x1="317.0273" y1="172.4526" x2="350.0273" y2="205.4526">
-			<stop  offset="0" style="stop-color:#FFFFFF"/>
-			<stop  offset="1" style="stop-color:#B3B3B3"/>
-		</linearGradient>
-<!--		<path style="fill:url(#XMLID_18_);" d="M298,265.9c0-62.1,50.3-112.5,112.5-112.5c4.2,0,8.3,0.2,12.4,0.7
-			c-12-5.6-25.3-8.7-39.3-8.7c-51.6,0-93.5,41.9-93.5,93.5c0,14.1,3.1,27.4,8.7,39.3C298.3,274.2,298,270.1,298,265.9z"/>
--->
-	</g>
-</g>
-<rect style="fill:none;" width="500" height="360"/>
-</svg>
-    <svg x="435" y="45" width="195" height="170" viewBox="0 0 250 227"><title>Tetrahedral methane molecule</title><rect width="250" height="227" fill="#fff"/><path d="m21 170 123 0l-19-147z" fill="#dfece5"/><path d="m144 170h88l-84 35" fill="#a1c6b6"/><path d="m21 170 123 0l4 35" fill="#b9d6c9"/><path d="m125 23 107 147h-88" fill="#cbe4d8"/>
- <g fill="none"><path d="m125 23 23 182m-127-35 104-147 107 147-84 35-127-35" stroke="#547d72"/><path d="m21 170h211" stroke="#547d72" stroke-dasharray="3"/><path d="m100 144a26 26 0 0 1 4-23 26 26 0 0 1 21-10" stroke="#285374"/><path d="m127 145 21 60m84-35-100-30m-15 0-96 30m104-41v-105" stroke="#203b39" stroke-width="2"/></g>
- <g font-family="Arial" font-size="16px" text-anchor= "middle"><text x="125" y="143">C</text><text x="125" y="20">H</text><text x="240" y="177">H</text><text x="13" y="177">H</text><text x="149" y="220">H</text><text x="95" y="112">109.5°</text></g></svg>
+    <text x="20" y="30" font-size="17" fill="#21342b" font-weight="700" text-anchor="start">Water · H₂O</text>
+    <text x="20" y="51" font-size="12" fill="#456055" font-weight="500" text-anchor="start" font-family="monospace">BENT</text>
+    <text x="376" y="30" font-size="17" fill="#21342b" font-weight="700" text-anchor="start">Methane · CH₄</text>
+    <text x="376" y="51" font-size="12" fill="#456055" font-weight="500" text-anchor="start" font-family="monospace">TETRAHEDRAL</text>
+    <path d="M359 20 V231" fill="none" stroke="#92a99a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M124.4889715429556 160.30407872254926 L183 115 L241.5110284570444 160.30407872254926" fill="none" stroke="#3c6b7c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M159.27931278768472 133.3665184010335 A30 30 0 0 0 206.72068721231528 133.3665184010335" fill="none" stroke="#aa3f21" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="183" y="176" font-size="14" fill="#aa3f21" font-weight="650" text-anchor="middle">≈ 104.5°</text>
+    <circle cx="183" cy="115" r="15" fill="#dbe8e6" stroke="#345f50" stroke-width="1.6" />
+    <text x="183" y="120" font-size="14" fill="#21342b" font-weight="750" text-anchor="middle">O</text>
+    <circle cx="124.4889715429556" cy="160.30407872254926" r="12" fill="#fffdf7" stroke="#345f50" stroke-width="1.6" />
+    <text x="124.4889715429556" y="165.30407872254926" font-size="14" fill="#21342b" font-weight="750" text-anchor="middle">H</text>
+    <circle cx="241.5110284570444" cy="160.30407872254926" r="12" fill="#fffdf7" stroke="#345f50" stroke-width="1.6" />
+    <text x="241.5110284570444" y="165.30407872254926" font-size="14" fill="#21342b" font-weight="750" text-anchor="middle">H</text>
+    <text x="183" y="221" font-size="14" fill="#456055" font-weight="550" text-anchor="middle">H–O–H angle</text>
+    <path d="M466 102 527 143 601 102" fill="none" stroke="#3c6b7c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M527 143 L458 187 L470 201 Z" fill="#345f50" stroke="#345f50" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M534.3711111111112 147.8377777777778 L533.4066666666666 149.0511111111111" fill="none" stroke="#345f50" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M541.7422222222223 152.67555555555555 L539.8133333333334 155.10222222222222" fill="none" stroke="#345f50" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M549.1133333333333 157.51333333333335 L546.2199999999999 161.15333333333334" fill="none" stroke="#345f50" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M556.4844444444444 162.3511111111111 L552.6266666666667 167.20444444444445" fill="none" stroke="#345f50" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M563.8555555555556 167.1888888888889 L559.0333333333333 173.25555555555556" fill="none" stroke="#345f50" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M571.2266666666667 172.02666666666667 L565.44 179.30666666666664" fill="none" stroke="#345f50" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M578.5977777777778 176.86444444444444 L571.8466666666666 185.35777777777778" fill="none" stroke="#345f50" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M585.9688888888888 181.70222222222222 L578.2533333333333 191.40888888888887" fill="none" stroke="#345f50" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="527" cy="143" r="15" fill="#dbe8e6" stroke="#345f50" stroke-width="1.6" />
+    <text x="527" y="148" font-size="14" fill="#21342b" font-weight="750" text-anchor="middle">C</text>
+    <circle cx="466" cy="102" r="12" fill="#fffdf7" stroke="#345f50" stroke-width="1.6" />
+    <text x="466" y="107" font-size="14" fill="#21342b" font-weight="750" text-anchor="middle">H</text>
+    <circle cx="601" cy="102" r="12" fill="#fffdf7" stroke="#345f50" stroke-width="1.6" />
+    <text x="601" y="107" font-size="14" fill="#21342b" font-weight="750" text-anchor="middle">H</text>
+    <circle cx="463" cy="194" r="12" fill="#fffdf7" stroke="#345f50" stroke-width="1.6" />
+    <text x="463" y="199" font-size="14" fill="#21342b" font-weight="750" text-anchor="middle">H</text>
+    <circle cx="589" cy="192" r="12" fill="#fffdf7" stroke="#345f50" stroke-width="1.6" />
+    <text x="589" y="197" font-size="14" fill="#21342b" font-weight="750" text-anchor="middle">H</text>
+    <text x="525" y="223" font-size="14" fill="#aa3f21" font-weight="650" text-anchor="middle">H–C–H angles ≈ 109.5°</text>
+    <path d="M20 242 H700" fill="none" stroke="#92a99a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="20" y="264" font-size="14" fill="#456055" font-weight="550" text-anchor="start">Line: in the page. Solid wedge: toward you. Hashed wedge: away.</text>
   </g>
 </svg>

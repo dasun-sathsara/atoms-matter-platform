@@ -793,30 +793,6 @@ progress::-moz-progress-bar {
   width: min(100%, 540px);
   margin: auto;
 }
-.auth-art svg {
-  width: 100%;
-  height: auto;
-}
-.auth-art h2 {
-  font-size: clamp(2rem, 4vw, 3.6rem);
-  max-width: 13ch;
-  margin: 16px 0 22px;
-}
-.auth-art ul {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-}
-.auth-art li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.auth-art li svg {
-  width: 20px;
-  color: var(--accent-primary);
-}
 .auth-main {
   display: grid;
   align-items: center;
@@ -1074,14 +1050,6 @@ progress::-moz-progress-bar {
   font-weight: 650;
   text-decoration: underline dotted;
   text-underline-offset: 4px;
-}
-.gloss {
-  display: inline-block;
-  padding: 4px 8px;
-  background: var(--bg-subtle);
-  border-radius: 6px;
-  margin: 4px 4px 4px 0;
-  font-size: 0.88rem;
 }
 .community-tools {
   display: flex;
@@ -1881,9 +1849,6 @@ summary {
 .journal-actions {
   margin-top: 8px;
 }
-.translations summary {
-  font-size: 0.88rem;
-}
 .terms-grid,
 .journal-grid,
 .progress-grid,
@@ -2318,10 +2283,6 @@ summary {
   }
 }
 
-.static-model > .button {
-  margin-block: 0 10px;
-}
-
 .lesson-table {
   margin-block: 16px;
 }
@@ -2430,9 +2391,6 @@ summary {
   max-width: 610px;
   width: 100%;
 }
-.auth-art svg {
-  width: 100%;
-}
 .auth-card {
   width: min(100%, 490px);
 }
@@ -2524,26 +2482,6 @@ summary {
   margin-inline-start: auto;
   font-size: 0.9rem;
   text-align: end;
-}
-.unit-jumps {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
-.unit-jumps a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 38px;
-  padding-inline: 12px;
-  background: var(--bg-surface);
-  border: var(--line);
-  border-radius: 7px;
-  font-size: 0.88rem;
-  font-weight: 650;
-}
-.unit-jumps a:hover {
-  background: var(--accent-tint);
 }
 .unit-card:target {
   border-color: var(--accent-primary);

@@ -62,11 +62,7 @@ Heating changes average particle motion. A hotter liquid has faster-moving parti
 
 <KolbStage stage="active" title="Heat water and compress air" minutes={15}>
 
-In **Heat water**, pause at 20 °C, then compare with 0 °C and 105 °C. The classroom model shows one state at a time near the boundaries. Watch how the marks move and how far apart they are.
-
-Switch to **Compress air**. Record the reading at full volume. Press the plunger and record the second reading. Pause the motion to compare the gaps, then release the plunger to check whether the comparison repeats.
-
-<InteractiveSlot widgetId="particle-simulator" title="Temperature-Controlled Particle Simulator" height={360} fallbackTitle="Particle states and compression" fallbackImage="/images/particles.svg" fallbackSummary="Heating changes motion. In a sealed syringe, halving the volume leaves the same particle count and diameter, with less space between particles." fallbackHeaders={["Observation", "Spacing or volume", "Motion or control"]} fallbackTable={[["Solid","Close","Vibrate in place"],["Liquid","Close","Slide past neighbouring particles"],["Gas","Far apart","Move freely"],["Sealed gas at half volume","Same count and diameter","Smaller gaps"]]} />
+<InteractiveSlot instructions={["In Heat water, pause at 20 °C, then compare with 0 °C and 105 °C. The classroom model shows one state at a time near the boundaries. Watch how the marks move and how far apart they are.", "Switch to Compress air. Record the reading at full volume. Press the plunger and record the second reading. Pause the motion to compare the gaps, then release the plunger to check whether the comparison repeats."]} widgetId="particle-simulator" title="Temperature-Controlled Particle Simulator" height={360} fallbackTitle="Compare sealed air before and after pressing" fallbackImage="/images/syringe-evidence.svg" fallbackAlt="The piston reduces the occupied chamber from full to half volume. Both drawings show the same number and size of air markers." fallbackSummary="Compare the two chamber drawings and readings. Which value changes, and which three stay fixed?" fallbackHeaders={["Reading", "Before pressing", "After pressing"]} fallbackTable={[["Volume","100%","50%"],["Temperature","20 °C","20 °C"],["Marker count","36","36"],["Marker diameter","12 px","12 px"]]} />
 
 <ForumPrompt threadId="before-after" title="Before and After" prompt="Compare the syringe readings before and after pressing. Cite a reading that supports your explanation and check a classmate’s evidence." />
 
@@ -76,7 +72,7 @@ Switch to **Compress air**. Record the reading at full volume. Press the plunger
 
 <DiagnosticProbe id="gas-gaps" question="What fills the gaps between particles in a sample of air?" options={["Other particles always fill every gap.", "The gaps are empty space.", "A liquid fills the gaps."]} revealNote="The dots represent air particles. The area between them represents empty space in the particle model." />
 
-<DiagnosticProbe id="gas-shrink" question="Do the particles themselves get smaller when you press the plunger?" options={["Yes, each particle gets smaller.", "No, but their arrangement can change.", "Some particles disappear."]} revealNote="The count and diameter stayed the same. Smaller gaps let the same air fit the smaller chamber." />
+<DiagnosticProbe id="gas-shrink" question="Does pressing the plunger make the air particles smaller?" options={["Yes, each particle gets smaller.", "No, but their arrangement can change.", "Some particles disappear."]} revealNote="The count and diameter stayed the same. Smaller gaps let the same air fit the smaller chamber." />
 
 <Prediction prompt="Which lab reading helps rule out the idea that air escaped from the syringe? Explain how." />
 

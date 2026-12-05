@@ -69,9 +69,9 @@ export default function ParticleSimulator({
         wall.current = target;
       ctx.clearRect(0, 0, width, height);
       if (air) {
-        ctx.fillStyle = "#224448";
+        ctx.fillStyle = compact ? "#d0dcd0" : "#224448";
         ctx.fillRect(wall.current, 0, width - wall.current, height);
-        ctx.strokeStyle = "#e2bd79";
+        ctx.strokeStyle = compact ? "#824427" : "#e2bd79";
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(wall.current - 2, 0);
@@ -105,9 +105,9 @@ export default function ParticleSimulator({
         }
         ctx.beginPath();
         ctx.arc(x, y, markerDiameter / 2, 0, 2 * Math.PI);
-        ctx.fillStyle = "#a4e6d9";
+        ctx.fillStyle = compact ? "#265d4f" : "#a4e6d9";
         ctx.fill();
-        ctx.strokeStyle = "#d0f5ec";
+        ctx.strokeStyle = compact ? "#0c4035" : "#d0f5ec";
         ctx.lineWidth = 1;
         ctx.stroke();
       }
@@ -116,7 +116,7 @@ export default function ParticleSimulator({
     }
     draw(0, context);
     return () => cancelAnimationFrame(frame);
-  }, [air, degrees, phase, running, volume]);
+  }, [air, compact, degrees, phase, running, volume]);
 
   function choose(next: "water" | "air") {
     setExperiment(next);
@@ -257,7 +257,7 @@ export default function ParticleSimulator({
           <span className="lab-spacer" />
           <Button
             type="button"
-            variant="icon"
+            variant="ghost"
             aria-label={running ? "Pause particles" : "Play particles"}
             onClick={() => setRunning(!running)}
           >
@@ -266,10 +266,11 @@ export default function ParticleSimulator({
             ) : (
               <AppIcon glyph={IconPlayerPlay} />
             )}
+            {running ? "Pause" : "Play"}
           </Button>
           <Button
             type="button"
-            variant="icon"
+            variant="ghost"
             aria-label="Reset experiment"
             onClick={() => {
               if (air) setCompressed(false);
@@ -278,7 +279,7 @@ export default function ParticleSimulator({
               setAnnouncement("Experiment reset.");
             }}
           >
-            <AppIcon glyph={IconRotate} />
+            <AppIcon glyph={IconRotate} /> Reset
           </Button>
         </div>
         <p className="model-state" role="status">

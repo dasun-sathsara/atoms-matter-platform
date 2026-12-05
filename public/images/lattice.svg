@@ -1,103 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 217" role="img" aria-labelledby="title desc">
-  <title id="title">Lattice slice of solid sodium chloride</title>
-  <desc id="desc">A slice of a sodium chloride crystal shows alternation of sodium and chloride ions along rows and columns. The pattern repeats into the depth of the crystal.</desc>
-  <rect x="0" y="0" width="720" height="217" fill="#f8f7f0" stroke="none" stroke-width="1" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 239" role="img" aria-labelledby="title desc">
+  <title id="title">Ions in solid sodium chloride</title>
+  <desc id="desc">Smaller positive sodium ions and larger negative chloride ions are labeled in the key.</desc>
+  <rect x="0" y="0" width="720" height="239" fill="#f8f7f0" stroke="none" stroke-width="1" />
   <g font-family="system-ui, sans-serif">
-    <text x="20" y="30" font-size="17" fill="#21342b" font-weight="700" text-anchor="start">Solid sodium chloride</text>
-    <text x="20" y="51" font-size="12" fill="#456055" font-weight="500" text-anchor="start" font-family="monospace">A TWO-DIMENSIONAL SLICE</text>
-    <path d="M55 84 h49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M55 84 v49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M55 133 h49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M55 133 v49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M55 182 h49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M104 84 h49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M104 84 v49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M104 133 h49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M104 133 v49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M104 182 h49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M153 84 h49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M153 84 v49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M153 133 h49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M153 133 v49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M153 182 h49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M202 84 h49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M202 84 v49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M202 133 h49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M202 133 v49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M202 182 h49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M251 84 h49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M251 84 v49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M251 133 h49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M251 133 v49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M251 182 h49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M300 84 h49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M300 84 v49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M300 133 h49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M300 133 v49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M300 182 h49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M349 84 h49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M349 84 v49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M349 133 h49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M349 133 v49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M349 182 h49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M398 84 v49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M398 133 v49" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="55" cy="84" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
-    <text x="55" y="87.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">+</text>
-    <circle cx="55" cy="133" r="15" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
-    <text x="55" y="136.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">−</text>
-    <circle cx="55" cy="182" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
-    <text x="55" y="185.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">+</text>
-    <circle cx="104" cy="84" r="15" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
-    <text x="104" y="87.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">−</text>
-    <circle cx="104" cy="133" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
-    <text x="104" y="136.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">+</text>
-    <circle cx="104" cy="182" r="15" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
-    <text x="104" y="185.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">−</text>
-    <circle cx="153" cy="84" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
-    <text x="153" y="87.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">+</text>
-    <circle cx="153" cy="133" r="15" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
-    <text x="153" y="136.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">−</text>
-    <circle cx="153" cy="182" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
-    <text x="153" y="185.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">+</text>
-    <circle cx="202" cy="84" r="15" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
-    <text x="202" y="87.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">−</text>
-    <circle cx="202" cy="133" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
-    <text x="202" y="136.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">+</text>
-    <circle cx="202" cy="182" r="15" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
-    <text x="202" y="185.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">−</text>
-    <circle cx="251" cy="84" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
-    <text x="251" y="87.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">+</text>
-    <circle cx="251" cy="133" r="15" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
-    <text x="251" y="136.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">−</text>
-    <circle cx="251" cy="182" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
-    <text x="251" y="185.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">+</text>
-    <circle cx="300" cy="84" r="15" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
-    <text x="300" y="87.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">−</text>
-    <circle cx="300" cy="133" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
-    <text x="300" y="136.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">+</text>
-    <circle cx="300" cy="182" r="15" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
-    <text x="300" y="185.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">−</text>
-    <circle cx="349" cy="84" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
-    <text x="349" y="87.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">+</text>
-    <circle cx="349" cy="133" r="15" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
-    <text x="349" y="136.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">−</text>
-    <circle cx="349" cy="182" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
-    <text x="349" y="185.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">+</text>
-    <circle cx="398" cy="84" r="15" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
-    <text x="398" y="87.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">−</text>
-    <circle cx="398" cy="133" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
-    <text x="398" y="136.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">+</text>
-    <circle cx="398" cy="182" r="15" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
-    <text x="398" y="185.5" font-size="11" fill="#21342b" font-weight="650" text-anchor="middle">−</text>
-    <path d="M446 72 V197" fill="none" stroke="#92a99a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="477" cy="96" r="11" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
-    <text x="477" y="100" font-size="11" fill="#21342b" font-weight="700" text-anchor="middle">+</text>
-    <text x="501" y="101" font-size="15" fill="#21342b" font-weight="650" text-anchor="start">Sodium ion · Na⁺</text>
-    <circle cx="477" cy="133" r="15" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
-    <text x="477" y="137" font-size="11" fill="#21342b" font-weight="700" text-anchor="middle">−</text>
-    <text x="501" y="138" font-size="15" fill="#21342b" font-weight="650" text-anchor="start">Chloride ion · Cl⁻</text>
-    <text x="465" y="179" font-size="13" fill="#456055" font-weight="500" text-anchor="start">The order repeats into the depth</text>
-    <text x="465" y="198" font-size="13" fill="#456055" font-weight="500" text-anchor="start">of the crystal.</text>
+    <text x="24" y="30" font-size="17" fill="#21342b" font-weight="700" text-anchor="start">Ions in solid sodium chloride</text>
+    <text x="24" y="51" font-size="12" fill="#456055" font-weight="500" text-anchor="start" font-family="monospace">CROSS-SECTION</text>
+    <g transform="translate(125 53)"><path d="M69 31 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M69 31 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M69 73 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M69 73 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M69 115 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M111 31 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M111 31 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M111 73 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M111 73 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M111 115 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M153 31 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M153 31 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M153 73 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M153 73 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M153 115 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M195 31 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M195 31 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M195 73 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M195 73 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M195 115 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M237 31 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M237 31 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M237 73 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M237 73 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M237 115 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M279 31 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M279 31 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M279 73 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M279 73 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M279 115 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M321 31 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M321 31 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M321 73 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M321 73 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M321 115 h42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M363 31 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M363 73 v42" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><circle cx="69" cy="31" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" /><text x="69" y="34.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text><circle cx="69" cy="73" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" /><text x="69" y="77.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text><circle cx="69" cy="115" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" /><text x="69" y="118.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text><circle cx="111" cy="31" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" /><text x="111" y="35.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text><circle cx="111" cy="73" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" /><text x="111" y="76.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text><circle cx="111" cy="115" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" /><text x="111" y="119.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text><circle cx="153" cy="31" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" /><text x="153" y="34.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text><circle cx="153" cy="73" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" /><text x="153" y="77.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text><circle cx="153" cy="115" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" /><text x="153" y="118.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text><circle cx="195" cy="31" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" /><text x="195" y="35.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text><circle cx="195" cy="73" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" /><text x="195" y="76.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text><circle cx="195" cy="115" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" /><text x="195" y="119.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text><circle cx="237" cy="31" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" /><text x="237" y="34.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text><circle cx="237" cy="73" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" /><text x="237" y="77.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text><circle cx="237" cy="115" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" /><text x="237" y="118.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text><circle cx="279" cy="31" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" /><text x="279" y="35.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text><circle cx="279" cy="73" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" /><text x="279" y="76.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text><circle cx="279" cy="115" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" /><text x="279" y="119.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text><circle cx="321" cy="31" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" /><text x="321" y="34.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text><circle cx="321" cy="73" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" /><text x="321" y="77.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text><circle cx="321" cy="115" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" /><text x="321" y="118.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text><circle cx="363" cy="31" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" /><text x="363" y="35.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text><circle cx="363" cy="73" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" /><text x="363" y="76.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text><circle cx="363" cy="115" r="14" fill="#c4d9cd" stroke="#345f50" stroke-width="1" /><text x="363" y="119.9" font-size="14.700000000000001" fill="#21342b" font-weight="750" text-anchor="middle">−</text></g>
+    <text x="360" y="187" font-size="15" fill="#456055" font-weight="520" text-anchor="middle">This order repeats in depth.</text>
+    <circle cx="159" cy="215" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
+    <text x="159" y="218.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text>
+    <text x="179" y="220" font-size="16" fill="#21342b" font-weight="600" text-anchor="start">Sodium ion · Na⁺</text>
+    <circle cx="362" cy="215" r="13" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
+    <text x="362" y="219.55" font-size="13.65" fill="#21342b" font-weight="750" text-anchor="middle">−</text>
+    <text x="382" y="220" font-size="16" fill="#21342b" font-weight="600" text-anchor="start">Chloride ion · Cl⁻</text>
   </g>
 </svg>

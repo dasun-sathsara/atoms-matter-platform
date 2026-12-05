@@ -48,7 +48,7 @@ Each sodium ion has several chloride neighbours. The 1:1 count ratio repeats thr
 
 One <Chem formula="H2O" label="water molecule" /> is bent. Its oxygen atom has two shared pairs and two unshared pairs. One <Chem formula="CH4" label="methane molecule" /> has four shared pairs in a tetrahedral arrangement. A flat dot-and-cross diagram helps count pairs. The spatial model shows bond directions. Dots and crosses mark the source of each electron.
 
-<Diagram src="/images/molecular-shapes.svg" alt="Water is bent around oxygen. Methane has four hydrogen atoms pointing toward the corners of a tetrahedron." caption="Molecular shapes from Wikimedia Commons. Water by Sakurambo and Plenz, public domain. Methane adapted from Д.Ильин and Antonín Vítek, CC0 and public domain." />
+<Diagram src="/images/molecular-shapes.svg" alt="Water is bent with a bond angle of about 104.5 degrees. Methane has four tetrahedral bonds with angles of about 109.5 degrees." caption="A solid wedge points toward you. A hashed wedge points away." />
 
 In the comparison example, one <Chem formula="Mg^{2+}" label="magnesium ion with charge plus two" /> balances one <Chem formula="O^{2-}" label="oxide ion with charge minus two" />. That count ratio gives <Chem formula="MgO" label="magnesium oxide" />.
 
@@ -62,20 +62,19 @@ In the comparison example, one <Chem formula="Mg^{2+}" label="magnesium ion with
 
 <KolbStage stage="active" title="Build both kinds of bond" minutes={17}>
 
-Transfer one electron, zoom out, and compare the repeating 2D slice with the 3D lattice. In **Covalent sharing**, add two shared pairs for water and four for methane. Compare which details you can see in the flat and spatial models.
-
 <InteractiveSlot
+  instructions={["Transfer one electron, zoom out, and compare the repeating 2D slice with the 3D lattice. In Covalent sharing, add two shared pairs for water and four for methane. Compare which details you can see in the flat and spatial models."]}
   widgetId="bonding-simulator"
   title="Electron transfer and sharing"
   height={420}
   fallbackTitle="Electron transfer and sharing worksheet"
   fallbackImage="/images/bond-storyboard.svg"
   fallbackAlt="Four panels show sodium transferring an electron to chlorine, the repeating Na⁺ and Cl⁻ lattice, two dot-and-cross pairs and two lone pairs in water, and four dot-and-cross pairs in methane"
-  fallbackSummary="Read the storyboard in order. Use the named particles and charges to explain what the dots and crosses represent."
+  fallbackSummary="In the sharing drawings, a dot marks an electron from oxygen or carbon. A cross marks an electron from hydrogen."
   fallbackHeaders={[
     "Step",
     "Record",
-    "Check"
+    "Model conclusions"
   ]}
   fallbackTable={[
     ["1 · Starting atoms", "Na: 2, 8, 1; Cl: 2, 8, 7", "Proton counts fixed"],
