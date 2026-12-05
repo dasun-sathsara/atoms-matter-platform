@@ -22,7 +22,9 @@ function Plate({
   return (
     <>
       <h4>{plate.heading}</h4>
-      <figure>
+      <figure
+        className={plate.image.endsWith(".webp") ? "branch-photo" : undefined}
+      >
         <div className="branch-plate-image">
           <Diagram src={plate.image} alt={plate.alt} />
           {mark && (
@@ -41,7 +43,13 @@ function Plate({
 
 function StatePlate({ frame }: { frame: Frame }) {
   return (
-    <figure className="branch-state">
+    <figure
+      className={
+        frame.image.endsWith(".webp")
+          ? "branch-state branch-photo"
+          : "branch-state"
+      }
+    >
       <Diagram src={frame.image} alt={frame.alt} />
       <figcaption>
         <strong>{frame.phase}.</strong> {frame.text}

@@ -1437,6 +1437,53 @@ h4 {
   gap: 0.75rem;
 }
 
+.observation-strip,
+.branch-comparison .branch-photo {
+  display: grid;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.observation-strip {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin-block: 1rem;
+}
+
+.observation-strip .lesson-figure {
+  margin: 0;
+}
+
+.observation-strip .diagram,
+.branch-comparison .branch-photo .diagram {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+  border-radius: 0;
+  background: var(--model-paper);
+}
+
+.observation-strip .diagram {
+  aspect-ratio: 3 / 2;
+}
+
+.observation-strip figcaption,
+.branch-comparison .branch-photo figcaption {
+  color: var(--ink-primary);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.branch-comparison .branch-photo {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+.branch-comparison .branch-photo .diagram {
+  aspect-ratio: 6 / 5;
+  max-block-size: 14rem;
+}
+
 .branch-plate-image {
   position: relative;
 }

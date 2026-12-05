@@ -176,6 +176,8 @@ async function validate() {
                 widgetIds.add(props.widgetId);
               }
               if (node.name === "Diagram") asset(props.src);
+              if (node.name === "ObservationStrip")
+                for (const { src } of props.plates) asset(src);
               if (node.name === "BranchComparison") {
                 asset(props.baseline.image);
                 for (const branch of props.branches) {

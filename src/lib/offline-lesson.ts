@@ -3,7 +3,10 @@ import { join } from "node:path";
 import { glossary } from "@content/glossary";
 import { compile } from "@mdx-js/mdx";
 import { bingo, chant } from "./chemistry/study-activities";
-import type { BranchComparisonProps } from "./lesson-blocks";
+import type {
+  BranchComparisonProps,
+  ObservationStripProps,
+} from "./lesson-blocks";
 import { type Ast, properties } from "./mdx-structure";
 import { loadNarration } from "./narration";
 import { chemicalExpression, typeset } from "./notation";
@@ -147,6 +150,10 @@ function render(node: Ast): string {
       );
     case "KolbStage":
       return `<section><h2>${escapeHtml(p.title)} · ${escapeHtml(p.minutes)} min</h2>${children()}</section>`;
+    case "ObservationStrip": {
+      const { plates } = p as ObservationStripProps;
+      return `<div class="observation-strip">${plates.map(({ src, alt, label }) => `<figure>${picture(src, alt)}<figcaption>${escapeHtml(label)}</figcaption></figure>`).join("")}</div>`;
+    }
     case "Diagram": {
       const image = picture(p.src, p.alt);
       return p.caption
@@ -201,7 +208,7 @@ function render(node: Ast): string {
       const { title, instruction, baseline, branches } =
         p as BranchComparisonProps;
       const plate = ({ heading, image, alt, caption }: typeof baseline) =>
-        `<h4>${escapeHtml(heading)}</h4><figure>${picture(image, alt)}<figcaption>${escapeHtml(caption)}</figcaption></figure>`;
+        `<h4>${escapeHtml(heading)}</h4><figure${image.endsWith(".webp") ? ' class="branch-photo"' : ""}>${picture(image, alt)}<figcaption>${escapeHtml(caption)}</figcaption></figure>`;
 
       const result = ({
         heading,
@@ -212,7 +219,7 @@ function render(node: Ast): string {
           ? `<h4>${escapeHtml(heading)}</h4>${trace
               .map((step) =>
                 "image" in step
-                  ? `<figure class="branch-state">${picture(step.image, step.alt)}<figcaption><strong>${escapeHtml(step.phase)}.</strong> ${escapeHtml(step.text)}</figcaption></figure>`
+                  ? `<figure class="${step.image.endsWith(".webp") ? "branch-state branch-photo" : "branch-state"}">${picture(step.image, step.alt)}<figcaption><strong>${escapeHtml(step.phase)}.</strong> ${escapeHtml(step.text)}</figcaption></figure>`
                   : "",
               )
               .join("")}`
@@ -313,5 +320,5 @@ export async function offlineLesson(lesson: Lesson & { source: string }) {
       },
     ],
   });
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(lesson.title)}</title><style>body{margin:2rem auto;width:min(68ch,calc(100% - 2rem));font:1.05rem/1.62 system-ui;color:#161b22;background:#faf9f5}img{max-width:100%}table{border-collapse:collapse;width:100%;font-size:.9em}caption{text-align:left;font-weight:650;margin-bottom:.25em}th,td{padding:.4rem;overflow-wrap:anywhere;border:1px solid #a4a69d;text-align:left}details,section{margin-block:1rem}.quiz-options details{margin-block:.25rem}.quiz-options p{margin-block:.35rem}.independent-branch{border-top:1px solid #a4a69d;padding-top:.5rem}h2{color:#1f3e4e}figure{margin-inline:0}${body.includes('class="katex"') ? mathStyles() : ""}</style><main><h1>${escapeHtml(lesson.title)}</h1><p>Offline reading copy. Write responses separately and return to the online course to save progress.</p>${offlineNarration(lesson.id)}${body}</main></html>`;
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(lesson.title)}</title><style>body{margin:2rem auto;width:min(68ch,calc(100% - 2rem));font:1.05rem/1.62 system-ui;color:#161b22;background:#faf9f5}img{max-width:100%}table{border-collapse:collapse;width:100%;font-size:.9em}caption{text-align:left;font-weight:650;margin-bottom:.25em}th,td{padding:.4rem;overflow-wrap:anywhere;border:1px solid #a4a69d;text-align:left}details,section{margin-block:1rem}.quiz-options details{margin-block:.25rem}.quiz-options p{margin-block:.35rem}.independent-branch{border-top:1px solid #a4a69d;padding-top:.5rem}h2{color:#1f3e4e}figure{margin-inline:0}.observation-strip,.branch-photo{display:grid;gap:.7rem;align-items:center}.observation-strip{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-block:1rem}.observation-strip figure{margin:0}.observation-strip img,.branch-photo img{display:block;width:100%;object-fit:contain;background:#e8e9e3}.observation-strip img{aspect-ratio:3/2}.observation-strip figcaption,.branch-photo figcaption{font-size:.9em}.branch-photo{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.branch-photo img{aspect-ratio:6/5;max-height:14rem}${body.includes('class="katex"') ? mathStyles() : ""}</style><main><h1>${escapeHtml(lesson.title)}</h1><p>Offline reading copy. Write responses separately and return to the online course to save progress.</p>${offlineNarration(lesson.id)}${body}</main></html>`;
 }

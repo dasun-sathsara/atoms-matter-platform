@@ -54,7 +54,7 @@ export function Diagram({
 }) {
   const [width, height] = figureSizes[src] ?? [520, 185];
   const image = (
-    // biome-ignore lint/performance/noImgElement: local SVG diagrams are already optimized.
+    // biome-ignore lint/performance/noImgElement: local lesson figures are already optimized.
     <img
       src={src}
       alt={alt}

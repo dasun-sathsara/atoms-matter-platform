@@ -21,6 +21,10 @@ An ice cube changes as it warms.
 </KolbStage>
 
 <Diagram src="/images/particles.svg" alt="Three particle states" />
+<ObservationStrip plates={[
+  {src:"/images/lesson-concepts/melting-ice.webp",alt:"Ice in a puddle",label:"Melting"},
+  {src:"/images/lesson-concepts/boiling-water.webp",alt:"Bubbles in a kettle",label:"Boiling"}
+]} />
 <LessonTable caption="Two particle states" headers={["Phase","Spacing"]} rows={[["Solid","Close"],["Gas","Far apart"]]} />
 <Chem formula="NaCl" label="sodium chloride" />
 <InteractiveSlot widgetId="particle-simulator" title="Particle model" height={360} fallbackTitle="Particle states" fallbackImage="/images/particles.svg" fallbackSummary="The same material can exist in different states." fallbackHeaders={["Phase","Spacing","Motion"]} fallbackTable={[["Solid","Close","Vibrate in place"]]} />

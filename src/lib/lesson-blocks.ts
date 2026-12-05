@@ -69,7 +69,15 @@ const branchComparisonSchema = z
   );
 export type BranchComparisonProps = z.infer<typeof branchComparisonSchema>;
 
+const observationStripSchema = z.strictObject({
+  plates: z
+    .array(z.strictObject({ src: image, alt: text, label: text }))
+    .min(2),
+});
+export type ObservationStripProps = z.infer<typeof observationStripSchema>;
+
 export const blockSchemas = {
+  ObservationStrip: observationStripSchema,
   KolbStage: z.strictObject({
     stage: z.enum(stages),
     title: text,

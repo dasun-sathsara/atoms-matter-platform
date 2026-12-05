@@ -24,7 +24,7 @@ import {
   WriteResponse,
 } from "@/components/lesson/study";
 import { KolbStage } from "@/components/lesson/workspace";
-import type { BlockName } from "./lesson-blocks";
+import type { BlockName, ObservationStripProps } from "./lesson-blocks";
 
 function LessonReview({ children }: { children: React.ReactNode }) {
   return (
@@ -60,6 +60,16 @@ function ModelWalkthrough({
           ) : undefined,
       }))}
     />
+  );
+}
+
+function ObservationStrip({ plates }: ObservationStripProps) {
+  return (
+    <div className="observation-strip">
+      {plates.map(({ src, alt, label }) => (
+        <Diagram key={src} src={src} alt={alt} caption={label} />
+      ))}
+    </div>
   );
 }
 
@@ -105,6 +115,7 @@ const components = {
   LessonReview,
   LessonTable,
   Diagram,
+  ObservationStrip,
   KolbStage,
   DiagnosticProbe,
   InteractiveSlot,

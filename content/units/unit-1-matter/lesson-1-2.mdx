@@ -56,38 +56,38 @@ Choose evaporation to collect salt or distillation to collect water. Both start 
 
 <BranchComparison
   title={"Choose a product from the filtrate"}
-  instruction={"Both routes start at the clear filtrate. Choose the route for the product you want to keep."}
+  instruction={"Both routes start with the clear filtrate. Choose the product you want to keep. These concept illustrations omit the still’s heater, supports and cooling hoses."}
   baseline={{
   "heading": "Start · filter the sand and salt mixture",
-  "image": "/images/separation-filter.svg",
+  "image": "/images/lesson-concepts/filtration.webp",
   "alt": "Filter paper holds sand in the funnel. Drops of clear salt solution fall from the stem into the flask, with a gap between the stem and the flask.",
-  "caption": "Sand stays on the filter paper. The flask receives clear salt solution, the filtrate."
+  "caption": "Sand stays on the filter paper. The clear liquid in the flask is the filtrate. The salt stays dissolved."
 }}
   branches={[
     {
       "id": "salt",
       "label": "Collect salt",
       "heading": "Evaporate a portion of the filtrate",
-      "image": "/images/separation-evaporate.svg",
+      "image": "/images/lesson-concepts/evaporation-after.webp",
       "alt": "Salt crystals lie in the dry dish.",
       "caption": "The water has left as vapour. Solid salt stays in the original dish.",
       "trace": [
         {
           "phase": "Before",
           "text": "The dish holds clear salt solution. The salt is dissolved in the water.",
-          "image": "/images/separation-evaporate-before.svg",
-          "alt": "The open dish contains clear liquid. No salt crystals are drawn."
+          "image": "/images/lesson-concepts/evaporation-before.webp",
+          "alt": "A shallow glass dish contains clear liquid."
         },
         {
           "phase": "During",
-          "text": "Water escapes as vapour. The liquid level drops and the remaining solution becomes more concentrated.",
-          "image": "/images/separation-evaporate-during.svg",
-          "alt": "Arrows show water vapour rising from a shallower layer of salt solution."
+          "text": "Water leaves as invisible vapour. The liquid level falls and the dissolved salt becomes more concentrated.",
+          "image": "/images/lesson-concepts/evaporation-during.webp",
+          "alt": "A shallower layer of liquid remains in the original dish."
         },
         {
           "phase": "After",
           "text": "The water has left as vapour. Solid salt stays in the original dish.",
-          "image": "/images/separation-evaporate.svg",
+          "image": "/images/lesson-concepts/evaporation-after.webp",
           "alt": "Salt crystals lie in the dry dish."
         }
       ]
@@ -96,27 +96,27 @@ Choose evaporation to collect salt or distillation to collect water. Both start 
       "id": "water",
       "label": "Collect water",
       "heading": "Distil a portion of the filtrate",
-      "image": "/images/separation-distil.svg",
-      "alt": "A droplet falls from the outlet into water in the receiver. The first flask still contains the salt.",
+      "image": "/images/lesson-concepts/distillation-after.webp",
+      "alt": "Clear water has collected in the receiver. Some liquid remains in the first flask.",
       "caption": "Condensed water collects in the receiver. Salt stays in the first flask.",
       "trace": [
         {
           "phase": "Before",
           "text": "The flask holds clear salt solution. The receiver is empty.",
-          "image": "/images/separation-distil-before.svg",
-          "alt": "The first flask contains salt solution. No liquid has collected in the separate receiver."
+          "image": "/images/lesson-concepts/distillation-before.webp",
+          "alt": "A tilted cooler connects the flask of clear solution to an empty receiver."
         },
         {
           "phase": "During",
-          "text": "Water vapour leaves the flask. It cools and begins to condense in the tube.",
-          "image": "/images/separation-distil-during.svg",
-          "alt": "A dashed path shows vapour entering the tube. A solid blue line shows liquid forming inside it. The receiver is still empty."
+          "text": "Water boils. Invisible vapour enters the cooled tube and condenses into liquid drops.",
+          "image": "/images/lesson-concepts/distillation-during.webp",
+          "alt": "Bubbles rise in the first flask. The condenser slopes toward the nearly empty receiver."
         },
         {
           "phase": "After",
           "text": "Condensed water collects in the receiver. Salt stays in the first flask.",
-          "image": "/images/separation-distil.svg",
-          "alt": "A droplet falls from the outlet into water in the receiver. The first flask still contains the salt."
+          "image": "/images/lesson-concepts/distillation-after.webp",
+          "alt": "Clear water has collected in the receiver. Some liquid remains in the first flask."
         }
       ]
     }

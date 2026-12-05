@@ -1,59 +1,64 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 233" role="img" aria-labelledby="title desc">
-  <title id="title">Magnesium-24 · remove two electrons</title>
-  <desc id="desc">Twelve protons, 12 neutrons and 10 electrons. Mass number 24 · Net charge +2 · Nucleus unchanged</desc>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="m1 1 7 4-7 4" fill="none" stroke="#3c6b7c" stroke-width="1.5" />
-    </marker>
-  </defs>
-  <rect width="720" height="233" fill="#f8f7f0" />
-  <path d="M24 48H696M24 194H696" stroke="#acb9ab" />
-  <g fill="#21342b" font-family="system-ui, sans-serif">
-    <text x="24" y="33" font-size="20" font-weight="660">Magnesium-24 · remove two electrons</text>
-    <text x="25" y="75" font-size="14" fill="#456055" font-weight="660">PARTICLE</text>
-    <text x="180" y="75" font-size="14" fill="#456055" font-weight="660">COUNTING MARKS</text>
-    <text x="574" y="75" font-size="14" fill="#456055" font-weight="660">COUNT</text>
-    <text x="25" y="109" font-size="16" font-weight="650">Protons</text>
-    <circle cx="184" cy="104" r="6" fill="#345f50" />
-    <circle cx="211" cy="104" r="6" fill="#345f50" />
-    <circle cx="238" cy="104" r="6" fill="#345f50" />
-    <circle cx="265" cy="104" r="6" fill="#345f50" />
-    <circle cx="292" cy="104" r="6" fill="#345f50" />
-    <circle cx="319" cy="104" r="6" fill="#345f50" />
-    <circle cx="346" cy="104" r="6" fill="#345f50" />
-    <circle cx="373" cy="104" r="6" fill="#345f50" />
-    <circle cx="400" cy="104" r="6" fill="#345f50" />
-    <circle cx="427" cy="104" r="6" fill="#345f50" />
-    <circle cx="454" cy="104" r="6" fill="#345f50" />
-    <circle cx="481" cy="104" r="6" fill="#345f50" />
-    <text x="574" y="109" font-size="18" font-family="monospace" fill="#21342b">12</text>
-    <text x="25" y="142" font-size="16" font-weight="650">Neutrons</text>
-    <circle cx="184" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
-    <circle cx="211" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
-    <circle cx="238" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
-    <circle cx="265" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
-    <circle cx="292" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
-    <circle cx="319" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
-    <circle cx="346" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
-    <circle cx="373" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
-    <circle cx="400" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
-    <circle cx="427" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
-    <circle cx="454" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
-    <circle cx="481" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
-    <text x="574" y="142" font-size="18" font-family="monospace" fill="#21342b">12</text>
-    <text x="25" y="175" font-size="16" font-weight="650">Electrons</text>
-    <rect x="179" y="165" width="10" height="10" fill="#456b7b" />
-    <rect x="206" y="165" width="10" height="10" fill="#456b7b" />
-    <rect x="233" y="165" width="10" height="10" fill="#456b7b" />
-    <rect x="260" y="165" width="10" height="10" fill="#456b7b" />
-    <rect x="287" y="165" width="10" height="10" fill="#456b7b" />
-    <rect x="314" y="165" width="10" height="10" fill="#456b7b" />
-    <rect x="341" y="165" width="10" height="10" fill="#456b7b" />
-    <rect x="368" y="165" width="10" height="10" fill="#456b7b" />
-    <rect x="395" y="165" width="10" height="10" fill="#456b7b" />
-    <rect x="422" y="165" width="10" height="10" fill="#456b7b" />
-    <path d="M449 165h10v10h-10Zm27 0h10v10h-10Z" fill="none" stroke="#9c4629" stroke-width="1.5" stroke-dasharray="3 2" />
-    <text x="574" y="175" font-size="18" font-family="monospace" fill="#21342b">10</text>
-    <text x="24" y="218" font-size="15" fill="#456055">Mass number 24 · Net charge +2 · Nucleus unchanged</text>
+  <title id="title">Magnesium-24 · ion</title>
+  <desc id="desc">12 protons, 12 neutrons, 10 electrons. Mass number 24. Net charge +2.</desc>
+  <rect width="720" height="233" fill="#f7f6f1"/>
+  <g font-family="system-ui, sans-serif" fill="#1e3932">
+    <text x="24" y="46" font-size="27" font-weight="675">Magnesium-24 · ion</text>
+    <path d="M24 58H696" stroke="#b2c7bc"/>
+    <g font-size="14" font-family="monospace" fill="#496359">
+      <text x="32" y="78">PARTICLE</text>
+      <text x="180" y="78">COUNTING MARKS</text>
+      <text x="670" y="78" text-anchor="end">TOTAL</text>
+    </g>
+    <rect x="20" y="89" width="680" height="30" fill="#e6eee8"/>
+    <text x="32" y="110" font-size="18" font-weight="550">Protons</text>
+    <circle data-particle="protons" cx="184" cy="104" r="6.3" fill="#245b50" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="protons" cx="211" cy="104" r="6.3" fill="#245b50" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="protons" cx="238" cy="104" r="6.3" fill="#245b50" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="protons" cx="265" cy="104" r="6.3" fill="#245b50" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="protons" cx="292" cy="104" r="6.3" fill="#245b50" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="protons" cx="319" cy="104" r="6.3" fill="#245b50" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="protons" cx="346" cy="104" r="6.3" fill="#245b50" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="protons" cx="373" cy="104" r="6.3" fill="#245b50" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="protons" cx="400" cy="104" r="6.3" fill="#245b50" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="protons" cx="427" cy="104" r="6.3" fill="#245b50" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="protons" cx="454" cy="104" r="6.3" fill="#245b50" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="protons" cx="481" cy="104" r="6.3" fill="#245b50" stroke="#245b50" stroke-width="2"/>
+    <text x="670" y="110" text-anchor="end" font-family="monospace" font-size="19" font-weight="650">12</text>
+    <rect x="20" y="122" width="680" height="30" fill="#f7f6f1"/>
+    <text x="32" y="143" font-size="18" font-weight="550">Neutrons</text>
+    <circle data-particle="neutrons" cx="184" cy="137" r="6.3" fill="#f7f6f1" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="neutrons" cx="211" cy="137" r="6.3" fill="#f7f6f1" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="neutrons" cx="238" cy="137" r="6.3" fill="#f7f6f1" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="neutrons" cx="265" cy="137" r="6.3" fill="#f7f6f1" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="neutrons" cx="292" cy="137" r="6.3" fill="#f7f6f1" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="neutrons" cx="319" cy="137" r="6.3" fill="#f7f6f1" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="neutrons" cx="346" cy="137" r="6.3" fill="#f7f6f1" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="neutrons" cx="373" cy="137" r="6.3" fill="#f7f6f1" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="neutrons" cx="400" cy="137" r="6.3" fill="#f7f6f1" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="neutrons" cx="427" cy="137" r="6.3" fill="#f7f6f1" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="neutrons" cx="454" cy="137" r="6.3" fill="#f7f6f1" stroke="#245b50" stroke-width="2"/>
+    <circle data-particle="neutrons" cx="481" cy="137" r="6.3" fill="#f7f6f1" stroke="#245b50" stroke-width="2"/>
+    <text x="670" y="143" text-anchor="end" font-family="monospace" font-size="19" font-weight="650">12</text>
+    <rect x="20" y="155" width="680" height="30" fill="#e6eee8"/>
+    <text x="32" y="176" font-size="18" font-weight="550">Electrons</text>
+    <rect data-particle="electrons" x="178.5" y="164.5" width="11" height="11" fill="#245b50"/>
+    <rect data-particle="electrons" x="205.5" y="164.5" width="11" height="11" fill="#245b50"/>
+    <rect data-particle="electrons" x="232.5" y="164.5" width="11" height="11" fill="#245b50"/>
+    <rect data-particle="electrons" x="259.5" y="164.5" width="11" height="11" fill="#245b50"/>
+    <rect data-particle="electrons" x="286.5" y="164.5" width="11" height="11" fill="#245b50"/>
+    <rect data-particle="electrons" x="313.5" y="164.5" width="11" height="11" fill="#245b50"/>
+    <rect data-particle="electrons" x="340.5" y="164.5" width="11" height="11" fill="#245b50"/>
+    <rect data-particle="electrons" x="367.5" y="164.5" width="11" height="11" fill="#245b50"/>
+    <rect data-particle="electrons" x="394.5" y="164.5" width="11" height="11" fill="#245b50"/>
+    <rect data-particle="electrons" x="421.5" y="164.5" width="11" height="11" fill="#245b50"/>
+    <path d="M448 164h12v12h-12zM475 164h12v12h-12z" fill="none" stroke="#496359" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="670" y="176" text-anchor="end" font-family="monospace" font-size="19" font-weight="650">10</text>
+    <path d="M24 196H696" stroke="#b2c7bc"/>
+    <g font-size="15" font-weight="650">
+      <text x="24" y="218">Mass number 24</text>
+      <text x="190" y="218">Net charge +2</text>
+    </g>
+    <text x="696" y="218" font-size="14" fill="#496359" text-anchor="end">One mark per particle</text>
   </g>
 </svg>
