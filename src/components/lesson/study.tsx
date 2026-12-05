@@ -1,8 +1,10 @@
 "use client";
+
 import IconDownload from "@tabler/icons-react/icons/IconDownload";
 import IconPlayerPlay from "@tabler/icons-react/icons/IconPlayerPlay";
 import { useState } from "react";
-import { useStaticMode } from "@/components/shell/preferences";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/fields";
 import { AppIcon } from "@/components/ui/icon";
 import { bingo, chant } from "@/lib/chemistry/study-activities";
 import { downloadLocal } from "@/lib/storage/adapter";
@@ -20,7 +22,7 @@ export function WriteResponse({ id, prompt }: { id: string; prompt: string }) {
       <span className="small-note">
         Saved in this browser. Keep personal details out.
       </span>
-      <textarea
+      <Textarea
         rows={3}
         maxLength={1000}
         value={value}
@@ -30,7 +32,6 @@ export function WriteResponse({ id, prompt }: { id: string; prompt: string }) {
   );
 }
 export function RhythmCard() {
-  const staticMode = useStaticMode();
   const [loaded, setLoaded] = useState(false);
   return (
     <section className="enjoyment">
@@ -44,32 +45,31 @@ export function RhythmCard() {
           <li key={line}>{line}</li>
         ))}
       </ol>
-      {!staticMode &&
-        (loaded ? (
-          <audio
-            autoPlay
-            controls
-            preload="none"
-            src="/audio/first-twenty-chant.mp3"
-            aria-label="First-20 elements rhythm chant"
-          >
-            <track
-              kind="captions"
-              src="/audio/first-twenty-chant.vtt"
-              srcLang="en"
-              label="English"
-              default
-            />
-          </audio>
-        ) : (
-          <button
-            type="button"
-            className="button secondary"
-            onClick={() => setLoaded(true)}
-          >
-            <AppIcon glyph={IconPlayerPlay} size="small" /> Hear the chant
-          </button>
-        ))}
+      {loaded ? (
+        <audio
+          autoPlay
+          controls
+          preload="none"
+          src="/audio/first-twenty-chant.mp3"
+          aria-label="First-20 elements rhythm chant"
+        >
+          <track
+            kind="captions"
+            src="/audio/first-twenty-chant.vtt"
+            srcLang="en"
+            label="English"
+            default
+          />
+        </audio>
+      ) : (
+        <Button
+          type="button"
+          variant="secondary"
+          onClick={() => setLoaded(true)}
+        >
+          <AppIcon glyph={IconPlayerPlay} size="small" /> Hear the chant
+        </Button>
+      )}
     </section>
   );
 }
@@ -100,10 +100,10 @@ export function PatternBingo() {
       <p>Solve three spaces in a row, column, or diagonal.</p>
       <div className="bingo-grid">
         {bingo.map(([label], i) => (
-          <button
+          <Button
             type="button"
             key={label}
-            className="button secondary"
+            variant="secondary"
             aria-pressed={i === index}
             data-solved={solved(i)}
             onClick={() => {
@@ -113,15 +113,15 @@ export function PatternBingo() {
           >
             {i + 1}. {label}
             {solved(i) ? " · solved" : ""}
-          </button>
+          </Button>
         ))}
       </div>
       <fieldset className="lab-choices">
         <legend>{clue}</legend>
         {options.map((value) => (
-          <button
+          <Button
             type="button"
-            className="button secondary"
+            variant="secondary"
             key={value}
             onClick={() => {
               if (value === correct) {
@@ -134,7 +134,7 @@ export function PatternBingo() {
             }}
           >
             {value}
-          </button>
+          </Button>
         ))}
       </fieldset>
       <p role="status">
@@ -159,8 +159,8 @@ export function CompletionBadge() {
           ? "Submit a checkpoint to start your record."
           : `Weighted multiple-choice score: ${score}%.`}
       </p>
-      <button
-        className="button secondary"
+      <Button
+        variant="secondary"
         type="button"
         disabled={count !== 5}
         onClick={() =>
@@ -172,7 +172,7 @@ export function CompletionBadge() {
         }
       >
         <AppIcon glyph={IconDownload} /> Download course badge
-      </button>
+      </Button>
     </section>
   );
 }

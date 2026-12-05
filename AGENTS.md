@@ -6,6 +6,6 @@ Run npm scripts dev, build, build:analyze, typecheck, lint, lint:fix, format, fo
 
 Teach the Grade 9 to Grade 10 NIE bridge only. Exclude Grade 10 Unit 7 calculations, Unit 10 §§10.3–10.4, quantitative periodic trends, and oxide chemistry.
 
-Use the warm paper, lab teal, and chemistry accent tokens in globals.css. Use Plus Jakarta Sans, Inter, and JetBrains Mono. Avoid violet gradients. Support desktop reflow at zoom, keyboard access, Lite Mode, and reduced motion.
+Use the paper, sage, and chemistry accent tokens in globals.css and reading.css. Use Source Serif 4, Source Sans 3 and JetBrains Mono. Support desktop reflow, keyboard access and the operating system’s reduced-motion setting. Keep the lesson reading measure bounded and use the shared, square-edged controls.
 
 Keep team PRs in one unit’s content and widget directories plus its registry entry. See CONTRIBUTING.md for ownership. Keep demo data local and fictional.

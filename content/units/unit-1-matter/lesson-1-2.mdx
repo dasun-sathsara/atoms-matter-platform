@@ -30,38 +30,25 @@
 
 <KolbStage stage="concrete" title="Four samples on the bench" minutes={6}>
 
-Imagine four samples from a classroom near the coast: clear salt water, muddy water, copper wire, and distilled water. The two clear liquids look alike. One contains dissolved salt. The other is modelled as water alone.
+Clear salt water and distilled water can look alike. A muddy sample has visible sediment, and copper wire has its own colour and shape. The appearance of a sample gives clues, while its particles explain why a clear liquid can still be a mixture.
 
 <Diagram src="/images/samples-photo.webp" alt="From left: clear salt solution, muddy water with sediment, copper wire, and distilled water. The two clear samples look alike." />
 
-<DiagnosticProbe
-  id="clarity"
-  question="What does a clear liquid’s appearance tell you by itself?"
-  options={[
-    "It is a pure substance.",
-    "It can be pure water or a uniform mixture.",
-    "It cannot contain salt."
-  ]}
-  revealNote="Look at the two clear samples. A particle model or another observation is needed to decide what they contain."
-/>
+</KolbStage>
 
-<TransferCheck  />
+<KolbStage stage="reflective" title="Elements, compounds and mixtures" minutes={6}>
+
+An **element** contains one kind of atom. Copper contains copper atoms. Oxygen gas is also an element because both atoms in <Chem formula="O2" label="an oxygen molecule" /> are oxygen. A **compound** contains different elements chemically combined in a fixed proportion. Each molecule of <Chem formula="H2O" label="water" /> contains two hydrogen atoms and one oxygen atom.
+
+In a **mixture**, the proportions can vary. Adding more water to a salt solution changes its concentration. The water molecules and dissolved ions remain different kinds of particles.
 
 </KolbStage>
 
-<KolbStage stage="reflective" title="Choose what to recover" minutes={6}>
+<KolbStage stage="abstract" title="Recover sand, salt and water" minutes={12}>
 
-At the shore, sand and dry salt crystals can be the same colour. In class we can model their separation with a mixture of clean sand and table salt. Adding water dissolves the salt; the sand does not dissolve.
+Add water to a mixture of clean sand and salt. The salt dissolves, while the sand remains solid. A filter keeps the sand and lets the salt solution through. Keep that liquid if the next step is to recover the salt.
 
-<WriteResponse id="separation-plan" prompt="Predict the first useful action, then sketch a plan that recovers both dry sand and salt. Which liquid must you keep?" />
-
-Discuss these goals separately: collecting sand, collecting salt, and collecting water. One piece of equipment does not meet all three goals.
-
-</KolbStage>
-
-<KolbStage stage="abstract" title="Read the particles and the process" minutes={12}>
-
-An **element** has one kind of atom. Copper is an element; O₂ is also an element even though each oxygen molecule has two atoms. A **compound** has different elements chemically combined in a fixed proportion, such as H₂O. A **mixture** can contain several substances in variable proportions.
+Evaporation leaves the salt behind. Distillation also cools the vapour so the liquid water can be collected. A magnet can lift iron from sand. Paper chromatography separates dyes that move different distances with a solvent. Each method uses a difference between the substances.
 
 <LessonTable
   caption="Samples and particle explanations"
@@ -74,15 +61,13 @@ An **element** has one kind of atom. Copper is an element; O₂ is also an eleme
   ]}
 />
 
-Filtration uses insolubility and particle size at the filter; it won’t remove dissolved salt. Evaporation leaves salt. Distillation collects the water vapour as condensed liquid. Paper chromatography compares how soluble dyes travel, and magnetism removes iron from a nonmagnetic mixture.
-
 <AudioGlossaryStrip termIds={["particulate","solution","filtration","chromatography"]} />
 
 </KolbStage>
 
-<KolbStage stage="active" title="Sort, separate, and explain" minutes={21}>
+<KolbStage stage="active" title="Classify samples and select a method" minutes={21}>
 
-Classify all 12 samples and justify each bin using particles. Then use the decision chart to choose a separation method for each goal. If you use Lite Mode, cover the answers, classify the samples, and compare with the matrix before opening the checkpoint.
+Classify all 12 samples in the sorter. After choosing a category, match it to a reason about the particles. Then open **Choose a separation method**. Check which part you can collect with each method, especially when the goal changes from recovering salt to recovering water.
 
 <InteractiveSlot
   widgetId="substance-sorting"
@@ -110,6 +95,29 @@ Classify all 12 samples and justify each bin using particles. Then use the decis
   ]}
   fallbackTask="Classify the 12 samples, then choose a method for each of the five goals. Explain why two clear liquids can have different particle models."
 />
+
+<ForumPrompt threadId="home-mixtures" title="Matter in my home" prompt="Post an example of a household mixture, name its parts, then explain how you would separate it. Read a peer example and suggest one improvement." />
+
+<JournalPrompt week={1} prompt="Explain how your view of clear salt water changed. Name the property that helped you separate your sample." />
+
+Add a separation term and a familiar example to the [glossary](/course/glossary).
+
+<LessonReview>
+
+<DiagnosticProbe
+  id="clarity"
+  question="What does a clear liquid’s appearance tell you by itself?"
+  options={[
+    "It is a pure substance.",
+    "It can be pure water or a uniform mixture.",
+    "It cannot contain salt."
+  ]}
+  revealNote="Look at the two clear samples. A particle model or another observation is needed to decide what they contain."
+/>
+
+<TransferCheck  />
+
+<WriteResponse id="separation-plan" prompt="Sketch a plan to recover dry sand and salt from a fresh sample. Label the liquid to keep after filtration, and explain why." />
 
 <FormativeCheck
   id="bulk-or-particles"
@@ -154,6 +162,31 @@ Classify all 12 samples and justify each bin using particles. Then use the decis
     }
   ]}
 />
+
+<EnjoymentCard
+  kind="board"
+  title="Matter in my home"
+  items={[
+    {
+      "question": "Tea strained before serving",
+      "options": [
+        "Filtration",
+        "Magnetism"
+      ],
+      "note": "A strainer holds back tea leaves. Share another safe household example."
+    },
+    {
+      "question": "Rice mixed with small stones",
+      "options": [
+        "A non-uniform mixture",
+        "A compound"
+      ],
+      "note": "The visible pieces remain separate. Compare the evidence with a classmate’s example."
+    }
+  ]}
+/>
+
+</LessonReview>
 
 <MasteryCheck
   id="unit-1"
@@ -274,34 +307,5 @@ Classify all 12 samples and justify each bin using particles. Then use the decis
     "ink-travel": "CLO2"
   }}
 />
-
-<EnjoymentCard
-  kind="board"
-  title="Matter in my home"
-  items={[
-    {
-      "question": "Tea strained before serving",
-      "options": [
-        "Filtration",
-        "Magnetism"
-      ],
-      "note": "A strainer holds back tea leaves. Share another safe household example."
-    },
-    {
-      "question": "Rice mixed with small stones",
-      "options": [
-        "A non-uniform mixture",
-        "A compound"
-      ],
-      "note": "The visible pieces remain separate. Compare the evidence with a classmate’s example."
-    }
-  ]}
-/>
-
-<ForumPrompt threadId="home-mixtures" title="Matter in my home" prompt="Post an example of a household mixture, name its parts, then explain how you would separate it. Read a peer example and suggest one improvement." />
-
-Add a separation term with a familiar example to the [Shared Glossary Wiki](/course/glossary).
-
-<JournalPrompt week={1} prompt="Explain how your view of clear salt water changed. Name the property that helped you separate your sample." />
 
 </KolbStage>

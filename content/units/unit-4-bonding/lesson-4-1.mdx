@@ -28,40 +28,31 @@
 }
 ---
 
-<KolbStage stage="concrete" title="Look closer at a grain of salt" minutes={8}>
+<KolbStage stage="concrete" title="A grain of salt" minutes={8}>
 
-A grain of table salt looks like a small crystal. NaCl is written on a bottle as a simple formula. At the particle level, ask whether a grain is made of separate one-to-one pairs or a pattern that carries on in three dimensions.
-
-<DiagnosticProbe
-  id="nacl-picture"
-  question="Which sketch best represents solid NaCl?"
-  options={[
-    "Separate NaCl molecules",
-    "Alternating sodium and chloride ions in a repeating lattice",
-    "Uncharged sodium and chlorine atoms in random positions"
-  ]}
-  revealNote="We will zoom out after forming a pair of oppositely charged ions. Compare the ratio with the way particles are arranged."
-/>
+A grain of table salt is a crystal. The formula <Chem formula="NaCl" label="sodium chloride" /> tells you which ions are present and gives their count ratio. The repeating model shows how neighbours continue in three directions throughout the crystal.
 
 </KolbStage>
 
-<KolbStage stage="reflective" title="Predict where the electrons go" minutes={7}>
+<KolbStage stage="reflective" title="Transfer an electron or share a pair" minutes={7}>
 
-Neutral sodium starts with 2, 8, 1; neutral chlorine starts with 2, 8, 7. Predict what changes if one outer electron moves from sodium to chlorine. Compare with a water molecule, where the oxygen and hydrogen atoms share electrons.
+Neutral sodium has the shell list <MathNotation tex="2,8,1" label="two, eight, one" />, and neutral chlorine has <MathNotation tex="2,8,7" label="two, eight, seven" />. In the transfer model, sodium loses one electron to chlorine. The products are a positive sodium ion and a negative chloride ion. Their proton counts stay the same.
 
-<WriteResponse id="transfer-prediction" prompt="Write both resulting ion charges and explain what would happen to their proton counts. Sketch one shared pair in water." />
+A covalent model uses shared pairs. In water, an oxygen atom shares one pair with each of its two hydrogen neighbours.
 
 </KolbStage>
 
-<KolbStage stage="abstract" title="Transfer and sharing describe different models" minutes={13}>
+<KolbStage stage="abstract" title="Compare a lattice with a molecule" minutes={13}>
 
-An ionic model describes transfer and attraction. Na loses one outer electron and becomes Na⁺ (2, 8); Cl gains it and becomes Cl⁻ (2, 8, 8). Opposite charges attract. In solid salt, each ion has neighbours in more than one direction. NaCl is the simplest 1:1 ratio.
+Each sodium ion has several chloride neighbours. The 1:1 count ratio repeats through the solid. Opposite charges attract throughout the lattice.
+
+One <Chem formula="H2O" label="water molecule" /> is bent. Its oxygen atom has two shared pairs and two unshared pairs. One <Chem formula="CH4" label="methane molecule" /> has four shared pairs in a tetrahedral arrangement. A flat dot-and-cross diagram helps count pairs. The spatial model shows bond directions. Dots and crosses mark the source of each electron.
+
+In the comparison example, one <Chem formula="Mg^{2+}" label="magnesium ion" /> balances one <Chem formula="O^{2-}" label="oxide ion" />. That count ratio gives <Chem formula="MgO" label="magnesium oxide" />.
+
+<ModelWalkthrough title="From neutral atoms to a lattice" frames={[{"name": "Before transfer", "explanation": "Sodium and chlorine have their original electron counts.", "formula": "Na + Cl", "label": "sodium atom plus chlorine atom"}, {"name": "Transfer", "explanation": "One electron moves to chlorine. Each atom becomes a charged ion.", "formula": "Na + Cl -> Na+ + Cl-", "label": "sodium and chlorine atoms form sodium and chloride ions"}, {"name": "Zoom out", "explanation": "Many ions form a repeating solid with a one-to-one count ratio.", "formula": "NaCl(s)", "label": "solid sodium chloride"}]} />
 
 <Diagram src="/images/lattice.svg" alt="Alternating sodium and chloride ions shown in a repeating pattern." />
-
-A covalent model represents a bond as a shared pair of electrons. In H₂O, oxygen shares one pair with each hydrogen and has two unshared pairs. The water molecule is bent. In CH₄, carbon shares four pairs with four hydrogen atoms. In three dimensions methane is tetrahedral; a flat dot-and-cross drawing records counts rather than angles.
-
-For comparison only, Mg loses two electrons and oxygen gains two in the simple MgO model. The resulting Mg²⁺ and O²⁻ make a charge-balanced 1:1 ratio. In a dot-and-cross picture, symbols identify the origin of electrons; the electrons themselves are alike.
 
 <AudioGlossaryStrip termIds={["cation","anion","ionic-lattice","shared-pair","molecule"]} />
 
@@ -69,7 +60,7 @@ For comparison only, Mg loses two electrons and oxygen gains two in the simple M
 
 <KolbStage stage="active" title="Build both kinds of bond" minutes={17}>
 
-Transfer one electron in the salt model. Zoom out and compare the repeating 2D slice with the optional 3D lattice. Build two shared pairs for water, then four for methane. Compare the dot-and-cross count with the 3D shape.
+Transfer one electron, zoom out, and compare the repeating 2D slice with the 3D lattice. In **Covalent sharing**, add two shared pairs for water and four for methane. Compare which details you can see in the flat and spatial models.
 
 <InteractiveSlot
   widgetId="bonding-simulator"
@@ -92,6 +83,25 @@ Transfer one electron in the salt model. Zoom out and compare the repeating 2D s
   ]}
   fallbackTask="For each panel, draw the electron’s location and label whether it is transferred, shared, or unshared. Explain why the salt formula describes a ratio."
 />
+
+<ForumPrompt threadId="one-pair" title="One pair or a crowd?" prompt="Describe what appears as you zoom out. In a peer response, check what the 1:1 ratio counts." />
+
+<JournalPrompt week={4} prompt="Explain the distinction between an ion ratio and an atom count in one molecule." />
+
+<LessonReview>
+
+<DiagnosticProbe
+  id="nacl-picture"
+  question="Which sketch best represents solid NaCl?"
+  options={[
+    "Separate NaCl molecules",
+    "Alternating sodium and chloride ions in a repeating lattice",
+    "Uncharged sodium and chlorine atoms in random positions"
+  ]}
+  revealNote="The zoomed-out model shows a repeating lattice. The 1:1 ratio compares how many ions of each kind it contains."
+/>
+
+<WriteResponse id="transfer-prediction" prompt="Write both charges after the electron transfer. Explain why the proton counts stay the same, then sketch one shared pair in water." />
 
 <FormativeCheck
   id="bond-models"
@@ -206,8 +216,6 @@ Transfer one electron in the salt model. Zoom out and compare the repeating 2D s
   ]}
 />
 
-<ForumPrompt threadId="one-pair" title="One pair or a crowd?" prompt="Describe what appears as you zoom out. In a peer response, check what the 1:1 ratio counts." />
-
-<JournalPrompt week={4} prompt="Explain the distinction between an ion ratio and an atom count in one molecule." />
+</LessonReview>
 
 </KolbStage>

@@ -34,6 +34,39 @@ export const blockSchemas = {
     title: text,
     minutes: z.number().int().positive(),
   }),
+  LessonReview: z.strictObject({}),
+  Chem: z.strictObject({
+    formula: text,
+    label: text,
+    display: z.boolean().optional(),
+  }),
+  MathNotation: z.strictObject({
+    tex: text,
+    label: text,
+    display: z.boolean().optional(),
+  }),
+  ModelWalkthrough: z
+    .strictObject({
+      title: text,
+      frames: z
+        .array(
+          z.strictObject({
+            name: text,
+            explanation: text,
+            formula: text.optional(),
+            label: text.optional(),
+          }),
+        )
+        .min(2),
+    })
+    .refine(
+      ({ frames }) =>
+        new Set(frames.map((frame) => frame.name)).size === frames.length &&
+        frames.every(
+          (frame) => Boolean(frame.formula) === Boolean(frame.label),
+        ),
+      "Use unique frame names and pair every formula with a spoken label.",
+    ),
   Diagram: z.strictObject({
     src: image,
     alt: text,

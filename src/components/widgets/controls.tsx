@@ -1,8 +1,11 @@
 "use client";
+
 import type { TablerIcon } from "@tabler/icons-react";
 import IconMinus from "@tabler/icons-react/icons/IconMinus";
 import IconPlus from "@tabler/icons-react/icons/IconPlus";
 import { type ReactNode, useId, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/fields";
 import { AppIcon } from "@/components/ui/icon";
 export function Lab({
   title,
@@ -41,15 +44,15 @@ export function Choices<T extends string>({
     <fieldset className="lab-choices lab-switcher">
       <legend className="sr-only">{label}</legend>
       {values.map((value) => (
-        <button
-          className="button secondary"
+        <Button
+          variant="secondary"
           type="button"
           aria-pressed={value === current}
           key={value}
           onClick={() => onChange(value)}
         >
           {value}
-        </button>
+        </Button>
       ))}
     </fieldset>
   );
@@ -70,25 +73,25 @@ export function Counter({
   return (
     <div className="lab-counter">
       <span>{label}</span>
-      <button
-        className="icon-button"
+      <Button
+        variant="icon"
         type="button"
         aria-label={`Decrease ${label}`}
         disabled={value <= min}
         onClick={() => onChange(value - 1)}
       >
         <AppIcon glyph={IconMinus} size="small" />
-      </button>
+      </Button>
       <output aria-label={label}>{value}</output>
-      <button
-        className="icon-button"
+      <Button
+        variant="icon"
         type="button"
         aria-label={`Increase ${label}`}
         disabled={value >= max}
         onClick={() => onChange(value + 1)}
       >
         <AppIcon glyph={IconPlus} size="small" />
-      </button>
+      </Button>
     </div>
   );
 }
@@ -113,7 +116,7 @@ export function AnswerChoice({
       <div className="question-options">
         {options.map((option, index) => (
           <label key={option}>
-            <input
+            <Input
               type="radio"
               name={id}
               checked={selected === index}

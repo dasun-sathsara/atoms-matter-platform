@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 export function Recovery({ retry }: { retry: () => void }) {
   const [online, setOnline] = useState(true);
   useEffect(() => {
@@ -21,9 +22,9 @@ export function Recovery({ retry }: { retry: () => void }) {
         Work saved in this browser is still available when the page reloads.
       </p>
       <div className="actions">
-        <button type="button" className="button primary" onClick={retry}>
+        <Button type="button" variant="primary" onClick={retry}>
           Try again
-        </button>
+        </Button>
         <Link className="button secondary" href="/course">
           Course curriculum
         </Link>
@@ -43,13 +44,13 @@ export function LoadingNotice() {
         {slow ? "This page is taking longer than expected." : "Loading lesson…"}
       </p>
       {slow && (
-        <button
+        <Button
           type="button"
-          className="button secondary"
+          variant="secondary"
           onClick={() => window.location.reload()}
         >
           Reload page
-        </button>
+        </Button>
       )}
     </main>
   );

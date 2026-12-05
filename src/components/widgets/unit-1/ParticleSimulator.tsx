@@ -7,6 +7,8 @@ import IconPlayerPlay from "@tabler/icons-react/icons/IconPlayerPlay";
 import IconRotate from "@tabler/icons-react/icons/IconRotate";
 import IconTemperature from "@tabler/icons-react/icons/IconTemperature";
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/fields";
 import { AppIcon } from "@/components/ui/icon";
 import {
   airTemperature,
@@ -155,16 +157,22 @@ export default function ParticleSimulator({
       </header>
       <fieldset className="segmented experiment-tabs">
         <legend className="sr-only">Choose an experiment</legend>
-        <button
+        <Button
+          variant="bare"
           type="button"
           aria-pressed={!air}
           onClick={() => choose("water")}
         >
           Heat water
-        </button>
-        <button type="button" aria-pressed={air} onClick={() => choose("air")}>
+        </Button>
+        <Button
+          variant="bare"
+          type="button"
+          aria-pressed={air}
+          onClick={() => choose("air")}
+        >
           Compress air
-        </button>
+        </Button>
       </fieldset>
       <div className="lab-view">
         <div className="lab-view-label">
@@ -207,7 +215,7 @@ export default function ParticleSimulator({
             <label className="temperature-label">
               <AppIcon glyph={IconTemperature} /> Water temperature{" "}
               <output aria-hidden="true">{temperature} °C</output>
-              <input
+              <Input
                 type="range"
                 aria-label="Water temperature"
                 min={0}
@@ -225,9 +233,9 @@ export default function ParticleSimulator({
         )}
         <div className="lab-actions">
           {air && (
-            <button
+            <Button
               type="button"
-              className="button secondary"
+              variant="secondary"
               aria-pressed={compressed}
               onClick={() => {
                 const next = !compressed;
@@ -239,17 +247,17 @@ export default function ParticleSimulator({
             >
               <AppIcon glyph={IconArrowsDiagonalMinimize2} />
               {compressed ? "Release plunger" : "Press plunger"}
-            </button>
+            </Button>
           )}
           {!compact && (
-            <button type="button" className="button secondary" onClick={record}>
+            <Button type="button" variant="secondary" onClick={record}>
               Record observation
-            </button>
+            </Button>
           )}
           <span className="lab-spacer" />
-          <button
+          <Button
             type="button"
-            className="icon-button"
+            variant="icon"
             aria-label={running ? "Pause particles" : "Play particles"}
             onClick={() => setRunning(!running)}
           >
@@ -258,10 +266,10 @@ export default function ParticleSimulator({
             ) : (
               <AppIcon glyph={IconPlayerPlay} />
             )}
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            className="icon-button"
+            variant="icon"
             aria-label="Reset experiment"
             onClick={() => {
               if (air) setCompressed(false);
@@ -271,7 +279,7 @@ export default function ParticleSimulator({
             }}
           >
             <AppIcon glyph={IconRotate} />
-          </button>
+          </Button>
         </div>
         <p className="model-state" role="status">
           {announcement ||

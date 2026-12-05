@@ -1,6 +1,8 @@
 "use client";
+
 import IconAtom from "@tabler/icons-react/icons/IconAtom";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import {
   classroomIsotopes,
   elements,
@@ -68,14 +70,14 @@ export default function BohrAtomBuilder() {
           <p>Hold proton number fixed within each pair. What changes?</p>
           <div className="actions">
             {targets.map((item) => (
-              <button
+              <Button
                 type="button"
-                className="button secondary"
+                variant="secondary"
                 key={item.label}
                 onClick={() => load(item.p, item.n)}
               >
                 {item.label}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
@@ -84,9 +86,9 @@ export default function BohrAtomBuilder() {
         <div className="lab-examples">
           <p>{target.clue}</p>
           <div className="actions">
-            <button
+            <Button
               type="button"
-              className="button primary"
+              variant="primary"
               onClick={() =>
                 setResult(
                   p === target.p && n === target.n && e === target.e
@@ -96,17 +98,17 @@ export default function BohrAtomBuilder() {
               }
             >
               Check mystery atom
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
-              className="button secondary"
+              variant="secondary"
               onClick={() => {
                 setRiddle((riddle + 1) % mysteries.length);
                 setResult("");
               }}
             >
               Next riddle
-            </button>
+            </Button>
           </div>
           {result && <p role="status">{result}</p>}
         </div>

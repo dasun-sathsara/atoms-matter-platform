@@ -28,40 +28,35 @@
 }
 ---
 
-<KolbStage stage="concrete" title="When does a salt circuit light?" minutes={6}>
+<KolbStage stage="concrete" title="One salt, three circuit readings" minutes={6}>
 
-Compare three samples in a virtual circuit: a dry salt crystal, molten sodium chloride, and salt water. Each sample has sodium and chloride in it. Decide what could make the bulb behave differently.
-
-<DiagnosticProbe
-  id="bulb-prediction"
-  question="Which samples are expected to light the virtual bulb?"
-  options={[
-    "Solid alone",
-    "Molten salt and salt water",
-    "All three because each contains ions"
-  ]}
-  revealNote="Compare where the charged particles are and whether they can travel through each sample."
-/>
+A dry salt crystal, molten salt and salt water contain sodium and chloride ions. The virtual circuit lights for the last two samples. The particle views show which charges can travel through each sample.
 
 </KolbStage>
 
-<KolbStage stage="reflective" title="Predict the carrier" minutes={6}>
+<KolbStage stage="reflective" title="Identify the mobile charge carrier" minutes={6}>
 
-Think back to the zoomed-out sodium chloride lattice. Its ions can vibrate while retained in fixed positions. Write predictions for solid salt, molten salt, salt water, distilled water and sugar solution. Name the particles you expect to carry charge.
+Ions can vibrate in a solid salt crystal, but they stay near their lattice positions. When the crystal melts, both types of ion can move through the sample. In salt water, water surrounds the separated ions, and they can move through the solution.
 
-<WriteResponse id="five-bulb-predictions" prompt="Predict on or off for all five samples. For each one, name the particle that could carry charge, or explain why the bulb stays off." />
+Sugar dissolves mainly as neutral molecules. Distilled water has very few ions of its own. Both samples leave this model bulb off. The bulb cannot detect every weak current.
 
 </KolbStage>
 
-<KolbStage stage="abstract" title="Compare what can move" minutes={9}>
+<KolbStage stage="abstract" title="Link the reading to symbols" minutes={9}>
 
-Current through a salt sample requires mobile charged particles. In solid NaCl the ions cannot travel across the crystal, so the bulb stays off. In the melt the same kinds of ions are free to move. In water, dissolved sodium and chloride ions can move through solution.
+When sodium chloride dissolves, the ions separate and disperse in water.
 
-**Worked comparison:** Salt water and sugar solution can both look clear. Salt supplies mobile ions. Sucrose dissolves as neutral molecules and the model bulb stays off. Distilled water still contains a very small concentration of ions; a simple classroom bulb remains off.
+<Chem formula="NaCl(s) -> Na+(aq) + Cl-(aq)" label="solid sodium chloride separates into aqueous sodium ions and aqueous chloride ions" display={true} />
+
+The letters in parentheses give the physical state or surroundings. The raised signs tell you the charge of one ion. The plus between terms means both ions are present in the solution.
+
+Compare the melting points of the named substances in the textbook table. Each value describes that substance. A few examples cannot establish a melting-point rule for every ionic or molecular substance.
+
+<ModelWalkthrough title="Compare the same salt in three conditions" frames={[{"name": "Solid crystal", "explanation": "Ions stay near fixed positions. The bulb stays off.", "formula": "NaCl(s)", "label": "solid sodium chloride"}, {"name": "Molten salt", "explanation": "Both types of ion can travel through the melt.", "formula": "NaCl(l)", "label": "liquid sodium chloride"}, {"name": "Salt solution", "explanation": "Dispersed ions can travel through the solution.", "formula": "Na+(aq) + Cl-(aq)", "label": "aqueous sodium and chloride ions"}]} />
+
+[Grade 10 Science, Table 10.5, p. 185](https://e-thaksalawa.moe.gov.lk/lcms/pluginfile.php/46037/mod_resource/content/2/Chap%2010%20-%20Chemical%20Bonds.compressed.pdf#page=18). These are selected textbook entries and rounded values as printed.
 
 <Diagram src="/images/conductivity.svg" alt="An unlit bulb for fixed ions in solid NaCl, and a lit bulb when ions can move." />
-
-In the melting-point table compare the named examples. Use the temperatures to identify when each named substance can melt under the stated conditions, rather than making a single melting-point rule for all compounds.
 
 <LessonTable
   caption="Selected melting points from Table 10.5"
@@ -77,15 +72,15 @@ In the melting-point table compare the named examples. Use the temperatures to i
   ]}
 />
 
-[Grade 10 Science, Table 10.5, p. 185](https://e-thaksalawa.moe.gov.lk/lcms/pluginfile.php/46037/mod_resource/content/2/Chap%2010%20-%20Chemical%20Bonds.compressed.pdf#page=18). These are selected textbook entries and rounded values as printed.
-
 <AudioGlossaryStrip termIds={["conductivity","mobile-ion","dissolved","molten"]} />
 
 </KolbStage>
 
-<KolbStage stage="active" title="Test five samples and transfer to KCl" minutes={24}>
+<KolbStage stage="active" title="Test five samples and apply the model to KCl" minutes={24}>
 
-Test each sample in the virtual lab. Compare the lamp result with the ion view, then open Melting points. In Lite Mode use the same five samples from the table and draw the carriers before checking.
+In the virtual circuit, test all five samples. Compare the lamp and the particle window for dry salt and molten salt, then compare salt water with sugar solution. Open **Melting points** to check the named substances against the textbook table.
+
+The capstone uses a different salt containing potassium and chlorine. Potassium has one outer electron and chlorine has seven. Apply the chain you used for sodium chloride, from neutral atoms to ions, the formula, and the solid and molten circuit results.
 
 <InteractiveSlot
   widgetId="bond-property-lab"
@@ -109,6 +104,25 @@ Test each sample in the virtual lab. Compare the lamp result with the ion view, 
   ]}
   fallbackTask="Predict each result, then reveal the result column. Draw fixed ions for dry salt and mobile ions for the melt. Explain why two clear solutions can give different results."
 />
+
+<ForumPrompt threadId="kcl-review" title="KCl peer review" prompt="Share your KCl explanation without copying the model answer. Identify one correct shell, symbol or particle link in a peer reply, and ask one clarifying question." />
+
+<JournalPrompt week={4} prompt="What connects particle counts, bonding, and electrical conduction? Give one example you can now explain." />
+
+<LessonReview>
+
+<DiagnosticProbe
+  id="bulb-prediction"
+  question="Which samples are expected to light the virtual bulb?"
+  options={[
+    "Solid alone",
+    "Molten salt and salt water",
+    "All three because each contains ions"
+  ]}
+  revealNote="Compare where the charged particles are and whether they can travel through each sample."
+/>
+
+<WriteResponse id="five-bulb-predictions" prompt="Use the lab readings to explain each result. Identify a mobile charge carrier or explain why the current is too small to light the bulb." />
 
 <FormativeCheck
   id="nacl-revision"
@@ -134,6 +148,24 @@ Test each sample in the virtual lab. Compare the lamp result with the ion view, 
     }
   ]}
 />
+
+<EnjoymentCard
+  kind="poll"
+  title="Chemistry journey poll"
+  items={[
+    {
+      "question": "Which explanation now feels strongest?",
+      "options": [
+        "The way ions move",
+        "The way electron counts predict an ion",
+        "The way a ratio describes a lattice"
+      ],
+      "note": "Choose a topic and give one piece of evidence from your lab or capstone."
+    }
+  ]}
+/>
+
+</LessonReview>
 
 <MasteryCheck
   id="unit-4"
@@ -255,10 +287,6 @@ Test each sample in the virtual lab. Compare the lamp result with the ion view, 
   }}
   title="Unit 4 mastery check"
 />
-
-### Transfer case: potassium chloride
-
-A sealed teaching kit has an unlabelled salt known to contain potassium and chlorine only. It shows the same bulb pattern as the solid and molten salt comparison. Use the periodic and bonding models to make a particle-level case for KCl.
 
 <MasteryCheck
   id="kcl-capstone"
@@ -401,26 +429,6 @@ A sealed teaching kit has an unlabelled salt known to contain potassium and chlo
   title="KCl transfer capstone"
 />
 
-<EnjoymentCard
-  kind="poll"
-  title="Chemistry journey poll"
-  items={[
-    {
-      "question": "Which explanation now feels strongest?",
-      "options": [
-        "The way ions move",
-        "The way electron counts predict an ion",
-        "The way a ratio describes a lattice"
-      ],
-      "note": "Choose a topic and give one piece of evidence from your lab or capstone."
-    }
-  ]}
-/>
-
 <CompletionBadge  />
-
-<ForumPrompt threadId="kcl-review" title="KCl peer review" prompt="Share your KCl explanation without copying the model answer. Identify one correct shell, symbol or particle link in a peer reply, and ask one clarifying question." />
-
-<JournalPrompt week={4} prompt="What connects particle counts, bonding, and electrical conduction? Give one example you can now explain." />
 
 </KolbStage>

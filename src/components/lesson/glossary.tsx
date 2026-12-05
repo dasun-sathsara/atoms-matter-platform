@@ -4,18 +4,17 @@ import { glossary } from "@content/glossary";
 import * as Popover from "@radix-ui/react-popover";
 import IconVolume2 from "@tabler/icons-react/icons/IconVolume2";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { useStaticMode } from "@/components/shell/preferences";
+import { Button } from "@/components/ui/button";
 import { AppIcon } from "@/components/ui/icon";
 import { type Term, useCourse } from "@/lib/storage/store";
 
 export function SayTerm({ term }: { term: Term }) {
-  const staticMode = useStaticMode();
   const [status, setStatus] = useState("");
   return (
     <>
-      <button
+      <Button
         type="button"
-        className="icon-button"
+        variant="icon"
         aria-label={`Hear ${term.title}`}
         onClick={() => {
           setStatus("");
@@ -33,13 +32,12 @@ export function SayTerm({ term }: { term: Term }) {
             };
             window.speechSynthesis.speak(utterance);
           }
-          if (term.audio && !staticMode)
-            void new Audio(term.audio).play().catch(speak);
+          if (term.audio) void new Audio(term.audio).play().catch(speak);
           else speak();
         }}
       >
         <AppIcon glyph={IconVolume2} />
-      </button>
+      </Button>
       {status && <small role="status">{status}</small>}
     </>
   );
@@ -190,13 +188,13 @@ export function TermCard({ term }: { term: Term }) {
             : "Earlier local entry · unreviewed"}
       </p>
       {term.ownerId === owner && (
-        <button
-          className="button ghost"
+        <Button
+          variant="ghost"
           type="button"
           onClick={() => remove("term", term.id)}
         >
           Remove my entry
-        </button>
+        </Button>
       )}
     </article>
   );

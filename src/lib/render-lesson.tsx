@@ -14,6 +14,8 @@ import {
 import { PracticeEvidence, TransferCheck } from "@/components/lesson/evidence";
 import { AudioGlossaryStrip, GlossaryTerm } from "@/components/lesson/glossary";
 import { Diagram, InteractiveSlot } from "@/components/lesson/interactive";
+import { Chem, MathNotation } from "@/components/lesson/notation";
+import { ModelSequence } from "@/components/lesson/sequence";
 import {
   CompletionBadge,
   PatternBingo,
@@ -22,6 +24,43 @@ import {
 } from "@/components/lesson/study";
 import { KolbStage } from "@/components/lesson/workspace";
 import type { BlockName } from "./lesson-blocks";
+
+function LessonReview({ children }: { children: React.ReactNode }) {
+  return (
+    <section className="lesson-review" aria-labelledby="lesson-review">
+      <h3 id="lesson-review" tabIndex={-1}>
+        Review questions
+      </h3>
+      {children}
+    </section>
+  );
+}
+
+function ModelWalkthrough({
+  title,
+  frames,
+}: {
+  title: string;
+  frames: {
+    name: string;
+    explanation: string;
+    formula?: string;
+    label?: string;
+  }[];
+}) {
+  return (
+    <ModelSequence
+      title={title}
+      frames={frames.map(({ formula, label, ...frame }) => ({
+        ...frame,
+        notation:
+          formula && label ? (
+            <Chem formula={formula} label={label} display />
+          ) : undefined,
+      }))}
+    />
+  );
+}
 
 function LessonTable({
   caption,
@@ -59,6 +98,10 @@ function LessonTable({
 }
 
 const components = {
+  Chem,
+  MathNotation,
+  ModelWalkthrough,
+  LessonReview,
   LessonTable,
   Diagram,
   KolbStage,

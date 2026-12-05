@@ -1,6 +1,9 @@
 "use client";
+
 import IconCirclesRelation from "@tabler/icons-react/icons/IconCirclesRelation";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { NativeSelect } from "@/components/ui/fields";
 import { elements, notation, shellCounts } from "@/lib/chemistry/first-twenty";
 import { AnswerChoice, Choices, Lab } from "../controls";
 import ShellDiagram from "./ShellDiagram";
@@ -15,22 +18,22 @@ export default function ShellMode() {
     <Lab title="Atom builder · shell mode" glyph={IconCirclesRelation}>
       <div className="lab-examples actions">
         {[3, 8, 10, 11, 17, 20].map((id) => (
-          <button
+          <Button
             type="button"
-            className="button secondary"
+            variant="secondary"
             aria-pressed={z === id}
             onClick={() => setZ(id)}
             key={id}
           >
             {elements[id - 1].symbol}
-          </button>
+          </Button>
         ))}
       </div>
       <div className="lab-grid">
         <div className="lab-work">
           <label>
             Neutral atom{" "}
-            <select
+            <NativeSelect
               aria-label="Neutral atom"
               value={z}
               onChange={(event) => setZ(Number(event.target.value))}
@@ -40,7 +43,7 @@ export default function ShellMode() {
                   {item.z} · {item.name}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </label>
           <Choices
             label="Shell view"

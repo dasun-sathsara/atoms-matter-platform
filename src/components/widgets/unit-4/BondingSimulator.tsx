@@ -1,10 +1,12 @@
 "use client";
+
 import IconCube from "@tabler/icons-react/icons/IconCube";
 import IconLayersIntersect from "@tabler/icons-react/icons/IconLayersIntersect";
 import IconTopologyRing3 from "@tabler/icons-react/icons/IconTopologyRing3";
 import IconTransfer from "@tabler/icons-react/icons/IconTransfer";
 import dynamic from "next/dynamic";
 import { useCallback, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { AppIcon } from "@/components/ui/icon";
 import { Choices, Lab } from "../controls";
 import { SaltModel } from "../registry";
@@ -155,28 +157,28 @@ export default function BondingSimulator() {
                 ? "Na⁺ (2, 8) + Cl⁻ (2, 8, 8)"
                 : "Na (2, 8, 1) + Cl (2, 8, 7)"}
             </p>
-            <button
+            <Button
               type="button"
-              className="button primary"
+              variant="primary"
               disabled={transferred}
               onClick={() => setTransferred(true)}
             >
               <AppIcon glyph={IconTransfer} size="small" /> Transfer one
               electron
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
-              className="button secondary"
+              variant="secondary"
               disabled={!transferred || zoom}
               onClick={() => setZoom(true)}
             >
               <AppIcon glyph={IconLayersIntersect} size="small" /> Zoom out to
               the lattice
-            </button>
+            </Button>
             {transferred && (
-              <button
+              <Button
                 type="button"
-                className="button ghost"
+                variant="ghost"
                 onClick={() => {
                   setZoom(false);
                   setTransferred(false);
@@ -185,7 +187,7 @@ export default function BondingSimulator() {
                 }}
               >
                 Reset transfer
-              </button>
+              </Button>
             )}
             <p className="lab-note">
               {zoom
@@ -249,17 +251,17 @@ export default function BondingSimulator() {
                   ? "Oxygen contributes one electron to each O–H bond and keeps two lone pairs."
                   : "Carbon contributes one electron to each of four C–H bonds. Each hydrogen contributes one."}
               </p>
-              <button
+              <Button
                 type="button"
-                className="button primary"
+                variant="primary"
                 disabled={links === limit}
                 onClick={() => setLinks(links + 1)}
               >
                 Add shared pair
-              </button>
+              </Button>
               {links > 0 && (
-                <button
-                  className="button ghost"
+                <Button
+                  variant="ghost"
                   type="button"
                   onClick={() => {
                     setLinks(0);
@@ -267,7 +269,7 @@ export default function BondingSimulator() {
                   }}
                 >
                   Reset shared pairs
-                </button>
+                </Button>
               )}
               <p className="lab-readout" aria-live="polite">
                 {links} / {limit} shared pairs ·{" "}
@@ -298,9 +300,9 @@ export default function BondingSimulator() {
       {((ionic && zoom) || (!ionic && links === limit)) && (
         <fieldset className="model-toolbar">
           <legend className="sr-only">Model display</legend>
-          <button
+          <Button
             type="button"
-            className="button secondary"
+            variant="secondary"
             onClick={() => {
               setDimension(dimension === "3D" ? "2D" : "3D");
               setStatus("");
@@ -315,7 +317,7 @@ export default function BondingSimulator() {
               : dimension === "failed"
                 ? "Retry 3D model"
                 : "Open 3D model"}
-          </button>
+          </Button>
           {dimension === "3D" && (
             <Choices
               label="3D preset angle"

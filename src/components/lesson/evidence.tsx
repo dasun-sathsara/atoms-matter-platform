@@ -1,5 +1,7 @@
 "use client";
+
 import { useStaticMode } from "@/components/shell/preferences";
+import { Textarea } from "@/components/ui/fields";
 import {
   airTemperature,
   markerDiameter,
@@ -12,7 +14,7 @@ function initialIdea(prediction?: string, selected?: number) {
   return (
     prediction ||
     (selected === undefined
-      ? "No prediction recorded."
+      ? "No explanation saved."
       : [
           "The particles get smaller.",
           "The arrangement changes.",
@@ -31,9 +33,9 @@ export function PracticeEvidence() {
   const baseline = lessons["lesson-1-1"];
   return (
     <section className="evidence-panel">
-      <h3>Compare your prediction with evidence</h3>
+      <h3>Compare the chamber readings</h3>
       <blockquote>
-        <strong>Your prediction</strong>
+        <strong>Your saved explanation</strong>
         <p>
           {initialIdea(baseline?.prediction, baseline?.answers["gas-shrink"])}
         </p>
@@ -70,7 +72,7 @@ export function PracticeEvidence() {
       <p className="small-note">
         Saved in this browser. Keep personal details out of your response.
       </p>
-      <textarea
+      <Textarea
         id="syringe-explanation"
         rows={3}
         maxLength={1000}
@@ -95,7 +97,7 @@ export function TransferCheck() {
       <p className="small-note">
         Saved in this browser. Keep personal details out of your response.
       </p>
-      <textarea
+      <Textarea
         id="transfer-air"
         rows={3}
         maxLength={1000}

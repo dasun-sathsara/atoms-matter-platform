@@ -9,6 +9,8 @@ import IconUserCircle from "@tabler/icons-react/icons/IconUserCircle";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input, NativeSelect } from "@/components/ui/fields";
 import { AppIcon } from "@/components/ui/icon";
 import {
   examiner,
@@ -109,7 +111,7 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
             <form className="form-stack" onSubmit={create}>
               <label>
                 Alias
-                <input
+                <Input
                   name="alias"
                   required
                   maxLength={36}
@@ -120,24 +122,25 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
               </label>
               <label>
                 Glossary language
-                <select name="helper">
+                <NativeSelect name="helper">
                   {helpers.map((helper) => (
                     <option key={helper}>{helper}</option>
                   ))}
-                </select>
+                </NativeSelect>
               </label>
               {error && (
                 <p id="alias-error" className="error" role="alert">
                   {error}
                 </p>
               )}
-              <button className="button primary" type="submit">
+              <Button variant="primary" type="submit">
                 Create profile <AppIcon glyph={IconArrowRight} inline />
-              </button>
+              </Button>
             </form>
           ) : (
             <div className="demo-actions">
-              <button
+              <Button
+                variant="bare"
                 className="profile-choice"
                 aria-label="Continue as guest"
                 aria-describedby="profile-guest-help"
@@ -154,8 +157,9 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
                   </small>
                 </span>
                 <AppIcon glyph={IconArrowRight} inline />
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="bare"
                 className="profile-choice"
                 aria-label="Open sample learner"
                 aria-describedby="profile-sample-help"
@@ -172,8 +176,9 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
                   </small>
                 </span>
                 <AppIcon glyph={IconArrowRight} inline />
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="bare"
                 className="profile-choice"
                 aria-label="Start examiner tour"
                 aria-describedby="profile-examiner-help"
@@ -190,9 +195,10 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
                   </small>
                 </span>
                 <AppIcon glyph={IconArrowRight} inline />
-              </button>
+              </Button>
               {profiles.map((profile) => (
-                <button
+                <Button
+                  variant="bare"
                   className="profile-choice"
                   aria-label={`Open ${profile.name}`}
                   type="button"
@@ -207,7 +213,7 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
                     <small>Local profile</small>
                   </span>
                   <AppIcon glyph={IconArrowRight} inline />
-                </button>
+                </Button>
               ))}
             </div>
           )}

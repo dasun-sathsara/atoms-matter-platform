@@ -11,6 +11,7 @@ import {
   StaticModel,
 } from "@/components/lesson/interactive";
 import { useStaticMode } from "@/components/shell/preferences";
+import { Button } from "@/components/ui/button";
 import { AppIcon } from "@/components/ui/icon";
 import { ParticleSimulator, SaltModel } from "@/components/widgets/registry";
 
@@ -54,7 +55,8 @@ export function SaltExplorer() {
       <fieldset className="segmented">
         <legend className="sr-only">Salt sample</legend>
         {[false, true].map((wet) => (
-          <button
+          <Button
+            variant="bare"
             key={String(wet)}
             type="button"
             aria-pressed={aqueous === wet}
@@ -68,7 +70,7 @@ export function SaltExplorer() {
               />
             )}
             <span>{wet ? "Salt water" : "Solid salt"}</span>
-          </button>
+          </Button>
         ))}
       </fieldset>
       <div className="bridge-grid">
@@ -112,8 +114,8 @@ export function SaltExplorer() {
             )}
           </div>
           <div className="actions salt-actions">
-            <button
-              className="button secondary"
+            <Button
+              variant="secondary"
               type="button"
               disabled={staticMode}
               onClick={() => {
@@ -133,30 +135,31 @@ export function SaltExplorer() {
                 : mode === "failed"
                   ? "Retry 3D"
                   : "Open 3D model"}
-            </button>
+            </Button>
             {mode === "live" && !staticMode && (
               <fieldset className="segmented view-controls">
                 <legend className="sr-only">3D orientation</legend>
                 {Object.keys(views).map((option) => (
-                  <button
+                  <Button
+                    variant="bare"
                     type="button"
                     key={option}
                     aria-pressed={view === option}
                     onClick={() => setView(option as keyof typeof views)}
                   >
                     {option}
-                  </button>
+                  </Button>
                 ))}
               </fieldset>
             )}
             {mode === "live" && !staticMode && aqueous && (
-              <button
+              <Button
                 type="button"
-                className="button secondary"
+                variant="secondary"
                 onClick={() => setStep(step + 1)}
               >
                 <AppIcon glyph={IconArrowsMove} size="small" /> Move ions
-              </button>
+              </Button>
             )}
           </div>
           <p className="small-note" role="status">

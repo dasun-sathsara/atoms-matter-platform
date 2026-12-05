@@ -1,7 +1,6 @@
 "use client";
 
 import { threads } from "@content/seed-community";
-import * as Tabs from "@radix-ui/react-tabs";
 import IconArrowLeft from "@tabler/icons-react/icons/IconArrowLeft";
 import IconArrowRight from "@tabler/icons-react/icons/IconArrowRight";
 import IconBook2 from "@tabler/icons-react/icons/IconBook2";
@@ -25,13 +24,15 @@ import {
   GlossaryPanel,
   JournalEditor,
 } from "@/components/shell/community";
+import { Button } from "@/components/ui/button";
 import { Overlay } from "@/components/ui/dialog";
 import { AppIcon } from "@/components/ui/icon";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   type Lesson,
   type Stage,
-  stageLabels,
   stages,
+  studyStageLabels,
 } from "@/lib/schemas/lesson";
 import { canFinish, useCourse, useLearner } from "@/lib/storage/store";
 
@@ -47,7 +48,7 @@ export function useLesson() {
   if (!value) throw Error("A lesson block requires the lesson workspace.");
   return value;
 }
-const titles = ["Trigger", "Predict", "Learn", "Practice"];
+const titles = studyStageLabels;
 const href = (lesson: Lesson) =>
   `/course/${lesson.unitSlug}/${lesson.lessonSlug}`;
 
@@ -79,24 +80,42 @@ export function Workspace({
   const activeHeading = useRef<HTMLElement | null>(null);
   useEffect(() => {
     if (!ready) return;
-    const target = new URLSearchParams(window.location.search).get("stage");
-    const state = useCourse.getState();
-    const record = state.learners[profile.id]?.lessons[lesson.id];
-    const requested = target ? stages.indexOf(target as Stage) : -1;
-    if (requested >= 0 && record?.stage !== requested)
-      save(lesson.id, { stage: requested });
-    else if (!record) save(lesson.id, { stage: 0 });
+    const readStage = () => {
+      const target = new URLSearchParams(window.location.search).get("stage");
+      const record =
+        useCourse.getState().learners[profile.id]?.lessons[lesson.id];
+      const requested = target ? stages.indexOf(target as Stage) : -1;
+      if (requested >= 0 && record?.stage !== requested)
+        save(lesson.id, { stage: requested });
+      else if (!record) save(lesson.id, { stage: 0 });
+    };
+    readStage();
+    window.addEventListener("popstate", readStage);
+    return () => window.removeEventListener("popstate", readStage);
   }, [lesson.id, profile.id, ready, save]);
   useEffect(() => {
     if (!ready || current !== 3) return;
     const hash = window.location.hash;
-    if (!hash.startsWith("#checkpoint-")) return;
-    const section = document.getElementById(hash.slice(1));
+    const name = hash.slice(1);
+    if (
+      name !== "lesson-lab" &&
+      name !== "lesson-review" &&
+      !name.startsWith("checkpoint-")
+    )
+      return;
+    const section = document.getElementById(name);
     if (!section) return;
-    section.querySelector("h3")?.focus({ preventScroll: true });
+    const heading = name.startsWith("checkpoint-")
+      ? section.querySelector("h3")
+      : section;
+    heading?.focus({ preventScroll: true });
     section.scrollIntoView({ block: "start", behavior: "instant" });
   }, [current, ready]);
   function go(index: number) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("stage", stages[index]);
+    url.hash = "";
+    window.history.replaceState(null, "", url);
     save(lesson.id, { stage: index });
     requestAnimationFrame(() =>
       activeHeading.current
@@ -116,35 +135,38 @@ export function Workspace({
     <LessonContext.Provider value={{ lesson, current, open }}>
       <main className="wrap lesson-layout" id="main-content">
         <aside className="lesson-rail">
-          <Link href="/course" className="back-link">
-            <AppIcon glyph={IconArrowLeft} size="small" inline /> Curriculum
-          </Link>
-          <div className="rail-context">
-            <span>
-              Week {lesson.week} · Lesson {lesson.lessonNumber}
-            </span>
-            <p aria-hidden="true">{lesson.title}</p>
-          </div>
+          <p className="rail-title">In this lesson</p>
           <nav className="stage-stepper" aria-label="Lesson stages">
             {stages.map((stage, i) => (
-              <button
+              <Button
+                variant="bare"
                 key={stage}
                 type="button"
-                aria-label={`${i + 1}. ${titles[i]} · ${stageLabels[i]} · ${lesson.stageMinutes[i]} minutes`}
+                aria-label={`${i + 1}. ${titles[i]} · ${lesson.stageMinutes[i]} minutes${current !== i && entry?.visited?.includes(i) ? ", visited" : ""}`}
+                data-visited={entry?.visited?.includes(i) || undefined}
                 aria-current={current === i ? "step" : undefined}
                 aria-controls={`stage-${stage}`}
                 onClick={() => go(i)}
               >
                 <span className="step-number" aria-hidden="true">
-                  {i + 1}
+                  {current !== i && entry?.visited?.includes(i) ? (
+                    <AppIcon glyph={IconCheck} size="small" />
+                  ) : (
+                    i + 1
+                  )}
                 </span>
                 <span className="step-title">{titles[i]}</span>
                 <span className="step-minutes" aria-hidden="true">
                   {lesson.stageMinutes[i]}m
                 </span>
-              </button>
+              </Button>
             ))}
           </nav>
+          {current === 3 && (
+            <a className="review-link" href="#lesson-review">
+              Review questions
+            </a>
+          )}
           {finished && (
             <p className="rail-finished">
               <AppIcon glyph={IconCircleCheck} size="small" /> Lesson completed
@@ -159,33 +181,40 @@ export function Workspace({
         </aside>
         <div className="lesson-center">
           <div className="lesson-breadcrumb">
-            <span className="lesson-duration">
-              <AppIcon glyph={IconClock} size="small" />{" "}
-              {lesson.durationMinutes} min
-            </span>
+            <div className="lesson-coordinate">
+              <Link href={`/course#${lesson.unitSlug}`}>
+                Week {lesson.week}
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span>Lesson {lesson.lessonNumber}</span>
+              <span className="lesson-duration">
+                <AppIcon glyph={IconClock} size="small" />{" "}
+                {lesson.durationMinutes} min
+              </span>
+            </div>
             <fieldset className="lesson-tools">
               <legend className="sr-only">Open lesson tools</legend>
-              <button
+              <Button
                 type="button"
-                className="button ghost"
+                variant="ghost"
                 onClick={() => open("forum")}
               >
                 <AppIcon glyph={IconMessageCircle} /> Forum
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
-                className="button ghost"
+                variant="ghost"
                 onClick={() => open("glossary")}
               >
                 <AppIcon glyph={IconBook2} /> Glossary
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
-                className="button ghost"
+                variant="ghost"
                 onClick={() => open("journal")}
               >
                 <AppIcon glyph={IconNotebook} /> Journal
-              </button>
+              </Button>
             </fieldset>
           </div>
           <header className="lesson-header">
@@ -212,15 +241,15 @@ export function Workspace({
             <div className="stage-controls">
               {current === 3 ? (
                 <>
-                  <button
+                  <Button
                     type="button"
-                    className="button primary"
+                    variant="primary"
                     disabled={!actionable || finished}
                     onClick={() => save(lesson.id, { complete: true })}
                   >
                     <AppIcon glyph={IconCheck} />
                     {finished ? "Lesson finished" : "Finish lesson"}
-                  </button>
+                  </Button>
                   {!actionable && (
                     <p className="small-note">
                       {lesson.checkpointIds.length
@@ -230,18 +259,18 @@ export function Workspace({
                   )}
                 </>
               ) : (
-                <button
+                <Button
                   type="button"
-                  className="button primary"
+                  variant="primary"
                   onClick={() => go(current + 1)}
                 >
                   Continue to {titles[current + 1]}{" "}
                   <AppIcon glyph={IconArrowRight} inline />
-                </button>
+                </Button>
               )}
             </div>
           </article>
-          <footer className="lesson-footer">
+          <nav className="lesson-footer" aria-label="Lesson navigation">
             {previous && (
               <Link className="button secondary" href={href(previous)}>
                 <AppIcon glyph={IconArrowLeft} inline /> Previous lesson
@@ -252,9 +281,9 @@ export function Workspace({
                 Next lesson <AppIcon glyph={IconArrowRight} inline />
               </Link>
             )}
-            <button
+            <Button
               type="button"
-              className="button ghost"
+              variant="ghost"
               onClick={async () => {
                 setOfflineStatus("Preparing the offline copy…");
                 try {
@@ -277,9 +306,9 @@ export function Workspace({
               }}
             >
               <AppIcon glyph={IconDownload} /> Download lesson
-            </button>
+            </Button>
             <small role="status">{offlineStatus}</small>
-          </footer>
+          </nav>
         </div>
       </main>
       <Overlay
@@ -289,32 +318,32 @@ export function Workspace({
         title="Lesson tools"
         description={`Lesson ${lesson.lessonNumber}`}
       >
-        <Tabs.Root
+        <Tabs
           className="lesson-tool-tabs"
           value={tool}
           onValueChange={(value) => setTool(value as Tool)}
         >
-          <Tabs.List className="drawer-tabs" aria-label="Lesson tools">
-            <Tabs.Trigger value="forum">
+          <TabsList className="drawer-tabs" aria-label="Lesson tools">
+            <TabsTrigger value="forum">
               <AppIcon glyph={IconMessageCircle} size="small" /> Forum
-            </Tabs.Trigger>
-            <Tabs.Trigger value="glossary">
+            </TabsTrigger>
+            <TabsTrigger value="glossary">
               <AppIcon glyph={IconBook2} size="small" /> Glossary
-            </Tabs.Trigger>
-            <Tabs.Trigger value="journal">
+            </TabsTrigger>
+            <TabsTrigger value="journal">
               <AppIcon glyph={IconNotebook} size="small" /> Journal
-            </Tabs.Trigger>
-          </Tabs.List>
-          <Tabs.Content value="forum">
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="forum">
             <ForumThread threadId={thread} />
-          </Tabs.Content>
-          <Tabs.Content value="glossary">
+          </TabsContent>
+          <TabsContent value="glossary">
             <GlossaryPanel compact initialUnit={lesson.week} />
-          </Tabs.Content>
-          <Tabs.Content value="journal">
+          </TabsContent>
+          <TabsContent value="journal">
             <JournalEditor week={lesson.week} />
-          </Tabs.Content>
-        </Tabs.Root>
+          </TabsContent>
+        </Tabs>
       </Overlay>
     </LessonContext.Provider>
   );

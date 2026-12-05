@@ -15,11 +15,11 @@
   --state-success: #1b7a4a;
   --state-warning: #b45309;
   --state-error: #b91c1c;
-  --display: "Plus Jakarta Sans Variable", sans-serif;
-  --body: "Inter Variable", sans-serif;
+  --display: "Source Serif 4 Variable", Georgia, serif;
+  --body: "Source Sans 3 Variable", system-ui, sans-serif;
   --mono: "JetBrains Mono Variable", monospace;
   --line: 1px solid var(--border-default);
-  --round: 14px;
+  --round: 4px;
   color-scheme: light;
 }
 * {
@@ -182,7 +182,6 @@ progress::-moz-progress-bar {
 }
 .button,
 .icon-button,
-.lite-toggle,
 .profile-button {
   display: inline-flex;
   align-items: center;
@@ -306,38 +305,6 @@ progress::-moz-progress-bar {
 .course-links a[aria-current="page"] {
   color: var(--accent-primary-hover);
   background: var(--accent-tint);
-}
-.lite-toggle {
-  color: var(--accent-primary-hover);
-  background: transparent;
-  white-space: nowrap;
-  padding: 7px 8px;
-  font-size: 0.83rem;
-}
-.switch-track {
-  width: 28px;
-  height: 16px;
-  background: #cecec5;
-  border-radius: 99px;
-  position: relative;
-  flex: none;
-}
-.switch-track::after {
-  position: absolute;
-  content: "";
-  top: 3px;
-  left: 3px;
-  width: 10px;
-  height: 10px;
-  background: white;
-  border-radius: 50%;
-  transition: transform 0.15s;
-}
-.lite-toggle[aria-checked="true"] .switch-track {
-  background: var(--accent-primary);
-}
-.lite-toggle[aria-checked="true"] .switch-track::after {
-  transform: translateX(12px);
 }
 .profile-button {
   padding: 4px 5px;
@@ -1566,13 +1533,6 @@ summary {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-}
-html[data-lite="true"] *,
-html[data-lite="true"] *::before,
-html[data-lite="true"] *::after {
-  animation-duration: 0.001ms !important;
-  transition-duration: 0.001ms !important;
-  scroll-behavior: auto !important;
 }
 
 .segmented {

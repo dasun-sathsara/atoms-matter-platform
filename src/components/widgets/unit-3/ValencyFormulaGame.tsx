@@ -1,6 +1,8 @@
 "use client";
+
 import IconMathSymbols from "@tabler/icons-react/icons/IconMathSymbols";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { AnswerChoice, Choices, Counter, Lab } from "../controls";
 
 const names = [
@@ -91,13 +93,13 @@ export default function ValencyFormulaGame() {
               reset();
             }}
           />
-          <button
+          <Button
             type="button"
-            className="button primary"
+            variant="primary"
             onClick={() => setChecked(true)}
           >
             Check valency balance
-          </button>
+          </Button>
         </div>
         <div
           className="lab-visual formula-tiles"

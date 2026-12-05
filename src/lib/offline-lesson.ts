@@ -4,6 +4,7 @@ import { glossary } from "@content/glossary";
 import { compile } from "@mdx-js/mdx";
 import { bingo, chant } from "./chemistry/study-activities";
 import { type Ast, properties } from "./mdx-structure";
+import { chemicalExpression, typeset } from "./notation";
 import {
   type Lesson,
   type QuizQuestion,
@@ -19,6 +20,38 @@ const escapeHtml = (value: unknown) =>
         char
       ] ?? char,
   );
+let embeddedMath: string | undefined;
+
+function mathStyles() {
+  if (embeddedMath) return embeddedMath;
+  const dist = join(process.cwd(), "node_modules", "katex", "dist");
+  embeddedMath = readFileSync(join(dist, "katex.min.css"), "utf8")
+    .replace(/,url\(fonts\/[^)]+\) format\("(?:woff|truetype)"\)/g, "")
+    .replace(
+      /url\(fonts\/(KaTeX_[\w-]+\.woff2)\)/g,
+      (_, name) =>
+        'url("data:font/woff2;base64,' +
+        readFileSync(join(dist, "fonts", name)).toString("base64") +
+        '")',
+    );
+  return embeddedMath;
+}
+
+function notation(tex: string, label: string, display = false) {
+  const tag = display ? "div" : "span";
+  return (
+    "<" +
+    tag +
+    ' role="math" aria-label="' +
+    escapeHtml(label) +
+    '"><span aria-hidden="true">' +
+    typeset(tex, display) +
+    "</span></" +
+    tag +
+    ">"
+  );
+}
+
 function picture(path: string, alt: string) {
   if (!/^\/images\/[\w/-]+\.(svg|png|webp|jpe?g)$/i.test(path)) return "";
   const extension = path.split(".").at(-1);
@@ -61,13 +94,49 @@ function render(node: Ast): string {
   if (node.type === "image") return picture(node.url ?? "", node.alt ?? "");
   if (node.type === "heading") return wrap("h3");
   if (node.type === "paragraph") return wrap("p");
-  if (node.type === "list") return wrap("ul");
+  if (node.type === "list") return wrap(node.ordered ? "ol" : "ul");
   if (node.type === "listItem") return wrap("li");
   if (node.type === "strong") return wrap("strong");
   if (node.type === "emphasis") return wrap("em");
   if (!node.name) return children();
   const p = properties(node);
   switch (node.name) {
+    case "Chem":
+      return notation(chemicalExpression(p.formula), p.label, p.display);
+    case "MathNotation":
+      return notation(p.tex, p.label, p.display);
+    case "LessonReview":
+      return (
+        '<section id="lesson-review"><h3>Review questions</h3>' +
+        children() +
+        "</section>"
+      );
+    case "ModelWalkthrough":
+      return (
+        "<figure><figcaption>" +
+        escapeHtml(p.title) +
+        "</figcaption><ol>" +
+        p.frames
+          .map(
+            (frame: {
+              name: string;
+              explanation: string;
+              formula?: string;
+              label?: string;
+            }) =>
+              "<li><strong>" +
+              escapeHtml(frame.name) +
+              "</strong><p>" +
+              escapeHtml(frame.explanation) +
+              "</p>" +
+              (frame.formula && frame.label
+                ? notation(chemicalExpression(frame.formula), frame.label, true)
+                : "") +
+              "</li>",
+          )
+          .join("") +
+        "</ol></figure>"
+      );
     case "KolbStage":
       return `<section><h2>${escapeHtml(p.title)} · ${escapeHtml(p.minutes)} min</h2>${children()}</section>`;
     case "Diagram":
@@ -154,5 +223,5 @@ export async function offlineLesson(lesson: Lesson & { source: string }) {
       },
     ],
   });
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(lesson.title)}</title><style>body{margin:2rem auto;width:min(68ch,calc(100% - 2rem));font:1.05rem/1.62 system-ui;color:#161b22;background:#faf9f5}img{max-width:100%}table{border-collapse:collapse}th,td{padding:.5rem;border:1px solid #a4a69d;text-align:left}details,section{margin-block:1rem}h2{color:#0a5454}</style><main><h1>${escapeHtml(lesson.title)}</h1><p>Offline reading copy. Write responses separately and return to the online course to save progress.</p>${body}</main></html>`;
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(lesson.title)}</title><style>body{margin:2rem auto;width:min(68ch,calc(100% - 2rem));font:1.05rem/1.62 system-ui;color:#161b22;background:#faf9f5}img{max-width:100%}table{border-collapse:collapse}th,td{padding:.5rem;border:1px solid #a4a69d;text-align:left}details,section{margin-block:1rem}h2{color:#1f3e4e}figure{margin-inline:0}${body.includes('class="katex"') ? mathStyles() : ""}</style><main><h1>${escapeHtml(lesson.title)}</h1><p>Offline reading copy. Write responses separately and return to the online course to save progress.</p>${body}</main></html>`;
 }

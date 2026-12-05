@@ -120,11 +120,9 @@ type State = {
   profile: Profile;
   profiles: Profile[];
   learners: Record<string, Learner>;
-  lite: boolean;
   terms: Term[];
   replies: Reply[];
   status: Record<string, SaveStatus>;
-  setLite: (lite: boolean) => void;
   setHelper: (helper: Profile["helper"]) => void;
   signIn: (profile: Profile) => void;
   register: (profile: Profile) => void;
@@ -141,6 +139,7 @@ type State = {
   addTerm: (term: Term) => void;
   reply: (reply: Reply) => void;
 };
+const retiredMotionPreference = `${prefix}lite`;
 const sessionKey = `${prefix}session`;
 export const journalKey = (profile: string, week: number) =>
   `${prefix}learner:${profile}:journal:${week}`;
@@ -151,7 +150,6 @@ let active = guest.id;
 let migrated = false;
 const legacySchema = z.object({
   state: z.object({
-    lite: z.boolean().optional(),
     accounts: z.array(z.object({ profile: profileSchema })).optional(),
     learners: z
       .record(
@@ -179,7 +177,6 @@ function migrate() {
   }
   const { state } = legacySchema.parse(JSON.parse(raw));
   const entries: [string, unknown][] = [];
-  if (state.lite !== undefined) entries.push([`${prefix}lite`, state.lite]);
   for (const account of state.accounts ?? [])
     entries.push([`${prefix}profile:${account.profile.id}`, account.profile]);
   for (const [owner, records] of Object.entries(state.learners ?? {})) {
@@ -218,20 +215,18 @@ function migrate() {
   migrated = true;
 }
 function refresh() {
-  const before = useCourse.getState();
   const profiles = new Map(builtins.map((profile) => [profile.id, profile]));
   const learners: Record<string, Learner> = {};
   const terms: Term[] = [];
   const replies: Reply[] = [];
   const resets = new Set<string>();
-  let lite = before.lite;
   let warning = dirty.size
     ? "A browser write failed. Export this tab’s work before closing it."
     : "";
   const keys = new Set(pending.keys());
   try {
+    localStorage.removeItem(retiredMotionPreference);
     for (const key of storageKeys()) keys.add(key);
-    lite = false;
   } catch {
     warning =
       "Browser storage is unavailable. Keep this tab open or export your work.";
@@ -253,7 +248,6 @@ function refresh() {
     try {
       const value = pending.has(key) ? pending.get(key) : readStored(key);
       if (value === null) continue;
-      if (group === "lite") lite = z.boolean().parse(value);
       if (group === "profile") {
         const profile = profileSchema.parse(value);
         if (profile.id === owner) profiles.set(owner, profile);
@@ -298,7 +292,6 @@ function refresh() {
     learners,
     terms,
     replies,
-    lite,
   });
 }
 function setStatus(key: string, status: SaveStatus) {
@@ -418,7 +411,6 @@ export const useCourse = create<State>((set, get) => {
     profile: guest,
     profiles: [],
     learners: { [student.id]: sampleLearner },
-    lite: false,
     terms: [],
     replies: [],
     status: {},
@@ -428,7 +420,6 @@ export const useCourse = create<State>((set, get) => {
       const profile = get().profile;
       update(`${prefix}profile:${profile.id}`, { ...profile, helper });
     },
-    setLite: (lite) => update(`${prefix}lite`, lite),
     register: (profile) => {
       update(`${prefix}profile:${profile.id}`, profile);
       signIn(profile);

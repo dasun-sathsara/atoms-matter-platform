@@ -22,7 +22,7 @@ export async function GET(
       "Content-Type": "text/html; charset=utf-8",
       "Content-Disposition": `attachment; filename="atoms-matter-${lesson.id}.html"`,
       "Content-Security-Policy":
-        "default-src 'none'; img-src data:; style-src 'unsafe-inline'",
+        "default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'",
     },
   });
 }

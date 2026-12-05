@@ -115,12 +115,19 @@ export function InteractiveSlot({
   const Widget = widgetRegistry[widgetId as keyof typeof widgetRegistry];
   if (staticMode || !Widget)
     return (
-      <section className="widget-slot" aria-label={title}>
+      <section
+        id="lesson-lab"
+        tabIndex={-1}
+        className="widget-slot"
+        aria-label={title}
+      >
         <StaticModel {...fallback} />
       </section>
     );
   return (
     <section
+      id="lesson-lab"
+      tabIndex={-1}
       className="widget-slot"
       aria-label={title}
       style={{ minHeight: height }}

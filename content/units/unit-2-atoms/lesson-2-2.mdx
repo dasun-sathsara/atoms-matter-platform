@@ -28,34 +28,25 @@
 }
 ---
 
-<KolbStage stage="concrete" title="From a nucleus count to a shell model" minutes={7}>
+<KolbStage stage="concrete" title="Count electrons in neutral sodium" minutes={7}>
 
-Recall that a neutral sodium atom has 11 electrons because it has 11 protons. The shell diagram arranges those electrons by energy level. A ring is a way of showing an energy level and its electron count.
-
-<DiagnosticProbe
-  id="shell-meaning"
-  question="What does a ring in the shell diagram represent?"
-  options={[
-    "A fixed loop that each electron follows",
-    "An energy level used to group electrons",
-    "A wall that separates neighbouring atoms"
-  ]}
-  revealNote="Use the diagram to count electrons at different levels. It does not show a fixed path or draw an actual boundary."
-/>
+A neutral sodium atom has 11 protons and 11 electrons. A shell diagram sorts the electrons by energy level. The ring for each level gives a place to count its electrons. The same counts can be written from the innermost to the outermost occupied level as <MathNotation tex="2,8,1" label="two, eight, one" />.
 
 </KolbStage>
 
-<KolbStage stage="reflective" title="Predict what happens after eighteen" minutes={7}>
+<KolbStage stage="reflective" title="Follow the first twenty elements" minutes={7}>
 
-Argon has a shell count of 2, 8, 8. Potassium has one more electron. Sketch two possible layouts for the extra electron. Which one matches a new row of the periodic table?
+In this school model the first level holds two electrons and the second holds eight. The third has eight in neutral argon. Potassium starts a fourth occupied level, with one electron there. Calcium has two in that level.
 
-<WriteResponse id="potassium-prediction" prompt="Predict the shell notation of potassium and calcium. Write how many shells you expect to be occupied and count the total electrons." />
+These are the ground-state patterns for the first 20 neutral elements. The third level can hold more than eight in atoms beyond this part of the course.
 
 </KolbStage>
 
-<KolbStage stage="abstract" title="Read the shorthand" minutes={12}>
+<KolbStage stage="abstract" title="Read a ring diagram and a shell list" minutes={12}>
 
-Count in order from the lowest occupied energy level. For this set of neutral atoms the simple school shorthand fills K to 2 and L to 8, puts up to 8 in M through argon, then starts N for potassium and calcium. This is a pattern for the first 20 elements. It is not a statement that the third shell can only ever hold eight electrons.
+For chlorine, <MathNotation tex="2,8,7" label="two, eight, seven" /> totals 17 and shows three occupied levels. Argon has three occupied levels too, with eight electrons in its outermost level. Compare the examples one level at a time rather than comparing only the totals.
+
+The rings organise the counts. The drawing does not show fixed electron paths or give distances from the nucleus.
 
 <AnimatedDiagram
   steps={[
@@ -82,15 +73,11 @@ Count in order from the lowest occupied energy level. For this set of neutral at
   ]}
 />
 
-**Worked example:** Chlorine is 2, 8, 7. The three entries mean three occupied shells; the total is 17. Argon has the same number of occupied shells and one more outer electron.
-
-Both a ring drawing and a list record the same counts. The drawing simplifies atom size and electron behaviour. Use it to compare counts rather than to estimate where an electron is at any instant.
-
 </KolbStage>
 
 <KolbStage stage="active" title="Switch views and compare atoms" minutes={19}>
 
-Use the shell builder to compare Li, O, Ne, Na, Cl, and Ca. Switch from rings to comma notation for each one. Count entries before counting outer electrons. In Lite Mode use the same examples in the reference table.
+Use both **Rings** and **Comma notation** to compare lithium, oxygen, neon, sodium, chlorine and calcium. Check that the number of occupied levels and the outer count agree in the two views. Finish by comparing potassium and calcium. They differ by one electron in the fourth level.
 
 <InteractiveSlot
   widgetId="atom-builder-shells"
@@ -130,6 +117,29 @@ Use the shell builder to compare Li, O, Ne, Na, Cl, and Ca. Switch from rings to
   ]}
   fallbackTask="Write the shell counts for Li, O, Ne, Na, Cl and Ca. Circle each outer count, then compare argon and potassium."
 />
+
+<RhythmCard  />
+
+<ForumPrompt threadId="reciprocal" title="Reciprocal questioning" prompt="Post one question about a shell list. Solve one classmate’s question and explain how you checked the total." />
+
+<JournalPrompt week={2} prompt="Give your own example of a shell diagram’s useful feature and a limitation." />
+
+<LessonReview>
+
+<DiagnosticProbe
+  id="shell-meaning"
+  question="What does a ring in the shell diagram represent?"
+  options={[
+    "A fixed loop that each electron follows",
+    "An energy level used to group electrons",
+    "A wall that separates neighbouring atoms"
+  ]}
+  revealNote="Use the diagram to count electrons at different levels. It does not show a fixed path or draw an actual boundary."
+/>
+
+<WriteResponse id="potassium-prediction" prompt="Reconstruct the shell lists for potassium and calcium from memory. Compare the occupied levels and check the total electrons." />
+
+</LessonReview>
 
 <MasteryCheck
   id="unit-2"
@@ -270,11 +280,5 @@ Use the shell builder to compare Li, O, Ne, Na, Cl, and Ca. Switch from rings to
     "sulfur": "CLO3"
   }}
 />
-
-<RhythmCard  />
-
-<ForumPrompt threadId="reciprocal" title="Reciprocal questioning" prompt="Post one question about a shell list. Solve one classmate’s question and explain how you checked the total." />
-
-<JournalPrompt week={2} prompt="Give your own example of a shell diagram’s useful feature and a limitation." />
 
 </KolbStage>

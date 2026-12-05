@@ -10,9 +10,11 @@ import IconNotes from "@tabler/icons-react/icons/IconNotes";
 import IconTargetArrow from "@tabler/icons-react/icons/IconTargetArrow";
 import Link from "next/link";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Overlay } from "@/components/ui/dialog";
 import { AppIcon } from "@/components/ui/icon";
-import { type Lesson, stageLabels } from "@/lib/schemas/lesson";
+import { type Lesson, studyStageLabels } from "@/lib/schemas/lesson";
 import {
   canFinish,
   examiner,
@@ -67,7 +69,7 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
               Lesson {next.lessonNumber} · {next.title}
             </h2>
             <p>
-              Stage {stage + 1} of 4 · {stageLabels[stage]}{" "}
+              {studyStageLabels[stage]}{" "}
               <span className="resume-time">
                 ·{" "}
                 {next.stageMinutes
@@ -134,7 +136,7 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
               members.length) *
             100;
           return (
-            <section className="unit-card" id={unit.slug} key={unit.slug}>
+            <Card className="unit-card" id={unit.slug} key={unit.slug}>
               <header>
                 <div>
                   <p className="week-label">Week {unit.week}</p>
@@ -199,7 +201,7 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
                   </div>
                 );
               })}
-            </section>
+            </Card>
           );
         })}
       </div>
@@ -218,21 +220,23 @@ function ExaminerTour({ reference }: { reference: Lesson }) {
             Use this profile for the demonstration. Sample records are labelled.
           </p>
         </div>
-        <button
+        <Button
           type="button"
-          className="button secondary"
+          variant="secondary"
           onClick={() => setRestart(true)}
         >
           Restart tour
-        </button>
+        </Button>
       </div>
       <ol className="tour-steps">
         <li>
-          <Link href={href(reference)}>1 · Reference lesson</Link>
+          <Link href={`${href(reference)}?stage=concrete`}>
+            1 · Observe the reference lesson
+          </Link>
         </li>
         <li>
-          <Link href={`${href(reference)}?stage=active`}>
-            2 · Practice and Lite Mode
+          <Link href={`${href(reference)}?stage=active#lesson-lab`}>
+            2 · Run the particle lab
           </Link>
         </li>
         <li>
@@ -252,22 +256,22 @@ function ExaminerTour({ reference }: { reference: Lesson }) {
         description="This clears the examiner profile’s local demonstration work."
       >
         <div className="actions">
-          <button
+          <Button
             type="button"
-            className="button secondary"
+            variant="secondary"
             onClick={() => setRestart(false)}
           >
             Cancel
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            className="button danger"
+            variant="destructive"
             onClick={() => {
               if (reset()) setRestart(false);
             }}
           >
             Clear examiner work
-          </button>
+          </Button>
         </div>
       </Overlay>
     </section>

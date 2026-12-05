@@ -1,6 +1,8 @@
 "use client";
+
 import IconTable from "@tabler/icons-react/icons/IconTable";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import {
   elements,
   mainGroups,
@@ -64,7 +66,8 @@ export default function PeriodicExplorer() {
                     }
                   >
                     {item && (
-                      <button
+                      <Button
+                        variant="bare"
                         type="button"
                         className="element-cell"
                         data-kind={item.kind}
@@ -74,7 +77,7 @@ export default function PeriodicExplorer() {
                       >
                         <small>{item.z}</small>
                         <strong>{item.symbol}</strong>
-                      </button>
+                      </Button>
                     )}
                   </td>
                 );

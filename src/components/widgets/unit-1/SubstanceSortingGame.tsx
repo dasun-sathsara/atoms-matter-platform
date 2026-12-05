@@ -1,6 +1,9 @@
 "use client";
+
 import IconFilter from "@tabler/icons-react/icons/IconFilter";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { NativeSelect } from "@/components/ui/fields";
 import { useCourse, useLearner } from "@/lib/storage/store";
 import { Choices, Lab } from "../controls";
 
@@ -110,7 +113,7 @@ export default function SubstanceSortingGame() {
             <div className="lab-work">
               <label>
                 Sample{" "}
-                <select
+                <NativeSelect
                   aria-label="Sample"
                   value={index}
                   onChange={(event) => {
@@ -126,7 +129,7 @@ export default function SubstanceSortingGame() {
                       {answers[`sort-${i}`] !== undefined ? " · sorted" : ""}
                     </option>
                   ))}
-                </select>
+                </NativeSelect>
               </label>
               <figure className="sample-effect">
                 <div
@@ -173,7 +176,7 @@ export default function SubstanceSortingGame() {
             <div className="lab-work">
               <label>
                 Classification bin{" "}
-                <select
+                <NativeSelect
                   aria-label="Classification bin"
                   value={category ?? ""}
                   onChange={(event) =>
@@ -190,11 +193,11 @@ export default function SubstanceSortingGame() {
                       {item}
                     </option>
                   ))}
-                </select>
+                </NativeSelect>
               </label>
               <label>
                 Particle-level reason{" "}
-                <select
+                <NativeSelect
                   aria-label="Particle-level reason"
                   value={reason ?? ""}
                   onChange={(event) =>
@@ -211,11 +214,11 @@ export default function SubstanceSortingGame() {
                       {item}
                     </option>
                   ))}
-                </select>
+                </NativeSelect>
               </label>
-              <button
+              <Button
                 type="button"
-                className="button primary"
+                variant="primary"
                 disabled={category === null || reason === null}
                 onClick={() => {
                   if (category === card[2] && reason === card[2]) {
@@ -230,7 +233,7 @@ export default function SubstanceSortingGame() {
                 }}
               >
                 Sort this sample
-              </button>
+              </Button>
             </div>
           )}
           <div className="actions">
@@ -238,8 +241,8 @@ export default function SubstanceSortingGame() {
               {count}/12 samples sorted. {feedback}
             </p>
             {locked && index < cards.length - 1 && (
-              <button
-                className="button secondary"
+              <Button
+                variant="secondary"
                 type="button"
                 onClick={() => {
                   setIndex(index + 1);
@@ -248,7 +251,7 @@ export default function SubstanceSortingGame() {
                 }}
               >
                 Next sample
-              </button>
+              </Button>
             )}
           </div>
         </>
@@ -256,7 +259,7 @@ export default function SubstanceSortingGame() {
         <div className="lab-work">
           <label>
             Mixture or goal{" "}
-            <select
+            <NativeSelect
               aria-label="Mixture or goal"
               value={caseId}
               onChange={(event) => {
@@ -270,7 +273,7 @@ export default function SubstanceSortingGame() {
                   {label}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </label>
           <ol className="lab-flow">
             <li>Identify the mixture.</li>

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Preferences } from "@/components/shell/preferences";
-import "@fontsource-variable/inter/wght.css";
-import "@fontsource-variable/plus-jakarta-sans/wght.css";
+import "@fontsource-variable/source-sans-3/wght.css";
+import "@fontsource-variable/source-serif-4/wght.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
 import "./globals.css";
+import "./reading.css";
 
 export const metadata: Metadata = {
   title: { default: "Atoms & Matter", template: "%s · Atoms & Matter" },

@@ -3,6 +3,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import IconX from "@tabler/icons-react/icons/IconX";
 import { type ReactNode, useRef } from "react";
+import { Button } from "@/components/ui/button";
 import { AppIcon } from "@/components/ui/icon";
 
 export function Overlay({
@@ -24,8 +25,9 @@ export function Overlay({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="overlay" />
+        <Dialog.Overlay data-slot="dialog-overlay" className="overlay" />
         <Dialog.Content
+          data-slot={drawer ? "sheet-content" : "dialog-content"}
           className={drawer ? "dialog drawer" : "dialog"}
           onOpenAutoFocus={() => {
             opener.current =
@@ -47,8 +49,10 @@ export function Overlay({
                 {description}
               </Dialog.Description>
             </div>
-            <Dialog.Close className="icon-button" aria-label="Close dialog">
-              <AppIcon glyph={IconX} size="feature" />
+            <Dialog.Close asChild>
+              <Button variant="icon" aria-label="Close dialog">
+                <AppIcon glyph={IconX} size="feature" />
+              </Button>
             </Dialog.Close>
           </header>
           {children}

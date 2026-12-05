@@ -12,7 +12,7 @@ async function main() {
   });
   const results = [];
   try {
-    for (const lite of [false, true]) {
+    for (const reducedMotion of ["no-preference", "reduce"]) {
       for (const [path, target] of [
         ["/", "Choose profile"],
         ["/course", "Start Lesson"],
@@ -20,7 +20,7 @@ async function main() {
       ]) {
         const context = await browser.newContext({
           viewport: { width: 1440, height: 900 },
-          reducedMotion: "no-preference",
+          reducedMotion,
         });
         const page = await context.newPage();
         await context.route("**/*", (route) =>
@@ -28,38 +28,29 @@ async function main() {
             ? route.continue()
             : route.abort(),
         );
-        await page.addInitScript(
-          ({ lite }) => {
-            if (lite)
-              localStorage.setItem(
-                "atoms-matter:v2:lite",
-                JSON.stringify({ version: 2, value: true }),
-              );
-            const report = { lcp: null, shifts: [], events: [] };
-            window.atomsMetrics = report;
-            new PerformanceObserver((list) => {
-              for (const entry of list.getEntries())
-                report.lcp = entry.startTime;
-            }).observe({ type: "largest-contentful-paint", buffered: true });
-            new PerformanceObserver((list) => {
-              for (const entry of list.getEntries())
-                if (!entry.hadRecentInput)
-                  report.shifts.push({
-                    at: entry.startTime,
-                    value: entry.value,
-                  });
-            }).observe({ type: "layout-shift", buffered: true });
-            new PerformanceObserver((list) => {
-              for (const entry of list.getEntries())
-                if (entry.interactionId) report.events.push(entry.duration);
-            }).observe({
-              type: "event",
-              durationThreshold: 16,
-              buffered: true,
-            });
-          },
-          { lite },
-        );
+        await page.addInitScript(() => {
+          const report = { lcp: null, shifts: [], events: [] };
+          window.atomsMetrics = report;
+          new PerformanceObserver((list) => {
+            for (const entry of list.getEntries()) report.lcp = entry.startTime;
+          }).observe({ type: "largest-contentful-paint", buffered: true });
+          new PerformanceObserver((list) => {
+            for (const entry of list.getEntries())
+              if (!entry.hadRecentInput)
+                report.shifts.push({
+                  at: entry.startTime,
+                  value: entry.value,
+                });
+          }).observe({ type: "layout-shift", buffered: true });
+          new PerformanceObserver((list) => {
+            for (const entry of list.getEntries())
+              if (entry.interactionId) report.events.push(entry.duration);
+          }).observe({
+            type: "event",
+            durationThreshold: 16,
+            buffered: true,
+          });
+        });
         const cdp = await context.newCDPSession(page);
         const scripts = new Map();
         await cdp.send("Network.enable");
@@ -97,18 +88,27 @@ async function main() {
         if (path.includes("?stage"))
           await page
             .getByRole("heading", {
-              name: "Compare your prediction with evidence",
+              name: "Compare the chamber readings",
             })
             .waitFor({ timeout: 45000 });
         // Let the model enhancement settle before recording cold-load resources.
         await page.waitForLoadState("networkidle");
         const initial = [...scripts.values()];
         const t0 = Date.now();
-        await page.getByRole("switch", { name: "Lite Mode" }).first().click();
-        await page.waitForFunction(
-          (value) => document.documentElement.dataset.lite === String(value),
-          !lite,
-        );
+        if (path === "/")
+          await page
+            .getByRole("button", { name: "Salt water", exact: true })
+            .click();
+        else if (path === "/course")
+          await page
+            .getByRole("navigation", { name: "Course weeks" })
+            .getByRole("link")
+            .nth(1)
+            .click();
+        else
+          await page
+            .getByRole("link", { name: "Review questions", exact: true })
+            .click();
         const actionMs = Date.now() - t0;
         await page.waitForTimeout(250);
         const metrics = await page.evaluate(() => window.atomsMetrics);
@@ -127,11 +127,11 @@ async function main() {
         }
         results.push({
           path,
-          lite,
+          reducedMotion,
           lcpMs: Math.round(metrics.lcp ?? 0),
           cls: Number(maxCls.toFixed(3)),
           initialJsBytes: initial.reduce((sum, item) => sum + item.bytes, 0),
-          toggleRunnerMs: actionMs,
+          actionRunnerMs: actionMs,
           eventTimingMs: metrics.events.length
             ? Math.max(...metrics.events)
             : null,

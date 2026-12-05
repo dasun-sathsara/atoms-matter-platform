@@ -1,8 +1,9 @@
 ## Lesson or widget
 
 - [ ] Changes stay within my unit’s folders and widget registration.
-- [ ] Outcomes and examples match the NIE anchor and course scope.
-- [ ] Every widget includes a useful Lite Mode fallback.
+- [ ] Outcomes, examples and figures match the NIE anchor and scope.
+- [ ] Instruction and the lab precede end-of-lesson review. Graded mastery follows the review.
+- [ ] Every widget offers a meaningful static activity for reduced motion and offline use.
 - [ ] Feedback addresses each quiz option’s reasoning.
-- [ ] Tested touch at 390px, keyboard access, Lite Mode, and reload.
+- [ ] Checked keyboard focus, desktop zoom, reduced motion, and reload.
 - [ ] Ran Biome, typecheck, content validation, and build.

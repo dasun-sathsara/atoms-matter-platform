@@ -1,3 +1,4 @@
+import "katex/dist/katex.min.css";
 import { notFound } from "next/navigation";
 import { Workspace } from "@/components/lesson/workspace";
 import { getLessons, lessonOverview } from "@/lib/content";

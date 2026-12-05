@@ -17,7 +17,9 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { z } from "zod";
 import { TermCard } from "@/components/lesson/glossary";
+import { Button } from "@/components/ui/button";
 import { Overlay } from "@/components/ui/dialog";
+import { Input, NativeSelect, Textarea } from "@/components/ui/fields";
 import { AppIcon } from "@/components/ui/icon";
 import { rubricDescriptions, soloLevels } from "@/lib/schemas/lesson";
 import { downloadLocal, prefix } from "@/lib/storage/adapter";
@@ -95,7 +97,7 @@ export function GlossaryPanel({
       <div className="community-tools">
         <label className="search-field">
           <AppIcon glyph={IconSearch} />
-          <input
+          <Input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -109,7 +111,7 @@ export function GlossaryPanel({
         >
           Filter by unit
         </label>
-        <select
+        <NativeSelect
           id={compact ? "drawer-unit" : "glossary-unit"}
           value={unit}
           onChange={(e) => setUnit(Number(e.target.value))}
@@ -120,10 +122,10 @@ export function GlossaryPanel({
               Unit {item.week}
             </option>
           ))}
-        </select>
+        </NativeSelect>
         {!compact && (
-          <button
-            className="button primary"
+          <Button
+            variant="primary"
             type="button"
             onClick={() => {
               setError("");
@@ -131,7 +133,7 @@ export function GlossaryPanel({
             }}
           >
             <AppIcon glyph={IconPlus} /> Add Glossary Term
-          </button>
+          </Button>
         )}
       </div>
       <p className="result-count" role="status">
@@ -145,16 +147,16 @@ export function GlossaryPanel({
       {results.length === 0 && (
         <div className="empty glossary-empty">
           <p>No terms match these filters.</p>
-          <button
+          <Button
             type="button"
-            className="button secondary"
+            variant="secondary"
             onClick={() => {
               setQuery("");
               setUnit(0);
             }}
           >
             Clear glossary filters
-          </button>
+          </Button>
         </div>
       )}
       <Overlay
@@ -199,34 +201,34 @@ export function GlossaryPanel({
         >
           <label>
             Term
-            <input name="title" required maxLength={60} />
+            <Input name="title" required maxLength={60} />
           </label>
           <label>
             Definition
-            <textarea name="definition" required maxLength={400} rows={3} />
+            <Textarea name="definition" required maxLength={400} rows={3} />
           </label>
           <label>
             Everyday example
-            <textarea name="example" required maxLength={400} rows={3} />
+            <Textarea name="example" required maxLength={400} rows={3} />
           </label>
           <label>
             Unit
-            <select name="unit" defaultValue={unit || 1}>
+            <NativeSelect name="unit" defaultValue={unit || 1}>
               {units.map((item) => (
                 <option key={item.slug} value={item.week}>
                   Unit {item.week}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </label>
           {error && (
             <p className="error" role="alert">
               {error}
             </p>
           )}
-          <button type="submit" className="button primary">
+          <Button type="submit" variant="primary">
             Save term
-          </button>
+          </Button>
         </form>
       </Overlay>
     </>
@@ -267,13 +269,13 @@ export function ForumThread({ threadId }: { threadId: string }) {
                 <small className="post-source">This browser</small>
                 <p>{reply.text}</p>
                 {reply.ownerId === profile && (
-                  <button
-                    className="button ghost"
+                  <Button
+                    variant="ghost"
                     type="button"
                     onClick={() => remove("reply", reply.id)}
                   >
                     Remove my reply
-                  </button>
+                  </Button>
                 )}
               </div>
             </article>
@@ -320,7 +322,7 @@ export function ForumThread({ threadId }: { threadId: string }) {
         </ol>
         <label>
           Your reply
-          <textarea
+          <Textarea
             value={text}
             rows={4}
             onChange={(e) => {
@@ -332,9 +334,9 @@ export function ForumThread({ threadId }: { threadId: string }) {
           />
         </label>
         <div className="actions">
-          <button className="button primary" type="submit">
+          <Button variant="primary" type="submit">
             <AppIcon glyph={IconMessageCirclePlus} /> Post reply
-          </button>
+          </Button>
           <small role="status">{status}</small>
         </div>
       </form>
@@ -350,7 +352,8 @@ export function ForumsPage() {
         <nav aria-label="Lesson threads" className="thread-nav">
           <div className="desktop-thread-list">
             {threads.map((item) => (
-              <button
+              <Button
+                variant="bare"
                 type="button"
                 key={item.id}
                 aria-pressed={thread === item.id}
@@ -361,7 +364,7 @@ export function ForumsPage() {
                   {item.title}
                 </span>
                 <AppIcon glyph={IconChevronRight} size="small" inline />
-              </button>
+              </Button>
             ))}
           </div>
         </nav>
@@ -403,7 +406,7 @@ export function JournalEditor({
       </ul>
       <label>
         Your reflection
-        <textarea
+        <Textarea
           rows={5}
           maxLength={4000}
           value={entry?.text ?? ""}
@@ -424,20 +427,20 @@ export function JournalEditor({
                 : "No note yet"))}
         </p>
         {status === "Not saved" && (
-          <button className="button secondary" type="button" onClick={flush}>
+          <Button variant="secondary" type="button" onClick={flush}>
             Retry save
-          </button>
+          </Button>
         )}
         {entry?.text && (
-          <button
-            className="button secondary"
+          <Button
+            variant="secondary"
             type="button"
             onClick={() =>
               downloadLocal(`atoms-matter-week-${week}.txt`, entry.text)
             }
           >
             Export note
-          </button>
+          </Button>
         )}
       </div>
     </section>

@@ -3,6 +3,7 @@ export type Ast = {
   name?: string;
   value?: string;
   depth?: number;
+  ordered?: boolean;
   url?: string;
   alt?: string;
   position?: { start: { line: number } };

@@ -1,7 +1,10 @@
 "use client";
+
 import IconBulb from "@tabler/icons-react/icons/IconBulb";
 import IconCircuitResistor from "@tabler/icons-react/icons/IconCircuitResistor";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { NativeSelect } from "@/components/ui/fields";
 import { AppIcon } from "@/components/ui/icon";
 import { Choices, Lab } from "../controls";
 import { LatticeDiagram } from "./LatticeDiagram";
@@ -66,7 +69,7 @@ export default function BondPropertyLab() {
             <div className="lab-work">
               <label>
                 Test sample
-                <select
+                <NativeSelect
                   aria-label="Test sample"
                   value={sample}
                   onChange={(event) => {
@@ -79,11 +82,11 @@ export default function BondPropertyLab() {
                       {item.label}
                     </option>
                   ))}
-                </select>
+                </NativeSelect>
               </label>
-              <button
+              <Button
                 type="button"
-                className="button primary"
+                variant="primary"
                 onClick={() => {
                   setTrial(true);
                   setObservations({
@@ -93,7 +96,7 @@ export default function BondPropertyLab() {
                 }}
               >
                 <AppIcon glyph={IconBulb} size="small" /> Test circuit
-              </button>
+              </Button>
               <div className="lab-readout" role="status">
                 <strong>
                   {trial

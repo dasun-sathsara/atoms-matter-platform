@@ -78,3 +78,10 @@ export const rubricDescriptions = [
   "Connects an observation to a correct particle explanation.",
   "Links observations, particle behaviour, and symbols to explain a new example.",
 ];
+
+export const studyStageLabels = [
+  "Observe",
+  "Explain",
+  "Worked examples",
+  "Lab and review",
+] as const;

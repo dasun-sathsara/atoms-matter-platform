@@ -1,6 +1,23 @@
 "use client";
 
-import * as Menu from "@radix-ui/react-dropdown-menu";
+import { units } from "@content/course.meta";
+import IconCircleCheck from "@tabler/icons-react/icons/IconCircleCheck";
+import { Button } from "@/components/ui/button";
+import { NativeSelect } from "@/components/ui/fields";
+import type { Lesson } from "@/lib/schemas/lesson";
+import { canFinish, guest, useCourse, useLearner } from "@/lib/storage/store";
+
+type LessonNavEntry = Pick<
+  Lesson,
+  "id" | "unitSlug" | "checkpointIds" | "formativeIds"
+>;
+const shortNames = [
+  "Matter and mixtures",
+  "Atoms and shells",
+  "Periodic table",
+  "Chemical bonds",
+];
+
 import IconAtom from "@tabler/icons-react/icons/IconAtom";
 import IconBook2 from "@tabler/icons-react/icons/IconBook2";
 import IconChartBar from "@tabler/icons-react/icons/IconChartBar";
@@ -12,9 +29,15 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { Overlay } from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { AppIcon } from "@/components/ui/icon";
-import { guest, useCourse } from "@/lib/storage/store";
-import { LiteToggle } from "./preferences";
 
 export function Brand({ href = "/" }: { href?: string }) {
   return (
@@ -38,7 +61,6 @@ export function MarketingNav() {
           <a href="#curriculum">Curriculum</a>
         </nav>
         <div className="nav-actions">
-          <LiteToggle />
           <Link className="button ghost" href="/login">
             Choose profile
           </Link>
@@ -54,7 +76,7 @@ const links = [
   ["/course/journal", "Journal", IconNotebook],
   ["/course/progress", "Progress", IconChartBar],
 ] as const;
-export function CourseNav() {
+export function CourseNav({ lessons }: { lessons: LessonNavEntry[] }) {
   const pathname = usePathname(),
     router = useRouter();
   const profile = useCourse((state) => state.profile);
@@ -62,13 +84,14 @@ export function CourseNav() {
     reset = useCourse((state) => state.reset);
   const exportData = useCourse((state) => state.exportData);
   const setHelper = useCourse((state) => state.setHelper);
+  const learner = useLearner();
   const [confirm, setConfirm] = useState(false);
   const [settings, setSettings] = useState(false);
   return (
-    <header className="site-nav">
-      <div className="wrap nav-inner course-nav">
+    <header className="course-sidebar">
+      <div className="course-nav">
         <Brand href="/course" />
-        <nav className="course-links" aria-label="Course tools">
+        <nav className="course-links" aria-label="Course navigation">
           {links.map(([href, label, glyph]) => {
             const inLesson =
               href === "/course" && pathname.startsWith("/course/unit-");
@@ -86,51 +109,91 @@ export function CourseNav() {
             );
           })}
         </nav>
-        <div className="nav-actions">
-          <LiteToggle />
-          <Menu.Root>
-            <Menu.Trigger
-              className="profile-button"
-              aria-label="Learner profile"
-            >
-              <span className="avatar">
-                {profile.name
-                  .split(" ")
-                  .slice(0, 2)
-                  .map((word) => word[0])
-                  .join("")}
-              </span>
-              <AppIcon glyph={IconChevronDown} size="small" />
-            </Menu.Trigger>
-            <Menu.Portal>
-              <Menu.Content align="end" className="menu" sideOffset={8}>
-                <Menu.Label>
-                  <strong>{profile.name}</strong>
-                </Menu.Label>
-                <Menu.Separator />
-                <Menu.Item onSelect={() => router.push("/login")}>
-                  Switch profile
-                </Menu.Item>
-                <Menu.Item onSelect={() => setSettings(true)}>
-                  Glossary language
-                </Menu.Item>
-                <Menu.Item onSelect={exportData}>
-                  Export this profile’s work
-                </Menu.Item>
-                <Menu.Item onSelect={() => setConfirm(true)}>
-                  Delete this profile’s work
-                </Menu.Item>
-                <Menu.Item
-                  onSelect={() => {
-                    signIn(guest);
-                    router.push("/login");
-                  }}
-                >
-                  Close profile
-                </Menu.Item>
-              </Menu.Content>
-            </Menu.Portal>
-          </Menu.Root>
+        <nav className="course-weeks" aria-label="Course weeks">
+          <p>Units</p>
+          <ul>
+            {units.map((unit) => {
+              const entries = lessons.filter(
+                (lesson) => lesson.unitSlug === unit.slug,
+              );
+              const completed =
+                entries.length > 0 &&
+                entries.every((lesson) => {
+                  const entry = learner.lessons[lesson.id];
+                  return (
+                    entry?.complete &&
+                    canFinish(lesson, entry, learner.assessments)
+                  );
+                });
+              const active = pathname.startsWith(`/course/${unit.slug}/`);
+              return (
+                <li key={unit.slug}>
+                  <Link
+                    href={`/course#${unit.slug}`}
+                    aria-current={active ? "location" : undefined}
+                  >
+                    <span className="unit-number" aria-hidden="true">
+                      {unit.week}
+                    </span>
+                    <span>{shortNames[unit.week - 1]}</span>
+                    {completed && (
+                      <>
+                        <AppIcon glyph={IconCircleCheck} size="small" />
+                        <span className="sr-only">Unit completed</span>
+                      </>
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+        <div className="nav-actions course-profile">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="bare"
+                className="profile-button"
+                aria-label="Learner profile"
+              >
+                <span className="avatar">
+                  {profile.name
+                    .split(" ")
+                    .slice(0, 2)
+                    .map((word) => word[0])
+                    .join("")}
+                </span>
+                <span className="profile-name">{profile.name}</span>
+                <AppIcon glyph={IconChevronDown} size="small" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="menu" sideOffset={8}>
+              <DropdownMenuLabel>
+                <strong>{profile.name}</strong>
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={() => router.push("/login")}>
+                Switch profile
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => setSettings(true)}>
+                Glossary language
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={exportData}>
+                Export this profile’s work
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => setConfirm(true)}>
+                Delete this profile’s work
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onSelect={() => {
+                  signIn(guest);
+                  router.push("/login");
+                }}
+              >
+                Close profile
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
       <Overlay
@@ -141,7 +204,7 @@ export function CourseNav() {
       >
         <label>
           Preferred language
-          <select
+          <NativeSelect
             value={profile.helper}
             onChange={(event) =>
               setHelper(event.target.value as typeof profile.helper)
@@ -150,7 +213,7 @@ export function CourseNav() {
             <option>English only</option>
             <option>English + Sinhala</option>
             <option>English + Tamil</option>
-          </select>
+          </NativeSelect>
         </label>
       </Overlay>
       <Overlay
@@ -160,29 +223,25 @@ export function CourseNav() {
         description={`Deletes saved responses, notes and contributions authored in the current version by ${profile.name}. Anyone using this browser can reopen any profile.`}
       >
         <div className="actions">
-          <button
+          <Button
             type="button"
-            className="button secondary"
+            variant="secondary"
             onClick={() => setConfirm(false)}
           >
             Cancel
-          </button>
-          <button
-            type="button"
-            className="button secondary"
-            onClick={exportData}
-          >
+          </Button>
+          <Button type="button" variant="secondary" onClick={exportData}>
             Export first
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            className="button danger"
+            variant="destructive"
             onClick={() => {
               if (reset()) setConfirm(false);
             }}
           >
             Delete work
-          </button>
+          </Button>
         </div>
       </Overlay>
     </header>

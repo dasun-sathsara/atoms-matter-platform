@@ -28,47 +28,57 @@
 }
 ---
 
-<KolbStage stage="concrete" title="Three changes you can see" minutes={10}>
+<KolbStage stage="concrete" title="Changes at the kitchen bench" minutes={10}>
 
-An ice cube melts on a plate. Water boils in a kettle. A capped syringe gets harder to press. Each change can be explained by thinking about particles.
+An ice cube leaves a puddle on a plate. A boiling kettle makes bubbles, and the white cloud above the spout forms when some water vapour cools into droplets. A sealed syringe resists when you press its plunger. The same particle model can explain these three observations.
 
 <Diagram src="/images/observations.svg" alt="An ice cube melting, a kettle boiling, and the plunger of a sealed air syringe being pressed." />
 
-<DiagnosticProbe id="gas-gaps" question="What fills the gaps between particles in a sample of air?" options={["Other particles always fill every gap.", "The gaps are empty space.", "A liquid fills the gaps."]} revealNote="Keep your first idea for comparison. In the model, look at the area between the dots." />
-
-<DiagnosticProbe id="gas-shrink" question="Do the particles themselves get smaller when you press the plunger?" options={["Yes, each particle gets smaller.", "No, but their arrangement can change.", "Some particles disappear."]} revealNote="Your guess is saved. Later, compare the diameter and count readings before and after pressing the plunger." />
-
 </KolbStage>
 
-<KolbStage stage="reflective" title="Predict what compression will do" minutes={8}>
+<KolbStage stage="reflective" title="Particles and their spacing" minutes={8}>
 
-Picture the plunger halfway down with the tip sealed. There is no opening for the air to escape. In this model, each dot represents one particle.
+Particles in a solid vibrate near fixed positions. They stay close together in a liquid but can move past one another. A gas spreads to fill the available space because its particles are far apart and move in all directions.
 
-<Prediction prompt="What do you think will change: the gaps, the count, or the diameter? Explain your prediction in one sentence." />
+In the capped syringe diagram, the seal stops air from escaping. The space available to the particles changes when the plunger moves. The number of dots and their diameter stay the same in both drawings.
 
 <Diagram src="/images/compression.svg" alt="Two sealed syringe chambers both contain eight equal circles. The chamber with its plunger pressed in has half the space and smaller gaps." />
 
-Use the diagram for an initial comparison. In the simulator, check the same three quantities yourself.
-
 </KolbStage>
 
-<KolbStage stage="abstract" title="Read the particle model" minutes={12}>
+<KolbStage stage="abstract" title="Read the syringe measurements" minutes={12}>
 
-Matter is <GlossaryTerm termId="particulate">particulate</GlossaryTerm>. In a solid, particles stay near fixed positions and show <GlossaryTerm termId="vibration">vibration</GlossaryTerm>. In a liquid, particles stay close and slide past their neighbours. In a gas, particles move freely with much larger gaps.
+The comparison holds temperature at 20 °C. There are 36 markers before pressing and 36 after, and the displayed diameter stays fixed. At half the volume the markers have smaller gaps between them. This explains how the same air can fit in a smaller space.
+
+Heating changes average particle motion. A hotter liquid has faster-moving particles on average. When the model switches from liquid to gas, the spacing changes as well. The sizes on the screen are chosen for comparison.
+
+<ModelWalkthrough title="Follow the sealed chamber" frames={[{"name": "Before pressing", "explanation": "The chamber holds 36 markers of fixed diameter at 20 °C."}, {"name": "After pressing", "explanation": "The space is half as large. Each of the same 36 markers keeps its diameter."}, {"name": "Read the change", "explanation": "The smaller gaps account for the change in volume."}]} />
 
 <Diagram src="/images/particles.svg" alt="Solid particles are arranged in rows, liquid particles are closely packed without fixed rows, and gas particles are spread across the container." />
-
-Warming increases motion on average. During <GlossaryTerm termId="compression">compression</GlossaryTerm> of a sealed gas, the amount of <GlossaryTerm termId="empty-space">empty space</GlossaryTerm> between particles decreases. The count and diameter stay fixed. The dots are a model: sizes and distances on-screen are drawn for comparison.
 
 <AudioGlossaryStrip termIds={["particulate","vibration","compression","empty-space"]} />
 
 </KolbStage>
 
-<KolbStage stage="active" title="Change the temperature and test your idea" minutes={15}>
+<KolbStage stage="active" title="Heat water and compress air" minutes={15}>
 
-In **Heat water**, compare 0 °C, 20 °C and 105 °C. In **Compress air**, record the chamber at 100% and again after pressing the plunger. Compare count, diameter, volume and temperature. If you use the diagrams, read the same values below.
+In **Heat water**, pause at 20 °C, then compare with 0 °C and 105 °C. The classroom model shows one state at a time near the boundaries. Watch how the marks move and how far apart they are.
+
+Switch to **Compress air**. Record the reading at full volume. Press the plunger and record the second reading. Pause the motion to compare the gaps, then release the plunger to check whether the comparison repeats.
 
 <InteractiveSlot widgetId="particle-simulator" title="Temperature-Controlled Particle Simulator" height={360} fallbackTitle="Particle states and compression" fallbackImage="/images/particles.svg" fallbackSummary="Heating changes motion. In a sealed syringe, halving the volume leaves the same particle count and diameter, with less space between particles." fallbackHeaders={["Observation", "Spacing or volume", "Motion or control"]} fallbackTable={[["Solid","Close","Vibrate in place"],["Liquid","Close","Slide past neighbouring particles"],["Gas","Far apart","Move freely"],["Sealed gas at half volume","Same count and diameter","Smaller gaps"]]} />
+
+<ForumPrompt threadId="before-after" title="Before and After" prompt="Compare the syringe readings before and after pressing. Cite a reading that supports your explanation and check a classmate’s evidence." />
+
+<JournalPrompt week={1} prompt="What does the syringe model rule out? Cite one reading that helped you decide." />
+
+<LessonReview>
+
+<DiagnosticProbe id="gas-gaps" question="What fills the gaps between particles in a sample of air?" options={["Other particles always fill every gap.", "The gaps are empty space.", "A liquid fills the gaps."]} revealNote="The dots represent air particles. The area between them represents empty space in the particle model." />
+
+<DiagnosticProbe id="gas-shrink" question="Do the particles themselves get smaller when you press the plunger?" options={["Yes, each particle gets smaller.", "No, but their arrangement can change.", "Some particles disappear."]} revealNote="The count and diameter stayed the same. Smaller gaps let the same air fit the smaller chamber." />
+
+<Prediction prompt="Explain how the chamber held the same number of air particles at half the volume. Use one reading from the lab." />
 
 <PracticeEvidence />
 
@@ -153,8 +163,6 @@ In **Heat water**, compare 0 °C, 20 °C and 105 °C. In **Compress air**, recor
 
 <EnjoymentCard kind="poll" title="Kitchen State Detective" items={[{"question":"What makes the white cloud above a kettle visible?","options":["Liquid water droplets","Water vapour"],"note":"Water vapour is invisible. As some vapour cools, it condenses into visible droplets."},{"question":"Coconut oil solidifies on a cool morning. What changes?","options":["Average motion decreases","The sample loses particles"],"note":"Cooling reduces average motion. The same material stays in the jar."},{"question":"Camphor slowly shrinks in an open dish. Which change can explain it?","options":["Solid to gas","Solid to liquid first"],"note":"Camphor can change directly from solid to gas. This is sublimation."}]} />
 
-<ForumPrompt threadId="before-after" title="Before and After" prompt="Compare your first syringe guess with the simulator. Name one readout that changed your mind, then reply to a classmate." />
-
-<JournalPrompt week={1} prompt="Which idea about the syringe changed, and which observation helped you decide?" />
+</LessonReview>
 
 </KolbStage>

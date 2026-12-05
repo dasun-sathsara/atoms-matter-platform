@@ -10,8 +10,48 @@ import {
   checkpoints as requiredCheckpoints,
 } from "@/lib/lesson-blocks";
 import { type Ast, properties, walk } from "@/lib/mdx-structure";
+import { chemicalExpression, typeset } from "@/lib/notation";
 import { stages } from "@/lib/schemas/lesson";
 import { getWidgetEntries } from "../../scripts/widgets.mjs";
+
+const reviewBlocks = new Set([
+  "DiagnosticProbe",
+  "Prediction",
+  "WriteResponse",
+  "PracticeEvidence",
+  "TransferCheck",
+  "FormativeCheck",
+  "EnjoymentCard",
+  "PatternBingo",
+]);
+
+function validateReview(tree: Ast) {
+  const active = tree.children?.find(
+    (node) => node.name === "KolbStage" && properties(node).stage === "active",
+  );
+  const review =
+    tree.children?.flatMap(
+      (node) =>
+        node.children?.filter((child) => child.name === "LessonReview") ?? [],
+    ) ?? [];
+  const questionSection = review[0];
+  const blocks = active?.children ?? [];
+  const labIndex = blocks.findIndex((node) => node.name === "InteractiveSlot");
+  const reviewIndex = blocks.indexOf(questionSection);
+  if (review.length !== 1 || labIndex < 0 || reviewIndex <= labIndex)
+    throw Error("Place one LessonReview after the active lesson lab.");
+  const questionNodes = new Set(walk(questionSection));
+  for (const node of walk(tree))
+    if (node.name && reviewBlocks.has(node.name) && !questionNodes.has(node))
+      throw Error(
+        "Place written prompts and review questions in LessonReview.",
+      );
+  for (const checkpoint of [...walk(tree)].filter(
+    (node) => node.name === "MasteryCheck",
+  ))
+    if (blocks.indexOf(checkpoint) <= reviewIndex)
+      throw Error("Place mastery checkpoints after LessonReview.");
+}
 
 function asset(value: string) {
   if (
@@ -57,6 +97,15 @@ async function validate() {
     await compile(lesson.source, {
       remarkPlugins: [
         () => (tree: Ast) => {
+          try {
+            validateReview(tree);
+          } catch (error) {
+            throw Error(
+              file +
+                ": " +
+                (error instanceof Error ? error.message : String(error)),
+            );
+          }
           for (const node of walk(tree)) {
             try {
               if (
@@ -88,6 +137,14 @@ async function validate() {
                 throw Error(`Unknown MDX block ${node.name}.`);
               const props = properties(node);
               blockSchemas[node.name as BlockName].parse(props);
+              if (node.name === "MathNotation")
+                typeset(props.tex, props.display);
+              if (node.name === "Chem")
+                typeset(chemicalExpression(props.formula), props.display);
+              if (node.name === "ModelWalkthrough")
+                for (const frame of props.frames)
+                  if (frame.formula)
+                    typeset(chemicalExpression(frame.formula), true);
               if (node.name === "KolbStage") foundStages.push(props.stage);
               if (
                 node.name === "DiagnosticProbe" ||

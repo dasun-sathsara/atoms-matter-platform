@@ -11,6 +11,8 @@ import IconPlayerPause from "@tabler/icons-react/icons/IconPlayerPause";
 import IconPlayerPlay from "@tabler/icons-react/icons/IconPlayerPlay";
 import { useEffect, useState } from "react";
 import { useStaticMode } from "@/components/shell/preferences";
+import { Button } from "@/components/ui/button";
+import { Input, NativeSelect, Textarea } from "@/components/ui/fields";
 import { AppIcon } from "@/components/ui/icon";
 import {
   type QuizQuestion,
@@ -28,14 +30,13 @@ export function Prediction({ prompt }: { prompt: string }) {
   return (
     <label className="prediction">
       {prompt}
-      <textarea
+      <Textarea
         rows={3}
         value={value}
         maxLength={1000}
         onChange={(event) =>
           save(lesson.id, { prediction: event.target.value })
         }
-        placeholder="Write your prediction here."
       />
     </label>
   );
@@ -60,7 +61,7 @@ export function DiagnosticProbe({
       <div className="question-options">
         {options.map((label, i) => (
           <label key={label}>
-            <input
+            <Input
               type="radio"
               name={id}
               checked={saved === i}
@@ -108,7 +109,7 @@ export function FormativeCheck({
             <div className="question-options">
               {question.options.map((option, i) => (
                 <label key={option.label}>
-                  <input
+                  <Input
                     type="radio"
                     name={key}
                     checked={selected === i}
@@ -222,7 +223,7 @@ export function MasteryCheck({
           <span className="small-note">
             Saved in this browser. Keep personal details out of your response.
           </span>
-          <textarea
+          <Textarea
             rows={5}
             maxLength={4000}
             value={written}
@@ -243,7 +244,7 @@ export function MasteryCheck({
         </details>
         <label>
           My SOLO level (self-assessed)
-          <select
+          <NativeSelect
             value={learner.written[`${id}-solo`] ?? ""}
             onChange={(e) => save(`${id}-solo`, e.target.value)}
           >
@@ -251,7 +252,7 @@ export function MasteryCheck({
             {soloLevels.map((level) => (
               <option key={level}>{level}</option>
             ))}
-          </select>
+          </NativeSelect>
         </label>
       </div>
       <p className="assessment-status" role="status">
@@ -265,8 +266,8 @@ export function MasteryCheck({
             : "Unassessed."}
       </p>
       <div className="assessment-actions">
-        <button
-          className="button primary"
+        <Button
+          variant="primary"
           type="button"
           disabled={
             selected.length !== questions.length ||
@@ -276,15 +277,15 @@ export function MasteryCheck({
           onClick={submit}
         >
           Submit checkpoint
-        </button>
+        </Button>
         {submitted?.status === "submitted" && (
-          <button
+          <Button
             type="button"
-            className="button secondary"
+            variant="secondary"
             onClick={() => retake(lesson.id, id)}
           >
             Clear draft for retake
-          </button>
+          </Button>
         )}
       </div>
       {submitted?.selfAssessment && (
@@ -335,16 +336,16 @@ export function AnimatedDiagram({
       <Diagram src={steps[step].image} alt={steps[step].caption} />
       <figcaption>{steps[step].caption}</figcaption>
       <div className="actions">
-        <button
-          className="icon-button"
+        <Button
+          variant="icon"
           type="button"
           aria-label="Previous diagram"
           onClick={() => setStep((step + steps.length - 1) % steps.length)}
         >
           <AppIcon glyph={IconArrowLeft} inline />
-        </button>
-        <button
-          className="icon-button"
+        </Button>
+        <Button
+          variant="icon"
           type="button"
           aria-label={playing ? "Pause diagram" : "Play diagram"}
           onClick={() => setPlaying(!playing)}
@@ -354,15 +355,15 @@ export function AnimatedDiagram({
           ) : (
             <AppIcon glyph={IconPlayerPlay} />
           )}
-        </button>
-        <button
-          className="icon-button"
+        </Button>
+        <Button
+          variant="icon"
           type="button"
           aria-label="Next diagram"
           onClick={() => setStep((step + 1) % steps.length)}
         >
           <AppIcon glyph={IconArrowRight} inline />
-        </button>
+        </Button>
       </div>
     </figure>
   );
@@ -397,7 +398,7 @@ export function EnjoymentCard({
             <div className="question-options">
               {item.options.map((option, i) => (
                 <label key={option}>
-                  <input
+                  <Input
                     name={key}
                     type="radio"
                     checked={answers?.[key] === i}
@@ -435,13 +436,13 @@ export function ForumPrompt({
           <li key={item}>{item}</li>
         ))}
       </ol>
-      <button
-        className="button secondary"
+      <Button
+        variant="secondary"
         type="button"
         onClick={() => open("forum", threadId)}
       >
         <AppIcon glyph={IconMessageCircle} /> Open discussion
-      </button>
+      </Button>
     </aside>
   );
 }
@@ -457,13 +458,9 @@ export function JournalPrompt({
     <aside className="practice-callout">
       <h3>Week {week} reflection</h3>
       <p>{prompt}</p>
-      <button
-        className="button secondary"
-        type="button"
-        onClick={() => open("journal")}
-      >
+      <Button variant="secondary" type="button" onClick={() => open("journal")}>
         <AppIcon glyph={IconNotebook} /> Open My Journal
-      </button>
+      </Button>
     </aside>
   );
 }
@@ -487,7 +484,6 @@ export function VideoEmbed({
   externalCaptionsVerified?: true;
 }) {
   const [active, setActive] = useState(false);
-  const staticMode = useStaticMode();
   const local = /^\/(?!\/)[\w/.-]+\.mp4$/.test(src);
   const allowed = local
     ? Boolean(captionTrack && captionLanguage)
@@ -500,7 +496,7 @@ export function VideoEmbed({
       <h3>
         {title} · {duration}
       </h3>
-      {active && !staticMode && allowed ? (
+      {active && allowed ? (
         local ? (
           <video controls autoPlay src={src}>
             <track
@@ -522,18 +518,18 @@ export function VideoEmbed({
       ) : (
         <>
           <Diagram src={poster} alt={title} />
-          {!staticMode && allowed && (
-            <button
-              className="button primary"
+          {allowed && (
+            <Button
+              variant="primary"
               type="button"
               onClick={() => setActive(true)}
             >
               <AppIcon glyph={IconPlayerPlay} /> Load and play video
-            </button>
+            </Button>
           )}
         </>
       )}
-      <details open={staticMode || !active}>
+      <details open={!active}>
         <summary>Transcript</summary>
         <p>{transcriptFallback}</p>
       </details>
