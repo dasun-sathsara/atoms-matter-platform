@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 233" role="img" aria-labelledby="title desc">
+  <title id="title">Clear filtrate in the flask</title>
+  <desc id="desc">Clear salt solution is in the first flask. The cooling tube and receiver have no collected water.</desc>
+  <defs><clipPath id="flask"><path d="M267 103v23a30 30 0 1 0 24 0v-23h23H267Z" /></clipPath><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="m1 1 7 4-7 4" fill="none" stroke="#3c6b7c" stroke-width="1.5" />
+    </marker></defs>
+  <rect width="720" height="233" fill="#f8f7f0" />
+  <path d="M24 48H696M24 194H696" stroke="#acb9ab" />
+  <g fill="#21342b" font-family="system-ui, sans-serif">
+    <text x="24" y="33" font-size="20" font-weight="660">Clear filtrate in the flask</text>
+    <path d="M267 103v23a30 30 0 1 0 24 0v-23h23" fill="#fffdf7" stroke="#21342b" stroke-width="2.5" />
+    <rect clip-path="url(#flask)" x="249" y="148" width="60" height="40" fill="#dbeaf0" />
+    <path d="M252 148h54" clip-path="url(#flask)" stroke="#6f99a7" stroke-width="1.3" />
+    <path d="M269 101h23l22 4 122 37 11 10v10" fill="none" stroke="#21342b" stroke-width="2.5" />
+    <path d="m319 97 113 34-6 22-113-35Z" fill="#e1eeee" fill-opacity=".75" stroke="#456055" stroke-width="1.5" />
+    <path d="M313 108 428 143" fill="none" stroke="#6b827f" stroke-width="1" />
+    <path d="M433 160v22h32v-22" fill="#fffdf7" stroke="#21342b" stroke-width="2" />
+    <path d="M192 149h58m215 18h20" fill="none" stroke="#456055" />
+    <text x="25" y="142" font-size="17" font-weight="650">Clear salt solution</text>
+    <text x="25" y="165" font-size="15">In the first flask</text>
+    <text x="500" y="171" font-size="17" font-weight="650">Empty receiver</text>
+    <text x="24" y="218" font-size="15" fill="#456055">Distillation diagram. The flask holds a portion of the filtrate.</text>
+  </g>
+</svg>

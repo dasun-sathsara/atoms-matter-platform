@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 233" role="img" aria-labelledby="title desc">
+  <title id="title">Water leaves the dish</title>
+  <desc id="desc">Water vapour rises from the open dish. Less liquid remains and it contains dissolved salt.</desc>
+  <defs>
+    <clipPath id="bowl"><path d="M250 134c12 29 40 44 110 44s98-15 110-44Q360 111 250 134Z" /></clipPath>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="m1 1 7 4-7 4" fill="none" stroke="#3c6b7c" stroke-width="1.5" />
+    </marker>
+  </defs>
+  <rect width="720" height="233" fill="#f8f7f0" />
+  <path d="M24 48H696M24 194H696" stroke="#acb9ab" />
+  <g fill="#21342b" font-family="system-ui, sans-serif">
+    <text x="24" y="33" font-size="20" font-weight="660">Water leaves the dish</text>
+    <path d="M250 134c12 29 40 44 110 44s98-15 110-44Q360 111 250 134Z" fill="#fffdf7" />
+    <g clip-path="url(#bowl)" fill="#dbeaf0"><rect x="250" y="154" width="220" height="60" /><ellipse cx="360" cy="154" rx="83" ry="8" fill="#e8f1f2" stroke="#6f99a7" stroke-width="1.4" /></g>
+    <path d="M250 134c12 29 40 44 110 44s98-15 110-44" fill="none" stroke="#21342b" stroke-width="2.5" />
+    <ellipse cx="360" cy="134" rx="110" ry="15" fill="none" stroke="#21342b" stroke-width="2.5" />
+    <path d="M318 127V79m42 47V68m42 59V79" stroke="#3c6b7c" stroke-width="2" stroke-dasharray="4 5" marker-end="url(#arrow)" />
+    <path d="M198 84h72l37 13M398 155h83" fill="none" stroke="#456055" />
+    <text x="25" y="89" font-size="17" font-weight="650">Water vapour leaves</text>
+    <text x="496" y="149" font-size="17" font-weight="650">Concentrated</text>
+    <text x="496" y="172" font-size="15">salt solution</text>
+    <text x="24" y="218" font-size="15" fill="#456055">While liquid remains, it still contains dissolved salt.</text>
+  </g>
+</svg>

@@ -18,6 +18,6 @@ A neutral chlorine thirty seven atom has seventeen electrons. Adding one electro
 
 ## Lab guide
 
-In the builder start with neutral magnesium twenty four. Record the proton, neutron, and electron counts together with the mass number and charge. Add one neutron and keep the other counts fixed. Reset and remove one electron instead. Track which label changes in each case. Both comparisons in the plate start at neutral magnesium twenty four. One branch adds one neutron and ends at neutral magnesium twenty five. The other branch starts again at neutral magnesium twenty four. It removes two electrons and ends at magnesium twenty four with a charge of plus two.
+Record the counts for a neutral magnesium twenty four atom in the builder. Then use the model controls to draw a separate magnesium twenty five atom. It has thirteen neutrons. Both drawings have twelve protons and twelve electrons. The controls change the drawing. In the ion comparison, start with neutral magnesium twenty four and remove two electrons. The mass number stays at twenty four. The charge becomes plus two.
 
 Compare the two carbon isotopes and then the two chlorine isotopes. Work from the label rather than adding every marker in the nucleus at once. Turn the neutral chlorine thirty seven atom into the ion with one extra electron and check the charge. Use the same three readings for the mystery atom. In your explanation show two independent calculations, one for the neutron count and one for the net charge.

@@ -39,6 +39,11 @@ const branchStep = z.strictObject({
   x: z.number().min(0).max(100),
   y: z.number().min(0).max(100),
 });
+const branchFrame = z.strictObject({ phase: text, text, image, alt: text });
+const comparisonTrace = z.union([
+  z.array(branchFrame).min(2),
+  z.array(branchStep).min(2),
+]);
 const branchComparisonSchema = z
   .strictObject({
     title: text,
@@ -48,12 +53,12 @@ const branchComparisonSchema = z
       branchPlate.extend({
         id,
         label: text,
-        trace: z.array(branchStep).min(2),
+        trace: comparisonTrace,
       }),
       branchPlate.extend({
         id,
         label: text,
-        trace: z.array(branchStep).min(2),
+        trace: comparisonTrace,
       }),
     ]),
   })

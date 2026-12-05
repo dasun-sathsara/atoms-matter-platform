@@ -6,6 +6,8 @@ Every lesson has four chapters: Observe, Explain, Worked examples and Lab guide.
 
 Choose **Listen to lesson** to start the recording. Open the narration link in the stage rail to listen from the displayed stage. The link brings the controls into view while the active recording keeps its place. Opening the lesson or expanding its transcript makes no audio request. Use the native player to pause or resume and the chapter buttons to seek. Playback stays paused when a chapter is selected in a paused player. Leaving the lesson stops its audio. The course does not save a listening record.
 
+If a file fails to load, the player announces the error and offers a retry. If the file has loaded its chapter information but playback has yet to start, the player keeps its native controls and offers Play or Retry audio.
+
 The narration panel offers **Download lesson (HTML)** and **Download narration (MP3)** together. The standalone HTML includes the full transcript and identifies its matching MP3. Open that file in any local audio player.
 
 ## Voice and reproduction

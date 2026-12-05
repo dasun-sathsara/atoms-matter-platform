@@ -55,56 +55,56 @@ To find neutrons, subtract the atomic number from the mass number. The lower lef
 Neutral chlorine-37 has 17 electrons, one fewer than the chloride ion. Changing that count leaves the 17 protons and 20 neutrons alone. Charge in units of the proton charge is the proton count minus the electron count. In a magnesium ion with 12 protons and 10 electrons, the extra positive charges make <Chem formula="Mg^{2+}" label="magnesium ion, charge plus two" />.
 
 <BranchComparison
-  title={"Change one count at a time"}
-  instruction={"Compare each result with the same neutral magnesium-24 atom above."}
+  title={"Compare magnesium isotopes and an ion"}
+  instruction={"Use neutral magnesium-24 as the reference. The isotope comparison shows two separate atoms. The ion comparison shows what changes when magnesium-24 loses electrons."}
   baseline={{
-  "heading": "Before either change · neutral magnesium-24",
+  "heading": "Reference atom · neutral magnesium-24",
   "image": "/images/atom-count-neutral.svg",
   "alt": "Magnesium-24 has 12 protons, 12 neutrons and 12 electrons. Mass number 24. Net charge zero.",
   "caption": "12 protons · 12 neutrons · 12 electrons"
 }}
   branches={[
-  {
-    "id": "neutron",
-    "label": "Add a neutron",
-    "heading": "After adding a neutron to magnesium-24",
-    "image": "/images/atom-count-isotope.svg",
-    "alt": "Magnesium-25 has 12 protons, 13 neutrons and 12 electrons. Mass number 25. Net charge zero.",
-    "caption": "12 protons · 13 neutrons · 12 electrons",
-    "trace": [
-      {
-        "text": "The neutron count rises from 12 to 13. The proton count stays at 12.",
-        "x": 70.5,
-        "y": 58.8
-      },
-      {
-        "text": "The mass number rises from 24 to 25. The net charge stays zero.",
-        "x": 10.2,
-        "y": 93.5
-      }
-    ]
-  },
-  {
-    "id": "electrons",
-    "label": "Remove electrons",
-    "heading": "After removing two electrons from magnesium-24",
-    "image": "/images/atom-count-ion.svg",
-    "alt": "Magnesium-24 with charge plus two has 12 protons, 12 neutrons and 10 electrons. Mass number 24.",
-    "caption": "12 protons · 12 neutrons · 10 electrons",
-    "trace": [
-      {
-        "text": "The electron count falls from 12 to 10. Both counts in the nucleus stay at 12.",
-        "x": 65,
-        "y": 73
-      },
-      {
-        "text": "The net charge changes from zero to plus two. The mass number stays 24.",
-        "x": 25.7,
-        "y": 93.5
-      }
-    ]
-  }
-]}
+    {
+      "id": "neutron",
+      "label": "Compare magnesium-25",
+      "heading": "Second atom · neutral magnesium-25",
+      "image": "/images/atom-count-isotope.svg",
+      "alt": "Magnesium-25 has 12 protons, 13 neutrons and 12 electrons. Mass number 25. Net charge zero.",
+      "caption": "12 protons · 13 neutrons · 12 electrons",
+      "trace": [
+        {
+          "text": "Both atoms have 12 protons. Magnesium-25 has 13 neutrons. Magnesium-24 has 12.",
+          "x": 70.5,
+          "y": 58.8
+        },
+        {
+          "text": "The extra neutron in magnesium-25 gives a mass number of 25. Both atoms are neutral.",
+          "x": 10.2,
+          "y": 93.5
+        }
+      ]
+    },
+    {
+      "id": "electrons",
+      "label": "Remove electrons",
+      "heading": "After removing two electrons from magnesium-24",
+      "image": "/images/atom-count-ion.svg",
+      "alt": "Magnesium-24 with charge plus two has 12 protons, 12 neutrons and 10 electrons. Mass number 24.",
+      "caption": "12 protons · 12 neutrons · 10 electrons",
+      "trace": [
+        {
+          "text": "The electron count falls from 12 to 10. Both counts in the nucleus stay at 12.",
+          "x": 65,
+          "y": 73
+        },
+        {
+          "text": "The net charge changes from zero to plus two. The mass number stays 24.",
+          "x": 25.7,
+          "y": 93.5
+        }
+      ]
+    }
+  ]}
 />
 
 <Diagram src="/images/isotope.svg" alt="Carbon-12 and carbon-14 each contain six protons and have six and eight neutrons respectively." caption="The rows help you count the nucleus particles. They do not show positions inside the nucleus." />
@@ -127,7 +127,7 @@ Neutral chlorine-37 has 17 electrons, one fewer than the chloride ion. Changing 
 <KolbStage stage="active" title="Change one count at a time" minutes={17}>
 
 <InteractiveSlot
-  instructions={["Start with neutral magnesium. Record the count and charge. Add one neutron, note the two unchanged counts, then reset and remove one electron to compare a charge change. In Compare isotopes, switch between the carbon pair and then the chlorine pair. Add one electron to chlorine-37 and compare all three counts. Use the same rules to check the mystery atom."]}
+  instructions={["Record the counts for neutral magnesium-24. Use the model controls to draw a separate magnesium-25 atom with 13 neutrons. Compare the counts. Then reset to magnesium-24 and remove an electron to see the charge change. In Compare isotopes, switch between the carbon pair and then the chlorine pair. Add one electron to chlorine-37 and compare all three counts. Use the same rules to check the mystery atom."]}
   widgetId="bohr-atom-builder"
   title="Bohr-style atom builder"
   height={420}

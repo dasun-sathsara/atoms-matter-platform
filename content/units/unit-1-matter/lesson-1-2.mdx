@@ -64,57 +64,63 @@ Choose the next step by deciding what you need to collect. Evaporation leaves sa
   "caption": "Sand stays on the filter paper. The flask receives clear salt solution, the filtrate."
 }}
   branches={[
-  {
-    "id": "salt",
-    "label": "Collect salt",
-    "heading": "Evaporate a portion of the filtrate",
-    "image": "/images/separation-evaporate.svg",
-    "alt": "Water vapour leaves an open dish. Solid salt stays in the dish.",
-    "caption": "The product is solid salt in the original dish.",
-    "trace": [
-      {
-        "text": "The dish starts with clear salt solution.",
-        "x": 48.6,
-        "y": 58.8
-      },
-      {
-        "text": "Water leaves the open dish as vapour.",
-        "x": 50,
-        "y": 32.2
-      },
-      {
-        "text": "Solid salt stays in the dish.",
-        "x": 52.6,
-        "y": 66
-      }
-    ]
-  },
-  {
-    "id": "water",
-    "label": "Collect water",
-    "heading": "Distil a portion of the filtrate",
-    "image": "/images/separation-distil.svg",
-    "alt": "Water vapour leaves the heated flask, cools in the sloped tube and drips as liquid water into a separate receiver. Salt remains in the first flask.",
-    "caption": "The product is liquid water in a separate receiver. Salt stays in the heated flask.",
-    "trace": [
-      {
-        "text": "Water vapour leaves the heated filtrate. Salt stays in the flask.",
-        "x": 38.7,
-        "y": 59.2
-      },
-      {
-        "text": "The vapour enters the cooling tube and condenses.",
-        "x": 51.8,
-        "y": 52.4
-      },
-      {
-        "text": "Liquid water drips into the receiver.",
-        "x": 62.6,
-        "y": 74.7
-      }
-    ]
-  }
-]}
+    {
+      "id": "salt",
+      "label": "Collect salt",
+      "heading": "Evaporate a portion of the filtrate",
+      "image": "/images/separation-evaporate.svg",
+      "alt": "Salt crystals lie in the dry dish.",
+      "caption": "The water has left as vapour. Solid salt stays in the original dish.",
+      "trace": [
+        {
+          "phase": "Before",
+          "text": "The dish holds clear salt solution. The salt is dissolved in the water.",
+          "image": "/images/separation-evaporate-before.svg",
+          "alt": "The open dish contains clear liquid. No salt crystals are drawn."
+        },
+        {
+          "phase": "During",
+          "text": "Water escapes as vapour. The liquid level drops and the remaining solution becomes more concentrated.",
+          "image": "/images/separation-evaporate-during.svg",
+          "alt": "Arrows show water vapour rising from a shallower layer of salt solution."
+        },
+        {
+          "phase": "After",
+          "text": "The water has left as vapour. Solid salt stays in the original dish.",
+          "image": "/images/separation-evaporate.svg",
+          "alt": "Salt crystals lie in the dry dish."
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "label": "Collect water",
+      "heading": "Distil a portion of the filtrate",
+      "image": "/images/separation-distil.svg",
+      "alt": "A droplet falls from the outlet into water in the receiver. The first flask still contains the salt.",
+      "caption": "Condensed water collects in the receiver. Salt stays in the first flask.",
+      "trace": [
+        {
+          "phase": "Before",
+          "text": "The flask holds clear salt solution. The receiver is empty.",
+          "image": "/images/separation-distil-before.svg",
+          "alt": "The first flask contains salt solution. No liquid has collected in the separate receiver."
+        },
+        {
+          "phase": "During",
+          "text": "Water vapour leaves the flask. It cools and begins to condense in the tube.",
+          "image": "/images/separation-distil-during.svg",
+          "alt": "A dashed path shows vapour entering the tube. A solid blue line shows liquid forming inside it. The receiver is still empty."
+        },
+        {
+          "phase": "After",
+          "text": "Condensed water collects in the receiver. Salt stays in the first flask.",
+          "image": "/images/separation-distil.svg",
+          "alt": "A droplet falls from the outlet into water in the receiver. The first flask still contains the salt."
+        }
+      ]
+    }
+  ]}
 />
 
 Other mixtures give you different property clues. A magnet removes iron from a dry iron and sulfur mixture because it attracts iron strongly. In paper <GlossaryTerm termId="chromatography">chromatography</GlossaryTerm>, place a spot on a pencil line above the solvent. The rising solvent carries the dye components along the paper. Different components spend different amounts of time in the solvent and on the paper, so their spots can separate. Two spots are evidence of more than one component. One spot can also occur if two components travel together.

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { useStaticMode } from "@/components/shell/preferences";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -9,13 +9,15 @@ import { Diagram } from "./interactive";
 
 type Branch = BranchComparisonProps["branches"][number];
 type TraceStep = Branch["trace"][number];
+type Frame = Extract<TraceStep, { image: string }>;
+type Mark = Extract<TraceStep, { x: number }>;
 
 function Plate({
   plate,
   mark,
 }: {
   plate: BranchComparisonProps["baseline"];
-  mark?: TraceStep;
+  mark?: Mark;
 }) {
   return (
     <>
@@ -37,34 +39,73 @@ function Plate({
   );
 }
 
-function BranchTrace({ branch }: { branch: Branch }) {
-  const [step, setStep] = useState(-1);
+function StatePlate({ frame }: { frame: Frame }) {
+  return (
+    <figure className="branch-state">
+      <Diagram src={frame.image} alt={frame.alt} />
+      <figcaption>
+        <strong>{frame.phase}.</strong> {frame.text}
+      </figcaption>
+    </figure>
+  );
+}
+
+function BranchTrace({
+  branch,
+  step,
+  setStep,
+}: {
+  branch: Branch;
+  step: number;
+  setStep: (step: number) => void;
+}) {
+  const forward = useRef<HTMLButtonElement>(null);
   const steps = branch.trace;
+  const current = steps[Math.max(0, step)];
+  const done = step === steps.length - 1;
   return (
     <>
-      <Plate plate={branch} mark={steps[step]} />
-      <ol className="branch-trace">
-        {steps.map(({ text }, index) => (
-          <li key={text} aria-current={index === step ? "step" : undefined}>
-            {text}
-          </li>
-        ))}
-      </ol>
+      {"image" in current ? (
+        <>
+          <h4>{branch.heading}</h4>
+          <StatePlate frame={current} />
+        </>
+      ) : (
+        <>
+          <Plate plate={branch} mark={step >= 0 ? current : undefined} />
+          <ol className="branch-trace">
+            {steps.map(({ text }, index) => (
+              <li key={text} aria-current={index === step ? "step" : undefined}>
+                {text}
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
       <div className="actions branch-trace-controls">
-        <Button onClick={() => setStep((step + 1) % steps.length)}>
-          {step < 0
-            ? "Trace this branch"
-            : step === steps.length - 1
-              ? "Trace again"
-              : "Next step"}
+        <Button
+          ref={forward}
+          aria-disabled={done || undefined}
+          onClick={() => {
+            if (!done) setStep(step + 1);
+          }}
+        >
+          {step < 0 ? "Trace this branch" : "Next step"}
         </Button>
-        <Button variant="ghost" disabled={step < 0} onClick={() => setStep(-1)}>
+        <Button
+          variant="ghost"
+          disabled={step < 0}
+          onClick={() => {
+            forward.current?.focus({ preventScroll: true });
+            setStep(-1);
+          }}
+        >
           Rewind trace
         </Button>
         <span className="sr-only" role="status">
           {step < 0
             ? ""
-            : `Step ${step + 1} of ${steps.length}. ${steps[step].text}`}
+            : `Step ${step + 1} of ${steps.length}. ${current.text}`}
         </span>
       </div>
     </>
@@ -79,8 +120,38 @@ export function BranchComparison({
 }: BranchComparisonProps) {
   const id = useId();
   const staticMode = useStaticMode();
+  const [selected, setSelected] = useState(branches[0].id);
+  const [step, setStep] = useState(-1);
+  const region = useRef<HTMLElement>(null);
+  const focused = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    function observeFocus(event: FocusEvent) {
+      const target = event.target;
+      focused.current =
+        target instanceof HTMLElement && region.current?.contains(target)
+          ? target
+          : null;
+    }
+    document.addEventListener("focusin", observeFocus);
+    return () => document.removeEventListener("focusin", observeFocus);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (
+      !focused.current ||
+      focused.current.isConnected ||
+      document.activeElement !== document.body
+    )
+      return;
+    const replacement = staticMode
+      ? "[data-selected-branch]"
+      : '[role="tab"][aria-selected="true"]';
+    region.current?.querySelector<HTMLElement>(replacement)?.focus();
+  }, [staticMode]);
+
   return (
-    <section className="branch-comparison" aria-labelledby={id}>
+    <section ref={region} className="branch-comparison" aria-labelledby={id}>
       <h3 id={id}>{title}</h3>
       <div className="branch-baseline">
         <Plate plate={baseline} />
@@ -90,18 +161,44 @@ export function BranchComparison({
         <div className="branch-still">
           {branches.map((branch) => (
             <section key={branch.id} className="branch-result">
-              <h4 className="branch-choice">{branch.label}</h4>
-              <Plate plate={branch} />
-              <ol className="branch-trace">
-                {branch.trace.map(({ text }) => (
-                  <li key={text}>{text}</li>
-                ))}
-              </ol>
+              <h4
+                className="branch-choice"
+                tabIndex={-1}
+                data-selected-branch={branch.id === selected || undefined}
+              >
+                {branch.label}
+              </h4>
+              {"image" in branch.trace[0] ? (
+                <>
+                  <h4>{branch.heading}</h4>
+                  {branch.trace.map((state) =>
+                    "image" in state ? (
+                      <StatePlate frame={state} key={state.image} />
+                    ) : null,
+                  )}
+                </>
+              ) : (
+                <>
+                  <Plate plate={branch} />
+                  <ol className="branch-trace">
+                    {branch.trace.map(({ text }) => (
+                      <li key={text}>{text}</li>
+                    ))}
+                  </ol>
+                </>
+              )}
             </section>
           ))}
         </div>
       ) : (
-        <Tabs defaultValue={branches[0].id} activationMode="manual">
+        <Tabs
+          value={selected}
+          onValueChange={(next) => {
+            setSelected(next);
+            setStep(-1);
+          }}
+          activationMode="manual"
+        >
           <TabsList className="lab-switcher" aria-label={title}>
             {branches.map((branch) => (
               <TabsTrigger asChild key={branch.id} value={branch.id}>
@@ -115,7 +212,7 @@ export function BranchComparison({
               value={branch.id}
               className="branch-result"
             >
-              <BranchTrace branch={branch} />
+              <BranchTrace branch={branch} step={step} setStep={setStep} />
             </TabsContent>
           ))}
         </Tabs>

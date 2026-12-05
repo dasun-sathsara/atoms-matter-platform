@@ -202,10 +202,25 @@ function render(node: Ast): string {
         p as BranchComparisonProps;
       const plate = ({ heading, image, alt, caption }: typeof baseline) =>
         `<h4>${escapeHtml(heading)}</h4><figure>${picture(image, alt)}<figcaption>${escapeHtml(caption)}</figcaption></figure>`;
+
+      const result = ({
+        heading,
+        trace,
+        ...branch
+      }: (typeof branches)[number]) =>
+        "image" in trace[0]
+          ? `<h4>${escapeHtml(heading)}</h4>${trace
+              .map((step) =>
+                "image" in step
+                  ? `<figure class="branch-state">${picture(step.image, step.alt)}<figcaption><strong>${escapeHtml(step.phase)}.</strong> ${escapeHtml(step.text)}</figcaption></figure>`
+                  : "",
+              )
+              .join("")}`
+          : `${plate({ heading, ...branch })}<ol>${trace.map((step) => `<li>${escapeHtml(step.text)}</li>`).join("")}</ol>`;
       return `<section class="branch-comparison"><h3>${escapeHtml(title)}</h3>${plate(baseline)}<p>${escapeHtml(instruction)}</p>${branches
         .map(
           (branch) =>
-            `<section class="independent-branch"><h4>${escapeHtml(branch.label)}</h4>${plate(branch)}<ol>${branch.trace.map((step) => `<li>${escapeHtml(step.text)}</li>`).join("")}</ol></section>`,
+            `<section class="independent-branch"><h4>${escapeHtml(branch.label)}</h4>${result(branch)}</section>`,
         )
         .join("")}</section>`;
     }

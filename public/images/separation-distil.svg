@@ -1,26 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 233" role="img" aria-labelledby="title desc">
-  <title id="title">Collect the water by distillation</title>
-  <desc id="desc">Water vapour travels from a heated flask through a sloped cooling tube, condenses and drips into the receiver. Salt stays in the first flask.</desc>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <title id="title">Liquid water collects</title>
+  <desc id="desc">Liquid water drips from the cooling tube and collects in a separate receiver. Salt stays in the first flask.</desc>
+  <defs><clipPath id="flask"><path d="M267 103v23a30 30 0 1 0 24 0v-23h23H267Z" /></clipPath><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="m1 1 7 4-7 4" fill="none" stroke="#3c6b7c" stroke-width="1.5" />
-    </marker>
-  </defs>
+    </marker></defs>
   <rect width="720" height="233" fill="#f8f7f0" />
   <path d="M24 48H696M24 194H696" stroke="#acb9ab" />
   <g fill="#21342b" font-family="system-ui, sans-serif">
-    <text x="24" y="33" font-size="20" font-weight="660">Collect the water by distillation</text>
+    <text x="24" y="33" font-size="20" font-weight="660">Liquid water collects</text>
     <path d="M267 103v23a30 30 0 1 0 24 0v-23h23" fill="#fffdf7" stroke="#21342b" stroke-width="2.5" />
-    <path d="M252 158h54a29 29 0 0 1-54 0Z" fill="#dbeaf0" />
-    <path d="M269 101h23l22 4 122 37 11 10v11" fill="none" stroke="#21342b" stroke-width="2.5" />
-    <path d="m319 97 113 34-6 22-113-35Z" fill="#dbeaf0" fill-opacity=".75" stroke="#456055" stroke-width="1.5" />
-    <path d="M279 146v-35l34 3 118 34 12 13" fill="none" stroke="#3c6b7c" stroke-width="2" stroke-dasharray="4 5" marker-end="url(#arrow)" />
-    <path d="M433 160v22h32v-22m-31 14h30" fill="none" stroke="#21342b" stroke-width="2" />
-    <path d="M165 151h75m146-39 13-33h75m-15 92h27" fill="none" stroke="#456055" />
-    <text x="25" y="143" font-size="17" font-weight="650">Salt stays here</text>
-    <text x="25" y="167" font-size="15">In the heated flask</text>
-    <text x="489" y="84" font-size="17" font-weight="650">Vapour cools in the tube</text>
-    <text x="501" y="175" font-size="17" font-weight="650">Liquid water</text>
-    <text x="24" y="218" font-size="15" fill="#456055">Use this branch when the liquid water is the target. Schematic, not a setup guide.</text>
+    <rect clip-path="url(#flask)" x="249" y="166" width="60" height="40" fill="#dbeaf0" />
+    <path d="M252 166h54" clip-path="url(#flask)" stroke="#6f99a7" stroke-width="1.3" />
+    <path d="M269 101h23l22 4 122 37 11 10v10" fill="none" stroke="#21342b" stroke-width="2.5" />
+    <path d="m319 97 113 34-6 22-113-35Z" fill="#e1eeee" fill-opacity=".75" stroke="#456055" stroke-width="1.5" />
+    <path d="M313 108 428 143" fill="none" stroke="#6b827f" stroke-width="1" />
+    <path d="M433 160v22h32v-22" fill="#fffdf7" stroke="#21342b" stroke-width="2" />
+    <path d="m356 126 79 23 12 10" fill="none" stroke="#3c6b7c" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M445 161c-2 3-3 4-3 6a3 3 0 0 0 6 0c0-2-1-3-3-6Z" fill="#3c6b7c" />
+    <path d="M434 174h30v7h-30Z" fill="#b7d7e1" />
+    <path d="M434 174h30" stroke="#3c6b7c" stroke-width="1" />
+    <path d="M181 157h67m216 19h22" fill="none" stroke="#456055" />
+    <text x="25" y="150" font-size="17" font-weight="650">Salt stays here</text>
+    <text x="25" y="173" font-size="15">In the first flask</text>
+    <text x="500" y="173" font-size="17" font-weight="650">Collected water</text>
+    <text x="24" y="218" font-size="15" fill="#456055">The receiver holds the liquid water.</text>
   </g>
 </svg>

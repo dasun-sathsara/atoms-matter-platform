@@ -62,14 +62,14 @@
         "start": 113.52
       },
       {
-        "end": 250.96,
+        "end": 240.4,
         "start": 175.6
       }
     ],
-    "duration": 251.016,
+    "duration": 240.456,
     "file": "atoms-matter-lesson-2-1-Underdog-Woof.mp3",
-    "sha256": "f86aecfd69675791ec3be96977236823a9fff4f404e8f6bbde7d162d6cd68d89",
-    "sourceSha256": "fa5fa745f53c0d8011d9a1ef0e3e7fe6ca0f8ba9ddef35699540fd8676d25afb"
+    "sha256": "048aa1db8b6be8e78cda729671bd6172afc8e9f4c9c0c9ee44e0b5e5d639f5a6",
+    "sourceSha256": "668ca7a04d01925915e02b436944a705f31d073078626b78b7cb4014ed506589"
   },
   "lesson-2-2": {
     "chapters": [

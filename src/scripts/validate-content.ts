@@ -178,7 +178,11 @@ async function validate() {
               if (node.name === "Diagram") asset(props.src);
               if (node.name === "BranchComparison") {
                 asset(props.baseline.image);
-                for (const branch of props.branches) asset(branch.image);
+                for (const branch of props.branches) {
+                  asset(branch.image);
+                  for (const step of branch.trace)
+                    if ("image" in step) asset(step.image);
+                }
               }
               if (node.name === "AnimatedDiagram")
                 for (const step of props.steps) asset(step.image);

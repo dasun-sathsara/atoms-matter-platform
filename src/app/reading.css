@@ -1376,6 +1376,15 @@ h4 {
   pointer-events: none;
 }
 
+.branch-trace-controls [aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.branch-state + .branch-state {
+  margin-block-start: 0.6rem;
+}
+
 .branch-trace {
   display: grid;
   gap: 0.2rem;
