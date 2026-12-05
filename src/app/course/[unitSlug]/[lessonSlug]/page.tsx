@@ -30,15 +30,11 @@ export default async function Page({ params }: Route) {
     (l) => l.unitSlug === unitSlug && l.lessonSlug === lessonSlug,
   );
   if (!lesson || index < 0) notFound();
-  const sibling = lessons.find(
-    (l) => l.unitSlug === unitSlug && l.lessonSlug !== lessonSlug,
-  );
   return (
     <Workspace
       lesson={lessons[index]}
       previous={lessons[index - 1]}
       next={lessons[index + 1]}
-      sibling={sibling}
       narration={loadNarration(lesson.id)}
     >
       {await renderLesson(lesson.source)}

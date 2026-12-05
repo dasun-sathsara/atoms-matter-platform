@@ -84,6 +84,7 @@ export function NarrationPlayer({
     (chapter) => chapter.start <= position,
   );
   const showPlayer = status === "loading" || status === "ready";
+  const idle = status === "idle";
   const duration = narration.duration;
   const elapsed = Math.min(preview ?? position, duration);
   const max = Math.ceil(duration);
@@ -262,6 +263,7 @@ export function NarrationPlayer({
     <section
       id="lesson-narration"
       className="lesson-narration"
+      data-idle={idle || undefined}
       tabIndex={-1}
       aria-labelledby={id}
     >
@@ -327,7 +329,7 @@ export function NarrationPlayer({
       >
         <legend className="sr-only">Narration controls</legend>
         <div className="narration-heading">
-          <h2 id={id}>
+          <h2 id={id} className={idle ? "sr-only" : undefined}>
             <AppIcon glyph={IconHeadphones} /> Lesson narration
           </h2>
           {showPlayer ? (
@@ -360,33 +362,33 @@ export function NarrationPlayer({
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <span className="narration-duration">{time(duration)}</span>
+            <div className="narration-start">
+              {idle && (
+                <Button asChild variant="primary">
+                  <a
+                    href={
+                      stage > 0
+                        ? `${narration.url}#t=${currentChapter.start}`
+                        : narration.url
+                    }
+                    onClick={(event) =>
+                      openAudioLink(event, currentChapter.start)
+                    }
+                  >
+                    <AppIcon glyph={IconPlayerPlay} />
+                    {stage === 0
+                      ? "Listen to lesson"
+                      : `Listen from ${currentChapter.title}`}
+                  </a>
+                </Button>
+              )}
+              <span className="narration-duration">
+                <span className="sr-only">Duration </span>
+                {time(idle ? duration - currentChapter.start : duration)}
+              </span>
+            </div>
           )}
         </div>
-        {status === "idle" && (
-          <div className="narration-actions">
-            <Button asChild variant="primary">
-              <a
-                href={narration.url}
-                onClick={(event) => openAudioLink(event, 0)}
-              >
-                <AppIcon glyph={IconPlayerPlay} /> Listen to lesson
-              </a>
-            </Button>
-            {stage > 0 && (
-              <Button asChild variant="ghost">
-                <a
-                  href={`${narration.url}#t=${currentChapter.start}`}
-                  onClick={(event) =>
-                    openAudioLink(event, currentChapter.start)
-                  }
-                >
-                  Listen from {currentChapter.title}
-                </a>
-              </Button>
-            )}
-          </div>
-        )}
         {showPlayer && (
           <div className="narration-transport">
             <Button
@@ -464,41 +466,54 @@ export function NarrationPlayer({
           Retry audio
         </Button>
       )}
-      <div className="narration-footer">
-        <details className="narration-transcript">
-          <summary className="disclosure-trigger">
-            <AppIcon glyph={IconChevronRight} size="small" inline />
-            Read the narration transcript
-          </summary>
-          {narration.chapters.map((chapter) => (
-            <section key={chapter.title}>
-              <h3>{chapter.title}</h3>
-              {chapter.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </section>
-          ))}
-        </details>
-        <nav className="narration-downloads" aria-label="Offline downloads">
-          {offlineLesson}
-          <Button asChild variant="ghost">
-            <a
-              href={narration.url}
-              download={narration.filename}
-              aria-label="Download MP3 narration"
-            >
-              Download MP3
-            </a>
-          </Button>
-        </nav>
-      </div>
-      <small className="narration-offline-status" role="status">
+      <details className="narration-transcript">
+        <summary className="disclosure-trigger">
+          <AppIcon glyph={IconChevronRight} size="small" inline />
+          Transcript and downloads
+        </summary>
+        <div className="narration-details">
+          {idle && stage > 0 && (
+            <Button asChild variant="ghost">
+              <a
+                href={narration.url}
+                onClick={(event) => openAudioLink(event, 0)}
+              >
+                Listen from beginning
+              </a>
+            </Button>
+          )}
+          <nav className="narration-downloads" aria-label="Offline downloads">
+            {offlineLesson}
+            <Button asChild variant="ghost">
+              <a
+                href={narration.url}
+                download={narration.filename}
+                aria-label="Download MP3 narration"
+              >
+                Download MP3
+              </a>
+            </Button>
+          </nav>
+        </div>
+        <p className="narration-credit">
+          <a href="https://underdog.ai">Voice by Underdog Woof</a>
+          {" · "}Synthetic English audio for noncommercial education
+        </p>
+        {narration.chapters.map((chapter) => (
+          <section key={chapter.title}>
+            <h3>{chapter.title}</h3>
+            {chapter.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </section>
+        ))}
+      </details>
+      <small
+        className={offlineStatus ? "narration-offline-status" : "sr-only"}
+        role="status"
+      >
         {offlineStatus}
       </small>
-      <p className="narration-credit">
-        <a href="https://underdog.ai">Voice by Underdog Woof</a>
-        {" · "}Synthetic English audio for noncommercial education
-      </p>
     </section>
   );
 }

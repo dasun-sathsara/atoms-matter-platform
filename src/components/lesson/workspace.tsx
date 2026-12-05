@@ -10,6 +10,7 @@ import IconClock from "@tabler/icons-react/icons/IconClock";
 import IconDownload from "@tabler/icons-react/icons/IconDownload";
 import IconMessageCircle from "@tabler/icons-react/icons/IconMessageCircle";
 import IconNotebook from "@tabler/icons-react/icons/IconNotebook";
+import IconTools from "@tabler/icons-react/icons/IconTools";
 import Link from "next/link";
 import {
   createContext,
@@ -64,18 +65,48 @@ function practiceAnchor(hash: string, checkpoints: string[]) {
     : "";
 }
 
+function NarrationJump() {
+  const [narrationAbove, setNarrationAbove] = useState(false);
+  useEffect(() => {
+    const panel = document.getElementById("lesson-narration");
+    if (!panel) return;
+    const observer = new IntersectionObserver(([visibility]) => {
+      setNarrationAbove(visibility.boundingClientRect.bottom <= 0);
+    });
+    observer.observe(panel);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <Button
+      variant="bare"
+      className="review-link narration-jump"
+      data-away={narrationAbove || undefined}
+      aria-controls="lesson-narration"
+      onClick={() => {
+        const narrationPanel = document.getElementById("lesson-narration");
+        if (!narrationPanel) return;
+        narrationPanel.focus({ preventScroll: true });
+        narrationPanel.scrollIntoView({
+          block: "start",
+          behavior: "instant",
+        });
+      }}
+    >
+      Narration
+    </Button>
+  );
+}
+
 export function Workspace({
   lesson,
   previous,
   next,
-  sibling,
   narration,
   children,
 }: {
   lesson: Lesson;
   previous?: Lesson;
   next?: Lesson;
-  sibling?: Lesson;
   narration: Narration;
   children: ReactNode;
 }) {
@@ -211,23 +242,6 @@ export function Workspace({
               </Button>
             ))}
           </nav>
-          <Button
-            variant="bare"
-            className="review-link narration-jump"
-            aria-controls="lesson-narration"
-            onClick={() => {
-              const narrationPanel =
-                document.getElementById("lesson-narration");
-              if (!narrationPanel) return;
-              narrationPanel.focus({ preventScroll: true });
-              narrationPanel.scrollIntoView({
-                block: "start",
-                behavior: "instant",
-              });
-            }}
-          >
-            Narration · {narration.chapters[current].title}
-          </Button>
           {current === 3 && (
             <a className="review-link" href="#lesson-review">
               Review questions
@@ -238,12 +252,7 @@ export function Workspace({
               <AppIcon glyph={IconCircleCheck} size="small" /> Lesson completed
             </p>
           )}
-          {sibling && (
-            <Link className="sibling-link" href={href(sibling)}>
-              Also in Week {lesson.week} · Lesson {sibling.lessonNumber}{" "}
-              <AppIcon glyph={IconArrowRight} size="small" inline />
-            </Link>
-          )}
+          <NarrationJump key={lesson.id} />
         </aside>
         <div className="lesson-center">
           <div className="lesson-breadcrumb">
@@ -258,30 +267,15 @@ export function Workspace({
                 {lesson.durationMinutes} min total
               </span>
             </div>
-            <fieldset className="lesson-tools">
-              <legend className="sr-only">Open lesson tools</legend>
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={() => open("forum")}
-              >
-                <AppIcon glyph={IconMessageCircle} /> Forum
-              </Button>
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={() => open("glossary")}
-              >
-                <AppIcon glyph={IconBook2} /> Glossary
-              </Button>
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={() => open("journal")}
-              >
-                <AppIcon glyph={IconNotebook} /> Journal
-              </Button>
-            </fieldset>
+            <Button
+              type="button"
+              variant="ghost"
+              className="lesson-tools-trigger"
+              aria-haspopup="dialog"
+              onClick={() => setDrawer(true)}
+            >
+              <AppIcon glyph={IconTools} size="small" /> Lesson tools
+            </Button>
           </div>
           <header className="lesson-header">
             <h1>{lesson.title}</h1>
@@ -367,22 +361,24 @@ export function Workspace({
               )}
             </div>
           </article>
-          <nav className="lesson-footer" aria-label="Lesson navigation">
-            {previous && (
-              <Button asChild variant="secondary">
-                <Link href={href(previous)}>
-                  <AppIcon glyph={IconArrowLeft} inline /> Previous lesson
-                </Link>
-              </Button>
-            )}
-            {next && (
-              <Button asChild variant="secondary">
-                <Link href={href(next)}>
-                  Next lesson <AppIcon glyph={IconArrowRight} inline />
-                </Link>
-              </Button>
-            )}
-          </nav>
+          {current === 3 && (
+            <nav className="lesson-footer" aria-label="Lesson navigation">
+              {previous && (
+                <Button asChild variant="secondary">
+                  <Link href={href(previous)}>
+                    <AppIcon glyph={IconArrowLeft} inline /> Previous lesson
+                  </Link>
+                </Button>
+              )}
+              {next && (
+                <Button asChild variant="secondary">
+                  <Link href={href(next)}>
+                    Next lesson <AppIcon glyph={IconArrowRight} inline />
+                  </Link>
+                </Button>
+              )}
+            </nav>
+          )}
         </div>
       </main>
       <Overlay

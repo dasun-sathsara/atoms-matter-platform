@@ -4,11 +4,11 @@ Every lesson has four chapters: Observe, Explain, Worked examples and Lab guide.
 
 ## Playback and offline use
 
-Choose **Listen to lesson** to start the recording. The stage rail brings the player into view. You can start from the displayed chapter or listen from the beginning. The player has Play and Pause, a seek slider, chapter choices and speeds from 0.75× to 1.5×. The slider accepts arrow keys, Home, End and pointer dragging. A chapter jump keeps a paused recording paused. Switching reading stages keeps the current audio position. Leaving a lesson stops its audio.
+Choose **Listen to lesson** in Observe. In later stages, the Listen button starts at that stage’s chapter and shows the remaining time. **Transcript and downloads** also offers **Listen from beginning** before audio starts. The stage rail offers a Narration shortcut after the player scrolls above the viewport. The player has Play and Pause, a seek slider, chapter choices and speeds from 0.75× to 1.5×. The slider accepts arrow keys, Home, End and pointer dragging. A chapter jump keeps a paused recording paused. Switching reading stages keeps the current audio position. Leaving a lesson stops its audio.
 
 Opening a lesson or its transcript makes no audio request. If audio fails to load, the player announces the error and offers a retry. A stall during startup keeps the controls available. Press Play or choose Retry audio. With JavaScript disabled, the course page offers separate HTML and MP3 downloads for every lesson. The transcript disclosure works in the downloaded HTML.
 
-Use **Download HTML** and **Download MP3** to keep both files offline. The HTML includes the full transcript and identifies its matching MP3. Open that file in any local audio player.
+Open **Transcript and downloads**, then use **Download HTML** and **Download MP3** to keep both files offline. The HTML includes the full transcript and identifies its matching MP3. Open that file in any local audio player.
 
 ## Voice and reproduction
 

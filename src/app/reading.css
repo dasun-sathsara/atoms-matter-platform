@@ -370,7 +370,6 @@ h4 {
 .lesson-rail .step-minutes {
   font-size: 0.69rem;
 }
-.sibling-link,
 .review-link {
   margin: 9px 6px 0;
   min-height: 32px;
@@ -392,11 +391,6 @@ h4 {
   font-weight: 500;
   margin-top: 2px;
 }
-.sibling-link {
-  border-top: var(--line);
-  padding-block: 7px 2px;
-  line-height: 1.4;
-}
 .lesson-breadcrumb,
 .lesson-coordinate {
   display: flex;
@@ -417,14 +411,8 @@ h4 {
   padding-left: 6px;
   font-size: 0.73rem;
 }
-.lesson-tools {
-  background: transparent;
-  border-radius: 0;
-  padding: 0;
-}
-.lesson-tools .button {
+.lesson-breadcrumb .lesson-tools-trigger {
   min-height: 33px;
-  padding: 4px 7px;
 }
 .lesson-header {
   border: 0;
@@ -933,24 +921,6 @@ h4 {
 .sequence-frame .katex-display {
   margin-block: 5px 2px;
 }
-.sequence-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  padding: 6px 9px;
-  border-top: var(--line);
-}
-.sequence-actions .button {
-  min-height: 32px;
-}
-.sequence-actions button:last-child {
-  margin-inline-start: auto;
-}
-.sequence-actions button[aria-disabled="true"] {
-  cursor: default;
-  color: var(--ink-secondary);
-  background: var(--bg-surface);
-}
 .dialog.drawer {
   border-radius: 0;
 }
@@ -977,7 +947,7 @@ h4 {
   .lesson-rail .stage-stepper {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .lesson-rail :is(.review-link, .sibling-link) {
+  .lesson-rail .review-link {
     display: inline-flex;
     margin-block: 3px 0;
   }
@@ -1260,11 +1230,27 @@ h4 {
   padding: 0.7rem 0.85rem 0.5rem;
 }
 
-.narration-jump {
+.lesson-narration[data-idle] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+  padding-block: 0.5rem;
+}
+
+.lesson-narration[data-idle] .narration-console {
+  flex: 1 1 auto;
+}
+
+.lesson-rail .narration-jump {
   padding: 0;
   border: 0;
   background: transparent;
   text-align: start;
+}
+
+.lesson-rail .narration-jump:not([data-away]):not(:focus) {
+  display: none;
 }
 
 .narration-console {
@@ -1277,8 +1263,8 @@ h4 {
 }
 
 .narration-heading,
-.narration-actions,
-.narration-footer,
+.narration-start,
+.narration-details,
 .narration-downloads {
   display: flex;
   align-items: center;
@@ -1365,24 +1351,26 @@ h4 {
   margin-block: 0.45rem 0;
 }
 
-.narration-footer {
-  justify-content: space-between;
-  align-items: start;
+.narration-transcript {
+  min-inline-size: 0;
   border-block-start: 1px solid var(--border-default);
   margin-block-start: 0.5rem;
   padding-block-start: 0.3rem;
 }
 
-.narration-transcript {
-  min-inline-size: 0;
+.lesson-narration[data-idle] .narration-transcript:not([open]) {
+  border: 0;
+  margin: 0;
+  padding: 0;
 }
 
-.narration-transcript:not([open]) {
-  flex: 0 0 auto;
-}
-
-.narration-transcript[open] {
+.lesson-narration[data-idle] .narration-transcript[open] {
   flex-basis: 100%;
+  margin-block-start: 0;
+}
+
+.narration-details {
+  margin-block-start: 0.35rem;
 }
 
 .narration-transcript summary {
