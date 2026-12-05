@@ -30,7 +30,9 @@
 
 <KolbStage stage="concrete" title="Changes at the kitchen bench" minutes={10}>
 
-An ice cube leaves a puddle on a plate. A boiling kettle makes bubbles, and the white cloud above the spout forms when some water vapour cools into droplets. A sealed syringe resists when you press its plunger. The same particle model can explain these three observations.
+An ice cube leaves a puddle on a plate. A kettle makes bubbles throughout the boiling water. Above the spout, water vapour cools and some of it forms a visible cloud of liquid droplets. In all three cases the water molecules remain water molecules. The changes have names: melting, boiling and condensation.
+
+Pressing a capped syringe is a different kind of change. The air takes up less space and pushes back on the plunger, yet it remains a gas. The kitchen plate shows what you can see. The next diagrams help explain what you cannot see.
 
 <Diagram src="/images/observations.svg" alt="An ice cube melting, bubbles rising through boiling water, and the plunger of a sealed air syringe being pressed." />
 
@@ -38,9 +40,9 @@ An ice cube leaves a puddle on a plate. A boiling kettle makes bubbles, and the 
 
 <KolbStage stage="reflective" title="Particles and their spacing" minutes={8}>
 
-A <GlossaryTerm termId="particulate">particulate model</GlossaryTerm> treats matter as separate particles. Particles in a solid vibrate near fixed positions. They stay close together in a liquid but can move past one another. A gas spreads to fill the available space because its particles are far apart and move in all directions.
+A <GlossaryTerm termId="particulate">particulate model</GlossaryTerm> describes a sample as many separate particles. In a solid, each particle vibrates near its position. This helps explain why an ice cube holds its shape. In a liquid, the particles stay close but pass one another, so the puddle can spread. In a gas, particles travel between collisions in all directions and spread through the space available.
 
-The capped syringe traps air during <GlossaryTerm termId="compression">compression</GlossaryTerm>. The space available to the particles changes when the plunger moves. The number of dots and their diameter stay the same in both drawings.
+Read the syringe drawing from the closed tip to the piston. The piston is the moving boundary of the occupied chamber. Both drawings represent the same count and size of particles. After <GlossaryTerm termId="compression">compression</GlossaryTerm>, the occupied chamber is shorter and the gaps are smaller. The second drawing does not show a new chamber or a second batch of air.
 
 <Diagram src="/images/compression.svg" alt="Two sealed syringe chambers both contain eight equal circles. The chamber with its plunger pressed in has half the space and smaller gaps." />
 
@@ -48,9 +50,21 @@ The capped syringe traps air during <GlossaryTerm termId="compression">compressi
 
 <KolbStage stage="abstract" title="Read the syringe measurements" minutes={12}>
 
-The comparison holds temperature at 20 °C. There are 36 markers before pressing and 36 after, and the displayed diameter stays fixed. At half the volume the markers have smaller gaps between them. This explains how the same air can fit in a smaller space.
+Heating can change motion without changing the state. In the water model, compare 20 °C and 60 °C. Both are liquid, but at 60 °C the particles move faster on average. At ordinary atmospheric pressure, pure ice melts around 0 °C and pure water boils around 100 °C. Near a phase change, energy goes into rearranging or separating particles, and two states can coexist. The simulator selects one state to show at a time.
 
-Heating changes average particle motion. A hotter liquid has faster-moving particles on average. When the model switches from liquid to gas, the spacing changes as well. The sizes on the screen are chosen for comparison.
+Water can evaporate at its surface below its boiling point. Boiling is different: water vapour bubbles form throughout the liquid. Watch for that difference when you compare a wet plate that slowly dries with a kettle.
+
+The air model changes volume at a fixed 20 °C. At half volume there are still 36 markers, each 12 screen pixels across. The unchanged count and diameter let you explain the smaller volume by spacing. These are readings from a drawing. They are not measurements of real particle size. At the same temperature, a smaller volume brings more collisions with the walls per area, which helps explain the stronger push on the piston. A quick push on a real syringe can temporarily warm the air.
+
+<LessonTable
+  caption="Keep the comparisons separate"
+  headers={["Run", "Setting you change", "What to compare"]}
+  rows={[
+    ["Water at 20 °C and 60 °C", "Temperature", "Same liquid state; faster average motion in the warmer sample"],
+    ["Water at 20 °C and 105 °C", "Temperature", "The state changes in the model; gas has much greater spacing"],
+    ["Capped air at full and half volume", "Piston position", "Same temperature, count and marker size; smaller gaps"]
+  ]}
+/>
 
 <ModelWalkthrough title="Follow the sealed chamber" frames={[{"name": "Before pressing", "explanation": "The chamber holds 36 markers of fixed diameter at 20 °C."}, {"name": "After pressing", "explanation": "The space is half as large. Each of the same 36 markers keeps its diameter."}, {"name": "Read the change", "explanation": "The smaller gaps account for the change in volume."}]} />
 
@@ -62,7 +76,7 @@ Heating changes average particle motion. A hotter liquid has faster-moving parti
 
 <KolbStage stage="active" title="Heat water and compress air" minutes={15}>
 
-<InteractiveSlot instructions={["In Heat water, pause at 20 °C, then compare with 0 °C and 105 °C. The classroom model shows one state at a time near the boundaries. Watch how the marks move and how far apart they are.", "Switch to Compress air. Record the reading at full volume. Press the plunger and record the second reading. Pause the motion to compare the gaps, then release the plunger to check whether the comparison repeats."]} widgetId="particle-simulator" title="Temperature-Controlled Particle Simulator" height={360} fallbackTitle="Compare sealed air before and after pressing" fallbackImage="/images/syringe-evidence.svg" fallbackAlt="The piston reduces the occupied chamber from full to half volume. Both drawings show the same number and size of air markers." fallbackSummary="Compare the two chamber drawings and readings. Which value changes, and which three stay fixed?" fallbackHeaders={["Reading", "Before pressing", "After pressing"]} fallbackTable={[["Volume","100%","50%"],["Temperature","20 °C","20 °C"],["Marker count","36","36"],["Marker diameter","12 px","12 px"]]} />
+<InteractiveSlot instructions={["In Heat water, compare 20 °C and 60 °C while both samples are liquid. Pause to look at spacing, then resume to compare motion. Use 0 °C and 105 °C to compare the model’s solid and gas.", "Switch to Compress air. Record the reading at full volume. Press the plunger and record the second reading. Pause the motion to compare the gaps, then release the plunger to check whether the comparison repeats."]} widgetId="particle-simulator" title="Temperature-Controlled Particle Simulator" height={360} fallbackTitle="Compare sealed air before and after pressing" fallbackImage="/images/syringe-evidence.svg" fallbackAlt="The piston reduces the occupied chamber from full to half volume. Both drawings show the same number and size of air markers." fallbackSummary="Use the state plate and the water comparison table above for heating. Then compare the two capped air chambers. Record the reading that changes and the three that stay fixed." fallbackHeaders={["Reading", "Before pressing", "After pressing"]} fallbackTable={[["Volume","100%","50%"],["Temperature","20 °C","20 °C"],["Marker count","36","36"],["Marker diameter","12 px","12 px"]]} />
 
 <ForumPrompt threadId="before-after" title="Before and After" prompt="Compare the syringe readings before and after pressing. Cite a reading that supports your explanation and check a classmate’s evidence." />
 
@@ -74,14 +88,14 @@ Heating changes average particle motion. A hotter liquid has faster-moving parti
 
 <DiagnosticProbe id="gas-shrink" question="Does pressing the plunger make the air particles smaller?" options={["Yes, each particle gets smaller.", "No, but their arrangement can change.", "Some particles disappear."]} revealNote="The count and diameter stayed the same. Smaller gaps let the same air fit the smaller chamber." />
 
-<Prediction prompt="Which lab reading helps rule out the idea that air escaped from the syringe? Explain how." />
+<Prediction prompt="A sealed football flattens when pushed against a floor. Use one fixed reading and one changed reading from the lab to explain how the air can fit in less space." />
 
 <PracticeEvidence />
 
 <FormativeCheck id="motion-check" questions={[
   {
     "id": "cooling",
-    "question": "What happens to particles when warm water cools?",
+    "question": "The model cools liquid water from 60 °C to 20 °C. It stays liquid. What changed?",
     "options": [
       {
         "label": "Particles vanish one by one.",
@@ -89,7 +103,7 @@ Heating changes average particle motion. A hotter liquid has faster-moving parti
       },
       {
         "label": "They move less rapidly on average.",
-        "feedback": "Cooling reduces motion. Lower the temperature and compare average speed.",
+        "feedback": "Both samples are liquid. Comparing within one state isolates the effect of cooling on average motion.",
         "correct": true
       },
       {
@@ -138,7 +152,7 @@ Heating changes average particle motion. A hotter liquid has faster-moving parti
   },
   {
     "id": "heating",
-    "question": "What evidence addresses the claim that each particle expands when heated?",
+    "question": "A classmate compares hot water with water vapour and says every particle expanded. Which model evidence tests that claim?",
     "options": [
       {
         "label": "The particle count increases.",
@@ -146,7 +160,7 @@ Heating changes average particle motion. A hotter liquid has faster-moving parti
       },
       {
         "label": "The fixed diameter stays the same as motion changes.",
-        "feedback": "Compare the diameter and spacing when liquid becomes gas.",
+        "feedback": "A larger gap between equal-size markers represents a spacing change. The marker size is held fixed by the model.",
         "correct": true
       },
       {

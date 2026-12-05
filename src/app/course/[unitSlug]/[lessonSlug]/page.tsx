@@ -2,6 +2,7 @@ import "katex/dist/katex.min.css";
 import { notFound } from "next/navigation";
 import { Workspace } from "@/components/lesson/workspace";
 import { getLessons, lessonOverview } from "@/lib/content";
+import { loadNarration } from "@/lib/narration";
 import { renderLesson } from "@/lib/render-lesson";
 
 type Route = { params: Promise<{ unitSlug: string; lessonSlug: string }> };
@@ -38,6 +39,7 @@ export default async function Page({ params }: Route) {
       previous={lessons[index - 1]}
       next={lessons[index + 1]}
       sibling={sibling}
+      narration={loadNarration(lesson.id)}
     >
       {await renderLesson(lesson.source)}
     </Workspace>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 233" role="img" aria-labelledby="title desc">
+  <title id="title">Magnesium-24 · neutral</title>
+  <desc id="desc">Twelve protons, 12 neutrons and 12 electrons. Mass number 24 · Net charge 0</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="m1 1 7 4-7 4" fill="none" stroke="#3c6b7c" stroke-width="1.5" />
+    </marker>
+  </defs>
+  <rect width="720" height="233" fill="#f8f7f0" />
+  <path d="M24 48H696M24 194H696" stroke="#acb9ab" />
+  <g fill="#21342b" font-family="system-ui, sans-serif">
+    <text x="24" y="33" font-size="20" font-weight="660">Magnesium-24 · neutral</text>
+    <text x="25" y="75" font-size="14" fill="#456055" font-weight="660">PARTICLE</text>
+    <text x="180" y="75" font-size="14" fill="#456055" font-weight="660">COUNTING MARKS</text>
+    <text x="574" y="75" font-size="14" fill="#456055" font-weight="660">COUNT</text>
+    <text x="25" y="109" font-size="16" font-weight="650">Protons</text>
+    <circle cx="184" cy="104" r="6" fill="#345f50" />
+    <circle cx="211" cy="104" r="6" fill="#345f50" />
+    <circle cx="238" cy="104" r="6" fill="#345f50" />
+    <circle cx="265" cy="104" r="6" fill="#345f50" />
+    <circle cx="292" cy="104" r="6" fill="#345f50" />
+    <circle cx="319" cy="104" r="6" fill="#345f50" />
+    <circle cx="346" cy="104" r="6" fill="#345f50" />
+    <circle cx="373" cy="104" r="6" fill="#345f50" />
+    <circle cx="400" cy="104" r="6" fill="#345f50" />
+    <circle cx="427" cy="104" r="6" fill="#345f50" />
+    <circle cx="454" cy="104" r="6" fill="#345f50" />
+    <circle cx="481" cy="104" r="6" fill="#345f50" />
+    <text x="574" y="109" font-size="18" font-family="monospace" fill="#21342b">12</text>
+    <text x="25" y="142" font-size="16" font-weight="650">Neutrons</text>
+    <circle cx="184" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
+    <circle cx="211" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
+    <circle cx="238" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
+    <circle cx="265" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
+    <circle cx="292" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
+    <circle cx="319" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
+    <circle cx="346" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
+    <circle cx="373" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
+    <circle cx="400" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
+    <circle cx="427" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
+    <circle cx="454" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
+    <circle cx="481" cy="137" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.75" />
+    <text x="574" y="142" font-size="18" font-family="monospace" fill="#21342b">12</text>
+    <text x="25" y="175" font-size="16" font-weight="650">Electrons</text>
+    <rect x="179" y="165" width="10" height="10" fill="#456b7b" />
+    <rect x="206" y="165" width="10" height="10" fill="#456b7b" />
+    <rect x="233" y="165" width="10" height="10" fill="#456b7b" />
+    <rect x="260" y="165" width="10" height="10" fill="#456b7b" />
+    <rect x="287" y="165" width="10" height="10" fill="#456b7b" />
+    <rect x="314" y="165" width="10" height="10" fill="#456b7b" />
+    <rect x="341" y="165" width="10" height="10" fill="#456b7b" />
+    <rect x="368" y="165" width="10" height="10" fill="#456b7b" />
+    <rect x="395" y="165" width="10" height="10" fill="#456b7b" />
+    <rect x="422" y="165" width="10" height="10" fill="#456b7b" />
+    <rect x="449" y="165" width="10" height="10" fill="#456b7b" />
+    <rect x="476" y="165" width="10" height="10" fill="#456b7b" />
+    <text x="574" y="175" font-size="18" font-family="monospace" fill="#21342b">12</text>
+    <text x="24" y="218" font-size="15" fill="#456055">Mass number 24 · Net charge 0</text>
+  </g>
+</svg>

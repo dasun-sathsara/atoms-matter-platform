@@ -4,6 +4,7 @@ import { glossary } from "@content/glossary";
 import { compile } from "@mdx-js/mdx";
 import { bingo, chant } from "./chemistry/study-activities";
 import { type Ast, properties } from "./mdx-structure";
+import { loadNarration } from "./narration";
 import { chemicalExpression, typeset } from "./notation";
 import { airComparison } from "./particle-model";
 import {
@@ -83,7 +84,12 @@ function quiz(questions: QuizQuestion[]) {
   return questions
     .map(
       (question) =>
-        `<p>${escapeHtml(question.question)}</p><ul>${question.options.map((option) => `<li>${escapeHtml(option.label)}</li>`).join("")}</ul><details><summary>Check your answer</summary><p>${escapeHtml(question.options.find((option) => option.correct)?.feedback)}</p></details>`,
+        `<p>${escapeHtml(question.question)}</p><ol class="quiz-options">${question.options
+          .map(
+            (option) =>
+              `<li><details><summary>${escapeHtml(option.label)}</summary><p><strong>${option.correct ? "Correct." : "Reconsider."}</strong> ${escapeHtml(option.feedback)}</p></details></li>`,
+          )
+          .join("")}</ol>`,
     )
     .join("");
 }
@@ -259,6 +265,17 @@ function render(node: Ast): string {
       return p.prompt ? `<p>${escapeHtml(p.prompt)}</p>` : children();
   }
 }
+function offlineNarration(lessonId: string) {
+  const narration = loadNarration(lessonId);
+  const content = narration.chapters
+    .map(
+      ({ title, paragraphs }) =>
+        `<h3>${escapeHtml(title)}</h3>${paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}`,
+    )
+    .join("");
+  return `<details><summary>Lesson narration transcript</summary><p><a href="https://underdog.ai">Voice by Underdog Woof</a>. Before going offline, use “Download narration (MP3)” on the online lesson page. Open the saved file, <strong>${escapeHtml(narration.filename)}</strong>, in any audio player. Synthetic English audio for noncommercial education.</p>${content}</details>`;
+}
+
 export async function offlineLesson(lesson: Lesson & { source: string }) {
   let body = "";
   await compile(lesson.source, {
@@ -268,5 +285,5 @@ export async function offlineLesson(lesson: Lesson & { source: string }) {
       },
     ],
   });
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(lesson.title)}</title><style>body{margin:2rem auto;width:min(68ch,calc(100% - 2rem));font:1.05rem/1.62 system-ui;color:#161b22;background:#faf9f5}img{max-width:100%}table{border-collapse:collapse;width:100%;font-size:.9em}caption{text-align:left;font-weight:650;margin-bottom:.25em}th,td{padding:.4rem;overflow-wrap:anywhere;border:1px solid #a4a69d;text-align:left}details,section{margin-block:1rem}h2{color:#1f3e4e}figure{margin-inline:0}${body.includes('class="katex"') ? mathStyles() : ""}</style><main><h1>${escapeHtml(lesson.title)}</h1><p>Offline reading copy. Write responses separately and return to the online course to save progress.</p>${body}</main></html>`;
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(lesson.title)}</title><style>body{margin:2rem auto;width:min(68ch,calc(100% - 2rem));font:1.05rem/1.62 system-ui;color:#161b22;background:#faf9f5}img{max-width:100%}table{border-collapse:collapse;width:100%;font-size:.9em}caption{text-align:left;font-weight:650;margin-bottom:.25em}th,td{padding:.4rem;overflow-wrap:anywhere;border:1px solid #a4a69d;text-align:left}details,section{margin-block:1rem}.quiz-options details{margin-block:.25rem}.quiz-options p{margin-block:.35rem}h2{color:#1f3e4e}figure{margin-inline:0}${body.includes('class="katex"') ? mathStyles() : ""}</style><main><h1>${escapeHtml(lesson.title)}</h1><p>Offline reading copy. Write responses separately and return to the online course to save progress.</p>${offlineNarration(lesson.id)}${body}</main></html>`;
 }

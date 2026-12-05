@@ -30,27 +30,39 @@
 
 <KolbStage stage="concrete" title="Read the magnesium label" minutes={8}>
 
-A strip of magnesium ribbon carries the name of an element. The notation <Chem formula="^{24}_{12}Mg" label="magnesium twenty-four with atomic number twelve" /> describes a single atom of that element. The lower left number counts protons and identifies magnesium. The upper left number counts the protons and neutrons together.
+A piece of magnesium ribbon names the element. The label <Chem formula="^{24}_{12}Mg" label="magnesium twenty-four with atomic number twelve" /> adds information about one atom. The lower left number gives the 12 protons that make it magnesium. The upper left number gives the total of 24 protons and neutrons.
+
+The nucleus is a tiny region of the atom containing positive protons and uncharged neutrons. Together they are called nucleons. The negative electrons occupy the region outside the nucleus. In a neutral magnesium atom there are 12 electrons, so the positive and negative charges balance.
 
 </KolbStage>
 
 <KolbStage stage="reflective" title="Separate identity, mass number and charge" minutes={8}>
 
-Carbon always has six protons. Carbon-12 has six neutrons and carbon-14 has eight. Both are <GlossaryTerm termId="isotope">isotopes</GlossaryTerm> of carbon because their proton numbers match and their neutron numbers differ.
+The **atomic number** is the proton count. It determines which element you have. The **mass number** counts protons and neutrons together. It is a whole number count. It is different from a measured mass or the average atomic mass printed on a periodic table.
 
-A neutral carbon atom has six electrons as well. Remove one electron and the atom becomes a positive ion. The nucleus, and therefore the isotope, stays the same. Read the subscript for identity, the upper left number for the nucleus total, and any upper right sign for charge.
+Carbon always has six protons. Carbon-12 has six neutrons, while carbon-14 has eight. They are <GlossaryTerm termId="isotope">isotopes</GlossaryTerm> of the same element. Start with the filled proton markers in the plate. Those are the same in both rows. The hollow neutron markers explain the difference in mass number.
+
+The same mass number can appear on different elements. Carbon-14 has six protons and nitrogen-14 has seven. Their nuclei each contain 14 particles in total, but they have different atomic numbers.
 
 </KolbStage>
 
 <KolbStage stage="abstract" title="Decode the nucleus and charge" minutes={12}>
 
-To find neutrons, subtract the atomic number from the mass number. For <Chem formula="^{37}_{17}Cl^{-}" label="a chlorine thirty-seven ion with atomic number seventeen and charge minus one" />, subtract 17 from 37 to get 20 neutrons. A charge of minus one means one extra electron, so the ion has 18 electrons.
+To find neutrons, subtract the atomic number from the mass number. The lower left number in <Chem formula="^{37}_{17}Cl^{-}" label="chlorine thirty-seven with atomic number seventeen and charge minus one" /> gives 17 protons. Subtract 17 from 37 to get 20 neutrons. Finally read the raised sign on the right. There is one extra electron, so this chloride ion has 18 electrons.
 
 <MathNotation tex="N = A - Z" label="neutron count equals mass number minus atomic number" display={true} />
 
-The table compares neutral atoms. Neutral chlorine-37 has 17 electrons, one fewer than the chloride ion in the example.
+Neutral chlorine-37 has 17 electrons, one fewer than the chloride ion. Changing that count leaves the 17 protons and 20 neutrons alone. Charge in units of the proton charge is the proton count minus the electron count. In a magnesium ion with 12 protons and 10 electrons, the extra positive charges make <Chem formula="Mg^{2+}" label="magnesium ion, charge plus two" />.
 
-<Diagram src="/images/isotope.svg" alt="Carbon-12 and carbon-14 each contain six protons; they contain six and eight neutrons respectively." />
+<AnimatedDiagram
+  steps={[
+    {"image": "/images/atom-count-neutral.svg", "caption": "Start at neutral magnesium-24. Twelve protons and twelve electrons balance."},
+    {"image": "/images/atom-count-isotope.svg", "caption": "Add a neutron. The mass number becomes 25. The proton count and charge stay the same."},
+    {"image": "/images/atom-count-ion.svg", "caption": "Return to magnesium-24 and remove two electrons. The charge becomes plus two. The nucleus stays the same."}
+  ]}
+/>
+
+<Diagram src="/images/isotope.svg" alt="Carbon-12 and carbon-14 each contain six protons and have six and eight neutrons respectively." caption="The rows help you count the nucleus particles. They do not show positions inside the nucleus." />
 
 <LessonTable
   caption="Particle counts in neutral isotopes"
@@ -70,7 +82,7 @@ The table compares neutral atoms. Neutral chlorine-37 has 17 electrons, one fewe
 <KolbStage stage="active" title="Change one count at a time" minutes={17}>
 
 <InteractiveSlot
-  instructions={["Start with magnesium. Add one neutron while keeping the proton and electron counts fixed. Read the new mass number and check the charge. In Compare isotopes, switch between the carbon pair and then the chlorine pair. Add one electron to chlorine-37 and compare all three counts. Use the same rules to check the mystery atom."]}
+  instructions={["Start with neutral magnesium. Record the count and charge. Add one neutron, note the two unchanged counts, then reset and remove one electron to compare a charge change. In Compare isotopes, switch between the carbon pair and then the chlorine pair. Add one electron to chlorine-37 and compare all three counts. Use the same rules to check the mystery atom."]}
   widgetId="bohr-atom-builder"
   title="Bohr-style atom builder"
   height={420}
@@ -90,7 +102,7 @@ The table compares neutral atoms. Neutral chlorine-37 has 17 electrons, one fewe
     ["Chlorine-37", "Z=17, A=37, neutral", "17 p / 20 n / 17 e"],
     ["Chloride-37", "Z=17, A=37, −1", "17 p / 20 n / 18 e"]
   ]}
-  fallbackTask="Work out the four neutral atoms first. Compare the counts that stay unchanged within each isotope pair. Add one electron to chlorine-37 before revealing the particle counts."
+  fallbackTask="Work out the four neutral atoms first. Compare the counts that stay unchanged within each isotope pair. Add one electron to chlorine-37. Work out its charge by subtracting the electron count from the proton count, then reveal the counts."
 />
 
 <ForumPrompt threadId="fake-isotope" title="Spot the fake isotope" prompt="Offer two nuclides with the same mass number and different proton numbers. Ask a partner to decide whether they share an element." />
@@ -110,7 +122,7 @@ The table compares neutral atoms. Neutral chlorine-37 has 17 electrons, one fewe
   revealNote="The lower number is the proton number. Equal positive and negative charge explains neutrality."
 />
 
-<WriteResponse id="isotope-prediction" prompt="Write the carbon-12 and carbon-14 nuclide labels and explain why removing an electron leaves both mass numbers unchanged." />
+<WriteResponse id="isotope-prediction" prompt="Write the carbon-12 and carbon-14 nuclide labels. Show the neutron count for each. Remove one electron from each neutral atom and explain why the two mass numbers stay different while both charges change in the same way." />
 
 <FormativeCheck
   id="decode-nuclide"
@@ -213,7 +225,7 @@ The table compares neutral atoms. Neutral chlorine-37 has 17 electrons, one fewe
   ]}
 />
 
-<WriteResponse id="carbon-explanation" prompt="In one or two sentences, explain why both carbon-12 and carbon-14 are carbon. What extra fact would tell you their net charge?" />
+<WriteResponse id="carbon-explanation" prompt="Carbon-14 and nitrogen-14 share a mass number. Explain how you know they are different elements. What extra count determines each atom’s net charge?" />
 
 <EnjoymentCard
   kind="game"

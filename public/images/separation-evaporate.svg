@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 233" role="img" aria-labelledby="title desc">
+  <title id="title">Collect the salt by evaporation</title>
+  <desc id="desc">Water vapour leaves an open evaporating dish. The dissolved salt remains as solid crystals.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="m1 1 7 4-7 4" fill="none" stroke="#3c6b7c" stroke-width="1.5" />
+    </marker>
+  </defs>
+  <rect width="720" height="233" fill="#f8f7f0" />
+  <path d="M24 48H696M24 194H696" stroke="#acb9ab" />
+  <g fill="#21342b" font-family="system-ui, sans-serif">
+    <text x="24" y="33" font-size="20" font-weight="660">Collect the salt by evaporation</text>
+    <path d="M250 137c12 29 40 44 110 44s98-15 110-44" fill="#fffdf7" stroke="#21342b" stroke-width="2.5" />
+    <ellipse cx="360" cy="137" rx="110" ry="15" fill="#e6f0f2" stroke="#21342b" stroke-width="2.5" />
+    <path d="m323 153 7-7 8 4-7 7Zm27 6 7-8 7 5-6 8Zm23-12 7-7 9 5-7 7Z" fill="#d2a66d" stroke="#8b6243" />
+    <path d="M319 115V72m41 42V64m41 51V72" stroke="#3c6b7c" stroke-width="2" stroke-dasharray="4 5" marker-end="url(#arrow)" />
+    <path d="M200 80h77l28 9M386 158l94 0" fill="none" stroke="#456055" />
+    <text x="25" y="86" font-size="17" font-weight="650">Water vapour leaves</text>
+    <text x="500" y="151" font-size="17" font-weight="650">Solid salt remains</text>
+    <text x="500" y="175" font-size="15">As the solution dries</text>
+    <text x="24" y="218" font-size="15" fill="#456055">Use this branch when the solid salt is the target.</text>
+  </g>
+</svg>

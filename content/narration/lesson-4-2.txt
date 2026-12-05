@@ -1,0 +1,21 @@
+## Observe
+
+Connect the virtual circuit to a dry sodium chloride crystal, molten sodium chloride, and sodium chloride in water. The solid leaves the lamp off. The melt and the salt solution light it. All three contain sodium and chloride ions, so the presence of ions alone does not explain the difference.
+
+## Explain
+
+The charge carrier must be able to travel through the whole sample. In solid salt, ions can vibrate near their lattice positions. That movement cannot carry charge through the sample. In the melt, both positive and negative ions can move through the liquid. In salt water, water surrounds separated ions that can move through the solution. Dissolving salt in cold water and melting dry salt are two different changes.
+
+Sugar also dissolves in water. In this exercise its molecules stay mainly neutral, so it does not provide moving ions as the salt does. Distilled water has very few ions. The model lamp stays off for both of these samples. A dark lamp shows the current is too weak for this circuit to display, and cannot rule out every weak current.
+
+## Worked examples
+
+Read the dissolution arrow as follows. Solid sodium chloride separates into aqueous sodium ions and aqueous chloride ions. In the formula, an S in parentheses identifies a solid. The letters A Q, in parentheses, mean the ions are in water. The raised plus belongs to one sodium ion and the raised minus belongs to one chloride ion. The plus between the terms separates the two kinds of ion present. In the three conditions diagram, read the label for each sample before comparing its lamp.
+
+The Grade Ten table gives sodium chloride a melting point of eight hundred one degrees Celsius and potassium chloride seven hundred seventy six. The other selected values include water at zero, ammonia at minus seventy eight, oxygen at minus two hundred eighteen, ethanol at minus one hundred seventeen, and sulfur dioxide at minus seventy three degrees Celsius. These values describe named substances. A few examples alone cannot prove a melting point rule for every ionic or molecular substance.
+
+## Lab guide
+
+Test all five samples in the virtual circuit or record the results using the printed circuit and worksheet. For each sample keep two separate records. The lamp is the observation. The kind of charge carrier and its ability to move give the explanation. Compare dry salt and molten salt first. Then compare sugar solution and salt water. Use the melting point table to connect the named materials with their data. Only use the virtual version for high temperature tests.
+
+For the capstone, begin again with neutral potassium and chlorine. Read their outer counts and carry those clues through your own drawing of ions, a formula, and a prediction for solid and molten samples. Use your test observations to support the reasoning. In the peer and journal work, choose one link you can explain from electron count to bonding to a property.

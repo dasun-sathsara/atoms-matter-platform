@@ -30,23 +30,27 @@
 
 <KolbStage stage="concrete" title="Count electrons in neutral sodium" minutes={7}>
 
-A neutral sodium atom has 11 protons and 11 electrons. A shell diagram sorts the electrons by energy level. The ring for each level gives a place to count its electrons. The same counts can be written from the innermost to the outermost occupied level as <MathNotation tex="2,8,1" label="two, eight, one" />.
+A neutral sodium atom has 11 protons, so it has 11 electrons. The ring diagram groups the electrons by energy level. Count from the centre outward. Sodium has two electrons on the first level, eight on the second, and one on the third. Write the same information as <MathNotation tex="2,8,1" label="two, eight, one" />.
+
+The sum of the entries gives the total electrons. The number of entries gives the number of occupied levels. The last entry gives the number of electrons in the outer occupied level. Each is a different reading of the same diagram.
 
 </KolbStage>
 
 <KolbStage stage="reflective" title="Follow the first twenty elements" minutes={7}>
 
-In this school model the first level holds two electrons and the second holds eight. The third has eight in neutral argon. Potassium starts a fourth occupied level, with one electron there. Calcium has two in that level.
+The first level, K, holds two electrons. Hydrogen and helium occupy that level alone. From lithium to neon, L goes from one electron to eight. Sodium begins M and argon has eight in M. Potassium starts a fourth level, N, with one electron. Calcium has two in N.
 
-These are the ground-state patterns for the first 20 neutral elements. The third level can hold more than eight in atoms beyond this part of the course.
+These are the ground-state patterns for the first 20 neutral elements. M can hold more than eight in atoms beyond this set. Use the rings to organise counts rather than trace electron paths. The distance between rings does not measure a distance inside an atom.
 
 </KolbStage>
 
 <KolbStage stage="abstract" title="Read a ring diagram and a shell list" minutes={12}>
 
-For chlorine, <MathNotation tex="2,8,7" label="two, eight, seven" /> totals 17 and shows three occupied levels. Argon has three occupied levels too, with eight <GlossaryTerm termId="outer-electron">outer-shell electrons</GlossaryTerm>. Compare the examples one level at a time rather than comparing only the totals.
+For chlorine, <MathNotation tex="2,8,7" label="two, eight, seven" /> totals 17 and shows three occupied levels. Argon also has three occupied levels and has eight <GlossaryTerm termId="outer-electron">outer-shell electrons</GlossaryTerm>. Comparing the entries from left to right shows that only the count in M differs.
 
-The rings organise the counts. The drawing does not show fixed electron paths or give distances from the nucleus.
+Potassium adds an electron compared with argon, and it starts a fourth level. Its list is <MathNotation tex="2,8,8,1" label="two, eight, eight, one" />. The outer count drops from eight to one while the total increases from 18 to 19. The final entry refers to a different level. Calcium keeps that fourth level and has two electrons there.
+
+To build a list for neutral oxygen, start with its atomic number of eight. Put two electrons in K and the remaining six in L. Verify all three readings: eight electrons in total, two occupied levels, and six in the outer level. In the plate, start at helium and compare it with neon. The outer counts are different, but both outer levels are full.
 
 <AnimatedDiagram
   steps={[
@@ -78,7 +82,7 @@ The rings organise the counts. The drawing does not show fixed electron paths or
 <KolbStage stage="active" title="Switch views and compare atoms" minutes={19}>
 
 <InteractiveSlot
-  instructions={["Use Ring model and Comma notation to compare lithium, oxygen, neon, sodium, chlorine and calcium. Check that the number of occupied levels and the outer count agree in the two views. Finish by comparing potassium and calcium. They differ by one electron in the fourth level."]}
+  instructions={["Use Ring model and Comma notation to compare lithium, oxygen, neon, sodium, chlorine and calcium. Check that the number of occupied levels and the outer count agree in the two views. Finish by comparing argon, potassium and calcium. Copy the total, number of occupied levels and outer count for each before switching views."]}
   widgetId="atom-builder-shells"
   title="Atom builder shell mode"
   height={420}
@@ -113,7 +117,7 @@ The rings organise the counts. The drawing does not show fixed electron paths or
     ["K", "2, 8, 8, 1", "19 electrons; fourth shell starts"],
     ["Ca", "2, 8, 8, 2", "20 electrons; two in N"]
   ]}
-  fallbackTask="Write the shell counts for Li, O, Ne, Na, Cl and Ca. Circle each outer count. Compare argon and potassium, then reveal the checks."
+  fallbackTask="Write the shell counts for Li, O, Ne, Na, Cl and Ca. Circle each outer count. Explain how the total rises from argon to potassium while the outer count falls, then reveal the checks."
 />
 
 <RhythmCard  />
@@ -135,7 +139,7 @@ The rings organise the counts. The drawing does not show fixed electron paths or
   revealNote="Use the diagram to count electrons at different levels. It does not show a fixed path or draw an actual boundary."
 />
 
-<WriteResponse id="potassium-prediction" prompt="Reconstruct the shell lists for potassium and calcium from memory. Compare the occupied levels and check the total electrons." />
+<WriteResponse id="potassium-prediction" prompt="Reconstruct the lists for argon, potassium and calcium. Check the total and explain why the outer count falls from argon to potassium even as the total rises." />
 
 </LessonReview>
 

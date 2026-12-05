@@ -325,13 +325,18 @@ export function AnimatedDiagram({
   return (
     <figure className="animated-diagram">
       <Diagram src={steps[step].image} alt={steps[step].caption} />
-      <figcaption>{steps[step].caption}</figcaption>
+      <figcaption aria-live={playing ? "off" : "polite"}>
+        {steps[step].caption}
+      </figcaption>
       <div className="actions">
         <Button
           variant="icon"
           type="button"
           aria-label="Previous diagram"
-          onClick={() => setStep((step + steps.length - 1) % steps.length)}
+          onClick={() => {
+            setPlaying(false);
+            setStep((value) => (value + steps.length - 1) % steps.length);
+          }}
         >
           <AppIcon glyph={IconArrowLeft} inline />
         </Button>
@@ -351,10 +356,16 @@ export function AnimatedDiagram({
           variant="icon"
           type="button"
           aria-label="Next diagram"
-          onClick={() => setStep((step + 1) % steps.length)}
+          onClick={() => {
+            setPlaying(false);
+            setStep((value) => (value + 1) % steps.length);
+          }}
         >
           <AppIcon glyph={IconArrowRight} inline />
         </Button>
+        <span className="small-note">
+          Step {step + 1} of {steps.length}
+        </span>
       </div>
     </figure>
   );

@@ -1,0 +1,27 @@
+## Observe
+
+An ice cube leaves a puddle on a plate. Bubbles rise through water in a boiling kettle. The cloud above the spout appears as some invisible water vapour cools into tiny liquid droplets. Melting, boiling and condensing change the state of water. The water molecules remain water molecules.
+
+Now picture a different experiment. Close the tip of a syringe and press the plunger. The trapped air takes up less space and pushes back on your thumb. Here the sample remains a gas. We need a model that explains both why water changes state and why a gas can fit inside a smaller space.
+
+## Explain
+
+In a solid, particles vibrate about fixed positions. The solid keeps its shape because the particles do not normally swap places. In a liquid, the particles stay close but can pass one another. The liquid flows and takes the shape of the bottom of its container. In a gas, particles move freely in all directions between collisions. There is much more empty space between them, so the gas spreads through the whole available volume.
+
+Use the state plate as a set of snapshots. The solid rows show how positions are constrained; they do not imply motion stops. The close irregular dots in the liquid show that close packing still allows a change of neighbours. The arrows on the gas plate point in different directions. They do not indicate a current moving through the whole container. The dot size and spacing are schematic.
+
+Heating generally increases average particle motion within one state. Near a change of state, added energy can help particles move apart or rearrange instead of simply increasing temperature. At ordinary atmospheric pressure, pure ice melts around zero degrees Celsius, and pure water boils around one hundred degrees Celsius. The classroom model shows one state at a time. A real sample near a transition can contain two states together.
+
+## Worked examples
+
+First compare water at twenty and sixty degrees Celsius in the model. Both are liquids. The hotter sample has faster motion on average without turning into a gas. Liquid water can also evaporate at the surface below its boiling point. When water boils, vapour bubbles form throughout the liquid. That vapour is invisible until some of it condenses into droplets above the spout.
+
+Now compare the two sealed air chambers. The tip stays closed and the moving line is the piston. Look only at the space between piston and tip. The model holds the temperature at twenty degrees Celsius. The display goes from one hundred percent volume to fifty percent. Both readings still show thirty six markers, each twelve screen pixels across. With the same count and size in less space, the gaps must be smaller. Pixels describe the drawing; they do not measure a real particle.
+
+At the same temperature, the trapped particles meet the container walls more often per area in less space. That helps explain why the gas pushes back more strongly. A fast push on a real syringe can also warm the air temporarily. Holding temperature fixed in the model lets us explain the spacing change separately.
+
+## Lab guide
+
+Start in Heat water. Pause at twenty degrees Celsius and then compare with sixty. Look at how the marks move while the phase stays liquid. Compare the snapshots at zero and one hundred five degrees Celsius. Read the state, look at the spacing and distinguish the model display from a real mixed state at a boundary.
+
+Switch to Compress air and record the starting settings. Press, pause, and compare the four readings. Release the piston and repeat. With the still worksheet, use the same table and compare the occupied chambers side by side. In your notes, separate what you saw from what the particle model explains. Use one reading that stayed fixed and one that changed.

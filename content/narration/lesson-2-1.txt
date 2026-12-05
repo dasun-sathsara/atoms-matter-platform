@@ -1,0 +1,23 @@
+## Observe
+
+A piece of magnesium ribbon names the element. The nuclide label for one magnesium twenty four atom gives more detail. The symbol is M G. The lower left number is twelve, so the nucleus has twelve protons. The upper left number is twenty four, the total of protons and neutrons. Read the position of each number before using it.
+
+The nucleus takes up a tiny region of the atom. Protons have positive charge and neutrons have no charge. Together these particles are called nucleons. Electrons have negative charge and occupy the region outside the nucleus. A neutral magnesium atom has twelve electrons to balance its twelve protons.
+
+## Explain
+
+The atomic number, called Z, gives the proton count and identifies the element. The mass number, called A, counts protons and neutrons together. Mass number is a whole number of particles. It is not a mass measurement or the average atomic mass on a periodic table. Subtract Z from A to calculate the number of neutrons.
+
+Carbon twelve and carbon fourteen both have six protons. They have six and eight neutrons respectively, which makes them different isotopes of carbon. In the plate, count the dark markers using the key first. They show why the element stays the same. Then compare the neutron markers to explain the difference in mass numbers. Two nuclides with the same mass number can still be different elements. Carbon fourteen and nitrogen fourteen have different proton counts.
+
+## Worked examples
+
+Read chlorine thirty seven with charge minus one. The lower left seventeen gives seventeen protons. The upper left thirty seven gives the mass number. Thirty seven minus seventeen gives twenty neutrons. The raised minus sign gives a charge of minus one. There is one more electron than proton, so the chloride ion has eighteen electrons.
+
+A neutral chlorine thirty seven atom has seventeen electrons. Adding one electron changes the charge to minus one and leaves its nucleus alone. Neutral magnesium has twelve protons and twelve electrons. If it loses two electrons it has ten left, and the charge is plus two. A plus charge means fewer electrons than protons. It does not mean the atom gained protons. To check the sign, subtract the electron count from the proton count.
+
+## Lab guide
+
+In the builder start with neutral magnesium twenty four. Record the proton, neutron, and electron counts together with the mass number and charge. Add one neutron and keep the other counts fixed. Reset and remove one electron instead. Track which label changes in each case. The same comparison can be made by stepping through the plate in print.
+
+Compare the two carbon isotopes and then the two chlorine isotopes. Work from the label rather than adding every marker in the nucleus at once. Turn the neutral chlorine thirty seven atom into the ion with one extra electron and check the charge. Use the same three readings for the mystery atom. In your explanation show two independent calculations, one for the neutron count and one for the net charge.

@@ -1,0 +1,23 @@
+## Observe
+
+Helium in a balloon has the smallest full outer level in this lesson. Its first level holds two electrons. Neon in a sign has a full second level with eight outer electrons. Those different counts fit in the same column because in each case the occupied outer level is full. These elements are noble gases.
+
+Follow the chart across one row and then down one column. Across a row, you find different elements with the same number of occupied levels. Down a column, you can compare atoms with similar outer arrangements even though they occupy different numbers of levels. Checking both directions gives you two independent clues to the location.
+
+## Explain
+
+A period is a row. For the first twenty neutral elements, count occupied levels to find the period. A group is a column. One or two outer electrons usually indicate Groups One or Two. Helium is the exception to that two-electron shortcut. Its first level is full, so it appears in Group Eighteen with neon and argon.
+
+Three through eight outer electrons lead to Groups Thirteen through Eighteen in the first twenty. For those columns, the older chart uses Roman numerals Three through Eight. A heading change does not move an element. Some elements do not fit a simple metals versus nonmetals division. Boron and silicon are labelled metalloids. Check the key before using position to name a class.
+
+## Worked examples
+
+Suppose the shell list of a neutral atom reads two, eight, six. There are three entries, so start in Period Three. There are six electrons in the last entry, so use Group Sixteen. An older chart calls it Group Six. Add the counts to get sixteen electrons. The atom is neutral, so it also has sixteen protons. The row and column meet at sulfur, whose symbol is S.
+
+Aluminium and silicon sit in that same third period. They both have three occupied levels, but aluminium has three outer electrons and silicon has four. That places them in adjacent columns. Sodium and potassium give the opposite comparison. They share Group One and one outer electron, but potassium occupies a fourth level and sodium occupies three.
+
+## Lab guide
+
+In the explorer or on the printed chart, compare helium, neon and argon first. Locate the highlighted column. Record the outer count for each and the number of occupied levels. Try the older headings and see which numbers change. The three positions and the electron counts remain fixed.
+
+Next pick a metal, a metalloid and a nonmetal. Trace each element's path along its row and down its column. Record one pair in different periods with the same outer count. For a peer explanation or journal entry, state which clue locates each direction and then add the electron counts to confirm the atomic number. Use a neutral atom throughout this exercise.

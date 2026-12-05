@@ -1206,3 +1206,76 @@ h4 {
     grid-template-columns: 1fr;
   }
 }
+
+.lesson-narration {
+  border-block: 1px solid var(--border-default);
+  margin-block: 1rem 1.5rem;
+  max-inline-size: var(--reading-width);
+  padding-block: 0.75rem;
+}
+
+.narration-heading,
+.narration-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+}
+
+.narration-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font: 600 1rem var(--body);
+  margin: 0;
+}
+
+.narration-heading > span,
+.narration-chapters button span:last-child {
+  color: var(--ink-secondary);
+  font: 0.8rem var(--mono);
+}
+
+.narration-credit {
+  color: var(--ink-secondary);
+  font-size: 0.875rem;
+  margin: 0.35rem 0 0.6rem;
+}
+
+.lesson-narration audio {
+  display: block;
+  inline-size: min(100%, 26rem);
+  margin-block: 0.8rem 0.4rem;
+}
+
+.narration-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  list-style: none;
+  margin-block: 0.4rem;
+  padding: 0;
+}
+
+.narration-chapters button {
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.narration-chapters [aria-current="true"] {
+  background: var(--accent-tint);
+  color: var(--accent-primary);
+}
+
+.narration-transcript {
+  margin-block: 0.4rem 0;
+}
+
+.narration-transcript h3 {
+  font-size: 0.95rem;
+  margin: 0.75rem 0 0.3rem;
+}
+
+.narration-transcript p {
+  margin-block: 0 0.6rem;
+}

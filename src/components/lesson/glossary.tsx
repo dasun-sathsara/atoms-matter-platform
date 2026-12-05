@@ -22,6 +22,7 @@ export function SayTerm({ term }: { term: Term }) {
         aria-label={`Hear ${term.title}`}
         onClick={() => {
           setStatus("");
+          document.dispatchEvent(new Event("glossary-pronunciation"));
           function speak() {
             if (!("speechSynthesis" in window)) {
               setStatus("Pronunciation is unavailable in this browser.");

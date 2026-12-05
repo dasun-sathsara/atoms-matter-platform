@@ -30,7 +30,9 @@
 
 <KolbStage stage="concrete" title="Four samples on the bench" minutes={6}>
 
-Clear salt water and distilled water can look alike. A muddy sample has visible sediment, and copper wire has its own colour and shape. The appearance of a sample gives clues, while its particles explain why a clear liquid can still be a mixture.
+Two beakers in the photograph look almost identical. One contains salt water. The other contains distilled water. The muddy sample has visible grains and the copper wire has a distinctive shape and colour. Appearance is useful evidence when it reveals a difference, such as settling, but it can leave two explanations open.
+
+Bend a clean copper wire and its shape changes without changing the element. Add water to salt solution and the concentration changes without making a new substance. These cases separate what the sample looks like from what it is made of.
 
 <Diagram src="/images/samples-photo.webp" alt="From left: clear salt solution, muddy water with sediment, copper wire, and distilled water. The two clear samples look alike." />
 
@@ -38,17 +40,29 @@ Clear salt water and distilled water can look alike. A muddy sample has visible 
 
 <KolbStage stage="reflective" title="Elements, compounds and mixtures" minutes={6}>
 
-An **element** contains one kind of atom. Copper contains copper atoms. Oxygen gas is also an element because both atoms in <Chem formula="O2" label="an oxygen molecule" /> are oxygen. A **compound** contains different elements chemically combined in a fixed proportion. Each molecule of <Chem formula="H2O" label="water" /> contains two hydrogen atoms and one oxygen atom.
+An **element** contains one kind of atom. Copper contains copper atoms. The two atoms in each molecule of <Chem formula="O2" label="oxygen, O subscript two" /> are both oxygen, so oxygen gas is also an element.
 
-In a **mixture**, the proportions can vary. Adding more water to a salt solution changes its concentration. The water molecules and dissolved ions remain different kinds of particles.
+A **compound** contains different elements chemically combined in a fixed proportion. In <Chem formula="H2O" label="water, H subscript two O" />, the ratio is two hydrogen atoms to one oxygen atom per molecule. Adding more pure water gives more molecules with the same ratio.
+
+A **mixture** contains more than one substance and its proportions can vary. Salt solution has water molecules and dispersed sodium and chloride ions. A spoonful from the top of a stirred solution has the same composition as a spoonful from the bottom. That makes it a uniform mixture. Muddy water is non-uniform when suspended grains collect in some regions and leave others clearer.
 
 </KolbStage>
 
 <KolbStage stage="abstract" title="Recover sand, salt and water" minutes={12}>
 
-Add water to a mixture of clean sand and salt. The salt dissolves, while the sand remains solid. In <GlossaryTerm termId="filtration">filtration</GlossaryTerm>, the filter keeps the sand and lets the salt solution through. Keep that liquid if the next step is to recover the salt.
+Start with clean sand and dry salt. Add water and stir. The salt dissolves and the sand remains solid. Use <GlossaryTerm termId="filtration">filtration</GlossaryTerm> to trap the insoluble grains. The sand left on the paper is the **residue**. The liquid that passed through is the **filtrate**. It is clear and still contains the dissolved salt.
 
-Evaporation leaves the salt behind. Distillation also cools the vapour so the liquid water can be collected. A magnet can lift iron from sand. Paper chromatography separates dyes that move different distances with a solvent. Each method uses a difference between the substances.
+Choose the next step by deciding what you need to collect. Evaporation leaves salt behind as water vapour escapes. Distillation cools that vapour so the water can be collected in a different vessel. The salt stays in the heated vessel. Neither method shows that water from an unknown source is safe to drink.
+
+<AnimatedDiagram
+  steps={[
+    {"image": "/images/separation-filter.svg", "caption": "1. Dissolve the salt, then filter. Sand stays on the paper; clear salt solution passes through."},
+    {"image": "/images/separation-evaporate.svg", "caption": "2. To collect salt, let water leave as vapour. The solid salt stays in the dish."},
+    {"image": "/images/separation-distil.svg", "caption": "3. To collect water instead, cool and condense the vapour in a separate tube."}
+  ]}
+/>
+
+Other mixtures give you different property clues. A magnet removes iron from a dry iron and sulfur mixture because it attracts iron strongly. In paper <GlossaryTerm termId="chromatography">chromatography</GlossaryTerm>, place a spot on a pencil line above the solvent. The rising solvent carries the dye components along the paper. Different components spend different amounts of time in the solvent and on the paper, so their spots can separate. Two spots are evidence of more than one component. One spot can also occur if two components travel together.
 
 <LessonTable
   caption="Samples and particle explanations"
@@ -92,7 +106,7 @@ Evaporation leaves the salt behind. Distillation also cools the vapour so the li
     ["Separate ink dyes", "Dyes travel different distances on paper", "Chromatography"],
     ["Separate iron from sulfur", "Only iron is attracted by a magnet", "Magnetism"]
   ]}
-  fallbackTask="Classify the 12 samples, then choose a method for each of the five goals. Explain why two clear liquids can have different particle models, then reveal the classifications and methods."
+  fallbackTask="Classify the 12 samples, then choose a method for each of the five goals. Draw one branch to collect salt and one to collect water from a clear filtrate. Reveal the classifications and methods to check your plan."
 />
 
 <ForumPrompt threadId="home-mixtures" title="Matter in my home" prompt="Post an example of a household mixture, name its parts, then explain how you would separate it. Read a peer example and suggest one improvement." />
@@ -116,7 +130,7 @@ Add a separation term and a familiar example to the [glossary](/course/glossary)
 
 <TransferCheck  />
 
-<WriteResponse id="separation-plan" prompt="Sketch a plan to recover dry sand and salt from a fresh sample. Label the liquid to keep after filtration, and explain why." />
+<WriteResponse id="separation-plan" prompt="Sketch two branches from the same filtrate. One must collect solid salt, and the other must collect liquid water. Label the material you kept after filtering and where each product ends up." />
 
 <FormativeCheck
   id="bulk-or-particles"
@@ -142,7 +156,7 @@ Add a separation term and a familiar example to the [glossary](/course/glossary)
     },
     {
       "id": "grain",
-      "question": "Which observation distinguishes a sand suspension from salt solution?",
+      "question": "Two jars contain sand in water and salt solution. Which observation lets you identify the jar with sand?",
       "options": [
         {
           "label": "Both solids settle after a minute",
@@ -155,7 +169,7 @@ Add a separation term and a familiar example to the [glossary](/course/glossary)
         {
           "label": "Sand settles and can be trapped by a filter",
           "correct": true,
-          "feedback": "The suspended grains are insoluble. Dissolved ions pass through ordinary filter paper."
+          "feedback": "The collected grains are the residue. A clear filtrate is still compatible with dissolved ions, which pass through ordinary filter paper."
         }
       ]
     }

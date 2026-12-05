@@ -54,7 +54,8 @@ export default function ParticleSimulator({
   const degrees = air ? airTemperature : temperature;
   const phase = air ? "gas" : waterPhase(temperature);
   const volume = air && compressed ? 50 : 100;
-  const movement = degrees <= 15 ? "Low" : degrees <= 65 ? "Medium" : "High";
+  const motionRate = 0.45 + degrees / 80;
+  const rateLabel = motionRate.toFixed(2);
 
   useEffect(() => {
     const context = canvas.current?.getContext("2d");
@@ -65,7 +66,7 @@ export default function ParticleSimulator({
     function draw(now: number, ctx: CanvasRenderingContext2D) {
       const elapsed = last ? Math.min((now - last) / 1000, 0.045) : 0;
       last = now;
-      if (running) time.current += elapsed * (0.45 + degrees / 80);
+      if (running) time.current += elapsed * motionRate;
       const t = time.current;
       wall.current += (target - wall.current) * (1 - Math.exp(-18 * elapsed));
       if (!running || Math.abs(target - wall.current) < 0.4)
@@ -89,13 +90,15 @@ export default function ParticleSimulator({
           x =
             12 +
             bounded(
-              seed(i, 3) * gasWidth + t * (46 + seed(i, 11) * 98),
+              seed(i, 3) * gasWidth +
+                t * (46 + seed(i, 11) * 98) * (seed(i, 19) < 0.5 ? -1 : 1),
               gasWidth,
             );
           y =
             15 +
             bounded(
-              seed(i, 7) * (height - 34) + t * (38 + seed(i, 17) * 72),
+              seed(i, 7) * (height - 34) +
+                t * (38 + seed(i, 17) * 72) * (seed(i, 23) < 0.5 ? -1 : 1),
               height - 34,
             );
         } else if (phase === "liquid") {
@@ -119,7 +122,7 @@ export default function ParticleSimulator({
     }
     draw(0, context);
     return () => cancelAnimationFrame(frame);
-  }, [air, compact, degrees, phase, running, volume]);
+  }, [air, compact, motionRate, phase, running, volume]);
 
   function choose(next: "water" | "air") {
     setExperiment(next);
@@ -141,7 +144,7 @@ export default function ParticleSimulator({
       `lesson-1-1-${key}`,
       air
         ? `${volume}% volume · ${airTemperature} °C · ${particleCount} particles · ${markerDiameter} px markers`
-        : `${degrees} °C · ${phases[phase].name} · ${movement.toLowerCase()} relative speed`,
+        : `${degrees} °C · ${phases[phase].name} · ${rateLabel}× model motion rate`,
     );
     setAnnouncement("Observation recorded.");
   }
@@ -192,8 +195,8 @@ export default function ParticleSimulator({
           <strong>{markerDiameter} px</strong>
         </div>
         <div>
-          <small>{air ? "Chamber volume" : "Relative speed"}</small>
-          <strong>{air ? `${volume}%` : movement}</strong>
+          <small>{air ? "Chamber volume" : "Model motion rate"}</small>
+          <strong>{air ? `${volume}%` : `${rateLabel}×`}</strong>
         </div>
       </div>
       <div className="lab-controls">
@@ -217,13 +220,14 @@ export default function ParticleSimulator({
                 onValueChange={setTemperature}
                 thumbProps={{
                   "aria-labelledby": temperatureLabel,
-                  "aria-valuetext": `${temperature} degrees Celsius, ${phases[phase].name.toLowerCase()}, ${movement.toLowerCase()} relative speed`,
+                  "aria-valuetext": `${temperature} degrees Celsius, ${phases[phase].name.toLowerCase()}, ${rateLabel} times model motion rate`,
                 }}
               />
             </div>
             <p className="model-assumption">
               Simplified water phases at normal atmospheric pressure. Mixed
-              phases at the boundaries are omitted.
+              phases at the boundaries are omitted. Motion rate describes the
+              drawing, not a measured particle speed.
             </p>
           </>
         )}

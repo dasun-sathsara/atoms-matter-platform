@@ -10,6 +10,7 @@ import {
   checkpoints as requiredCheckpoints,
 } from "@/lib/lesson-blocks";
 import { type Ast, properties, walk } from "@/lib/mdx-structure";
+import { loadNarration } from "@/lib/narration";
 import { chemicalExpression, typeset } from "@/lib/notation";
 import { stages } from "@/lib/schemas/lesson";
 import { getWidgetEntries } from "../../scripts/widgets.mjs";
@@ -74,6 +75,7 @@ async function validate() {
       throw Error(`${path}: Duplicate lesson or route.`);
     ids.add(lesson.id);
     paths.add(route);
+    loadNarration(lesson.id, true);
   }
   for (const lesson of lessons) {
     const file = `content/units/${lesson.unitSlug}/${lesson.filename}`;
@@ -228,7 +230,7 @@ async function validate() {
   if (requiredCheckpoints.some((id) => !checkpoints.has(id)))
     throw Error("Each of the five weighted checkpoints must be present.");
   console.log(
-    `Validated ${lessons.length} lessons and ${entries.length} unit-owned widgets.`,
+    `Validated ${lessons.length} lessons with narration and ${entries.length} unit-owned widgets.`,
   );
 }
 validate().catch((error) => {

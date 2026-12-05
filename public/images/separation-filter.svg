@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 233" role="img" aria-labelledby="title desc">
+  <title id="title">Filter the suspension</title>
+  <desc id="desc">A filter funnel traps sand and lets clear salt solution pass into a flask.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="m1 1 7 4-7 4" fill="none" stroke="#3c6b7c" stroke-width="1.5" />
+    </marker>
+  </defs>
+  <rect width="720" height="233" fill="#f8f7f0" />
+  <path d="M24 48H696M24 194H696" stroke="#acb9ab" />
+  <g fill="#21342b" font-family="system-ui, sans-serif">
+    <text x="24" y="33" font-size="20" font-weight="660">Filter the suspension</text>
+    <path d="M287 68h146l-62 62v37h-22v-37Z" fill="#fffdf7" stroke="#21342b" stroke-width="2.5" />
+    <path d="M298 78 360 120 422 78" fill="none" stroke="#8b795e" stroke-width="2" />
+    <path d="M327 98h66l-33 22Z" fill="#d2a66d" stroke="#8b6243" />
+    <path d="M346 146v20l-23 19h74l-23-19v-20" fill="none" stroke="#21342b" stroke-width="2.5" />
+    <path d="M339 173h42l12 10h-66Z" fill="#dbeaf0" />
+    <path d="M360 128v45" stroke="#3c6b7c" stroke-width="2" stroke-dasharray="4 6" marker-end="url(#arrow)" />
+    <path d="M223 97h56l65 9M394 177l63-24h28" stroke="#456055" fill="none" />
+    <text x="25" y="87" font-size="17" font-weight="650">Sand residue</text>
+    <text x="25" y="111" font-size="15">Grains stay on the paper</text>
+    <text x="500" y="148" font-size="17" font-weight="650">Clear filtrate</text>
+    <text x="500" y="172" font-size="15">Water and dissolved salt</text>
+    <text x="24" y="218" font-size="15" fill="#456055">Pore size separates the insoluble sand from the salt solution.</text>
+  </g>
+</svg>

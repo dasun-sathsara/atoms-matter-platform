@@ -29,6 +29,7 @@ import { Disclosure } from "@/components/ui/collapsible";
 import { Overlay } from "@/components/ui/dialog";
 import { AppIcon } from "@/components/ui/icon";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import type { Narration } from "@/lib/narration";
 import {
   type Lesson,
   type Stage,
@@ -36,6 +37,7 @@ import {
   studyStageLabels,
 } from "@/lib/schemas/lesson";
 import { canFinish, useCourse, useLearner } from "@/lib/storage/store";
+import { NarrationPlayer } from "./narration-player";
 
 type Tool = "forum" | "glossary" | "journal";
 type Value = {
@@ -67,12 +69,14 @@ export function Workspace({
   previous,
   next,
   sibling,
+  narration,
   children,
 }: {
   lesson: Lesson;
   previous?: Lesson;
   next?: Lesson;
   sibling?: Lesson;
+  narration: Narration;
   children: ReactNode;
 }) {
   const learner = useLearner();
@@ -263,6 +267,7 @@ export function Workspace({
               ))}
             </Disclosure>
           </header>
+          <NarrationPlayer key={lesson.id} narration={narration} />
           <article className="lesson-stream" ref={activeHeading}>
             {children}
             <div className="stage-controls">
