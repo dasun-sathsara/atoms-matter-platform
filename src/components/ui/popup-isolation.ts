@@ -1,18 +1,14 @@
 "use client";
 
 import { inertOthers, supportsInert } from "aria-hidden";
-import { useLayoutEffect, useState } from "react";
+import { useCallback } from "react";
 
 export function usePopupIsolation() {
-  const [content, setContent] = useState<HTMLElement | null>(null);
-
-  useLayoutEffect(() => {
-    if (content && supportsInert()) {
-      // Radix hides background content from assistive technology. Inert also
-      // disables its focus targets while the modal popup is mounted.
+  return useCallback((content: HTMLElement | null) => {
+    if (content?.isConnected && supportsInert()) {
+      // Release the background when the portal ref detaches, before Radix
+      // restores focus to its trigger.
       return inertOthers(content, content.ownerDocument.body);
     }
-  }, [content]);
-
-  return setContent;
+  }, []);
 }
