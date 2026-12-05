@@ -230,3 +230,13 @@
     transition: transform 140ms ease-out;
   }
 }
+
+.segmented,
+.drawer-tabs,
+.lab-switcher,
+.thread-nav button {
+  border-radius: 3px;
+}
+:is(.segmented, .drawer-tabs, .lab-switcher) button {
+  border-radius: 2px;
+}

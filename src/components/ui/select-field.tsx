@@ -38,7 +38,7 @@ export function SelectField<T extends string>({
   descriptionId?: string;
 }) {
   const id = useId();
-  const labelId = id + "-label";
+  const labelId = `${id}-label`;
   return (
     <div
       data-slot="field"
