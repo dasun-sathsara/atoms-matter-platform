@@ -1,6 +1,7 @@
 "use client";
 import * as Radix from "@radix-ui/react-dropdown-menu";
 import type { ComponentProps } from "react";
+import { usePopupIsolation } from "./popup-isolation";
 
 export function DropdownMenu(props: ComponentProps<typeof Radix.Root>) {
   return <Radix.Root data-slot="dropdown-menu" {...props} />;
@@ -22,11 +23,13 @@ export function DropdownMenuItem(props: ComponentProps<typeof Radix.Item>) {
   return <Radix.Item data-slot="dropdown-menu-item" {...props} />;
 }
 export function DropdownMenuContent(
-  props: ComponentProps<typeof Radix.Content>,
+  props: Omit<ComponentProps<typeof Radix.Content>, "ref" | "forceMount">,
 ) {
+  const contentRef = usePopupIsolation();
   return (
     <Radix.Portal>
       <Radix.Content
+        ref={contentRef}
         data-slot="dropdown-menu-content"
         sideOffset={8}
         {...props}

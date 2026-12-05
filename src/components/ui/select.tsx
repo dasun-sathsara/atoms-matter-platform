@@ -7,6 +7,7 @@ import IconChevronUp from "@tabler/icons-react/icons/IconChevronUp";
 import type { ComponentProps } from "react";
 import { AppIcon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
+import { usePopupIsolation } from "./popup-isolation";
 
 export function Select(props: ComponentProps<typeof SelectPrimitive.Root>) {
   return <SelectPrimitive.Root data-slot="select" {...props} />;
@@ -43,10 +44,12 @@ export function SelectContent({
   sideOffset = 5,
   align = "start",
   ...props
-}: ComponentProps<typeof SelectPrimitive.Content>) {
+}: Omit<ComponentProps<typeof SelectPrimitive.Content>, "ref" | "forceMount">) {
+  const contentRef = usePopupIsolation();
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Content
+        ref={contentRef}
         data-slot="select-content"
         position="popper"
         align={align}

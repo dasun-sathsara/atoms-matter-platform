@@ -27,6 +27,8 @@ The Atoms & Matter desktop controls follow the shadcn New York v4 Radix registry
 
 ## Project-specific compositions
 
+The modal Select and profile Dropdown Menu apply browser `inert` to the background for the lifetime of each popup. Radix still handles focus, dismissal and announcements. The isolation is released before focus returns to the trigger or an enclosing Sheet or Dialog. [Inert isolation utility](https://github.com/theKashey/aria-hidden#inert)
+
 - Lesson-stage and model-sequence buttons convey a current step. Stage navigation moves focus to the visible heading, updates the URL, and saves progress. Model sequences retain control focus and announce the selected frame. The controls use shadcn Button and keep the course's step and history semantics.
 - The worksheet reveal is a Button with expanded state and a reference to its single result table. It changes a column in place, so the prompt, headers, row associations and answers stay in one table.
 - Sample counters are two named Buttons and a numeric output. Increment and decrement limits belong to each experiment.
