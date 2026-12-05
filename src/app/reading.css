@@ -497,11 +497,33 @@ h4 {
   box-shadow: none;
   object-fit: contain;
 }
+.lesson-stage {
+  --lesson-plate-width: 38rem;
+}
+.lesson-stage
+  :is(
+    .prose > .diagram,
+    .lesson-review > .diagram,
+    .lesson-figure,
+    .animated-diagram,
+    .diagram-steps,
+    .static-model > .diagram,
+    .branch-comparison
+  ) {
+  max-inline-size: min(100%, var(--lesson-plate-width));
+}
+.lesson-stage .prose > .diagram[src$=".webp"] {
+  inline-size: auto;
+}
 .stage-enter .prose > .diagram {
-  width: 100%;
-  max-width: 100%;
   height: auto;
   background: var(--model-paper);
+}
+.lesson-stage .animated-diagram {
+  padding: 0.6rem;
+}
+.lesson-stage .diagram-steps figure {
+  margin: 0;
 }
 .lesson-table {
   background: var(--bg-surface);
@@ -1036,6 +1058,17 @@ h4 {
   width: 100%;
   background: var(--model-paper);
 }
+.lesson-stage .lesson-figure:has(> .specimen-plate) {
+  display: grid;
+  grid-template-columns: minmax(0, min(45%, 10rem)) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.8rem;
+}
+.lesson-stage .lesson-figure .specimen-plate {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
 .lesson-figure figcaption {
   margin-top: 6px;
   color: var(--ink-secondary);
@@ -1447,6 +1480,7 @@ h4 {
 .observation-strip {
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
+  max-inline-size: min(100%, 34rem);
   margin-block: 1rem;
 }
 
@@ -1476,12 +1510,11 @@ h4 {
 }
 
 .branch-comparison .branch-photo {
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, min(44%, 12.5rem)) minmax(0, 1fr);
 }
 
 .branch-comparison .branch-photo .diagram {
   aspect-ratio: 6 / 5;
-  max-block-size: 14rem;
 }
 
 .branch-plate-image {

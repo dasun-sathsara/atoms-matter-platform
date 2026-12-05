@@ -2758,10 +2758,6 @@ canvas {
   border-radius: 6px;
   background: var(--bg-subtle);
 }
-.stage-enter .prose > .diagram:not(.animated-diagram .diagram) {
-  max-width: 800px;
-}
-
 .course-lab {
   padding: clamp(15px, 2vw, 23px);
   background: var(--bg-surface);

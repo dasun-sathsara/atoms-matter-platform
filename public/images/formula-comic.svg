@@ -1,30 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 182" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 142" role="img" aria-labelledby="title desc">
   <title id="title">Coefficients and subscripts</title>
-  <desc id="desc">Water always has two hydrogen atoms and one oxygen atom per molecule. A coefficient gives the number of water molecules. HO2 would state a different atom count.</desc>
-  <rect x="0" y="0" width="720" height="182" fill="#f8f7f0" stroke="none" stroke-width="1" />
-  <g font-family="system-ui, sans-serif">
-    <text x="16" y="32" font-size="25" fill="#21342b" font-weight="670" text-anchor="start">H₂O</text>
-    <text x="16" y="56" font-size="15" fill="#456055" font-weight="580" text-anchor="start">One water molecule</text>
-    <path d="M16 68 h201" fill="none" stroke="#92a99a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <text x="251" y="32" font-size="25" fill="#21342b" font-weight="670" text-anchor="start">2H₂O</text>
-    <text x="251" y="56" font-size="15" fill="#456055" font-weight="580" text-anchor="start">Two water molecules</text>
-    <path d="M251 68 h201" fill="none" stroke="#92a99a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <text x="486" y="32" font-size="25" fill="#21342b" font-weight="670" text-anchor="start">HO₂</text>
-    <text x="486" y="56" font-size="15" fill="#456055" font-weight="580" text-anchor="start">A different atom count</text>
-    <path d="M486 68 h201" fill="none" stroke="#92a99a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M85.0 130.6 107 113 129.0 130.6" fill="none" stroke="#3c6b7c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="107" cy="113" r="17.16" fill="#85a9af" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="87.2" cy="128.4" r="8.8" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="126.8" cy="128.4" r="8.8" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <path d="M280.0 130.6 302 113 324.0 130.6" fill="none" stroke="#3c6b7c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="302" cy="113" r="17.16" fill="#85a9af" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="282.2" cy="128.4" r="8.8" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="321.8" cy="128.4" r="8.8" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <path d="M379.0 130.6 401 113 423.0 130.6" fill="none" stroke="#3c6b7c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="401" cy="113" r="17.16" fill="#85a9af" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="381.2" cy="128.4" r="8.8" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="420.8" cy="128.4" r="8.8" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <text x="489" y="119" font-size="18" fill="#aa3f21" font-weight="650" text-anchor="start" font-family="monospace">1 H + 2 O</text>
-    <text x="16" y="166" font-size="15" fill="#456055" font-weight="500" text-anchor="start">Subscript: atoms in each molecule. Coefficient: number of molecules.</text>
+  <desc id="desc">H two O gives two hydrogen atoms per water molecule. Two H two O gives two identical water molecules. H O two describes a different count of atoms.</desc>
+  <rect width="720" height="142" fill="#f7f6f1"/>
+  <g font-family="system-ui, sans-serif" fill="#1e3932">
+    <g font-size="25" font-weight="680">
+    <text x="17" y="31">H₂O</text>
+    <text x="253" y="31">2H₂O</text>
+    <text x="489" y="31">HO₂</text>
+    </g>
+    <g font-size="16" fill="#496359">
+    <text x="17" y="53">One water molecule</text>
+    <text x="253" y="53">Two water molecules</text>
+    <text x="489" y="53">A different atom count</text>
+    </g>
+    <path d="M17 62H230m23 0h213m23 0h213M17 115H702" stroke="#b2c7bc"/>
+    <g data-molecule="H2O" transform="translate(116 85)">
+    <path d="M-19 14 0 0 19 14" fill="none" stroke="#245b50" stroke-width="1.7"/>
+    <g text-anchor="middle" font-size="13" font-weight="650">
+      <circle cx="0" cy="0" r="12" fill="#e6eee8" stroke="#245b50"/><text y="4.5">O</text>
+      <circle cx="-19" cy="14" r="8" fill="#f7f6f1" stroke="#245b50"/><text x="-19" y="18.5">H</text>
+      <circle cx="19" cy="14" r="8" fill="#f7f6f1" stroke="#245b50"/><text x="19" y="18.5">H</text>
+    </g>
+    </g>
+    <g data-molecule="H2O" transform="translate(310 85)">
+    <path d="M-19 14 0 0 19 14" fill="none" stroke="#245b50" stroke-width="1.7"/>
+    <g text-anchor="middle" font-size="13" font-weight="650">
+      <circle cx="0" cy="0" r="12" fill="#e6eee8" stroke="#245b50"/><text y="4.5">O</text>
+      <circle cx="-19" cy="14" r="8" fill="#f7f6f1" stroke="#245b50"/><text x="-19" y="18.5">H</text>
+      <circle cx="19" cy="14" r="8" fill="#f7f6f1" stroke="#245b50"/><text x="19" y="18.5">H</text>
+    </g>
+    </g>
+    <g data-molecule="H2O" transform="translate(404 85)">
+    <path d="M-19 14 0 0 19 14" fill="none" stroke="#245b50" stroke-width="1.7"/>
+    <g text-anchor="middle" font-size="13" font-weight="650">
+      <circle cx="0" cy="0" r="12" fill="#e6eee8" stroke="#245b50"/><text y="4.5">O</text>
+      <circle cx="-19" cy="14" r="8" fill="#f7f6f1" stroke="#245b50"/><text x="-19" y="18.5">H</text>
+      <circle cx="19" cy="14" r="8" fill="#f7f6f1" stroke="#245b50"/><text x="19" y="18.5">H</text>
+    </g>
+    </g>
+    <text x="489" y="98" font-family="monospace" font-size="20" font-weight="650">1 H + 2 O</text>
+    <text x="17" y="134" font-size="15" fill="#496359">Subscript counts atoms per molecule. Coefficient counts whole molecules.</text>
   </g>
 </svg>
