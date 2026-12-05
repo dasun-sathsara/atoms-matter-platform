@@ -338,6 +338,8 @@
 }
 .field-particle {
   display: grid;
+  grid-template-columns: minmax(0, 900px);
+  justify-content: center;
   gap: 17px;
 }
 .field-particle .field-section-head {
@@ -361,6 +363,7 @@
 }
 .field-particle-model :is(.static-model, .landing-air-comparison) .diagram {
   max-width: 720px;
+  margin-inline: auto;
 }
 .field-particle-model {
   min-width: 0;

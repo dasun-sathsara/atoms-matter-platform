@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 281" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 244" role="img" aria-labelledby="title desc">
   <title id="title">Water and methane geometry</title>
   <desc id="desc">Water has a bent geometry with a hydrogen–oxygen–hydrogen angle of about 104.5 degrees. Methane is tetrahedral, with bond angles about 109.5 degrees. A solid wedge points towards the viewer. A hashed wedge points away.</desc>
-  <rect x="0" y="0" width="720" height="281" fill="#f8f7f0" stroke="none" stroke-width="1" />
+  <rect x="0" y="0" width="720" height="244" fill="#f8f7f0" stroke="none" stroke-width="1" />
   <g font-family="system-ui, sans-serif">
     <text x="20" y="30" font-size="17" fill="#21342b" font-weight="700" text-anchor="start">Water · H₂O</text>
     <text x="20" y="51" font-size="12" fill="#456055" font-weight="500" text-anchor="start" font-family="monospace">BENT</text>
@@ -39,7 +39,5 @@
     <circle cx="589" cy="192" r="12" fill="#fffdf7" stroke="#345f50" stroke-width="1.6" />
     <text x="589" y="197" font-size="14" fill="#21342b" font-weight="750" text-anchor="middle">H</text>
     <text x="525" y="223" font-size="14" fill="#aa3f21" font-weight="650" text-anchor="middle">H–C–H angles ≈ 109.5°</text>
-    <path d="M20 242 H700" fill="none" stroke="#92a99a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <text x="20" y="264" font-size="14" fill="#456055" font-weight="550" text-anchor="start">Line: in the page. Solid wedge: toward you. Hashed wedge: away.</text>
   </g>
 </svg>

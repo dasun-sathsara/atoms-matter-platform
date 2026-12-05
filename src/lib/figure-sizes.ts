@@ -16,7 +16,7 @@ export const figureSizes: Record<string, [number, number]> = {
   "/images/lattice.svg": [720, 239],
   "/images/bond-storyboard.svg": [720, 334],
   "/images/conductivity.svg": [720, 212],
-  "/images/molecular-shapes.svg": [720, 281],
+  "/images/molecular-shapes.svg": [720, 244],
   "/images/aqueous.svg": [720, 239],
   "/images/salt-water-circuit.svg": [328, 200],
   "/images/solid-salt-circuit.svg": [328, 200],

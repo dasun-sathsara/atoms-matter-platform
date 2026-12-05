@@ -913,6 +913,7 @@ h4 {
   padding-block: 15px 8px;
 }
 .examiner-tour h2 {
+  width: fit-content;
   font-size: 1.5rem;
   scroll-margin-top: 16px;
 }
