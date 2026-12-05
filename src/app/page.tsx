@@ -5,6 +5,7 @@ import Link from "next/link";
 import { HeroLab, SaltExplorer } from "@/components/landing/labs";
 import { Diagram } from "@/components/lesson/interactive";
 import { Footer, MarketingNav } from "@/components/shell/chrome";
+import { Button } from "@/components/ui/button";
 import { AppIcon } from "@/components/ui/icon";
 import { lessonOverview } from "@/lib/content";
 
@@ -14,26 +15,34 @@ export default function Home() {
     <>
       <MarketingNav />
       <main id="main-content">
-        <section className="hero wrap">
-          <div className="hero-copy">
-            <h1>
-              See inside <span>matter.</span>
-            </h1>
-            <p className="course-label">
-              Sri Lankan G.C.E. O/L Science · Grade 9 to 10
-            </p>
-            <div className="actions">
-              <Link className="button primary" href="/course">
-                Open course <AppIcon glyph={IconArrowRight} inline />
-              </Link>
-              <a className="button secondary" href="#curriculum">
-                View curriculum <AppIcon glyph={IconArrowDown} />
-              </a>
+        <section className="hero-field">
+          <div className="hero wrap">
+            <div className="hero-copy">
+              <h1>
+                Atoms <span>&amp; Matter</span>
+              </h1>
+              <p className="course-label">
+                Sri Lankan G.C.E. O/L Science · Grade 9 to 10
+              </p>
+              <div className="actions">
+                <Button asChild variant="primary">
+                  <Link href="/course">
+                    Open course <AppIcon glyph={IconArrowRight} inline />
+                  </Link>
+                </Button>
+                <Button asChild variant="secondary">
+                  <a href="#curriculum">
+                    View curriculum <AppIcon glyph={IconArrowDown} />
+                  </a>
+                </Button>
+              </div>
+              <div className="hero-facts">
+                4 weeks · 8 lessons · 45 min each
+              </div>
             </div>
-            <div className="hero-facts">4 weeks · 8 lessons · 45 min each</div>
-          </div>
-          <div className="hero-lab">
-            <HeroLab />
+            <div className="hero-lab">
+              <HeroLab />
+            </div>
           </div>
         </section>
         <section id="how-it-works" className="paper-section">

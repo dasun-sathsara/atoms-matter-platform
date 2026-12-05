@@ -1,1 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 185"><title>Before and after compression at the same scale</title><rect width="520" height="185" rx="12" fill="#f4f3ec"/><g fill="none" stroke="#0e6b6b" stroke-width="2"><rect x="26" y="41" width="214" height="88"/><rect x="282" y="41" width="214" height="88"/><path d="M389 41v88m0-44H282"/></g><g fill="#0e6b6b"><circle cx="48" cy="65" r="3"/><circle cx="69" cy="65" r="3"/><circle cx="90" cy="65" r="3"/><circle cx="111" cy="65" r="3"/><circle cx="132" cy="65" r="3"/><circle cx="153" cy="65" r="3"/><circle cx="174" cy="65" r="3"/><circle cx="195" cy="65" r="3"/><circle cx="216" cy="65" r="3"/><circle cx="48" cy="80" r="3"/><circle cx="69" cy="80" r="3"/><circle cx="90" cy="80" r="3"/><circle cx="111" cy="80" r="3"/><circle cx="132" cy="80" r="3"/><circle cx="153" cy="80" r="3"/><circle cx="174" cy="80" r="3"/><circle cx="195" cy="80" r="3"/><circle cx="216" cy="80" r="3"/><circle cx="48" cy="95" r="3"/><circle cx="69" cy="95" r="3"/><circle cx="90" cy="95" r="3"/><circle cx="111" cy="95" r="3"/><circle cx="132" cy="95" r="3"/><circle cx="153" cy="95" r="3"/><circle cx="174" cy="95" r="3"/><circle cx="195" cy="95" r="3"/><circle cx="216" cy="95" r="3"/><circle cx="48" cy="110" r="3"/><circle cx="69" cy="110" r="3"/><circle cx="90" cy="110" r="3"/><circle cx="111" cy="110" r="3"/><circle cx="132" cy="110" r="3"/><circle cx="153" cy="110" r="3"/><circle cx="174" cy="110" r="3"/><circle cx="195" cy="110" r="3"/><circle cx="216" cy="110" r="3"/><circle cx="401" cy="65" r="3"/><circle cx="411" cy="65" r="3"/><circle cx="421" cy="65" r="3"/><circle cx="431" cy="65" r="3"/><circle cx="441" cy="65" r="3"/><circle cx="451" cy="65" r="3"/><circle cx="461" cy="65" r="3"/><circle cx="471" cy="65" r="3"/><circle cx="481" cy="65" r="3"/><circle cx="401" cy="80" r="3"/><circle cx="411" cy="80" r="3"/><circle cx="421" cy="80" r="3"/><circle cx="431" cy="80" r="3"/><circle cx="441" cy="80" r="3"/><circle cx="451" cy="80" r="3"/><circle cx="461" cy="80" r="3"/><circle cx="471" cy="80" r="3"/><circle cx="481" cy="80" r="3"/><circle cx="401" cy="95" r="3"/><circle cx="411" cy="95" r="3"/><circle cx="421" cy="95" r="3"/><circle cx="431" cy="95" r="3"/><circle cx="441" cy="95" r="3"/><circle cx="451" cy="95" r="3"/><circle cx="461" cy="95" r="3"/><circle cx="471" cy="95" r="3"/><circle cx="481" cy="95" r="3"/><circle cx="401" cy="110" r="3"/><circle cx="411" cy="110" r="3"/><circle cx="421" cy="110" r="3"/><circle cx="431" cy="110" r="3"/><circle cx="441" cy="110" r="3"/><circle cx="451" cy="110" r="3"/><circle cx="461" cy="110" r="3"/><circle cx="471" cy="110" r="3"/><circle cx="481" cy="110" r="3"/></g><g font-family="sans-serif" font-size="14" text-anchor="middle" fill="#161b22"><text x="133" y="27">Before pressing</text><text x="389" y="27">After pressing</text><text x="133" y="151">100% volume · 36 particles</text><text x="389" y="151">50% volume · 36 particles</text><text x="260" y="174">20 °C · same marker diameter in both drawings</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 202" role="img" aria-labelledby="title desc">
+  <title id="title">Compression at the same scale</title>
+  <desc id="desc">Both chambers show 36 equal markers at 20 degrees Celsius. The right chamber has half the available space.</desc>
+  <rect x="0" y="0" width="720" height="202" fill="#f2f5f2" stroke="none" />
+  <g font-family="system-ui, sans-serif">
+    <text x="21" y="33" font-size="19" font-weight="675" text-anchor="start" fill="#203b39">Before pressing</text>
+    <rect x="21" y="53" width="295" height="83" fill="#ffffff" stroke="#203b39" />
+    <path d="M21 53 V136" fill="none" stroke="#285374" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="21" y="161" font-size="15" font-weight="500" text-anchor="start" fill="#203b39">100% volume · 36 markers</text>
+    <circle cx="56.9" cy="71.2" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="84.8" cy="71.2" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="112.7" cy="71.2" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="140.6" cy="71.2" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="168.5" cy="71.2" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="196.4" cy="71.2" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="224.3" cy="71.2" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="252.2" cy="71.2" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="280.1" cy="71.2" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="56.9" cy="87.4" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="84.8" cy="87.4" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="112.7" cy="87.4" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="140.6" cy="87.4" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="168.5" cy="87.4" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="196.4" cy="87.4" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="224.3" cy="87.4" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="252.2" cy="87.4" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="280.1" cy="87.4" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="56.9" cy="103.6" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="84.8" cy="103.6" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="112.7" cy="103.6" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="140.6" cy="103.6" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="168.5" cy="103.6" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="196.4" cy="103.6" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="224.3" cy="103.6" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="252.2" cy="103.6" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="280.1" cy="103.6" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="56.9" cy="119.8" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="84.8" cy="119.8" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="112.7" cy="119.8" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="140.6" cy="119.8" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="168.5" cy="119.8" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="196.4" cy="119.8" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="224.3" cy="119.8" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="252.2" cy="119.8" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="280.1" cy="119.8" r="3.4" fill="#28675d" stroke="none" />
+    <path d="M316 92 h15" fill="none" stroke="#203b39" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="398" y="33" font-size="19" font-weight="675" text-anchor="start" fill="#203b39">After pressing</text>
+    <rect x="398" y="53" width="295" height="83" fill="#ffffff" stroke="#203b39" />
+    <rect x="398" y="53" width="147.5" height="83" fill="#e6ece8" stroke="none" />
+    <path d="M545.5 53 V136" fill="none" stroke="#285374" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="398" y="161" font-size="15" font-weight="500" text-anchor="start" fill="#203b39">50% volume · 36 markers</text>
+    <circle cx="566.65" cy="71.2" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="579.8" cy="71.2" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="592.95" cy="71.2" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="606.1" cy="71.2" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="619.25" cy="71.2" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="632.4" cy="71.2" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="645.55" cy="71.2" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="658.7" cy="71.2" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="671.85" cy="71.2" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="566.65" cy="87.4" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="579.8" cy="87.4" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="592.95" cy="87.4" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="606.1" cy="87.4" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="619.25" cy="87.4" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="632.4" cy="87.4" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="645.55" cy="87.4" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="658.7" cy="87.4" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="671.85" cy="87.4" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="566.65" cy="103.6" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="579.8" cy="103.6" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="592.95" cy="103.6" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="606.1" cy="103.6" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="619.25" cy="103.6" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="632.4" cy="103.6" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="645.55" cy="103.6" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="658.7" cy="103.6" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="671.85" cy="103.6" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="566.65" cy="119.8" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="579.8" cy="119.8" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="592.95" cy="119.8" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="606.1" cy="119.8" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="619.25" cy="119.8" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="632.4" cy="119.8" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="645.55" cy="119.8" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="658.7" cy="119.8" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="671.85" cy="119.8" r="3.4" fill="#28675d" stroke="none" />
+    <path d="M693 92 h15" fill="none" stroke="#203b39" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M353 92 h26 m-7-6 7 6-7 6" fill="none" stroke="#b67332" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="21" y="188" font-size="14" font-weight="600" text-anchor="start" fill="#203b39">20 °C · Same marker diameter</text>
+  </g>
+</svg>

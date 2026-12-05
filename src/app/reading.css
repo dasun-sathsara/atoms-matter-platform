@@ -632,7 +632,7 @@ h4 {
   color: var(--ink-secondary);
   background: var(--bg-surface);
 }
-.course-content .dialog.drawer {
+.dialog.drawer {
   border-radius: 0;
 }
 @media (max-width: 1130px) {
@@ -727,4 +727,55 @@ h4 {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.hero-field {
+  background: #1b3537;
+  color: #f3f8f3;
+}
+.hero-field .hero-copy h1 span {
+  color: #ebc67c;
+}
+.hero-field .course-label,
+.hero-field .hero-facts {
+  color: #d9e8de;
+}
+.hero-field .hero-copy .button.primary {
+  background: #ebc67c;
+  border-color: #ebc67c;
+  color: #263a35;
+}
+.hero-field .hero-copy .button.secondary {
+  border-color: #91a79b;
+  background: transparent;
+  color: #f3f8f3;
+}
+.hero-field .hero-copy .button.secondary:hover {
+  background: #29484a;
+}
+.hero-field .hero-copy :focus-visible {
+  outline-color: #ebc67c;
+}
+.hero-field .hero-lab {
+  color: var(--ink-primary);
+}
+.hero-field .hero-lab .lab {
+  border-radius: var(--round);
+  box-shadow: 0 10px 25px #10252745;
+}
+.lesson-figure {
+  margin-block: 15px 19px;
+}
+.lesson-figure .diagram {
+  height: auto;
+  width: 100%;
+  background: var(--model-paper);
+}
+.lesson-figure figcaption {
+  margin-top: 6px;
+  color: var(--ink-secondary);
+  font-size: 0.87rem;
+}
+#lesson-lab:has(> .model-loading) {
+  min-height: min(var(--pending-lab-height), 280px);
 }

@@ -34,12 +34,12 @@ export function PracticeEvidence() {
   return (
     <section className="evidence-panel">
       <h3>Compare the chamber readings</h3>
-      <blockquote>
-        <strong>Your saved explanation</strong>
-        <p>
-          {initialIdea(baseline?.prediction, baseline?.answers["gas-shrink"])}
-        </p>
-      </blockquote>
+      {baseline?.prediction?.trim() && (
+        <blockquote>
+          <strong>Your saved explanation</strong>
+          <p>{baseline.prediction}</p>
+        </blockquote>
+      )}
       <figure>
         <Diagram
           src="/images/syringe-evidence.svg"

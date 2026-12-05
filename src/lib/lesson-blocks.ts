@@ -70,6 +70,7 @@ export const blockSchemas = {
   Diagram: z.strictObject({
     src: image,
     alt: text,
+    caption: text.optional(),
     className: text.optional(),
   }),
   LessonTable: z

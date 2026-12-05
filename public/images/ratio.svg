@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 185" role="img"><title>Ratio</title><rect width="520" height="185" rx="12" fill="#f4f3ec"/><g font-family="sans-serif" font-size="16" text-anchor="middle" fill="#161b22"><circle cx="259" cy="77" r="34" fill="#a6d1cb"/><circle cx="142" cy="77" r="34" fill="#f1d9b6"/><circle cx="376" cy="77" r="34" fill="#f1d9b6"/><text x="259" y="83">Mg²⁺</text><text x="142" y="83">Cl⁻</text><text x="376" y="83">Cl⁻</text><text x="260" y="154">Mg²⁺ : Cl⁻ = 1 : 2</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 202" role="img" aria-labelledby="title desc">
+  <title id="title">Magnesium chloride count ratio</title>
+  <desc id="desc">One magnesium ion with charge plus two balances two chloride ions with charge minus one each.</desc>
+  <rect x="0" y="0" width="720" height="202" fill="#f2f5f2" stroke="none" />
+  <g font-family="system-ui, sans-serif">
+    <rect x="16" y="14" width="688" height="146" fill="#ffffff" stroke="#b8cbc1" />
+    <text x="31" y="40" font-size="18" font-weight="700" text-anchor="start" fill="#203b39">One magnesium ion</text>
+    <text x="432" y="40" font-size="18" font-weight="700" text-anchor="start" fill="#203b39">Two chloride ions</text>
+    <circle cx="135" cy="95" r="33" fill="#dcecf1" stroke="#285374" />
+    <text x="135" y="101" font-size="21" font-weight="700" text-anchor="middle" fill="#285374">Mg²⁺</text>
+    <path d="M178 95 H282 M331 95 H405" fill="none" stroke="#b8cbc1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="309" y="102" font-size="22" font-weight="700" text-anchor="middle" fill="#203b39">+</text>
+    <circle cx="482" cy="95" r="30" fill="#d7ebe2" stroke="#28675d" />
+    <text x="482" y="101" font-size="20" font-weight="700" text-anchor="middle" fill="#28675d">Cl⁻</text>
+    <circle cx="574" cy="95" r="30" fill="#d7ebe2" stroke="#28675d" />
+    <text x="574" y="101" font-size="20" font-weight="700" text-anchor="middle" fill="#28675d">Cl⁻</text>
+    <text x="31" y="146" font-size="16" font-weight="700" text-anchor="start" fill="#203b39">+2</text>
+    <text x="432" y="146" font-size="16" font-weight="700" text-anchor="start" fill="#203b39">−1 + −1</text>
+    <text x="360" y="184" font-size="17" font-weight="650" text-anchor="middle" fill="#203b39">Net charge 0 · Count ratio 1:2</text>
+  </g>
+</svg>

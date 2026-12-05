@@ -1,30 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 852 250" role="img" aria-labelledby="title desc">
-  <title id="title">Formula Mix-up, three panels</title>
-  <desc id="desc">One bent water molecule, two separate water molecules, then a note writing the subscript after oxygen by mistake.</desc>
-  <defs>
-    <g id="water">
-      <path d="M-25 15 0 -10 25 15" fill="none" stroke="#4b6559" stroke-width="5" stroke-linecap="round"/>
-      <circle cy="-10" r="21" fill="#0e6b6b"/>
-      <circle cx="-25" cy="15" r="13" fill="#f1dabb" stroke="#9c5c27"/>
-      <circle cx="25" cy="15" r="13" fill="#f1dabb" stroke="#9c5c27"/>
-      <text y="-4" text-anchor="middle" fill="white" font-size="19" font-weight="700">O</text>
-      <text x="-25" y="19" text-anchor="middle" fill="#503516" font-size="12" font-weight="700">H</text>
-      <text x="25" y="19" text-anchor="middle" fill="#503516" font-size="12" font-weight="700">H</text>
-    </g>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 167" role="img" aria-labelledby="title desc">
+  <title id="title">Read a coefficient and a subscript</title>
+  <desc id="desc">H2O is one water molecule. 2H2O is two separate water molecules. HO2 would specify one hydrogen and two oxygens.</desc>
+  <rect x="0" y="0" width="720" height="167" fill="#f2f5f2" stroke="none" />
   <g font-family="system-ui, sans-serif">
-    <rect x="8" y="8" width="268" height="234" rx="14" fill="#f4f0e4" stroke="#c6bfae"/>
-    <rect x="292" y="8" width="268" height="234" rx="14" fill="#f4f0e4" stroke="#c6bfae"/>
-    <rect x="576" y="8" width="268" height="234" rx="14" fill="#f4f0e4" stroke="#c6bfae"/>
-    <g fill="#172724" font-size="17" font-weight="650" text-anchor="middle">
-      <text x="142" y="47">1 · One molecule</text>
-      <text x="426" y="47">2 · Two molecules</text>
-      <text x="710" y="47">3 · A misplaced 2</text>
-    </g>
-    <use href="#water" transform="translate(142 122) scale(1.45)"/>
-    <use href="#water" transform="translate(372 120)"/>
-    <use href="#water" transform="translate(480 129)"/>
-    <path d="M648 88h125a14 14 0 0 1 14 14v67a14 14 0 0 1-14 14h-80l-29 21v-21h-16a14 14 0 0 1-14-14v-67a14 14 0 0 1 14-14Z" fill="#fffdf8" stroke="#87663c" stroke-width="2"/>
-    <text x="710" y="152" fill="#172724" font-size="43" font-weight="700" text-anchor="middle">HO₂?</text>
+    <rect x="13" y="14" width="222" height="137" fill="#ffffff" stroke="#b8cbc1" />
+    <text x="26" y="40" font-size="20" font-weight="700" text-anchor="start" fill="#203b39">H₂O</text>
+    <text x="26" y="135" font-size="14" font-weight="500" text-anchor="start" fill="#203b39">One water molecule</text>
+    <circle cx="76" cy="81" r="16" fill="#f4e6ce" stroke="#b67332" />
+    <text x="76" y="87" font-size="15" font-weight="700" text-anchor="middle" fill="#203b39">O</text>
+    <circle cx="57" cy="104" r="11" fill="#dcecf1" stroke="#487d99" />
+    <text x="57" y="109" font-size="12" font-weight="650" text-anchor="middle" fill="#203b39">H</text>
+    <circle cx="95" cy="104" r="11" fill="#dcecf1" stroke="#487d99" />
+    <text x="95" y="109" font-size="12" font-weight="650" text-anchor="middle" fill="#203b39">H</text>
+    <rect x="248" y="14" width="222" height="137" fill="#ffffff" stroke="#b8cbc1" />
+    <text x="261" y="40" font-size="20" font-weight="700" text-anchor="start" fill="#203b39">2H₂O</text>
+    <text x="261" y="135" font-size="14" font-weight="500" text-anchor="start" fill="#203b39">Two water molecules</text>
+    <circle cx="311" cy="81" r="16" fill="#f4e6ce" stroke="#b67332" />
+    <text x="311" y="87" font-size="15" font-weight="700" text-anchor="middle" fill="#203b39">O</text>
+    <circle cx="292" cy="104" r="11" fill="#dcecf1" stroke="#487d99" />
+    <text x="292" y="109" font-size="12" font-weight="650" text-anchor="middle" fill="#203b39">H</text>
+    <circle cx="330" cy="104" r="11" fill="#dcecf1" stroke="#487d99" />
+    <text x="330" y="109" font-size="12" font-weight="650" text-anchor="middle" fill="#203b39">H</text>
+    <circle cx="398" cy="81" r="16" fill="#f4e6ce" stroke="#b67332" />
+    <text x="398" y="87" font-size="15" font-weight="700" text-anchor="middle" fill="#203b39">O</text>
+    <circle cx="379" cy="104" r="11" fill="#dcecf1" stroke="#487d99" />
+    <text x="379" y="109" font-size="12" font-weight="650" text-anchor="middle" fill="#203b39">H</text>
+    <circle cx="417" cy="104" r="11" fill="#dcecf1" stroke="#487d99" />
+    <text x="417" y="109" font-size="12" font-weight="650" text-anchor="middle" fill="#203b39">H</text>
+    <rect x="483" y="14" width="222" height="137" fill="#ffffff" stroke="#b8cbc1" />
+    <text x="496" y="40" font-size="20" font-weight="700" text-anchor="start" fill="#203b39">HO₂</text>
+    <text x="496" y="135" font-size="14" font-weight="500" text-anchor="start" fill="#203b39">One H and two O</text>
+    <text x="593" y="96" font-size="15" font-weight="700" text-anchor="middle" fill="#203b39">Different atom counts</text>
   </g>
 </svg>

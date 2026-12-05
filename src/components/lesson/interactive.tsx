@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 import { useStaticMode } from "@/components/shell/preferences";
+import { Button } from "@/components/ui/button";
 import { widgetRegistry } from "@/components/widgets/generated";
+import { figureSizes } from "@/lib/figure-sizes";
 
 export type Fallback = {
   fallbackTitle: string;
@@ -28,21 +30,32 @@ export function Diagram({
   src,
   alt,
   className = "",
+  caption,
 }: {
   src: string;
   alt: string;
   className?: string;
+  caption?: string;
 }) {
-  return (
+  const [width, height] = figureSizes[src] ?? [520, 185];
+  const image = (
     // biome-ignore lint/performance/noImgElement: local SVG diagrams are already optimized.
     <img
       src={src}
       alt={alt}
       loading="lazy"
-      width={520}
-      height={185}
+      width={width}
+      height={height}
       className={`diagram ${className}`}
     />
+  );
+  return caption ? (
+    <figure className="lesson-figure">
+      {image}
+      <figcaption>{caption}</figcaption>
+    </figure>
+  ) : (
+    image
   );
 }
 export function StaticModel({
@@ -62,14 +75,14 @@ export function StaticModel({
       <p>{fallbackSummary}</p>
       {fallbackTask && <p className="practice-callout">{fallbackTask}</p>}
       {fallbackTask && (
-        <button
+        <Button
           type="button"
-          className="button secondary"
+          variant="secondary"
           aria-expanded={comparisonOpen}
           onClick={() => setComparisonOpen((open) => !open)}
         >
           {comparisonOpen ? "Hide comparison column" : "Show comparison column"}
-        </button>
+        </Button>
       )}
       <table>
         <caption className="sr-only">{fallbackTitle} comparison</caption>
@@ -130,7 +143,7 @@ export function InteractiveSlot({
       tabIndex={-1}
       className="widget-slot"
       aria-label={title}
-      style={{ minHeight: height }}
+      style={{ "--pending-lab-height": `${height}px` } as CSSProperties}
     >
       <Widget />
     </section>

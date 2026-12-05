@@ -1,1 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 185"><title>Compression</title><rect width="520" height="185" rx="12" fill="#f4f3ec"/><g font-family="sans-serif" font-size="16" text-anchor="middle" fill="#161b22"><g fill="none" stroke="#0e6b6b" stroke-width="3"><rect x="20" y="44" width="218" height="83"/><rect x="286" y="44" width="218" height="83"/><path d="M286 86h108m0-42v83"/></g><g fill="#0e6b6b"><circle cx="45" cy="71" r="4"/><circle cx="98" cy="71" r="4"/><circle cx="151" cy="71" r="4"/><circle cx="204" cy="71" r="4"/><circle cx="45" cy="88" r="4"/><circle cx="98" cy="88" r="4"/><circle cx="151" cy="88" r="4"/><circle cx="204" cy="88" r="4"/><circle cx="407" cy="73" r="4"/><circle cx="432" cy="73" r="4"/><circle cx="457" cy="73" r="4"/><circle cx="482" cy="73" r="4"/><circle cx="407" cy="90" r="4"/><circle cx="432" cy="90" r="4"/><circle cx="457" cy="90" r="4"/><circle cx="482" cy="90" r="4"/></g><text x="129" y="158">Full volume</text><text x="394" y="158">Half volume</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 202" role="img" aria-labelledby="title desc">
+  <title id="title">Compression at the same scale</title>
+  <desc id="desc">Both chambers show 8 equal markers at 20 degrees Celsius. The right chamber has half the available space.</desc>
+  <rect x="0" y="0" width="720" height="202" fill="#f2f5f2" stroke="none" />
+  <g font-family="system-ui, sans-serif">
+    <text x="21" y="33" font-size="19" font-weight="675" text-anchor="start" fill="#203b39">Before pressing</text>
+    <rect x="21" y="53" width="295" height="83" fill="#ffffff" stroke="#203b39" />
+    <path d="M21 53 V136" fill="none" stroke="#285374" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="21" y="161" font-size="15" font-weight="500" text-anchor="start" fill="#203b39">100% volume · 8 markers</text>
+    <circle cx="84.8" cy="82.0" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="140.6" cy="82.0" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="196.4" cy="82.0" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="252.2" cy="82.0" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="84.8" cy="109.0" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="140.6" cy="109.0" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="196.4" cy="109.0" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="252.2" cy="109.0" r="3.4" fill="#28675d" stroke="none" />
+    <path d="M316 92 h15" fill="none" stroke="#203b39" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="398" y="33" font-size="19" font-weight="675" text-anchor="start" fill="#203b39">After pressing</text>
+    <rect x="398" y="53" width="295" height="83" fill="#ffffff" stroke="#203b39" />
+    <rect x="398" y="53" width="147.5" height="83" fill="#e6ece8" stroke="none" />
+    <path d="M545.5 53 V136" fill="none" stroke="#285374" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="398" y="161" font-size="15" font-weight="500" text-anchor="start" fill="#203b39">50% volume · 8 markers</text>
+    <circle cx="579.8" cy="82.0" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="606.1" cy="82.0" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="632.4" cy="82.0" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="658.7" cy="82.0" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="579.8" cy="109.0" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="606.1" cy="109.0" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="632.4" cy="109.0" r="3.4" fill="#28675d" stroke="none" />
+    <circle cx="658.7" cy="109.0" r="3.4" fill="#28675d" stroke="none" />
+    <path d="M693 92 h15" fill="none" stroke="#203b39" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M353 92 h26 m-7-6 7 6-7 6" fill="none" stroke="#b67332" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="21" y="188" font-size="14" font-weight="600" text-anchor="start" fill="#203b39">20 °C · Same marker diameter</text>
+  </g>
+</svg>

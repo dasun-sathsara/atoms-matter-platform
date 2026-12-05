@@ -22,24 +22,26 @@ An ice cube changes as it warms.
 
 <Diagram src="/images/particles.svg" alt="Three particle states" />
 <LessonTable caption="Two particle states" headers={["Phase","Spacing"]} rows={[["Solid","Close"],["Gas","Far apart"]]} />
-<DiagnosticProbe id="first-idea" question="Where are the gaps?" options={["Between dots","Inside each dot"]} revealNote="Keep your first choice for comparison." />
 <Chem formula="NaCl" label="sodium chloride" />
-<WriteResponse id="model-evidence" prompt="Use your two readings to explain what happened to the particle gaps." />
 <InteractiveSlot widgetId="particle-simulator" title="Particle model" height={360} fallbackTitle="Particle states" fallbackImage="/images/particles.svg" fallbackSummary="The same material can exist in different states." fallbackHeaders={["Phase","Spacing","Motion"]} fallbackTable={[["Solid","Close","Vibrate in place"]]} />
 <AnimatedDiagram steps={[{"image":"/images/particles.svg","caption":"Compare the three arrangements."}]} />
 <GlossaryTerm termId="particulate">particulate</GlossaryTerm>
 <AudioGlossaryStrip termIds={["particulate","compression"]} />
-<FormativeCheck id="spacing-check" questions={[{"id":"spacing","question":"What changes on pressing the plunger?","options":[{"label":"Gaps","correct":true,"feedback":"The same particles take up less space."},{"label":"Particle diameter","feedback":"Compare the unchanged marker diameter."}]}]} />
-<MasteryCheck id="unit-1" unitWeight={20} questions={[{"id":"spacing","question":"What changes on pressing the plunger?","options":[{"label":"Gaps","correct":true,"feedback":"The same particles take up less space."},{"label":"Particle diameter","feedback":"Compare the unchanged marker diameter."}]}]} writtenPrompt="Use both chamber readings in your explanation." examples={["The chamber gets smaller.","The gaps get smaller, with the same particle count.","The chamber volume halves at fixed temperature and count, so smaller gaps account for the change."]} evidence={{"spacing":"CLO1"}} />
-<EnjoymentCard kind="poll" title="A kettle question" items={[{"question":"What makes the cloud visible?","options":["Droplets","Water vapour"],"note":"The visible cloud is made of droplets."}]} />
 <ForumPrompt threadId="before-after" title="Compare your ideas" prompt="Use one model reading in your explanation." />
 <JournalPrompt week={1} prompt="What changed in your explanation?" />
 <LessonReview>
 
 <PracticeEvidence />
 
-</LessonReview>
+<DiagnosticProbe id="first-idea" question="Where are the gaps?" options={["Between dots","Inside each dot"]} revealNote="Keep your first choice for comparison." />
+<WriteResponse id="model-evidence" prompt="Use your two readings to explain what happened to the particle gaps." />
+<FormativeCheck id="spacing-check" questions={[{"id":"spacing","question":"What changes on pressing the plunger?","options":[{"label":"Gaps","correct":true,"feedback":"The same particles take up less space."},{"label":"Particle diameter","feedback":"Compare the unchanged marker diameter."}]}]} />
+<EnjoymentCard kind="poll" title="A kettle question" items={[{"question":"What makes the cloud visible?","options":["Droplets","Water vapour"],"note":"The visible cloud is made of droplets."}]} />
 <TransferCheck />
+
+</LessonReview>
+
+<MasteryCheck id="unit-1" unitWeight={20} questions={[{"id":"spacing","question":"What changes on pressing the plunger?","options":[{"label":"Gaps","correct":true,"feedback":"The same particles take up less space."},{"label":"Particle diameter","feedback":"Compare the unchanged marker diameter."}]}]} writtenPrompt="Use both chamber readings in your explanation." examples={["The chamber gets smaller.","The gaps get smaller, with the same particle count.","The chamber volume halves at fixed temperature and count, so smaller gaps account for the change."]} evidence={{"spacing":"CLO1"}} />
 <VideoEmbed src="/videos/lesson-sample.mp4" poster="/images/particles.svg" title="Reading the particle model" duration="1 min" transcriptFallback="Describe what is said and all essential visual changes here." captionTrack="/videos/lesson-sample.en.vtt" captionLanguage="en" />
 ```
 

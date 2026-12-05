@@ -11,6 +11,7 @@ import IconPlayerPause from "@tabler/icons-react/icons/IconPlayerPause";
 import IconPlayerPlay from "@tabler/icons-react/icons/IconPlayerPlay";
 import { useEffect, useState } from "react";
 import { useStaticMode } from "@/components/shell/preferences";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input, NativeSelect, Textarea } from "@/components/ui/fields";
 import { AppIcon } from "@/components/ui/icon";
@@ -123,12 +124,9 @@ export function FormativeCheck({
               ))}
             </div>
             {feedback && (
-              <p
-                className={feedback.correct ? "notice correct" : "notice"}
-                role="status"
-              >
+              <Alert className={feedback.correct ? "correct" : undefined}>
                 {feedback.feedback}
-              </p>
+              </Alert>
             )}
           </fieldset>
         );

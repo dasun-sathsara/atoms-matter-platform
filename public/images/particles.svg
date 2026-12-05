@@ -1,1 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 185" role="img"><title>Particles</title><rect width="520" height="185" rx="12" fill="#f4f3ec"/><g font-family="sans-serif" font-size="16" text-anchor="middle" fill="#161b22"><g stroke="#b8cdc3" fill="none"><rect x="12" y="14" width="152" height="130" rx="12"/><rect x="184" y="14" width="152" height="130" rx="12"/><rect x="356" y="14" width="152" height="130" rx="12"/></g><circle cx="44" cy="93" r="5" fill="#0e6b6b"/><circle cx="210" cy="84" r="5" fill="#0e6b6b"/><circle cx="374" cy="29" r="5" fill="#0e6b6b"/><circle cx="61" cy="93" r="5" fill="#0e6b6b"/><circle cx="235" cy="84" r="5" fill="#0e6b6b"/><circle cx="411" cy="72" r="5" fill="#0e6b6b"/><circle cx="78" cy="93" r="5" fill="#0e6b6b"/><circle cx="251" cy="84" r="5" fill="#0e6b6b"/><circle cx="448" cy="115" r="5" fill="#0e6b6b"/><circle cx="95" cy="93" r="5" fill="#0e6b6b"/><circle cx="267" cy="84" r="5" fill="#0e6b6b"/><circle cx="485" cy="52" r="5" fill="#0e6b6b"/><circle cx="112" cy="93" r="5" fill="#0e6b6b"/><circle cx="283" cy="84" r="5" fill="#0e6b6b"/><circle cx="406" cy="95" r="5" fill="#0e6b6b"/><circle cx="129" cy="93" r="5" fill="#0e6b6b"/><circle cx="308" cy="84" r="5" fill="#0e6b6b"/><circle cx="443" cy="32" r="5" fill="#0e6b6b"/><circle cx="44" cy="110" r="5" fill="#0e6b6b"/><circle cx="216" cy="102" r="5" fill="#0e6b6b"/><circle cx="480" cy="75" r="5" fill="#0e6b6b"/><circle cx="61" cy="110" r="5" fill="#0e6b6b"/><circle cx="232" cy="102" r="5" fill="#0e6b6b"/><circle cx="401" cy="118" r="5" fill="#0e6b6b"/><circle cx="78" cy="110" r="5" fill="#0e6b6b"/><circle cx="248" cy="102" r="5" fill="#0e6b6b"/><circle cx="438" cy="55" r="5" fill="#0e6b6b"/><circle cx="95" cy="110" r="5" fill="#0e6b6b"/><circle cx="264" cy="102" r="5" fill="#0e6b6b"/><circle cx="475" cy="98" r="5" fill="#0e6b6b"/><circle cx="112" cy="110" r="5" fill="#0e6b6b"/><circle cx="289" cy="102" r="5" fill="#0e6b6b"/><circle cx="396" cy="35" r="5" fill="#0e6b6b"/><circle cx="129" cy="110" r="5" fill="#0e6b6b"/><circle cx="305" cy="102" r="5" fill="#0e6b6b"/><circle cx="433" cy="78" r="5" fill="#0e6b6b"/><circle cx="44" cy="127" r="5" fill="#0e6b6b"/><circle cx="213" cy="120" r="5" fill="#0e6b6b"/><circle cx="470" cy="121" r="5" fill="#0e6b6b"/><circle cx="61" cy="127" r="5" fill="#0e6b6b"/><circle cx="229" cy="120" r="5" fill="#0e6b6b"/><circle cx="391" cy="58" r="5" fill="#0e6b6b"/><circle cx="78" cy="127" r="5" fill="#0e6b6b"/><circle cx="254" cy="120" r="5" fill="#0e6b6b"/><circle cx="428" cy="101" r="5" fill="#0e6b6b"/><circle cx="95" cy="127" r="5" fill="#0e6b6b"/><circle cx="270" cy="120" r="5" fill="#0e6b6b"/><circle cx="465" cy="38" r="5" fill="#0e6b6b"/><circle cx="112" cy="127" r="5" fill="#0e6b6b"/><circle cx="286" cy="120" r="5" fill="#0e6b6b"/><circle cx="386" cy="81" r="5" fill="#0e6b6b"/><circle cx="129" cy="127" r="5" fill="#0e6b6b"/><circle cx="302" cy="120" r="5" fill="#0e6b6b"/><circle cx="423" cy="124" r="5" fill="#0e6b6b"/><text x="88" y="168">Solid</text><text x="260" y="168">Liquid</text><text x="432" y="168">Gas</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 181" role="img" aria-labelledby="title desc">
+  <title id="title">Particle states</title>
+  <desc id="desc">Twelve same-sized marks appear in each state. The solid has close rows, liquid has irregular close groups, and gas spreads further apart.</desc>
+  <rect x="0" y="0" width="720" height="181" fill="#f2f5f2" stroke="none" />
+  <g font-family="system-ui, sans-serif">
+    <rect x="12" y="14" width="220" height="152" fill="#ffffff" stroke="#b8cbc1" />
+    <text x="25" y="40" font-size="20" font-weight="700" text-anchor="start" fill="#203b39">Solid</text>
+    <text x="25" y="148" font-size="14" font-weight="500" text-anchor="start" fill="#203b39">Vibrate near fixed positions</text>
+    <circle cx="43" cy="65" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="78" cy="65" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="113" cy="65" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="148" cy="65" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="43" cy="90" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="78" cy="90" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="113" cy="90" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="148" cy="90" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="43" cy="115" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="78" cy="115" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="113" cy="115" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="148" cy="115" r="5.5" fill="#28675d" stroke="none" />
+    <rect x="250" y="14" width="220" height="152" fill="#ffffff" stroke="#b8cbc1" />
+    <text x="263" y="40" font-size="20" font-weight="700" text-anchor="start" fill="#203b39">Liquid</text>
+    <text x="263" y="148" font-size="14" font-weight="500" text-anchor="start" fill="#203b39">Slide past neighbours</text>
+    <circle cx="288" cy="100" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="304" cy="82" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="333" cy="105" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="341" cy="78" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="361" cy="95" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="380" cy="73" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="389" cy="109" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="403" cy="92" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="419" cy="79" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="433" cy="108" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="439" cy="89" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="452" cy="102" r="5.5" fill="#28675d" stroke="none" />
+    <rect x="488" y="14" width="220" height="152" fill="#ffffff" stroke="#b8cbc1" />
+    <text x="501" y="40" font-size="20" font-weight="700" text-anchor="start" fill="#203b39">Gas</text>
+    <text x="501" y="148" font-size="14" font-weight="500" text-anchor="start" fill="#203b39">Move in all directions</text>
+    <circle cx="515" cy="74" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="528" cy="116" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="546" cy="61" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="560" cy="92" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="587" cy="114" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="598" cy="67" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="620" cy="84" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="638" cy="114" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="657" cy="61" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="662" cy="90" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="681" cy="109" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="694" cy="73" r="5.5" fill="#28675d" stroke="none" />
+    <path d="M659 63 l14 7 m-5-7 5 7-9 1" fill="none" stroke="#487d99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

@@ -1,1 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 185"><title>Observations</title><rect width="520" height="185" rx="12" fill="#f4f3ec"/><g font-family="sans-serif" font-size="16" text-anchor="middle" fill="#161b22"><g fill="none" stroke="#0e6b6b" stroke-width="3"><path d="m43 86 41-20 48 20v35l-48 19-41-18z M43 86l41 19 48-19 M84 105v35"/><path d="M216 116h77l-4-36-20-17h-31l-16 15z M291 88l21-11-18 28 M215 94q-27-19-28 1 0 13 30 18 M248 59q-14-12 1-21 M270 59q14-10 0-22"/><path d="M368 78h101v44H368z M469 93h18v14h-18 M382 79v42 M348 100h35 M348 87v25"/></g><text x="88" y="165">Melting ice</text><text x="260" y="165">Boiling water</text><text x="425" y="165">Sealed syringe</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 178" role="img" aria-labelledby="title desc">
+  <title id="title">Three changes on a bench</title>
+  <desc id="desc">Ice melts into a puddle, water boils in a kettle, and a plunger presses sealed air.</desc>
+  <rect x="0" y="0" width="720" height="178" fill="#f2f5f2" stroke="none" />
+  <g font-family="system-ui, sans-serif">
+    <rect x="16" y="14" width="220" height="150" fill="#ffffff" stroke="#b8cbc1" />
+    <text x="28" y="39" font-size="19" font-weight="675" text-anchor="start" fill="#203b39">Melting ice</text>
+    <text x="28" y="145" font-size="14" font-weight="500" text-anchor="start" fill="#203b39">Solid to liquid</text>
+    <rect x="249" y="14" width="220" height="150" fill="#ffffff" stroke="#b8cbc1" />
+    <text x="261" y="39" font-size="19" font-weight="675" text-anchor="start" fill="#203b39">Boiling water</text>
+    <text x="261" y="145" font-size="14" font-weight="500" text-anchor="start" fill="#203b39">Liquid to gas in the kettle</text>
+    <rect x="482" y="14" width="220" height="150" fill="#ffffff" stroke="#b8cbc1" />
+    <text x="494" y="39" font-size="19" font-weight="675" text-anchor="start" fill="#203b39">Sealed syringe</text>
+    <text x="494" y="145" font-size="14" font-weight="500" text-anchor="start" fill="#203b39">Less space for the air</text>
+    <path d="M47 123 H207" fill="none" stroke="#b8cbc1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M76 118 C62 126 150 134 166 118 C160 107 96 103 76 118" fill="#dcecf1" stroke="#487d99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M94 76 L110 65 L150 71 L148 103 L108 109 L96 99 Z" fill="#dcecf1" stroke="#487d99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M96 79 L110 86 L149 74 M110 86 V108" fill="none" stroke="#487d99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M289 123 H439" fill="none" stroke="#b8cbc1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M320 119 Q291 97 332 85 L347 78 L385 78 L410 87 L420 100 Q416 117 398 119 Z" fill="#d7ebe2" stroke="#28675d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M411 90 Q435 92 430 108 Q428 121 408 113 M345 78 Q351 63 377 67 L391 79" fill="none" stroke="#28675d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M323 86 Q303 77 307 71 Q313 67 325 73 M326 69 Q312 62 325 56" fill="none" stroke="#487d99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+    <rect x="519" y="82" width="132" height="30" fill="#ffffff" stroke="#203b39" />
+    <rect x="519" y="82" width="12" height="30" fill="#d7ebe2" stroke="#203b39" />
+    <path d="M651 93 H674 V101 H651 M557 88 V106 M579 89 V102 M601 89 V103" fill="none" stroke="#28675d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M494 96 H516 M509 90 L516 96 L509 102" fill="none" stroke="#b67332" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

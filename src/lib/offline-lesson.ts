@@ -139,8 +139,12 @@ function render(node: Ast): string {
       );
     case "KolbStage":
       return `<section><h2>${escapeHtml(p.title)} · ${escapeHtml(p.minutes)} min</h2>${children()}</section>`;
-    case "Diagram":
-      return picture(p.src, p.alt);
+    case "Diagram": {
+      const image = picture(p.src, p.alt);
+      return p.caption
+        ? `<figure>${image}<figcaption>${escapeHtml(p.caption)}</figcaption></figure>`
+        : image;
+    }
     case "LessonTable":
       return table(p.caption, p.headers, p.rows);
     case "InteractiveSlot":
