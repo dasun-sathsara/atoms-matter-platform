@@ -52,6 +52,15 @@ const titles = studyStageLabels;
 const href = (lesson: Lesson) =>
   `/course/${lesson.unitSlug}/${lesson.lessonSlug}`;
 
+function practiceAnchor(hash: string, checkpoints: string[]) {
+  const id = hash.slice(1);
+  return id === "lesson-lab" ||
+    id === "lesson-review" ||
+    (id.startsWith("checkpoint-") && checkpoints.includes(id.slice(11)))
+    ? id
+    : "";
+}
+
 export function Workspace({
   lesson,
   previous,
@@ -80,37 +89,49 @@ export function Workspace({
   const activeHeading = useRef<HTMLElement | null>(null);
   useEffect(() => {
     if (!ready) return;
-    const readStage = () => {
-      const target = new URLSearchParams(window.location.search).get("stage");
+    const readLocation = () => {
+      const url = new URL(window.location.href);
+      const stage = stages.indexOf(url.searchParams.get("stage") as Stage);
+      const target = practiceAnchor(url.hash, lesson.checkpointIds);
       const record =
         useCourse.getState().learners[profile.id]?.lessons[lesson.id];
-      const requested = target ? stages.indexOf(target as Stage) : -1;
-      if (requested >= 0 && record?.stage !== requested)
-        save(lesson.id, { stage: requested });
-      else if (!record) save(lesson.id, { stage: 0 });
+      const requested = target ? 3 : stage >= 0 ? stage : (record?.stage ?? 0);
+      if (record?.stage !== requested) save(lesson.id, { stage: requested });
     };
-    readStage();
-    window.addEventListener("popstate", readStage);
-    return () => window.removeEventListener("popstate", readStage);
-  }, [lesson.id, profile.id, ready, save]);
+    readLocation();
+    window.addEventListener("popstate", readLocation);
+    window.addEventListener("hashchange", readLocation);
+    return () => {
+      window.removeEventListener("popstate", readLocation);
+      window.removeEventListener("hashchange", readLocation);
+    };
+  }, [lesson.id, lesson.checkpointIds, profile.id, ready, save]);
   useEffect(() => {
     if (!ready || current !== 3) return;
-    const hash = window.location.hash;
-    const name = hash.slice(1);
-    if (
-      name !== "lesson-lab" &&
-      name !== "lesson-review" &&
-      !name.startsWith("checkpoint-")
-    )
-      return;
-    const section = document.getElementById(name);
-    if (!section) return;
-    const heading = name.startsWith("checkpoint-")
-      ? section.querySelector("h3")
-      : section;
-    heading?.focus({ preventScroll: true });
-    section.scrollIntoView({ block: "start", behavior: "instant" });
-  }, [current, ready]);
+    let frame = 0;
+    const focusAnchor = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const name = practiceAnchor(window.location.hash, lesson.checkpointIds);
+        if (!name) return;
+        const section = document.getElementById(name);
+        if (!section) return;
+        const heading = name.startsWith("checkpoint-")
+          ? section.querySelector("h3")
+          : section;
+        heading?.focus({ preventScroll: true });
+        section.scrollIntoView({ block: "start", behavior: "instant" });
+      });
+    };
+    focusAnchor();
+    window.addEventListener("popstate", focusAnchor);
+    window.addEventListener("hashchange", focusAnchor);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("popstate", focusAnchor);
+      window.removeEventListener("hashchange", focusAnchor);
+    };
+  }, [current, lesson.checkpointIds, ready]);
   function go(index: number) {
     const url = new URL(window.location.href);
     url.searchParams.set("stage", stages[index]);

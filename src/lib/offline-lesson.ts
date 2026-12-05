@@ -170,7 +170,12 @@ function render(node: Ast): string {
             `<figure>${picture(step.image, step.caption)}<figcaption>${escapeHtml(step.caption)}</figcaption></figure>`,
         )
         .join("");
-    case "GlossaryTerm":
+    case "GlossaryTerm": {
+      const term = glossary.find((item) => item.id === p.termId);
+      return term
+        ? `<span title="${escapeHtml(term.definition)}">${children() || escapeHtml(term.title)}</span>`
+        : children();
+    }
     case "AudioGlossaryStrip":
       return (p.termIds ?? [p.termId])
         .map((id: string) => {

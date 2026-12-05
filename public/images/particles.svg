@@ -6,48 +6,48 @@
     <rect x="12" y="14" width="220" height="152" fill="#ffffff" stroke="#b8cbc1" />
     <text x="25" y="40" font-size="20" font-weight="700" text-anchor="start" fill="#203b39">Solid</text>
     <text x="25" y="148" font-size="14" font-weight="500" text-anchor="start" fill="#203b39">Vibrate near fixed positions</text>
-    <circle cx="43" cy="65" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="78" cy="65" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="113" cy="65" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="148" cy="65" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="43" cy="90" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="78" cy="90" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="113" cy="90" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="148" cy="90" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="43" cy="115" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="78" cy="115" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="113" cy="115" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="148" cy="115" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="80" cy="64" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="101" cy="64" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="122" cy="64" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="143" cy="64" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="80" cy="86" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="101" cy="86" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="122" cy="86" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="143" cy="86" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="80" cy="108" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="101" cy="108" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="122" cy="108" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="143" cy="108" r="5.5" fill="#28675d" stroke="none" />
     <rect x="250" y="14" width="220" height="152" fill="#ffffff" stroke="#b8cbc1" />
     <text x="263" y="40" font-size="20" font-weight="700" text-anchor="start" fill="#203b39">Liquid</text>
     <text x="263" y="148" font-size="14" font-weight="500" text-anchor="start" fill="#203b39">Slide past neighbours</text>
-    <circle cx="288" cy="100" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="304" cy="82" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="333" cy="105" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="341" cy="78" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="361" cy="95" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="380" cy="73" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="389" cy="109" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="403" cy="92" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="419" cy="79" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="433" cy="108" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="439" cy="89" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="452" cy="102" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="314" cy="92" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="320" cy="67" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="335" cy="112" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="339" cy="84" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="350" cy="62" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="355" cy="105" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="362" cy="84" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="372" cy="63" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="380" cy="106" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="384" cy="84" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="401" cy="69" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="403" cy="95" r="5.5" fill="#28675d" stroke="none" />
     <rect x="488" y="14" width="220" height="152" fill="#ffffff" stroke="#b8cbc1" />
     <text x="501" y="40" font-size="20" font-weight="700" text-anchor="start" fill="#203b39">Gas</text>
     <text x="501" y="148" font-size="14" font-weight="500" text-anchor="start" fill="#203b39">Move in all directions</text>
-    <circle cx="515" cy="74" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="528" cy="116" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="546" cy="61" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="560" cy="92" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="587" cy="114" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="598" cy="67" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="620" cy="84" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="638" cy="114" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="657" cy="61" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="662" cy="90" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="681" cy="109" r="5.5" fill="#28675d" stroke="none" />
-    <circle cx="694" cy="73" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="509" cy="77" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="514" cy="111" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="545" cy="60" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="554" cy="97" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="582" cy="117" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="596" cy="74" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="622" cy="57" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="635" cy="104" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="662" cy="74" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="667" cy="118" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="685" cy="97" r="5.5" fill="#28675d" stroke="none" />
+    <circle cx="691" cy="55" r="5.5" fill="#28675d" stroke="none" />
     <path d="M659 63 l14 7 m-5-7 5 7-9 1" fill="none" stroke="#487d99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
   </g>
 </svg>

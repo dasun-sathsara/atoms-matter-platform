@@ -17,6 +17,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { z } from "zod";
 import { TermCard } from "@/components/lesson/glossary";
+import { useFragmentTarget } from "@/components/shell/fragment-target";
 import { Button } from "@/components/ui/button";
 import { Overlay } from "@/components/ui/dialog";
 import { Input, NativeSelect, Textarea } from "@/components/ui/fields";
@@ -446,11 +447,13 @@ export function JournalEditor({
     </section>
   );
 }
+const progressAnchors = ["rubric"];
 export function ProgressPage({
   authored,
 }: {
   authored: Record<string, string>;
 }) {
+  useFragmentTarget(progressAnchors);
   const learner = useLearner();
   const total = mastery(learner);
   const evidence = Object.values(learner.assessments).filter(
@@ -533,8 +536,13 @@ export function ProgressPage({
           })}
         </section>
       </div>
-      <section className="surface rubric" id="rubric">
-        <h2>
+      <section
+        className="surface rubric"
+        id="rubric"
+        tabIndex={-1}
+        aria-labelledby="rubric-heading"
+      >
+        <h2 id="rubric-heading">
           <AppIcon glyph={IconBook2} size="feature" /> SOLO rubric
         </h2>
         <div className="rubric-grid">

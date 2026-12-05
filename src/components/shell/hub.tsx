@@ -10,6 +10,7 @@ import IconNotes from "@tabler/icons-react/icons/IconNotes";
 import IconTargetArrow from "@tabler/icons-react/icons/IconTargetArrow";
 import Link from "next/link";
 import { useState } from "react";
+import { useFragmentTarget } from "@/components/shell/fragment-target";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Overlay } from "@/components/ui/dialog";
@@ -26,7 +27,9 @@ import {
 
 const href = (lesson: Lesson) =>
   `/course/${lesson.unitSlug}/${lesson.lessonSlug}`;
+const hubAnchors = ["examiner-tour", ...units.map((unit) => unit.slug)];
 export function Hub({ lessons }: { lessons: Lesson[] }) {
+  useFragmentTarget(hubAnchors);
   const learner = useLearner();
   const profile = useCourse((state) => state.profile);
   const score = mastery(learner);
@@ -136,11 +139,17 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
               members.length) *
             100;
           return (
-            <Card className="unit-card" id={unit.slug} key={unit.slug}>
+            <Card
+              className="unit-card"
+              id={unit.slug}
+              aria-labelledby={`${unit.slug}-heading`}
+              tabIndex={-1}
+              key={unit.slug}
+            >
               <header>
                 <div>
                   <p className="week-label">Week {unit.week}</p>
-                  <h2>{unit.title}</h2>
+                  <h2 id={`${unit.slug}-heading`}>{unit.title}</h2>
                   <p className="muted">
                     {unit.nie} · {unit.clos.join(", ")}
                   </p>
@@ -212,10 +221,15 @@ function ExaminerTour({ reference }: { reference: Lesson }) {
   const [restart, setRestart] = useState(false);
   const reset = useCourse((state) => state.reset);
   return (
-    <section className="examiner-tour surface" id="examiner-tour">
+    <section
+      className="examiner-tour surface"
+      id="examiner-tour"
+      tabIndex={-1}
+      aria-labelledby="examiner-heading"
+    >
       <div className="section-head">
         <div>
-          <h2>Examiner tour</h2>
+          <h2 id="examiner-heading">Examiner tour</h2>
           <p className="small-note">
             Use this profile for the demonstration. Sample records are labelled.
           </p>

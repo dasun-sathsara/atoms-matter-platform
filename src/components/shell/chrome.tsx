@@ -27,7 +27,7 @@ import IconMessageCircle from "@tabler/icons-react/icons/IconMessageCircle";
 import IconNotebook from "@tabler/icons-react/icons/IconNotebook";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Overlay } from "@/components/ui/dialog";
 import {
   DropdownMenu,
@@ -87,6 +87,16 @@ export function CourseNav({ lessons }: { lessons: LessonNavEntry[] }) {
   const learner = useLearner();
   const [confirm, setConfirm] = useState(false);
   const [settings, setSettings] = useState(false);
+  const [currentWeek, setCurrentWeek] = useState("");
+  const inCurriculum = pathname === "/course";
+  const WeekLink = inCurriculum ? "a" : Link;
+  useEffect(() => {
+    if (!inCurriculum) return;
+    const readWeek = () => setCurrentWeek(window.location.hash.slice(1));
+    readWeek();
+    window.addEventListener("hashchange", readWeek);
+    return () => window.removeEventListener("hashchange", readWeek);
+  }, [inCurriculum]);
   return (
     <header className="course-sidebar">
       <div className="course-nav">
@@ -125,11 +135,13 @@ export function CourseNav({ lessons }: { lessons: LessonNavEntry[] }) {
                     canFinish(lesson, entry, learner.assessments)
                   );
                 });
-              const active = pathname.startsWith(`/course/${unit.slug}/`);
+              const active =
+                (inCurriculum && currentWeek === unit.slug) ||
+                pathname.startsWith(`/course/${unit.slug}/`);
               return (
                 <li key={unit.slug}>
-                  <Link
-                    href={`/course#${unit.slug}`}
+                  <WeekLink
+                    href={`${inCurriculum ? "" : "/course"}#${unit.slug}`}
                     aria-current={active ? "location" : undefined}
                   >
                     <span className="unit-number" aria-hidden="true">
@@ -142,7 +154,7 @@ export function CourseNav({ lessons }: { lessons: LessonNavEntry[] }) {
                         <span className="sr-only">Unit completed</span>
                       </>
                     )}
-                  </Link>
+                  </WeekLink>
                 </li>
               );
             })}
@@ -167,7 +179,11 @@ export function CourseNav({ lessons }: { lessons: LessonNavEntry[] }) {
                 <AppIcon glyph={IconChevronDown} size="small" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="menu" sideOffset={8}>
+            <DropdownMenuContent
+              align="start"
+              className="menu"
+              collisionPadding={12}
+            >
               <DropdownMenuLabel>
                 <strong>{profile.name}</strong>
               </DropdownMenuLabel>

@@ -13,7 +13,7 @@ export const threads = [
     lesson: "1.1",
     title: "Before and After",
     question:
-      "Compare your first syringe prediction with the model. What stayed the same? Which observation changed your mind?",
+      "Compare the syringe before and after pressing the plunger. Which reading supports your explanation?",
     posts: [
       [
         "Nimali",

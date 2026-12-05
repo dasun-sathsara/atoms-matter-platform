@@ -128,6 +128,7 @@ export function GlossaryTerm({
       <Popover.Portal>
         <Popover.Content
           className="term-popover"
+          aria-label={term.title}
           sideOffset={6}
           align="start"
           onPointerEnter={(event) => {

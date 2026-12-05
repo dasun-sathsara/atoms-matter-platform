@@ -5,7 +5,7 @@
   <g font-family="system-ui, sans-serif">
     <text x="21" y="33" font-size="19" font-weight="675" text-anchor="start" fill="#203b39">Before pressing</text>
     <rect x="21" y="53" width="295" height="83" fill="#ffffff" stroke="#203b39" />
-    <path d="M21 53 V136" fill="none" stroke="#285374" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M21 53 V136 M21 94 H10 M10 80 V108" fill="none" stroke="#285374" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
     <text x="21" y="161" font-size="15" font-weight="500" text-anchor="start" fill="#203b39">100% volume · 8 markers</text>
     <circle cx="84.8" cy="82.0" r="3.4" fill="#28675d" stroke="none" />
     <circle cx="140.6" cy="82.0" r="3.4" fill="#28675d" stroke="none" />
@@ -15,11 +15,11 @@
     <circle cx="140.6" cy="109.0" r="3.4" fill="#28675d" stroke="none" />
     <circle cx="196.4" cy="109.0" r="3.4" fill="#28675d" stroke="none" />
     <circle cx="252.2" cy="109.0" r="3.4" fill="#28675d" stroke="none" />
-    <path d="M316 92 h15" fill="none" stroke="#203b39" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M316 94 h12 m0-6 v12" fill="none" stroke="#203b39" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
     <text x="398" y="33" font-size="19" font-weight="675" text-anchor="start" fill="#203b39">After pressing</text>
     <rect x="398" y="53" width="295" height="83" fill="#ffffff" stroke="#203b39" />
     <rect x="398" y="53" width="147.5" height="83" fill="#e6ece8" stroke="none" />
-    <path d="M545.5 53 V136" fill="none" stroke="#285374" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M545.5 53 V136 M545.5 94 H422 M422 80 V108" fill="none" stroke="#285374" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
     <text x="398" y="161" font-size="15" font-weight="500" text-anchor="start" fill="#203b39">50% volume · 8 markers</text>
     <circle cx="579.8" cy="82.0" r="3.4" fill="#28675d" stroke="none" />
     <circle cx="606.1" cy="82.0" r="3.4" fill="#28675d" stroke="none" />
@@ -29,7 +29,7 @@
     <circle cx="606.1" cy="109.0" r="3.4" fill="#28675d" stroke="none" />
     <circle cx="632.4" cy="109.0" r="3.4" fill="#28675d" stroke="none" />
     <circle cx="658.7" cy="109.0" r="3.4" fill="#28675d" stroke="none" />
-    <path d="M693 92 h15" fill="none" stroke="#203b39" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M693 94 h12 m0-6 v12" fill="none" stroke="#203b39" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
     <path d="M353 92 h26 m-7-6 7 6-7 6" fill="none" stroke="#b67332" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
     <text x="21" y="188" font-size="14" font-weight="600" text-anchor="start" fill="#203b39">20 °C · Same marker diameter</text>
   </g>

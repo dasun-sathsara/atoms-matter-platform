@@ -36,7 +36,7 @@ Helium in a balloon and neon in a sign have different electron totals. Helium ha
 
 <KolbStage stage="reflective" title="Read a row and a column" minutes={7}>
 
-A **period** is a row. For the neutral atoms in this chart, count occupied levels to find the period. A **group** is a column. One or two outer electrons usually correspond to Group 1 or 2. Three through eight correspond to Groups 13 through 18. Helium belongs in Group 18 because its first level is already full.
+A <GlossaryTerm termId="period">period</GlossaryTerm> is a row. For the neutral atoms in this chart, count occupied levels to find the period. A <GlossaryTerm termId="group">group</GlossaryTerm> is a column. One or two outer electrons usually correspond to Group 1 or 2. Three through eight correspond to Groups 13 through 18. Helium belongs in Group 18 because its first level is already full.
 
 Older charts label these same main-group columns I to VIII. Boron and silicon are metalloids. Check the element label before inferring whether it is a metal from its position.
 
@@ -72,7 +72,7 @@ Trace the row and column of a metal, a metalloid and a non-metal. Keep the explo
   widgetId="periodic-table-explorer"
   title="First-20 periodic table explorer"
   height={420}
-  fallbackTitle="First-20 periodic table explorer · Lite worksheet"
+  fallbackTitle="First-20 periodic table explorer worksheet"
   fallbackImage="/images/periodic-first20.svg"
   fallbackAlt="First 20 elements shown at their actual main-group positions, with helium in Group 18"
   fallbackSummary="Match the number of occupied shells to a row and the outer count to a column."
@@ -84,11 +84,12 @@ Trace the row and column of a metal, a metalloid and a non-metal. Keep the explo
   fallbackTable={[
     ["He · 2", "Period 1 · Group 18 / VIII", "Full K shell"],
     ["Ne · 2, 8", "Period 2 · Group 18 / VIII", "Full L shell"],
-    ["Na · 2, 8, 1", "Period 3 · Group 1 / I", "Same group as K"],
+    ["Na · 2, 8, 1", "Period 3 · Group 1 / I", "One outer electron"],
+    ["K · 2, 8, 8, 1", "Period 4 · Group 1 / I", "One outer electron"],
     ["S · 2, 8, 6", "Period 3 · Group 16 / VI", "Non-metal"],
     ["Si · 2, 8, 4", "Period 3 · Group 14 / IV", "Metalloid"]
   ]}
-  fallbackTask="Locate the five clues on the static chart. Explain helium’s position, then find two elements with equal outer-electron counts and different periods."
+  fallbackTask="Locate the six clues on the static chart. Explain helium’s position, then find two elements with equal outer-electron counts and different periods."
 />
 
 <ForumPrompt threadId="element-use" title="Element use in Sri Lanka" prompt="Name a Period 2 or 3 element, give an everyday use, and verify the period and group in one peer’s entry." />
