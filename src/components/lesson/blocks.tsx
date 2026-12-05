@@ -13,8 +13,12 @@ import { useEffect, useState } from "react";
 import { useStaticMode } from "@/components/shell/preferences";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Input, NativeSelect, Textarea } from "@/components/ui/fields";
+import { Disclosure } from "@/components/ui/collapsible";
+import { Textarea } from "@/components/ui/fields";
 import { AppIcon } from "@/components/ui/icon";
+import { Label } from "@/components/ui/label";
+import { RadioOptions } from "@/components/ui/radio-group";
+import { SelectField } from "@/components/ui/select-field";
 import {
   type QuizQuestion,
   rubricDescriptions,
@@ -29,7 +33,7 @@ export function Prediction({ prompt }: { prompt: string }) {
   const value = useLearner().lessons[lesson.id]?.prediction ?? "";
   const save = useCourse((state) => state.lesson);
   return (
-    <label className="prediction">
+    <Label className="prediction">
       {prompt}
       <Textarea
         rows={3}
@@ -39,7 +43,7 @@ export function Prediction({ prompt }: { prompt: string }) {
           save(lesson.id, { prediction: event.target.value })
         }
       />
-    </label>
+    </Label>
   );
 }
 export function DiagnosticProbe({
@@ -59,27 +63,17 @@ export function DiagnosticProbe({
   return (
     <fieldset className="question diagnostic">
       <legend>{question}</legend>
-      <div className="question-options">
-        {options.map((label, i) => (
-          <label key={label}>
-            <Input
-              type="radio"
-              name={id}
-              checked={saved === i}
-              onChange={() => {
-                if (saved === undefined) answer(lesson.id, id, i);
-              }}
-              disabled={saved !== undefined && saved !== i}
-            />
-            {label}
-          </label>
-        ))}
-      </div>
-      {saved !== undefined && (
-        <p className="notice" role="status">
-          {revealNote}
-        </p>
-      )}
+      <RadioOptions
+        label={question}
+        name={id}
+        options={options}
+        selected={saved}
+        locked={saved !== undefined}
+        onSelect={(index) => {
+          if (saved === undefined) answer(lesson.id, id, index);
+        }}
+      />
+      {saved !== undefined && <Alert>{revealNote}</Alert>}
     </fieldset>
   );
 }
@@ -107,22 +101,16 @@ export function FormativeCheck({
         return (
           <fieldset key={question.id} className="question">
             <legend>{question.question}</legend>
-            <div className="question-options">
-              {question.options.map((option, i) => (
-                <label key={option.label}>
-                  <Input
-                    type="radio"
-                    name={key}
-                    checked={selected === i}
-                    onChange={() => {
-                      answer(lesson.id, key, i);
-                      onAttempt?.();
-                    }}
-                  />
-                  {option.label}
-                </label>
-              ))}
-            </div>
+            <RadioOptions
+              label={question.question}
+              name={key}
+              options={question.options.map((option) => option.label)}
+              selected={selected}
+              onSelect={(index) => {
+                answer(lesson.id, key, index);
+                onAttempt?.();
+              }}
+            />
             {feedback && (
               <Alert className={feedback.correct ? "correct" : undefined}>
                 {feedback.feedback}
@@ -216,7 +204,7 @@ export function MasteryCheck({
       />
       <div className="assessment-reflection">
         <h4>Written response</h4>
-        <label>
+        <Label>
           {writtenPrompt}
           <span className="small-note">
             Saved in this browser. Keep personal details out of your response.
@@ -227,9 +215,8 @@ export function MasteryCheck({
             value={written}
             onChange={(e) => save(id, e.target.value)}
           />
-        </label>
-        <details className="solo-examples">
-          <summary>SOLO rubric and examples</summary>
+        </Label>
+        <Disclosure className="solo-examples" label="SOLO rubric and examples">
           <dl>
             {soloLevels.map((level, i) => (
               <div key={level}>
@@ -239,19 +226,19 @@ export function MasteryCheck({
               </div>
             ))}
           </dl>
-        </details>
-        <label>
-          My SOLO level (self-assessed)
-          <NativeSelect
-            value={learner.written[`${id}-solo`] ?? ""}
-            onChange={(e) => save(`${id}-solo`, e.target.value)}
-          >
-            <option value="">Choose a level</option>
-            {soloLevels.map((level) => (
-              <option key={level}>{level}</option>
-            ))}
-          </NativeSelect>
-        </label>
+        </Disclosure>
+        <SelectField
+          label="My SOLO level (self-assessed)"
+          placeholder="Choose a level"
+          value={learner.written[`${id}-solo`] ?? ""}
+          onValueChange={(value) =>
+            save(`${id}-solo`, value === "unset" ? "" : value)
+          }
+          options={[
+            { value: "unset", label: "Clear level" },
+            ...soloLevels.map((label) => ({ label, value: label })),
+          ]}
+        />
       </div>
       <p className="assessment-status" role="status">
         {submitted?.status === "submitted" && (
@@ -287,11 +274,13 @@ export function MasteryCheck({
         )}
       </div>
       {submitted?.selfAssessment && (
-        <details className="submitted-response">
-          <summary>Last submitted reflection</summary>
+        <Disclosure
+          className="submitted-response"
+          label="Last submitted reflection"
+        >
           <p>SOLO self-assessment: {submitted.selfAssessment}</p>
           <p>{submitted.writtenResponse}</p>
-        </details>
+        </Disclosure>
       )}
 
       <p className="small-note assessment-note">
@@ -385,27 +374,20 @@ export function EnjoymentCard({
         const key = `enjoyment-${kind}-${index}`;
         if (!item.options?.length)
           return (
-            <details key={item.question}>
-              <summary>{item.question}</summary>
+            <Disclosure key={item.question} label={item.question}>
               <p>{item.note}</p>
-            </details>
+            </Disclosure>
           );
         return (
           <fieldset className="question" key={item.question}>
             <legend>{item.question}</legend>
-            <div className="question-options">
-              {item.options.map((option, i) => (
-                <label key={option}>
-                  <Input
-                    name={key}
-                    type="radio"
-                    checked={answers?.[key] === i}
-                    onChange={() => answer(lesson.id, key, i)}
-                  />
-                  {option}
-                </label>
-              ))}
-            </div>
+            <RadioOptions
+              label={item.question}
+              name={key}
+              options={item.options}
+              selected={answers?.[key]}
+              onSelect={(index) => answer(lesson.id, key, index)}
+            />
             {answers?.[key] !== undefined && <p role="status">{item.note}</p>}
           </fieldset>
         );
@@ -429,14 +411,13 @@ export function ForumPrompt({
     <aside className="practice-callout practice-followup">
       <h3>{title}</h3>
       <p>{prompt}</p>
-      <details>
-        <summary>Peer review checklist</summary>
+      <Disclosure label="Peer review checklist">
         <ol>
           {checklist.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ol>
-      </details>
+      </Disclosure>
       <Button
         variant="secondary"
         type="button"
@@ -485,6 +466,7 @@ export function VideoEmbed({
   externalCaptionsVerified?: true;
 }) {
   const [active, setActive] = useState(false);
+  const [transcriptOpen, setTranscriptOpen] = useState(true);
   const local = /^\/(?!\/)[\w/.-]+\.mp4$/.test(src);
   const allowed = local
     ? Boolean(captionTrack && captionLanguage)
@@ -523,17 +505,23 @@ export function VideoEmbed({
             <Button
               variant="primary"
               type="button"
-              onClick={() => setActive(true)}
+              onClick={() => {
+                setActive(true);
+                setTranscriptOpen(false);
+              }}
             >
               <AppIcon glyph={IconPlayerPlay} /> Load and play video
             </Button>
           )}
         </>
       )}
-      <details open={!active}>
-        <summary>Transcript</summary>
+      <Disclosure
+        label="Transcript"
+        open={transcriptOpen}
+        onOpenChange={setTranscriptOpen}
+      >
         <p>{transcriptFallback}</p>
-      </details>
+      </Disclosure>
     </section>
   );
 }

@@ -3,6 +3,7 @@
 import IconTable from "@tabler/icons-react/icons/IconTable";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Toggle } from "@/components/ui/toggle";
 import {
   elements,
   mainGroups,
@@ -66,18 +67,24 @@ export default function PeriodicExplorer() {
                     }
                   >
                     {item && (
-                      <Button
-                        variant="bare"
-                        type="button"
-                        className="element-cell"
-                        data-kind={item.kind}
-                        aria-label={`${item.name}, atomic number ${item.z}`}
-                        aria-pressed={selected === item.z}
-                        onClick={() => setSelected(item.z)}
+                      <Toggle
+                        asChild
+                        pressed={selected === item.z}
+                        onPressedChange={(pressed) => {
+                          if (pressed) setSelected(item.z);
+                        }}
                       >
-                        <small>{item.z}</small>
-                        <strong>{item.symbol}</strong>
-                      </Button>
+                        <Button
+                          variant="bare"
+                          type="button"
+                          className="element-cell"
+                          data-kind={item.kind}
+                          aria-label={`${item.name}, atomic number ${item.z}`}
+                        >
+                          <small>{item.z}</small>
+                          <strong>{item.symbol}</strong>
+                        </Button>
+                      </Toggle>
                     )}
                   </td>
                 );

@@ -255,7 +255,7 @@
   background: transparent;
   min-height: 40px;
 }
-.field-salt-controls .button[aria-pressed="true"] {
+.field-salt-controls .button[data-state="on"] {
   color: var(--field-deep);
   border-color: #6a8d7b;
   background: var(--field-plate);
@@ -446,7 +446,7 @@
   max-width: 58ch;
   font-size: 0.88rem;
 }
-.field-scope summary {
+.field-scope [data-slot="collapsible-trigger"] {
   min-height: 34px;
   font-size: 0.94rem;
   font-weight: 640;

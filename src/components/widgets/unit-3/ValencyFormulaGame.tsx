@@ -2,6 +2,7 @@
 
 import IconMathSymbols from "@tabler/icons-react/icons/IconMathSymbols";
 import { useState } from "react";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { AnswerChoice, Choices, Counter, Lab } from "../controls";
 
@@ -138,11 +139,11 @@ export default function ValencyFormulaGame() {
         </div>
       </div>
       {checked && (!balanced || !simplest) && (
-        <p role="status" className="notice">
+        <Alert>
           {!balanced
             ? "Balance the total slots on both sides."
             : "The slots match. Reduce to the smallest whole-number counts."}
-        </p>
+        </Alert>
       )}
       {checked && simplest && (
         <AnswerChoice

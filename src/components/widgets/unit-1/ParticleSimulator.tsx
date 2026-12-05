@@ -6,10 +6,11 @@ import IconPlayerPause from "@tabler/icons-react/icons/IconPlayerPause";
 import IconPlayerPlay from "@tabler/icons-react/icons/IconPlayerPlay";
 import IconRotate from "@tabler/icons-react/icons/IconRotate";
 import IconTemperature from "@tabler/icons-react/icons/IconTemperature";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/fields";
 import { AppIcon } from "@/components/ui/icon";
+import { Label } from "@/components/ui/label";
+import { Slider } from "@/components/ui/slider";
 import {
   airTemperature,
   markerDiameter,
@@ -18,6 +19,7 @@ import {
   waterPhase,
 } from "@/lib/particle-model";
 import { useCourse } from "@/lib/storage/store";
+import { Choices } from "../controls";
 
 const width = 640;
 const height = 275;
@@ -45,6 +47,7 @@ export default function ParticleSimulator({
   const [running, setRunning] = useState(true);
   const [announcement, setAnnouncement] = useState("");
   const canvas = useRef<HTMLCanvasElement>(null);
+  const temperatureLabel = useId();
   const time = useRef(0);
   const wall = useRef(width);
   const air = experiment === "air";
@@ -155,25 +158,14 @@ export default function ParticleSimulator({
           <i /> {running ? "Live" : "Paused"}
         </span>
       </header>
-      <fieldset className="segmented experiment-tabs">
-        <legend className="sr-only">Choose an experiment</legend>
-        <Button
-          variant="bare"
-          type="button"
-          aria-pressed={!air}
-          onClick={() => choose("water")}
-        >
-          Heat water
-        </Button>
-        <Button
-          variant="bare"
-          type="button"
-          aria-pressed={air}
-          onClick={() => choose("air")}
-        >
-          Compress air
-        </Button>
-      </fieldset>
+      <Choices
+        label="Choose an experiment"
+        values={["Heat water", "Compress air"] as const}
+        current={air ? "Compress air" : "Heat water"}
+        onChange={(next) => choose(next === "Compress air" ? "air" : "water")}
+        className="segmented experiment-tabs"
+        actions
+      />
       <div className="lab-view">
         <div className="lab-view-label">
           <span>{air ? "SEALED SYRINGE" : "WATER SAMPLE"}</span>
@@ -212,19 +204,23 @@ export default function ParticleSimulator({
           </p>
         ) : (
           <>
-            <label className="temperature-label">
-              <AppIcon glyph={IconTemperature} /> Water temperature{" "}
+            <div className="temperature-label">
+              <AppIcon glyph={IconTemperature} />
+              <Label asChild>
+                <span id={temperatureLabel}>Water temperature</span>
+              </Label>
               <output aria-hidden="true">{temperature} °C</output>
-              <Input
-                type="range"
-                aria-label="Water temperature"
+              <Slider
                 min={0}
                 max={120}
                 value={temperature}
-                aria-valuetext={`${temperature} degrees Celsius, ${phases[phase].name.toLowerCase()}, ${movement.toLowerCase()} relative speed`}
-                onChange={(event) => setTemperature(Number(event.target.value))}
+                onValueChange={setTemperature}
+                thumbProps={{
+                  "aria-labelledby": temperatureLabel,
+                  "aria-valuetext": `${temperature} degrees Celsius, ${phases[phase].name.toLowerCase()}, ${movement.toLowerCase()} relative speed`,
+                }}
               />
-            </label>
+            </div>
             <p className="model-assumption">
               Simplified water phases at normal atmospheric pressure. Mixed
               phases at the boundaries are omitted.
@@ -236,7 +232,6 @@ export default function ParticleSimulator({
             <Button
               type="button"
               variant="secondary"
-              aria-pressed={compressed}
               onClick={() => {
                 const next = !compressed;
                 setCompressed(next);

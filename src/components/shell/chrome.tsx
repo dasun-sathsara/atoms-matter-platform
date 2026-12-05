@@ -3,9 +3,15 @@
 import { units } from "@content/course.meta";
 import IconCircleCheck from "@tabler/icons-react/icons/IconCircleCheck";
 import { Button } from "@/components/ui/button";
-import { NativeSelect } from "@/components/ui/fields";
+import { SelectField } from "@/components/ui/select-field";
 import type { Lesson } from "@/lib/schemas/lesson";
-import { canFinish, guest, useCourse, useLearner } from "@/lib/storage/store";
+import {
+  canFinish,
+  glossaryLanguages,
+  guest,
+  useCourse,
+  useLearner,
+} from "@/lib/storage/store";
 
 type LessonNavEntry = Pick<
   Lesson,
@@ -28,6 +34,8 @@ import IconNotebook from "@tabler/icons-react/icons/IconNotebook";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Confirmation } from "@/components/ui/alert-dialog";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Overlay } from "@/components/ui/dialog";
 import {
   DropdownMenu,
@@ -150,13 +158,15 @@ export function CourseNav({ lessons }: { lessons: LessonNavEntry[] }) {
                 className="profile-button"
                 aria-label="Learner profile"
               >
-                <span className="avatar">
-                  {profile.name
-                    .split(" ")
-                    .slice(0, 2)
-                    .map((word) => word[0])
-                    .join("")}
-                </span>
+                <Avatar>
+                  <AvatarFallback>
+                    {profile.name
+                      .split(" ")
+                      .slice(0, 2)
+                      .map((word) => word[0])
+                      .join("")}
+                  </AvatarFallback>
+                </Avatar>
                 <span className="profile-name">{profile.name}</span>
                 <AppIcon glyph={IconChevronDown} size="small" />
               </Button>
@@ -200,48 +210,25 @@ export function CourseNav({ lessons }: { lessons: LessonNavEntry[] }) {
         title="Glossary language"
         description="Choose which translation appears first when one is available."
       >
-        <label>
-          Preferred language
-          <NativeSelect
-            value={profile.helper}
-            onChange={(event) =>
-              setHelper(event.target.value as typeof profile.helper)
-            }
-          >
-            <option>English only</option>
-            <option>English + Sinhala</option>
-            <option>English + Tamil</option>
-          </NativeSelect>
-        </label>
+        <SelectField
+          label="Preferred language"
+          value={profile.helper}
+          onValueChange={setHelper}
+          options={glossaryLanguages.map((label) => ({ label, value: label }))}
+        />
       </Overlay>
-      <Overlay
+      <Confirmation
         open={confirm}
         onOpenChange={setConfirm}
         title="Delete this profile’s work?"
         description={`Deletes saved responses, notes and contributions authored in the current version by ${profile.name}. Anyone using this browser can reopen any profile.`}
+        confirm="Delete work"
+        onConfirm={reset}
       >
-        <div className="actions">
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={() => setConfirm(false)}
-          >
-            Cancel
-          </Button>
-          <Button type="button" variant="secondary" onClick={exportData}>
-            Export first
-          </Button>
-          <Button
-            type="button"
-            variant="destructive"
-            onClick={() => {
-              if (reset()) setConfirm(false);
-            }}
-          >
-            Delete work
-          </Button>
-        </div>
-      </Overlay>
+        <Button type="button" variant="secondary" onClick={exportData}>
+          Export first
+        </Button>
+      </Confirmation>
     </header>
   );
 }

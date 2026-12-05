@@ -11,10 +11,11 @@ import IconTargetArrow from "@tabler/icons-react/icons/IconTargetArrow";
 import Link from "next/link";
 import { useState } from "react";
 import { useFragmentTarget } from "@/components/shell/fragment-target";
+import { Confirmation } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Overlay } from "@/components/ui/dialog";
 import { AppIcon } from "@/components/ui/icon";
+import { Progress } from "@/components/ui/progress";
 import { type Lesson, studyStageLabels } from "@/lib/schemas/lesson";
 import {
   canFinish,
@@ -82,14 +83,16 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
               </span>
             </p>
           </div>
-          <Link className="button primary" href={href(next)}>
-            {entry?.complete
-              ? "Review Lesson"
-              : entry
-                ? "Resume Lesson"
-                : "Start Lesson"}{" "}
-            <AppIcon glyph={IconArrowRight} inline />
-          </Link>
+          <Button asChild variant="primary">
+            <Link href={href(next)}>
+              {entry?.complete
+                ? "Review Lesson"
+                : entry
+                  ? "Resume Lesson"
+                  : "Start Lesson"}{" "}
+              <AppIcon glyph={IconArrowRight} inline />
+            </Link>
+          </Button>
         </section>
         <section className="stats" aria-label="Your course record">
           <div>
@@ -149,7 +152,7 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
                 </div>
                 <div className="unit-progress">
                   <strong>{Math.round(pct)}% stages visited</strong>
-                  <progress
+                  <Progress
                     value={Math.min(pct, 100)}
                     max={100}
                     aria-label={`Week ${unit.week} progress`}
@@ -248,31 +251,14 @@ function ExaminerTour({ reference }: { reference: Lesson }) {
       >
         Restart tour
       </Button>
-      <Overlay
+      <Confirmation
         open={restart}
         onOpenChange={setRestart}
         title="Restart this examiner tour?"
         description="This clears the examiner profile’s local demonstration work."
-      >
-        <div className="actions">
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={() => setRestart(false)}
-          >
-            Cancel
-          </Button>
-          <Button
-            type="button"
-            variant="destructive"
-            onClick={() => {
-              if (reset()) setRestart(false);
-            }}
-          >
-            Clear examiner work
-          </Button>
-        </div>
-      </Overlay>
+        confirm="Clear examiner work"
+        onConfirm={reset}
+      />
     </section>
   );
 }

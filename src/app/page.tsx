@@ -3,6 +3,7 @@ import IconAtom from "@tabler/icons-react/icons/IconAtom";
 import Link from "next/link";
 import { ParticleLab, SaltExplorer } from "@/components/landing/labs";
 import { Button } from "@/components/ui/button";
+import { Disclosure } from "@/components/ui/collapsible";
 import { AppIcon } from "@/components/ui/icon";
 import { lessonOverview } from "@/lib/content";
 import "./field-guide.css";
@@ -160,13 +161,12 @@ export default function Home() {
               </li>
             ))}
           </ol>
-          <details className="field-scope">
-            <summary>NIE syllabus scope</summary>
+          <Disclosure className="field-scope" label="NIE syllabus scope">
             <p>
               Excludes Grade 10 Unit 7 calculations, Unit 10 §§10.3–10.4,
               quantitative periodic trends, and oxide chemistry.
             </p>
-          </details>
+          </Disclosure>
         </section>
       </main>
       <footer className="field-footer">

@@ -2,10 +2,12 @@
 
 import IconFilter from "@tabler/icons-react/icons/IconFilter";
 import { useState } from "react";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { NativeSelect } from "@/components/ui/fields";
+import { SelectField } from "@/components/ui/select-field";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { useCourse, useLearner } from "@/lib/storage/store";
-import { Choices, Lab } from "../controls";
+import { Choices, Lab, LabTabsList } from "../controls";
 
 const categories = [
   "Element",
@@ -98,39 +100,34 @@ export default function SubstanceSortingGame() {
   const situation = decisions[caseId];
   return (
     <Lab title="Pure substance or mixture?" glyph={IconFilter}>
-      <Choices
-        label="Separation lab activity"
-        values={modes}
-        current={mode}
-        onChange={(next) => {
-          setMode(next);
+      <Tabs
+        value={mode}
+        className="lab-tabs"
+        onValueChange={(next) => {
+          const activity = modes.find((activity) => activity === next);
+          if (!activity) return;
+          setMode(activity);
           setFeedback("");
         }}
-      />
-      {mode === "Sort samples" ? (
-        <>
+      >
+        <LabTabsList label="Separation lab activity" values={modes} />
+        <TabsContent value={modes[0]}>
           <div className="lab-grid">
             <div className="lab-work">
-              <label>
-                Sample{" "}
-                <NativeSelect
-                  aria-label="Sample"
-                  value={index}
-                  onChange={(event) => {
-                    setIndex(Number(event.target.value));
-                    setCategory(null);
-                    setReason(null);
-                    setFeedback("");
-                  }}
-                >
-                  {cards.map(([label], i) => (
-                    <option key={label} value={i}>
-                      {i + 1}. {label}
-                      {answers[`sort-${i}`] !== undefined ? " · sorted" : ""}
-                    </option>
-                  ))}
-                </NativeSelect>
-              </label>
+              <SelectField
+                label="Sample"
+                value={String(index)}
+                onValueChange={(value) => {
+                  setIndex(Number(value));
+                  setCategory(null);
+                  setReason(null);
+                  setFeedback("");
+                }}
+                options={cards.map(([label], i) => ({
+                  value: String(i),
+                  label: `${i + 1}. ${label}${answers[`sort-${i}`] !== undefined ? " · sorted" : ""}`,
+                }))}
+              />
               <figure className="sample-effect">
                 <div
                   role="img"
@@ -169,53 +166,38 @@ export default function SubstanceSortingGame() {
             </div>
           </div>
           {locked ? (
-            <p className="notice correct" role="status">
+            <Alert className="correct">
               Sorted · {categories[card[2]]}. {reasons[card[2]]}.
-            </p>
+            </Alert>
           ) : (
             <div className="lab-work">
-              <label>
-                Classification bin{" "}
-                <NativeSelect
-                  aria-label="Classification bin"
-                  value={category ?? ""}
-                  onChange={(event) =>
-                    setCategory(
-                      event.target.value === ""
-                        ? null
-                        : Number(event.target.value),
-                    )
-                  }
-                >
-                  <option value="">Choose a bin</option>
-                  {categories.map((item, i) => (
-                    <option key={item} value={i}>
-                      {item}
-                    </option>
-                  ))}
-                </NativeSelect>
-              </label>
-              <label>
-                Particle-level reason{" "}
-                <NativeSelect
-                  aria-label="Particle-level reason"
-                  value={reason ?? ""}
-                  onChange={(event) =>
-                    setReason(
-                      event.target.value === ""
-                        ? null
-                        : Number(event.target.value),
-                    )
-                  }
-                >
-                  <option value="">Choose a reason</option>
-                  {reasons.map((item, i) => (
-                    <option key={item} value={i}>
-                      {item}
-                    </option>
-                  ))}
-                </NativeSelect>
-              </label>
+              <SelectField
+                label="Classification bin"
+                placeholder="Choose a bin"
+                value={category === null ? "" : String(category)}
+                onValueChange={(value) =>
+                  setCategory(value === "unset" ? null : Number(value))
+                }
+                options={[
+                  { value: "unset", label: "Clear bin" },
+                  ...categories.map((label, i) => ({
+                    label,
+                    value: String(i),
+                  })),
+                ]}
+              />
+              <SelectField
+                label="Particle-level reason"
+                placeholder="Choose a reason"
+                value={reason === null ? "" : String(reason)}
+                onValueChange={(value) =>
+                  setReason(value === "unset" ? null : Number(value))
+                }
+                options={[
+                  { value: "unset", label: "Clear reason" },
+                  ...reasons.map((label, i) => ({ label, value: String(i) })),
+                ]}
+              />
               <Button
                 type="button"
                 variant="primary"
@@ -254,27 +236,21 @@ export default function SubstanceSortingGame() {
               </Button>
             )}
           </div>
-        </>
-      ) : (
-        <div className="lab-work">
-          <label>
-            Mixture or goal{" "}
-            <NativeSelect
-              aria-label="Mixture or goal"
-              value={caseId}
-              onChange={(event) => {
-                setCase(Number(event.target.value));
-                setMethod("");
-                setFeedback("");
-              }}
-            >
-              {decisions.map(([label], i) => (
-                <option key={label} value={i}>
-                  {label}
-                </option>
-              ))}
-            </NativeSelect>
-          </label>
+        </TabsContent>
+        <TabsContent value={modes[1]} className="lab-work">
+          <SelectField
+            label="Mixture or goal"
+            value={String(caseId)}
+            onValueChange={(value) => {
+              setCase(Number(value));
+              setMethod("");
+              setFeedback("");
+            }}
+            options={decisions.map(([label], i) => ({
+              label,
+              value: String(i),
+            }))}
+          />
           <ol className="lab-flow">
             <li>Identify the mixture.</li>
             <li>{situation[1]}</li>
@@ -296,8 +272,8 @@ export default function SubstanceSortingGame() {
           <p className="lab-note" role="status">
             {feedback}
           </p>
-        </div>
-      )}
+        </TabsContent>
+      </Tabs>
     </Lab>
   );
 }

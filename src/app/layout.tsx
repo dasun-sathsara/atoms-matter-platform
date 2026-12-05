@@ -5,6 +5,7 @@ import "@fontsource/noto-sans-tamil/tamil-400.css";
 import { geistMono, geistSans, geistSerif } from "./fonts";
 import "./globals.css";
 import "./reading.css";
+import "./controls.css";
 
 export const metadata: Metadata = {
   title: { default: "Atoms & Matter", template: "%s · Atoms & Matter" },

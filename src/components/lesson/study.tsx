@@ -6,6 +6,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/fields";
 import { AppIcon } from "@/components/ui/icon";
+import { Label } from "@/components/ui/label";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { bingo, chant } from "@/lib/chemistry/study-activities";
 import { downloadLocal } from "@/lib/storage/adapter";
 import { mastery, useCourse, useLearner } from "@/lib/storage/store";
@@ -17,7 +19,7 @@ export function WriteResponse({ id, prompt }: { id: string; prompt: string }) {
   const value = useLearner().written[key] ?? "";
   const write = useCourse((state) => state.writing);
   return (
-    <label className="prediction">
+    <Label className="prediction">
       {prompt}
       <span className="small-note">
         Saved in this browser. Keep personal details out.
@@ -28,7 +30,7 @@ export function WriteResponse({ id, prompt }: { id: string; prompt: string }) {
         value={value}
         onChange={(event) => write(key, event.target.value)}
       />
-    </label>
+    </Label>
   );
 }
 export function RhythmCard() {
@@ -98,24 +100,27 @@ export function PatternBingo() {
     <section className="enjoyment">
       <h3>Periodic table scavenger bingo</h3>
       <p>Solve three spaces in a row, column, or diagonal.</p>
-      <div className="bingo-grid">
+      <ToggleGroup
+        type="single"
+        role="radiogroup"
+        aria-label="Bingo clues"
+        className="bingo-grid"
+        value={String(index)}
+        onValueChange={(value) => {
+          if (value === "") return;
+          setIndex(Number(value));
+          setFeedback("");
+        }}
+      >
         {bingo.map(([label], i) => (
-          <Button
-            type="button"
-            key={label}
-            variant="secondary"
-            aria-pressed={i === index}
-            data-solved={solved(i)}
-            onClick={() => {
-              setIndex(i);
-              setFeedback("");
-            }}
-          >
-            {i + 1}. {label}
-            {solved(i) ? " · solved" : ""}
-          </Button>
+          <ToggleGroupItem key={label} value={String(i)} asChild>
+            <Button variant="secondary" data-solved={solved(i)}>
+              {i + 1}. {label}
+              {solved(i) ? " · solved" : ""}
+            </Button>
+          </ToggleGroupItem>
         ))}
-      </div>
+      </ToggleGroup>
       <fieldset className="lab-choices">
         <legend>{clue}</legend>
         {options.map((value) => (

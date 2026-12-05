@@ -1,7 +1,9 @@
 "use client";
 
 import { useStaticMode } from "@/components/shell/preferences";
+import { Disclosure } from "@/components/ui/collapsible";
 import { Textarea } from "@/components/ui/fields";
+import { Label } from "@/components/ui/label";
 import {
   airTemperature,
   markerDiameter,
@@ -66,9 +68,9 @@ export function PracticeEvidence() {
           own.
         </p>
       )}
-      <label htmlFor="syringe-explanation">
+      <Label htmlFor="syringe-explanation">
         What changed between the two readings? Use the evidence above.
-      </label>
+      </Label>
       <p className="small-note">
         Saved in this browser. Keep personal details out of your response.
       </p>
@@ -90,10 +92,10 @@ export function TransferCheck() {
   return (
     <section className="evidence-panel">
       <h3>Recall · air inside a football</h3>
-      <label htmlFor="transfer-air">
+      <Label htmlFor="transfer-air">
         A sealed football is pressed against the floor. What changes inside it?
         Explain using particles and the space between them.
-      </label>
+      </Label>
       <p className="small-note">
         Saved in this browser. Keep personal details out of your response.
       </p>
@@ -105,8 +107,7 @@ export function TransferCheck() {
         onChange={(event) => write("lesson-1-2-transfer", event.target.value)}
       />
       {answer?.trim() && (
-        <details>
-          <summary>Compare with the syringe</summary>
+        <Disclosure label="Compare with the syringe">
           <p>
             Your first idea:{" "}
             {initialIdea(baseline?.prediction, baseline?.answers["gas-shrink"])}
@@ -115,7 +116,7 @@ export function TransferCheck() {
             The same air particles take up less space. The gaps shrink while the
             count and particle size stay the same.
           </p>
-        </details>
+        </Disclosure>
       )}
     </section>
   );

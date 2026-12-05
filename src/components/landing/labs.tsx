@@ -13,6 +13,7 @@ import {
 import { useStaticMode } from "@/components/shell/preferences";
 import { Button } from "@/components/ui/button";
 import { AppIcon } from "@/components/ui/icon";
+import { Choices } from "@/components/widgets/controls";
 import { ParticleSimulator, SaltModel } from "@/components/widgets/registry";
 
 export function ParticleLab() {
@@ -93,20 +94,13 @@ export function SaltExplorer() {
   const showing = !staticMode && (mode === "live" || mode === "loading");
   return (
     <>
-      <fieldset className="field-salt-controls">
-        <legend className="sr-only">Salt sample</legend>
-        {[false, true].map((wet) => (
-          <Button
-            variant="secondary"
-            key={String(wet)}
-            type="button"
-            aria-pressed={aqueous === wet}
-            onClick={() => setAqueous(wet)}
-          >
-            <span>{wet ? "Salt water" : "Solid salt"}</span>
-          </Button>
-        ))}
-      </fieldset>
+      <Choices
+        label="Salt sample"
+        values={["Solid salt", "Salt water"] as const}
+        current={aqueous ? "Salt water" : "Solid salt"}
+        onChange={(sample) => setAqueous(sample === "Salt water")}
+        className="field-salt-controls"
+      />
       <div className="field-salt-grid">
         <section aria-labelledby="salt-circuit-label">
           <h3 id="salt-circuit-label">Circuit</h3>
@@ -181,20 +175,14 @@ export function SaltExplorer() {
                   : "Open 3D model"}
             </Button>
             {mode === "live" && !staticMode && (
-              <fieldset className="segmented view-controls">
-                <legend className="sr-only">3D orientation</legend>
-                {Object.keys(views).map((option) => (
-                  <Button
-                    variant="bare"
-                    type="button"
-                    key={option}
-                    aria-pressed={view === option}
-                    onClick={() => setView(option as keyof typeof views)}
-                  >
-                    {option}
-                  </Button>
-                ))}
-              </fieldset>
+              <Choices
+                label="3D orientation"
+                values={["Front", "Oblique top", "Angled"] as const}
+                current={view}
+                onChange={setView}
+                className="segmented view-controls"
+                actions
+              />
             )}
             {mode === "live" && !staticMode && aqueous && (
               <Button

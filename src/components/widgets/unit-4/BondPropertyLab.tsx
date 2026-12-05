@@ -4,9 +4,10 @@ import IconBulb from "@tabler/icons-react/icons/IconBulb";
 import IconCircuitResistor from "@tabler/icons-react/icons/IconCircuitResistor";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { NativeSelect } from "@/components/ui/fields";
 import { AppIcon } from "@/components/ui/icon";
-import { Choices, Lab } from "../controls";
+import { SelectField } from "@/components/ui/select-field";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
+import { Lab, LabTabsList } from "../controls";
 import { LatticeDiagram } from "./LatticeDiagram";
 
 const samples = [
@@ -49,41 +50,37 @@ export default function BondPropertyLab() {
   const current = samples[sample];
   return (
     <Lab title="Virtual bond-property lab" glyph={IconCircuitResistor}>
-      <Choices
-        label="Bond property view"
-        values={tabs}
-        current={tab}
-        onChange={setTab}
-      />
-      {tab === "Melting points" ? (
-        <>
+      <Tabs
+        value={tab}
+        className="lab-tabs"
+        onValueChange={(next) => {
+          const view = tabs.find((view) => view === next);
+          if (view) setTab(view);
+        }}
+      >
+        <LabTabsList label="Bond property view" values={tabs} />
+        <TabsContent value={tabs[1]}>
           <p>
             Compare named substances under ordinary conditions. The values are
             examples, not a general bonding rule.
           </p>
           <MeltingTable />
-        </>
-      ) : (
-        <>
+        </TabsContent>
+        <TabsContent value={tabs[0]}>
           <div className="lab-grid">
             <div className="lab-work">
-              <label>
-                Test sample
-                <NativeSelect
-                  aria-label="Test sample"
-                  value={sample}
-                  onChange={(event) => {
-                    setSample(Number(event.target.value));
-                    setTrial(false);
-                  }}
-                >
-                  {samples.map((item, i) => (
-                    <option key={item.label} value={i}>
-                      {item.label}
-                    </option>
-                  ))}
-                </NativeSelect>
-              </label>
+              <SelectField
+                label="Test sample"
+                value={String(sample)}
+                onValueChange={(value) => {
+                  setSample(Number(value));
+                  setTrial(false);
+                }}
+                options={samples.map(({ label }, i) => ({
+                  label,
+                  value: String(i),
+                }))}
+              />
               <Button
                 type="button"
                 variant="primary"
@@ -205,8 +202,8 @@ export default function BondPropertyLab() {
               ))}
             </tbody>
           </table>
-        </>
-      )}
+        </TabsContent>
+      </Tabs>
     </Lab>
   );
 }

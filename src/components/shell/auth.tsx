@@ -10,10 +10,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input, NativeSelect } from "@/components/ui/fields";
+import { Input } from "@/components/ui/fields";
 import { AppIcon } from "@/components/ui/icon";
+import { Label } from "@/components/ui/label";
+import { SelectField } from "@/components/ui/select-field";
 import {
   examiner,
+  glossaryLanguages,
   guest,
   type Profile,
   student,
@@ -22,11 +25,6 @@ import {
 import { Brand } from "./chrome";
 import { useFragmentTarget } from "./fragment-target";
 
-const helpers = [
-  "English only",
-  "English + Sinhala",
-  "English + Tamil",
-] as const;
 const authAnchors = ["examiner-preview"];
 export function AuthPage({ signup = false }: { signup?: boolean }) {
   useFragmentTarget(authAnchors);
@@ -57,7 +55,9 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
       id: crypto.randomUUID(),
       name,
       grade: "Local practice",
-      helper: helpers.find((item) => item === data.get("helper")) ?? helpers[0],
+      helper:
+        glossaryLanguages.find((item) => item === data.get("helper")) ??
+        glossaryLanguages[0],
     });
     router.push("/course");
   }
@@ -90,7 +90,7 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
           </p>
           {signup ? (
             <form className="form-stack" onSubmit={create}>
-              <label>
+              <Label>
                 Alias
                 <Input
                   name="alias"
@@ -100,15 +100,17 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
                   aria-invalid={Boolean(error)}
                   aria-describedby={error ? "alias-error" : undefined}
                 />
-              </label>
-              <label>
-                Glossary language
-                <NativeSelect name="helper">
-                  {helpers.map((helper) => (
-                    <option key={helper}>{helper}</option>
-                  ))}
-                </NativeSelect>
-              </label>
+              </Label>
+              <SelectField
+                label="Glossary language"
+                name="helper"
+                required
+                defaultValue={glossaryLanguages[0]}
+                options={glossaryLanguages.map((label) => ({
+                  label,
+                  value: label,
+                }))}
+              />
               {error && (
                 <p id="alias-error" className="error" role="alert">
                   {error}

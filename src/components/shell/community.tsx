@@ -18,10 +18,15 @@ import { useRef, useState } from "react";
 import { z } from "zod";
 import { TermCard } from "@/components/lesson/glossary";
 import { useFragmentTarget } from "@/components/shell/fragment-target";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Overlay } from "@/components/ui/dialog";
-import { Input, NativeSelect, Textarea } from "@/components/ui/fields";
+import { Input, Textarea } from "@/components/ui/fields";
 import { AppIcon } from "@/components/ui/icon";
+import { Label } from "@/components/ui/label";
+import { Progress } from "@/components/ui/progress";
+import { SelectField } from "@/components/ui/select-field";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { rubricDescriptions, soloLevels } from "@/lib/schemas/lesson";
 import { downloadLocal, prefix } from "@/lib/storage/adapter";
 import {
@@ -45,6 +50,11 @@ export function PageHeading({
     </div>
   );
 }
+const unitOptions = units.map(({ week }) => ({
+  value: String(week),
+  label: `Unit ${week}`,
+}));
+const filterOptions = [{ value: "0", label: "All units" }, ...unitOptions];
 const termSchema = z.object({
   title: z.string().trim().min(2).max(60),
   definition: z.string().trim().min(8).max(400),
@@ -96,7 +106,7 @@ export function GlossaryPanel({
   return (
     <>
       <div className="community-tools">
-        <label className="search-field">
+        <Label className="search-field">
           <AppIcon glyph={IconSearch} />
           <Input
             type="search"
@@ -105,25 +115,14 @@ export function GlossaryPanel({
             aria-label="Search glossary"
             placeholder="Search chemistry terms"
           />
-        </label>
-        <label
-          className="sr-only"
-          htmlFor={compact ? "drawer-unit" : "glossary-unit"}
-        >
-          Filter by unit
-        </label>
-        <NativeSelect
-          id={compact ? "drawer-unit" : "glossary-unit"}
-          value={unit}
-          onChange={(e) => setUnit(Number(e.target.value))}
-        >
-          <option value="0">All units</option>
-          {units.map((item) => (
-            <option key={item.slug} value={item.week}>
-              Unit {item.week}
-            </option>
-          ))}
-        </NativeSelect>
+        </Label>
+        <SelectField
+          label="Filter by unit"
+          hideLabel
+          value={String(unit)}
+          onValueChange={(value) => setUnit(Number(value))}
+          options={filterOptions}
+        />
         {!compact && (
           <Button
             variant="primary"
@@ -200,28 +199,25 @@ export function GlossaryPanel({
             setOpen(false);
           }}
         >
-          <label>
+          <Label>
             Term
             <Input name="title" required maxLength={60} />
-          </label>
-          <label>
+          </Label>
+          <Label>
             Definition
             <Textarea name="definition" required maxLength={400} rows={3} />
-          </label>
-          <label>
+          </Label>
+          <Label>
             Everyday example
             <Textarea name="example" required maxLength={400} rows={3} />
-          </label>
-          <label>
-            Unit
-            <NativeSelect name="unit" defaultValue={unit || 1}>
-              {units.map((item) => (
-                <option key={item.slug} value={item.week}>
-                  Unit {item.week}
-                </option>
-              ))}
-            </NativeSelect>
-          </label>
+          </Label>
+          <SelectField
+            label="Unit"
+            name="unit"
+            required
+            defaultValue={String(unit || 1)}
+            options={unitOptions}
+          />
           {error && (
             <p className="error" role="alert">
               {error}
@@ -252,7 +248,9 @@ export function ForumThread({ threadId }: { threadId: string }) {
       <div className="post-list">
         {thread.posts.map(([author, text]) => (
           <article key={author}>
-            <span className="avatar">{author[0]}</span>
+            <Avatar>
+              <AvatarFallback>{author[0]}</AvatarFallback>
+            </Avatar>
             <div>
               <strong>{author}</strong>
               <small className="post-source">Sample</small>
@@ -321,7 +319,7 @@ export function ForumThread({ threadId }: { threadId: string }) {
             <li key={item}>{item}</li>
           ))}
         </ol>
-        <label>
+        <Label>
           Your reply
           <Textarea
             value={text}
@@ -333,7 +331,7 @@ export function ForumThread({ threadId }: { threadId: string }) {
             maxLength={1800}
             required
           />
-        </label>
+        </Label>
         <div className="actions">
           <Button variant="primary" type="submit">
             <AppIcon glyph={IconMessageCirclePlus} /> Post reply
@@ -349,28 +347,32 @@ export function ForumsPage() {
   return (
     <main id="main-content" className="wrap app-page">
       <PageHeading title="Discussion forums" />
-      <div className="forum-layout">
-        <nav aria-label="Lesson threads" className="thread-nav">
-          <div className="desktop-thread-list">
+      <Tabs
+        className="forum-layout"
+        value={thread}
+        onValueChange={setThread}
+        orientation="vertical"
+        activationMode="manual"
+      >
+        <nav className="thread-nav" aria-label="Discussion">
+          <TabsList className="desktop-thread-list" aria-label="Lesson threads">
             {threads.map((item) => (
-              <Button
-                variant="bare"
-                type="button"
-                key={item.id}
-                aria-pressed={thread === item.id}
-                onClick={() => setThread(item.id)}
-              >
+              <TabsTrigger key={item.id} value={item.id}>
                 <span>
                   <small>Lesson {item.lesson}</small>
                   {item.title}
                 </span>
                 <AppIcon glyph={IconChevronRight} size="small" inline />
-              </Button>
+              </TabsTrigger>
             ))}
-          </div>
+          </TabsList>
         </nav>
-        <ForumThread key={thread} threadId={thread} />
-      </div>
+        {threads.map((item) => (
+          <TabsContent key={item.id} value={item.id}>
+            <ForumThread threadId={item.id} />
+          </TabsContent>
+        ))}
+      </Tabs>
     </main>
   );
 }
@@ -405,7 +407,7 @@ export function JournalEditor({
           <li key={item}>{item}</li>
         ))}
       </ul>
-      <label>
+      <Label>
         Your reflection
         <Textarea
           rows={5}
@@ -414,7 +416,7 @@ export function JournalEditor({
           onBlur={flush}
           onChange={(event) => save(week, event.target.value)}
         />
-      </label>
+      </Label>
       <div className="actions journal-actions">
         <p className="small-note" role="status">
           {status === "Not saved"
@@ -471,7 +473,7 @@ export function ProgressPage({
           <strong>{total === null ? "Unassessed" : `${total}%`}</strong>
         </div>
         {total !== null && (
-          <progress max={100} value={total} aria-label="Submitted mastery" />
+          <Progress max={100} value={total} aria-label="Submitted mastery" />
         )}
         <p>{evidence.length} of 5 checkpoints submitted · 20% each</p>
       </section>

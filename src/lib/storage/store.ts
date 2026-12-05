@@ -17,11 +17,16 @@ const id = z
   .refine((value) => !Object.hasOwn(Object.prototype, value));
 const strings = z.record(z.string(), z.string());
 const integer = z.number().int().nonnegative();
+export const glossaryLanguages = [
+  "English only",
+  "English + Sinhala",
+  "English + Tamil",
+] as const;
 const profileSchema = z.object({
   id,
   name: z.string().min(1).max(80),
   grade: z.string(),
-  helper: z.enum(["English only", "English + Sinhala", "English + Tamil"]),
+  helper: z.enum(glossaryLanguages),
 });
 const lessonSchema = z.object({
   stage: integer.max(3),

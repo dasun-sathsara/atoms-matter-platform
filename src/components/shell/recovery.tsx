@@ -25,9 +25,9 @@ export function Recovery({ retry }: { retry: () => void }) {
         <Button type="button" variant="primary" onClick={retry}>
           Try again
         </Button>
-        <Link className="button secondary" href="/course">
-          Course curriculum
-        </Link>
+        <Button asChild variant="secondary">
+          <Link href="/course">Course curriculum</Link>
+        </Button>
       </div>
     </main>
   );

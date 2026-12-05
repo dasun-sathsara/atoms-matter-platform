@@ -25,6 +25,7 @@ import {
   JournalEditor,
 } from "@/components/shell/community";
 import { Button } from "@/components/ui/button";
+import { Disclosure } from "@/components/ui/collapsible";
 import { Overlay } from "@/components/ui/dialog";
 import { AppIcon } from "@/components/ui/icon";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -248,8 +249,10 @@ export function Workspace({
                 <li key={outcome.code}>{outcome.statement}</li>
               ))}
             </ul>
-            <details className="lesson-metadata">
-              <summary>Syllabus and outcomes</summary>
+            <Disclosure
+              className="lesson-metadata"
+              label="Syllabus and outcomes"
+            >
               <p>
                 {lesson.nieAnchor} · {lesson.durationMinutes} min
               </p>
@@ -258,7 +261,7 @@ export function Workspace({
                   {outcome.code} · Bloom: {outcome.bloom} · SOLO: {outcome.solo}
                 </p>
               ))}
-            </details>
+            </Disclosure>
           </header>
           <article className="lesson-stream" ref={activeHeading}>
             {children}
@@ -296,14 +299,18 @@ export function Workspace({
           </article>
           <nav className="lesson-footer" aria-label="Lesson navigation">
             {previous && (
-              <Link className="button secondary" href={href(previous)}>
-                <AppIcon glyph={IconArrowLeft} inline /> Previous lesson
-              </Link>
+              <Button asChild variant="secondary">
+                <Link href={href(previous)}>
+                  <AppIcon glyph={IconArrowLeft} inline /> Previous lesson
+                </Link>
+              </Button>
             )}
             {next && (
-              <Link className="button secondary" href={href(next)}>
-                Next lesson <AppIcon glyph={IconArrowRight} inline />
-              </Link>
+              <Button asChild variant="secondary">
+                <Link href={href(next)}>
+                  Next lesson <AppIcon glyph={IconArrowRight} inline />
+                </Link>
+              </Button>
             )}
             <Button
               type="button"

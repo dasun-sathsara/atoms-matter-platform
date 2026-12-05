@@ -1,11 +1,15 @@
 "use client";
 
 import { glossary } from "@content/glossary";
-import * as Popover from "@radix-ui/react-popover";
 import IconVolume2 from "@tabler/icons-react/icons/IconVolume2";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { AppIcon } from "@/components/ui/icon";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { type Term, useCourse } from "@/lib/storage/store";
 
 export function SayTerm({ term }: { term: Term }) {
@@ -99,7 +103,7 @@ export function GlossaryTerm({
   const term = [...glossary, ...additions].find((item) => item.id === termId);
   if (!term) return <>{children ?? termId}</>;
   return (
-    <Popover.Root
+    <Popover
       open={open}
       onOpenChange={(value) => {
         clearTimeout(timer.current);
@@ -107,7 +111,7 @@ export function GlossaryTerm({
         setOpen(value);
       }}
     >
-      <Popover.Trigger
+      <PopoverTrigger
         className="term-link"
         onPointerEnter={(event) => openOnHover(event.pointerType)}
         onPointerLeave={(event) => closeOnLeave(event.pointerType)}
@@ -120,31 +124,29 @@ export function GlossaryTerm({
         }}
       >
         {children ?? term.title}
-      </Popover.Trigger>
-      <Popover.Portal>
-        <Popover.Content
-          className="term-popover"
-          aria-label={term.title}
-          sideOffset={6}
-          align="start"
-          onPointerEnter={(event) => {
-            if (event.pointerType === "mouse") clearTimeout(timer.current);
-          }}
-          onPointerLeave={(event) => closeOnLeave(event.pointerType)}
-          onOpenAutoFocus={(event) => {
-            if (hovered.current) event.preventDefault();
-          }}
-        >
-          <div className="section-head">
-            <strong>{term.title}</strong>
-            <SayTerm term={term} />
-          </div>
-          <p>{term.definition}</p>
-          <p className="muted">{term.example}</p>
-          <Glosses term={term} />
-        </Popover.Content>
-      </Popover.Portal>
-    </Popover.Root>
+      </PopoverTrigger>
+      <PopoverContent
+        className="term-popover"
+        aria-label={term.title}
+        sideOffset={6}
+        align="start"
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse") clearTimeout(timer.current);
+        }}
+        onPointerLeave={(event) => closeOnLeave(event.pointerType)}
+        onOpenAutoFocus={(event) => {
+          if (hovered.current) event.preventDefault();
+        }}
+      >
+        <div className="section-head">
+          <strong>{term.title}</strong>
+          <SayTerm term={term} />
+        </div>
+        <p>{term.definition}</p>
+        <p className="muted">{term.example}</p>
+        <Glosses term={term} />
+      </PopoverContent>
+    </Popover>
   );
 }
 export function AudioGlossaryStrip({ termIds }: { termIds: string[] }) {

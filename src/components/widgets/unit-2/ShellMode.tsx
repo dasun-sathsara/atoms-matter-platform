@@ -2,12 +2,12 @@
 
 import IconCirclesRelation from "@tabler/icons-react/icons/IconCirclesRelation";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { NativeSelect } from "@/components/ui/fields";
+import { SelectField } from "@/components/ui/select-field";
 import { elements, notation, shellCounts } from "@/lib/chemistry/first-twenty";
 import { AnswerChoice, Choices, Lab } from "../controls";
 import ShellDiagram from "./ShellDiagram";
 
+const examples = [3, 8, 10, 11, 17, 20].map((z) => elements[z - 1].symbol);
 const views = ["Ring model", "Comma notation"] as const;
 export default function ShellMode() {
   const [z, setZ] = useState(19);
@@ -16,35 +16,27 @@ export default function ShellMode() {
     counts = shellCounts(z);
   return (
     <Lab title="Atom builder · shell mode" glyph={IconCirclesRelation}>
-      <div className="lab-examples actions">
-        {[3, 8, 10, 11, 17, 20].map((id) => (
-          <Button
-            type="button"
-            variant="secondary"
-            aria-pressed={z === id}
-            onClick={() => setZ(id)}
-            key={id}
-          >
-            {elements[id - 1].symbol}
-          </Button>
-        ))}
-      </div>
+      <Choices
+        label="Example atoms"
+        values={examples}
+        current={element.symbol}
+        onChange={(symbol) => {
+          const next = elements.find((item) => item.symbol === symbol);
+          if (next) setZ(next.z);
+        }}
+        className="lab-examples actions"
+      />
       <div className="lab-grid">
         <div className="lab-work">
-          <label>
-            Neutral atom{" "}
-            <NativeSelect
-              aria-label="Neutral atom"
-              value={z}
-              onChange={(event) => setZ(Number(event.target.value))}
-            >
-              {elements.map((item) => (
-                <option key={item.z} value={item.z}>
-                  {item.z} · {item.name}
-                </option>
-              ))}
-            </NativeSelect>
-          </label>
+          <SelectField
+            label="Neutral atom"
+            value={String(z)}
+            onValueChange={(value) => setZ(Number(value))}
+            options={elements.map(({ z, name }) => ({
+              value: String(z),
+              label: `${z} · ${name}`,
+            }))}
+          />
           <Choices
             label="Shell view"
             values={views}

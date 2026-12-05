@@ -4,9 +4,12 @@ import type { TablerIcon } from "@tabler/icons-react";
 import IconMinus from "@tabler/icons-react/icons/IconMinus";
 import IconPlus from "@tabler/icons-react/icons/IconPlus";
 import { type ReactNode, useId, useState } from "react";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/fields";
 import { AppIcon } from "@/components/ui/icon";
+import { RadioOptions } from "@/components/ui/radio-group";
+import { TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 export function Lab({
   title,
   glyph,
@@ -34,29 +37,57 @@ export function Choices<T extends string>({
   values,
   current,
   onChange,
+  className = "lab-choices lab-switcher",
+  actions = false,
 }: {
   label: string;
   values: readonly T[];
   current: T;
   onChange: (value: T) => void;
+  className?: string;
+  actions?: boolean;
 }) {
   return (
-    <fieldset className="lab-choices lab-switcher">
-      <legend className="sr-only">{label}</legend>
+    <ToggleGroup
+      type="single"
+      role="radiogroup"
+      aria-label={label}
+      className={className}
+      value={current}
+      onValueChange={(next) => {
+        const chosen = values.find((value) => value === (next || current));
+        if (chosen) onChange(chosen);
+      }}
+    >
       {values.map((value) => (
-        <Button
-          variant="secondary"
-          type="button"
-          aria-pressed={value === current}
-          key={value}
-          onClick={() => onChange(value)}
-        >
-          {value}
-        </Button>
+        <ToggleGroupItem asChild value={value} key={value}>
+          <Button variant={actions ? "bare" : "secondary"} type="button">
+            {value}
+          </Button>
+        </ToggleGroupItem>
       ))}
-    </fieldset>
+    </ToggleGroup>
   );
 }
+
+export function LabTabsList({
+  label,
+  values,
+}: {
+  label: string;
+  values: readonly string[];
+}) {
+  return (
+    <TabsList aria-label={label} className="lab-switcher">
+      {values.map((value) => (
+        <TabsTrigger key={value} value={value} asChild>
+          <Button variant="secondary">{value}</Button>
+        </TabsTrigger>
+      ))}
+    </TabsList>
+  );
+}
+
 export function Counter({
   label,
   value,
@@ -113,29 +144,20 @@ export function AnswerChoice({
   return (
     <fieldset className="question">
       <legend>{label}</legend>
-      <div className="question-options">
-        {options.map((option, index) => (
-          <label key={option}>
-            <Input
-              type="radio"
-              name={id}
-              checked={selected === index}
-              onChange={() => {
-                setSelected(index);
-                if (index === answer) onCorrect?.();
-              }}
-            />
-            {option}
-          </label>
-        ))}
-      </div>
+      <RadioOptions
+        label={label}
+        name={id}
+        options={options}
+        selected={selected}
+        onSelect={(index) => {
+          setSelected(index);
+          if (index === answer) onCorrect?.();
+        }}
+      />
       {selected !== null && (
-        <p
-          role="status"
-          className={selected === answer ? "notice correct" : "notice"}
-        >
+        <Alert className={selected === answer ? "correct" : undefined}>
           {feedback[selected]}
-        </p>
+        </Alert>
       )}
     </fieldset>
   );
