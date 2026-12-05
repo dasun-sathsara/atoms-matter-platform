@@ -3,8 +3,7 @@
 import IconArrowsMove from "@tabler/icons-react/icons/IconArrowsMove";
 import IconCube from "@tabler/icons-react/icons/IconCube";
 import IconLayersIntersect from "@tabler/icons-react/icons/IconLayersIntersect";
-import { motion } from "motion/react";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Diagram,
   particleFallback,
@@ -15,12 +14,32 @@ import { Button } from "@/components/ui/button";
 import { AppIcon } from "@/components/ui/icon";
 import { ParticleSimulator, SaltModel } from "@/components/widgets/registry";
 
-export function HeroLab() {
+export function ParticleLab() {
   const staticMode = useStaticMode();
-  return staticMode ? (
-    <StaticModel {...particleFallback} />
-  ) : (
-    <ParticleSimulator compact />
+  const element = useRef<HTMLDivElement>(null);
+  const [nearby, setNearby] = useState(false);
+  useEffect(() => {
+    const target = element.current;
+    if (!target) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNearby(true);
+        observer.disconnect();
+      },
+      { rootMargin: "240px" },
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div ref={element} className="field-particle-model">
+      {staticMode || !nearby ? (
+        <StaticModel {...particleFallback} />
+      ) : (
+        <ParticleSimulator compact />
+      )}
+    </div>
   );
 }
 const views = {
@@ -52,31 +71,24 @@ export function SaltExplorer() {
   const showing = !staticMode && (mode === "live" || mode === "loading");
   return (
     <>
-      <fieldset className="segmented">
+      <fieldset className="field-salt-controls">
         <legend className="sr-only">Salt sample</legend>
         {[false, true].map((wet) => (
           <Button
-            variant="bare"
+            variant="secondary"
             key={String(wet)}
             type="button"
             aria-pressed={aqueous === wet}
             onClick={() => setAqueous(wet)}
           >
-            {aqueous === wet && !staticMode && (
-              <motion.span
-                layoutId="salt-selection"
-                className="salt-selection"
-                transition={{ type: "spring", stiffness: 440, damping: 35 }}
-              />
-            )}
             <span>{wet ? "Salt water" : "Solid salt"}</span>
           </Button>
         ))}
       </fieldset>
-      <div className="bridge-grid">
-        <article>
-          <h3>What you see</h3>
-          <div className="bridge-visual">
+      <div className="field-salt-grid">
+        <section aria-labelledby="salt-circuit-label">
+          <h3 id="salt-circuit-label">Circuit</h3>
+          <div className="field-salt-visual">
             <Diagram
               src={
                 aqueous
@@ -92,13 +104,13 @@ export function SaltExplorer() {
           </div>
           <p>
             {aqueous
-              ? "The bulb lights because dissolved ions carry charge."
-              : "The bulb stays off because the ions are held in place."}
+              ? "Dissolved ions carry charge between the electrodes."
+              : "The ions vibrate near fixed positions in the crystal."}
           </p>
-        </article>
-        <article>
-          <h3>Particles</h3>
-          <div className="bridge-visual">
+        </section>
+        <section aria-labelledby="salt-particles-label">
+          <h3 id="salt-particles-label">Particle model</h3>
+          <div className="field-salt-visual">
             {showing ? (
               <SaltModel
                 key={revision}
@@ -177,21 +189,19 @@ export function SaltExplorer() {
             <span className="key-sodium" /> Na⁺{" "}
             <span className="key-chloride" /> Cl⁻
           </p>
-        </article>
-        <article>
-          <h3>Symbols</h3>
-          <div className="formula">
-            <strong>
-              {aqueous ? "NaCl(s) → Na⁺(aq) + Cl⁻(aq)" : "Na⁺ : Cl⁻ = 1 : 1"}
-            </strong>
-          </div>
-          <p>
-            {aqueous
-              ? "(aq) means the ions are dispersed in water."
-              : "The 1:1 ratio repeats throughout the solid lattice."}
-          </p>
-        </article>
+        </section>
       </div>
+      <section className="field-notation" aria-labelledby="salt-notation-label">
+        <h3 id="salt-notation-label">Notation</h3>
+        <p className="field-equation">
+          {aqueous ? "NaCl(s) → Na⁺(aq) + Cl⁻(aq)" : "Na⁺ : Cl⁻ = 1 : 1"}
+        </p>
+        <p>
+          {aqueous
+            ? "(aq) means the ions are dispersed in water."
+            : "The 1:1 ratio repeats throughout the solid lattice."}
+        </p>
+      </section>
     </>
   );
 }

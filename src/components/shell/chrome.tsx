@@ -51,24 +51,6 @@ export function Brand({ href = "/" }: { href?: string }) {
     </Link>
   );
 }
-export function MarketingNav() {
-  return (
-    <header className="site-nav">
-      <div className="wrap nav-inner">
-        <Brand />
-        <nav aria-label="Page sections" className="marketing-links">
-          <a href="#how-it-works">Salt explorer</a>
-          <a href="#curriculum">Curriculum</a>
-        </nav>
-        <div className="nav-actions">
-          <Link className="button ghost" href="/login">
-            Choose profile
-          </Link>
-        </div>
-      </div>
-    </header>
-  );
-}
 const links = [
   ["/course", "Curriculum", IconListDetails],
   ["/course/glossary", "Glossary", IconBook2],
@@ -261,20 +243,5 @@ export function CourseNav({ lessons }: { lessons: LessonNavEntry[] }) {
         </div>
       </Overlay>
     </header>
-  );
-}
-export function Footer() {
-  return (
-    <footer className="site-footer">
-      <div className="wrap footer-grid">
-        <div>
-          <Brand />
-          <p className="muted">IS 4000 · Group 08 · University of Moratuwa</p>
-        </div>
-        <Link href="/course">Course curriculum</Link>
-        <Link href="/course/glossary">Glossary</Link>
-        <Link href="/login">Demo profiles</Link>
-      </div>
-    </footer>
   );
 }

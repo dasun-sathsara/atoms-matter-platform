@@ -20,9 +20,8 @@
     "pretypecheck": "node scripts/generate-widgets.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/jetbrains-mono": "^5",
-    "@fontsource-variable/source-sans-3": "5.3.1",
-    "@fontsource-variable/source-serif-4": "5.3.1",
+    "@fontsource/noto-sans-sinhala": "5.3.0",
+    "@fontsource/noto-sans-tamil": "5.3.0",
     "@hookform/resolvers": "^5",
     "@mdx-js/mdx": "^3",
     "@radix-ui/react-dialog": "^1",
@@ -35,6 +34,7 @@
     "@tabler/icons-react": "3.55.0",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
+    "geist": "1.9.2",
     "gray-matter": "^4",
     "katex": "0.19.1",
     "motion": "^12",

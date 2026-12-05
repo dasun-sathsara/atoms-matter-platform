@@ -1,26 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 196" role="img" aria-labelledby="title desc">
-  <title id="title">Compare the salt circuits</title>
-  <desc id="desc">The circuit bulb stays off for fixed ions in a solid and lights for mobile ions in salt water.</desc>
-  <rect x="0" y="0" width="720" height="196" fill="#f2f5f2" stroke="none" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 183" role="img" aria-labelledby="title desc">
+  <title id="title">Conductivity of solid salt and salt water</title>
+  <desc id="desc">Only the salt water circuit lights. Ions are held in place in the solid, and can move in salt water.</desc>
+  <rect x="0" y="0" width="720" height="183" fill="#f8f7f0" stroke="none" stroke-width="1" />
   <g font-family="system-ui, sans-serif">
-    <rect x="17" y="14" width="337" height="168" fill="#ffffff" stroke="#b8cbc1" />
-    <text x="29" y="41" font-size="19" font-weight="700" text-anchor="start" fill="#203b39">Solid salt</text>
-    <path d="M53 115 V72 H92 M99 72 H237 M264 72 H319 V116 H245 M158 116 H53" fill="none" stroke="#203b39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="251" cy="72" r="14" fill="#ffffff" stroke="#203b39" />
-    <path d="M245 66 l12 12 m-12 0 12-12" fill="none" stroke="#203b39" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-    <rect x="158" y="97" width="87" height="39" fill="#d7ebe2" stroke="#203b39" />
-    <text x="201" y="121" font-size="12" font-weight="680" text-anchor="middle" fill="#203b39">Sample</text>
-    <text x="29" y="163" font-size="16" font-weight="660" text-anchor="start" fill="#203b39">Fixed ions · bulb off</text>
-    <path d="M92 62 v20 M99 67 v10" fill="none" stroke="#203b39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-    <rect x="363" y="14" width="337" height="168" fill="#ffffff" stroke="#b8cbc1" />
-    <text x="375" y="41" font-size="19" font-weight="700" text-anchor="start" fill="#203b39">Salt water</text>
-    <path d="M399 115 V72 H438 M445 72 H583 M610 72 H665 V116 H591 M504 116 H399" fill="none" stroke="#203b39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="597" cy="72" r="14" fill="#f4e6ce" stroke="#b67332" />
-    <path d="M591 66 l12 12 m-12 0 12-12" fill="none" stroke="#b67332" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-    <rect x="504" y="97" width="87" height="39" fill="#dcecf1" stroke="#203b39" />
-    <text x="547" y="121" font-size="12" font-weight="680" text-anchor="middle" fill="#203b39">Sample</text>
-    <text x="375" y="163" font-size="16" font-weight="660" text-anchor="start" fill="#203b39">Mobile ions · bulb on</text>
-    <path d="M597 50 v-7 M616 57 l7-5 M616 87 l7 5" fill="none" stroke="#b67332" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M438 62 v20 M445 67 v10" fill="none" stroke="#203b39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <g transform="translate(16 0)"><text x="10" y="26" font-size="19" fill="#21342b" font-weight="700" text-anchor="start">Solid salt</text><path d="M27 117 V56 H70 M79 56 H168 M190 56 H252 V117 H188 M102 117 H27" fill="none" stroke="#21342b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M70 46 v20 M79 50 v12" fill="none" stroke="#21342b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><circle cx="179" cy="56" r="11" fill="#fffdf7" stroke="#21342b" stroke-width="1.6" /><path d="M174 51 184 61 M174 61 184 51" fill="none" stroke="#21342b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /><rect x="101" y="96" width="88" height="42" fill="#eef1e8" stroke="#92a99a" stroke-width="1.15" /><path d="M102 117 h11 M178 117 h10" fill="none" stroke="#21342b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><text x="145" y="121" font-size="12" fill="#21342b" font-weight="650" text-anchor="middle">sample</text><text x="10" y="163" font-size="14" fill="#456055" font-weight="570" text-anchor="start">Bulb off · ions fixed</text></g>
+    <path d="M354 17 V167" fill="none" stroke="#92a99a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <g transform="translate(383 0)"><text x="10" y="26" font-size="19" fill="#21342b" font-weight="700" text-anchor="start">Salt water</text><path d="M27 117 V56 H70 M79 56 H168 M190 56 H252 V117 H188 M102 117 H27" fill="none" stroke="#21342b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M70 46 v20 M79 50 v12" fill="none" stroke="#21342b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><circle cx="179" cy="56" r="11" fill="#f7d795" stroke="#aa3f21" stroke-width="1.6" /><path d="M174 51 184 61 M174 61 184 51" fill="none" stroke="#aa3f21" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /><rect x="101" y="96" width="88" height="42" fill="#dbe8e6" stroke="#92a99a" stroke-width="1.15" /><path d="M102 117 h11 M178 117 h10" fill="none" stroke="#21342b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><text x="145" y="121" font-size="12" fill="#21342b" font-weight="650" text-anchor="middle">sample</text><text x="10" y="163" font-size="14" fill="#456055" font-weight="570" text-anchor="start">Bulb on · ions mobile</text><path d="M179 35 v-8 M193 40 l6-6 M199 53 l8-3" fill="none" stroke="#aa3f21" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></g>
   </g>
 </svg>

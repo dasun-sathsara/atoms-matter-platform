@@ -1,43 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 178" role="img" aria-labelledby="title desc">
-  <title id="title">Carbon isotope nucleus counts</title>
-  <desc id="desc">Carbon-12 and carbon-14 each have six protons. Carbon-12 has six neutrons. Carbon-14 has eight neutrons.</desc>
-  <rect x="0" y="0" width="720" height="178" fill="#f2f5f2" stroke="none" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" role="img" aria-labelledby="title desc">
+  <title id="title">Carbon isotopes: six protons in both</title>
+  <desc id="desc">Carbon-12 has six protons and six neutrons. Carbon-14 has six protons and eight neutrons. Rows are counting aids rather than nucleus positions.</desc>
+  <rect x="0" y="0" width="720" height="170" fill="#f8f7f0" stroke="none" stroke-width="1" />
   <g font-family="system-ui, sans-serif">
-    <rect x="17" y="14" width="338" height="150" fill="#ffffff" stroke="#b8cbc1" />
-    <text x="30" y="39" font-size="20" font-weight="700" text-anchor="start" fill="#203b39">Carbon-12</text>
-    <text x="30" y="79" font-size="16" font-weight="675" text-anchor="start" fill="#203b39">6 protons</text>
-    <text x="30" y="114" font-size="16" font-weight="675" text-anchor="start" fill="#203b39">6 neutrons</text>
-    <circle cx="143" cy="73" r="8" fill="#28675d" stroke="none" />
-    <circle cx="171" cy="73" r="8" fill="#28675d" stroke="none" />
-    <circle cx="199" cy="73" r="8" fill="#28675d" stroke="none" />
-    <circle cx="227" cy="73" r="8" fill="#28675d" stroke="none" />
-    <circle cx="255" cy="73" r="8" fill="#28675d" stroke="none" />
-    <circle cx="283" cy="73" r="8" fill="#28675d" stroke="none" />
-    <circle cx="143" cy="107" r="8" fill="#487d99" stroke="none" />
-    <circle cx="168" cy="107" r="8" fill="#487d99" stroke="none" />
-    <circle cx="193" cy="107" r="8" fill="#487d99" stroke="none" />
-    <circle cx="218" cy="107" r="8" fill="#487d99" stroke="none" />
-    <circle cx="243" cy="107" r="8" fill="#487d99" stroke="none" />
-    <circle cx="268" cy="107" r="8" fill="#487d99" stroke="none" />
-    <text x="30" y="149" font-size="15" font-weight="500" text-anchor="start" fill="#203b39">Mass number 12</text>
-    <rect x="365" y="14" width="338" height="150" fill="#ffffff" stroke="#b8cbc1" />
-    <text x="378" y="39" font-size="20" font-weight="700" text-anchor="start" fill="#203b39">Carbon-14</text>
-    <text x="378" y="79" font-size="16" font-weight="675" text-anchor="start" fill="#203b39">6 protons</text>
-    <text x="378" y="114" font-size="16" font-weight="675" text-anchor="start" fill="#203b39">8 neutrons</text>
-    <circle cx="491" cy="73" r="8" fill="#28675d" stroke="none" />
-    <circle cx="519" cy="73" r="8" fill="#28675d" stroke="none" />
-    <circle cx="547" cy="73" r="8" fill="#28675d" stroke="none" />
-    <circle cx="575" cy="73" r="8" fill="#28675d" stroke="none" />
-    <circle cx="603" cy="73" r="8" fill="#28675d" stroke="none" />
-    <circle cx="631" cy="73" r="8" fill="#28675d" stroke="none" />
-    <circle cx="491" cy="107" r="8" fill="#487d99" stroke="none" />
-    <circle cx="516" cy="107" r="8" fill="#487d99" stroke="none" />
-    <circle cx="541" cy="107" r="8" fill="#487d99" stroke="none" />
-    <circle cx="566" cy="107" r="8" fill="#487d99" stroke="none" />
-    <circle cx="591" cy="107" r="8" fill="#487d99" stroke="none" />
-    <circle cx="616" cy="107" r="8" fill="#487d99" stroke="none" />
-    <circle cx="641" cy="107" r="8" fill="#487d99" stroke="none" />
-    <circle cx="666" cy="107" r="8" fill="#487d99" stroke="none" />
-    <text x="378" y="149" font-size="15" font-weight="500" text-anchor="start" fill="#203b39">Mass number 14</text>
+    <text x="20" y="31" font-size="15" fill="#aa3f21" font-weight="750" text-anchor="start">12</text>
+    <text x="24" y="54" font-size="15" fill="#456055" font-weight="750" text-anchor="start">6</text>
+    <text x="39" y="50" font-size="35" fill="#21342b" font-weight="670" text-anchor="start">C</text>
+    <text x="79" y="46" font-size="19" fill="#21342b" font-weight="680" text-anchor="start">Carbon-12</text>
+    <path d="M15 62 H340" fill="none" stroke="#92a99a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="19" y="86" font-size="14" fill="#21342b" font-weight="640" text-anchor="start">Protons</text>
+    <text x="19" y="123" font-size="14" fill="#21342b" font-weight="640" text-anchor="start">Neutrons</text>
+    <text x="313" y="86" font-size="16" fill="#345f50" font-weight="700" text-anchor="start" font-family="monospace">06</text>
+    <text x="313" y="123" font-size="16" fill="#3c6b7c" font-weight="700" text-anchor="start" font-family="monospace">06</text>
+    <circle cx="110" cy="81" r="6" fill="#345f50" stroke="none" stroke-width="1" />
+    <circle cx="135" cy="81" r="6" fill="#345f50" stroke="none" stroke-width="1" />
+    <circle cx="160" cy="81" r="6" fill="#345f50" stroke="none" stroke-width="1" />
+    <circle cx="185" cy="81" r="6" fill="#345f50" stroke="none" stroke-width="1" />
+    <circle cx="210" cy="81" r="6" fill="#345f50" stroke="none" stroke-width="1" />
+    <circle cx="235" cy="81" r="6" fill="#345f50" stroke="none" stroke-width="1" />
+    <circle cx="110" cy="118" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.8" />
+    <circle cx="135" cy="118" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.8" />
+    <circle cx="160" cy="118" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.8" />
+    <circle cx="185" cy="118" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.8" />
+    <circle cx="210" cy="118" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.8" />
+    <circle cx="235" cy="118" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.8" />
+    <text x="370" y="31" font-size="15" fill="#aa3f21" font-weight="750" text-anchor="start">14</text>
+    <text x="374" y="54" font-size="15" fill="#456055" font-weight="750" text-anchor="start">6</text>
+    <text x="389" y="50" font-size="35" fill="#21342b" font-weight="670" text-anchor="start">C</text>
+    <text x="429" y="46" font-size="19" fill="#21342b" font-weight="680" text-anchor="start">Carbon-14</text>
+    <path d="M365 62 H690" fill="none" stroke="#92a99a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="369" y="86" font-size="14" fill="#21342b" font-weight="640" text-anchor="start">Protons</text>
+    <text x="369" y="123" font-size="14" fill="#21342b" font-weight="640" text-anchor="start">Neutrons</text>
+    <text x="663" y="86" font-size="16" fill="#345f50" font-weight="700" text-anchor="start" font-family="monospace">06</text>
+    <text x="663" y="123" font-size="16" fill="#3c6b7c" font-weight="700" text-anchor="start" font-family="monospace">08</text>
+    <circle cx="460" cy="81" r="6" fill="#345f50" stroke="none" stroke-width="1" />
+    <circle cx="485" cy="81" r="6" fill="#345f50" stroke="none" stroke-width="1" />
+    <circle cx="510" cy="81" r="6" fill="#345f50" stroke="none" stroke-width="1" />
+    <circle cx="535" cy="81" r="6" fill="#345f50" stroke="none" stroke-width="1" />
+    <circle cx="560" cy="81" r="6" fill="#345f50" stroke="none" stroke-width="1" />
+    <circle cx="585" cy="81" r="6" fill="#345f50" stroke="none" stroke-width="1" />
+    <circle cx="460" cy="118" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.8" />
+    <circle cx="485" cy="118" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.8" />
+    <circle cx="510" cy="118" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.8" />
+    <circle cx="535" cy="118" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.8" />
+    <circle cx="560" cy="118" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.8" />
+    <circle cx="585" cy="118" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.8" />
+    <circle cx="610" cy="118" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.8" />
+    <circle cx="635" cy="118" r="6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1.8" />
+    <path d="M351 18 V134" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="18" y="157" font-size="12" fill="#456055" font-weight="500" text-anchor="start">Markers show counts; their positions do not model the nucleus.</text>
   </g>
 </svg>

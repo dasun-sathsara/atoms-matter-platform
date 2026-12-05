@@ -1,28 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 178" role="img" aria-labelledby="title desc">
-  <title id="title">Three changes on a bench</title>
-  <desc id="desc">Ice melts into a puddle, water boils in a kettle, and a plunger presses sealed air.</desc>
-  <rect x="0" y="0" width="720" height="178" fill="#f2f5f2" stroke="none" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" role="img" aria-labelledby="title desc">
+  <title id="title">Three observations: ice melting, water boiling, and compression</title>
+  <desc id="desc">Meltwater collects under an ice cube. Bubbles rise through boiling water. A piston moves inward in a syringe whose tip is sealed.</desc>
+  <rect x="0" y="0" width="720" height="170" fill="#f8f7f0" stroke="none" stroke-width="1" />
   <g font-family="system-ui, sans-serif">
-    <rect x="16" y="14" width="220" height="150" fill="#ffffff" stroke="#b8cbc1" />
-    <text x="28" y="39" font-size="19" font-weight="675" text-anchor="start" fill="#203b39">Melting ice</text>
-    <text x="28" y="145" font-size="14" font-weight="500" text-anchor="start" fill="#203b39">Solid to liquid</text>
-    <rect x="249" y="14" width="220" height="150" fill="#ffffff" stroke="#b8cbc1" />
-    <text x="261" y="39" font-size="19" font-weight="675" text-anchor="start" fill="#203b39">Boiling water</text>
-    <text x="261" y="145" font-size="14" font-weight="500" text-anchor="start" fill="#203b39">Liquid to gas in the kettle</text>
-    <rect x="482" y="14" width="220" height="150" fill="#ffffff" stroke="#b8cbc1" />
-    <text x="494" y="39" font-size="19" font-weight="675" text-anchor="start" fill="#203b39">Sealed syringe</text>
-    <text x="494" y="145" font-size="14" font-weight="500" text-anchor="start" fill="#203b39">Less space for the air</text>
-    <path d="M47 123 H207" fill="none" stroke="#b8cbc1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M76 118 C62 126 150 134 166 118 C160 107 96 103 76 118" fill="#dcecf1" stroke="#487d99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M94 76 L110 65 L150 71 L148 103 L108 109 L96 99 Z" fill="#dcecf1" stroke="#487d99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M96 79 L110 86 L149 74 M110 86 V108" fill="none" stroke="#487d99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M289 123 H439" fill="none" stroke="#b8cbc1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M320 119 Q291 97 332 85 L347 78 L385 78 L410 87 L420 100 Q416 117 398 119 Z" fill="#d7ebe2" stroke="#28675d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M411 90 Q435 92 430 108 Q428 121 408 113 M345 78 Q351 63 377 67 L391 79" fill="none" stroke="#28675d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M323 86 Q303 77 307 71 Q313 67 325 73 M326 69 Q312 62 325 56" fill="none" stroke="#487d99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
-    <rect x="519" y="82" width="132" height="30" fill="#ffffff" stroke="#203b39" />
-    <rect x="519" y="82" width="12" height="30" fill="#d7ebe2" stroke="#203b39" />
-    <path d="M651 93 H674 V101 H651 M557 88 V106 M579 89 V102 M601 89 V103" fill="none" stroke="#28675d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M494 96 H516 M509 90 L516 96 L509 102" fill="none" stroke="#b67332" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="17" y="30" font-size="17" fill="#21342b" font-weight="700" text-anchor="start">Melting</text>
+    <text x="17" y="51" font-size="12" fill="#456055" font-weight="500" text-anchor="start" font-family="monospace">ICE → WATER</text>
+    <text x="253" y="30" font-size="17" fill="#21342b" font-weight="700" text-anchor="start">Boiling</text>
+    <text x="253" y="51" font-size="12" fill="#456055" font-weight="500" text-anchor="start" font-family="monospace">WATER → VAPOUR</text>
+    <text x="489" y="30" font-size="17" fill="#21342b" font-weight="700" text-anchor="start">Compression</text>
+    <text x="489" y="51" font-size="12" fill="#456055" font-weight="500" text-anchor="start" font-family="monospace">SEALED AIR</text>
+    <path d="M241 17 V151 M477 17 V151" fill="none" stroke="#92a99a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <g transform="translate(15 0)"><path d="M23 127 Q87 119 170 127 Q179 133 167 137 Q105 146 26 138 Q11 135 23 127" fill="#dbe8e6" stroke="#85a9af" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M32 138 H178" fill="none" stroke="#92a99a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M60 95 L88 80 L134 88 L137 117 L107 130 L63 120 Z" fill="#dbe8e6" stroke="#3c6b7c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M61 96 L106 103 L134 88 M106 103 L107 130 M88 80 L92 94" fill="none" stroke="#3c6b7c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M122 133 q15 4 26 1" fill="none" stroke="#85a9af" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M48 116 H21 V106" fill="none" stroke="#456055" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><text x="18" y="101" font-size="11" fill="#456055" font-weight="500" text-anchor="start">meltwater</text></g>
+    <g transform="translate(251 0)"><path d="M50 70 V125 Q50 141 65 142 H149 Q163 142 164 127 V70" fill="none" stroke="#21342b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M49 72 H173 L163 83 M51 107 Q78 101 109 107 T163 106 V125 Q163 141 148 141 H65 Q51 141 51 126 Z" fill="#dbe8e6" stroke="#3c6b7c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /><path d="M41 149 H176 M101 151 h24" fill="none" stroke="#aa3f21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><circle cx="84" cy="123" r="3" fill="none" stroke="#3c6b7c" stroke-width="1" /><circle cx="104" cy="115" r="4" fill="none" stroke="#3c6b7c" stroke-width="1" /><circle cx="122" cy="127" r="3.5" fill="none" stroke="#3c6b7c" stroke-width="1" /><circle cx="126" cy="100" r="3" fill="none" stroke="#3c6b7c" stroke-width="1" /><path d="M125 110 V84 H187" fill="none" stroke="#456055" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><text x="181" y="79" font-size="11" fill="#456055" font-weight="500" text-anchor="end">vapour</text><path d="M157 92 H162 M153 86 H162" fill="none" stroke="#85a9af" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <g transform="translate(487 0)"><rect x="45" y="89" width="129" height="37" fill="#fffdf7" stroke="#21342b" stroke-width="1.5" /><rect x="48" y="89" width="48" height="37" fill="#eef1e8" stroke="none" stroke-width="1" /><path d="M43 84 V131 M96 90 V125 M96 108 H19 M20 97 V119 M174 104 H195 V111 H174 M195 101 V114" fill="none" stroke="#21342b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M111 93 V100 M129 93 V102 M147 93 V100 M164 93 V102" fill="none" stroke="#92a99a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M24 76 l54 0 m-15.12 -8.64 L78 76 l-15.12 8.64" fill="none" stroke="#aa3f21" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /><path d="M195 115 V139 H143" fill="none" stroke="#456055" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><text x="142" y="150" font-size="11" fill="#456055" font-weight="500" text-anchor="start">sealed tip</text></g>
   </g>
 </svg>

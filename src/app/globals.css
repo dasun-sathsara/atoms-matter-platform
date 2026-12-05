@@ -15,9 +15,13 @@
   --state-success: #1b7a4a;
   --state-warning: #b45309;
   --state-error: #b91c1c;
-  --display: "Source Serif 4 Variable", Georgia, serif;
-  --body: "Source Sans 3 Variable", system-ui, sans-serif;
-  --mono: "JetBrains Mono Variable", monospace;
+  --display:
+    var(--font-geist-serif), "Noto Sans Sinhala", "Noto Sans Tamil", Georgia,
+    serif;
+  --body:
+    var(--font-geist-sans), "Noto Sans Sinhala", "Noto Sans Tamil", system-ui,
+    sans-serif;
+  --mono: var(--font-geist-mono), monospace;
   --line: 1px solid var(--border-default);
   --round: 4px;
   color-scheme: light;

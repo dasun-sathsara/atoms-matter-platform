@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 568" role="img" aria-labelledby="title desc">
+  <title id="title">Sodium chloride lattice</title>
+  <desc id="desc">An orthographic model of a 4 by 4 by 4 block of solid sodium chloride. Sodium ions and chloride ions alternate along all three directions. Lines guide the eye along the lattice axes.</desc>
+  <defs>
+    <radialGradient id="chloride" cx="34%" cy="25%" r="80%">
+      <stop offset="0" stop-color="#f6fbf3" />
+      <stop offset=".53" stop-color="#c5d9cd" />
+      <stop offset="1" stop-color="#719587" />
+    </radialGradient>
+    <radialGradient id="sodium" cx="33%" cy="27%" r="79%">
+      <stop offset="0" stop-color="#ffe4c6" />
+      <stop offset=".56" stop-color="#f4a169" />
+      <stop offset="1" stop-color="#c65126" />
+    </radialGradient>
+  </defs>
+  <g fill="none" stroke="#789183" stroke-width="1.45">
+    <path d="M329 308 387 329" opacity="0.34" />
+    <path d="M329 308 282 334" opacity="0.34" />
+    <path d="M329 308 329 242" opacity="0.34" />
+    <path d="M329 242 387 263" opacity="0.34" />
+    <path d="M329 242 282 268" opacity="0.34" />
+    <path d="M329 242 329 176" opacity="0.34" />
+    <path d="M329 176 387 197" opacity="0.34" />
+    <path d="M329 176 282 202" opacity="0.34" />
+    <path d="M329 176 329 110" opacity="0.34" />
+    <path d="M329 110 387 131" opacity="0.34" />
+    <path d="M329 110 282 136" opacity="0.34" />
+    <path d="M282 334 340 355" opacity="0.34" />
+    <path d="M282 334 236 360" opacity="0.34" />
+    <path d="M282 334 282 268" opacity="0.34" />
+    <path d="M282 268 340 289" opacity="0.34" />
+    <path d="M282 268 236 294" opacity="0.34" />
+    <path d="M282 268 282 202" opacity="0.34" />
+    <path d="M282 202 340 223" opacity="0.34" />
+    <path d="M282 202 236 228" opacity="0.34" />
+    <path d="M282 202 282 136" opacity="0.34" />
+    <path d="M282 136 340 157" opacity="0.34" />
+    <path d="M282 136 236 162" opacity="0.34" />
+    <path d="M236 360 293 381" opacity="0.34" />
+    <path d="M236 360 189 386" opacity="0.34" />
+    <path d="M236 360 236 294" opacity="0.34" />
+    <path d="M236 294 293 315" opacity="0.34" />
+    <path d="M236 294 189 320" opacity="0.34" />
+    <path d="M236 294 236 228" opacity="0.34" />
+    <path d="M236 228 293 249" opacity="0.34" />
+    <path d="M236 228 189 254" opacity="0.34" />
+    <path d="M236 228 236 162" opacity="0.34" />
+    <path d="M236 162 293 184" opacity="0.34" />
+    <path d="M236 162 189 189" opacity="0.34" />
+    <path d="M189 386 247 407" opacity="0.34" />
+    <path d="M189 386 189 320" opacity="0.34" />
+    <path d="M189 320 247 342" opacity="0.34" />
+    <path d="M189 320 189 254" opacity="0.34" />
+    <path d="M189 254 247 276" opacity="0.34" />
+    <path d="M189 254 189 189" opacity="0.34" />
+    <path d="M189 189 247 210" opacity="0.34" />
+    <path d="M387 329 444 350" opacity="0.34" />
+    <path d="M387 329 340 355" opacity="0.34" />
+    <path d="M387 329 387 263" opacity="0.34" />
+    <path d="M387 263 444 284" opacity="0.34" />
+    <path d="M387 263 340 289" opacity="0.34" />
+    <path d="M387 263 387 197" opacity="0.34" />
+    <path d="M387 197 444 218" opacity="0.34" />
+    <path d="M387 197 340 223" opacity="0.34" />
+    <path d="M387 197 387 131" opacity="0.34" />
+    <path d="M387 131 444 152" opacity="0.34" />
+    <path d="M387 131 340 157" opacity="0.34" />
+    <path d="M340 355 397 376" opacity="0.34" />
+    <path d="M340 355 293 381" opacity="0.34" />
+    <path d="M340 355 340 289" opacity="0.34" />
+    <path d="M340 289 397 310" opacity="0.21" />
+    <path d="M340 289 293 315" opacity="0.21" />
+    <path d="M340 289 340 223" opacity="0.21" />
+    <path d="M340 223 397 245" opacity="0.21" />
+    <path d="M340 223 293 249" opacity="0.21" />
+    <path d="M340 223 340 157" opacity="0.21" />
+    <path d="M340 157 397 179" opacity="0.34" />
+    <path d="M340 157 293 184" opacity="0.34" />
+    <path d="M293 381 351 403" opacity="0.34" />
+    <path d="M293 381 247 407" opacity="0.34" />
+    <path d="M293 381 293 315" opacity="0.34" />
+    <path d="M293 315 351 337" opacity="0.21" />
+    <path d="M293 315 247 342" opacity="0.21" />
+    <path d="M293 315 293 249" opacity="0.21" />
+    <path d="M293 249 351 271" opacity="0.21" />
+    <path d="M293 249 247 276" opacity="0.21" />
+    <path d="M293 249 293 184" opacity="0.21" />
+    <path d="M293 184 351 205" opacity="0.34" />
+    <path d="M293 184 247 210" opacity="0.34" />
+    <path d="M247 407 304 429" opacity="0.34" />
+    <path d="M247 407 247 342" opacity="0.34" />
+    <path d="M247 342 304 363" opacity="0.34" />
+    <path d="M247 342 247 276" opacity="0.34" />
+    <path d="M247 276 304 297" opacity="0.34" />
+    <path d="M247 276 247 210" opacity="0.34" />
+    <path d="M247 210 304 231" opacity="0.34" />
+    <path d="M444 350 502 371" opacity="0.34" />
+    <path d="M444 350 397 376" opacity="0.34" />
+    <path d="M444 350 444 284" opacity="0.34" />
+    <path d="M444 284 502 305" opacity="0.34" />
+    <path d="M444 284 397 310" opacity="0.34" />
+    <path d="M444 284 444 218" opacity="0.34" />
+    <path d="M444 218 502 240" opacity="0.34" />
+    <path d="M444 218 397 245" opacity="0.34" />
+    <path d="M444 218 444 152" opacity="0.34" />
+    <path d="M444 152 502 174" opacity="0.34" />
+    <path d="M444 152 397 179" opacity="0.34" />
+    <path d="M397 376 455 398" opacity="0.34" />
+    <path d="M397 376 351 403" opacity="0.34" />
+    <path d="M397 376 397 310" opacity="0.34" />
+    <path d="M397 310 455 332" opacity="0.21" />
+    <path d="M397 310 351 337" opacity="0.21" />
+    <path d="M397 310 397 245" opacity="0.21" />
+    <path d="M397 245 455 266" opacity="0.21" />
+    <path d="M397 245 351 271" opacity="0.21" />
+    <path d="M397 245 397 179" opacity="0.21" />
+    <path d="M397 179 455 200" opacity="0.34" />
+    <path d="M397 179 351 205" opacity="0.34" />
+    <path d="M351 403 408 424" opacity="0.34" />
+    <path d="M351 403 304 429" opacity="0.34" />
+    <path d="M351 403 351 337" opacity="0.34" />
+    <path d="M351 337 408 358" opacity="0.21" />
+    <path d="M351 337 304 363" opacity="0.21" />
+    <path d="M351 337 351 271" opacity="0.21" />
+    <path d="M351 271 408 292" opacity="0.21" />
+    <path d="M351 271 304 297" opacity="0.21" />
+    <path d="M351 271 351 205" opacity="0.21" />
+    <path d="M351 205 408 226" opacity="0.34" />
+    <path d="M351 205 304 231" opacity="0.34" />
+    <path d="M304 429 362 450" opacity="0.34" />
+    <path d="M304 429 304 363" opacity="0.34" />
+    <path d="M304 363 362 384" opacity="0.34" />
+    <path d="M304 363 304 297" opacity="0.34" />
+    <path d="M304 297 362 318" opacity="0.34" />
+    <path d="M304 297 304 231" opacity="0.34" />
+    <path d="M304 231 362 252" opacity="0.34" />
+    <path d="M502 371 455 398" opacity="0.34" />
+    <path d="M502 371 502 305" opacity="0.34" />
+    <path d="M502 305 455 332" opacity="0.34" />
+    <path d="M502 305 502 240" opacity="0.34" />
+    <path d="M502 240 455 266" opacity="0.34" />
+    <path d="M502 240 502 174" opacity="0.34" />
+    <path d="M502 174 455 200" opacity="0.34" />
+    <path d="M455 398 408 424" opacity="0.34" />
+    <path d="M455 398 455 332" opacity="0.34" />
+    <path d="M455 332 408 358" opacity="0.34" />
+    <path d="M455 332 455 266" opacity="0.34" />
+    <path d="M455 266 408 292" opacity="0.34" />
+    <path d="M455 266 455 200" opacity="0.34" />
+    <path d="M455 200 408 226" opacity="0.34" />
+    <path d="M408 424 362 450" opacity="0.34" />
+    <path d="M408 424 408 358" opacity="0.34" />
+    <path d="M408 358 362 384" opacity="0.34" />
+    <path d="M408 358 408 292" opacity="0.34" />
+    <path d="M408 292 362 318" opacity="0.34" />
+    <path d="M408 292 408 226" opacity="0.34" />
+    <path d="M408 226 362 252" opacity="0.34" />
+    <path d="M362 450 362 384" opacity="0.34" />
+    <path d="M362 384 362 318" opacity="0.34" />
+    <path d="M362 318 362 252" opacity="0.34" />
+  </g>
+  <g opacity=".88" fill="none" stroke="#5c7468" stroke-width="1.35">
+    <path d="M329 308 502 371" />
+    <path d="M329 308 189 386" />
+    <path d="M329 308 329 110" />
+    <path d="M329 110 502 174" />
+    <path d="M329 110 189 189" />
+    <path d="M189 386 362 450" />
+    <path d="M189 386 189 189" />
+    <path d="M189 189 362 252" />
+    <path d="M502 371 362 450" />
+    <path d="M502 371 502 174" />
+    <path d="M502 174 362 252" />
+    <path d="M362 450 362 252" />
+  </g>
+  <g stroke-width="1.2">
+    <circle cx="329" cy="308" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="329" cy="242" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="387" cy="329" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="282" cy="334" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="329" cy="176" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="387" cy="263" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="444" cy="350" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="282" cy="268" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="340" cy="355" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="329" cy="110" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="236" cy="360" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="387" cy="197" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="444" cy="284" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="282" cy="202" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="502" cy="371" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="340" cy="289" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="397" cy="376" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="236" cy="294" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="387" cy="131" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="293" cy="381" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="444" cy="218" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="282" cy="136" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="189" cy="386" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="502" cy="305" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="340" cy="223" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="397" cy="310" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="236" cy="228" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="455" cy="398" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="293" cy="315" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="444" cy="152" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="351" cy="403" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="189" cy="320" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="502" cy="240" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="340" cy="157" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="247" cy="407" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="397" cy="245" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="236" cy="162" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="455" cy="332" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="293" cy="249" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="351" cy="337" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="189" cy="254" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="502" cy="174" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="408" cy="424" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="247" cy="342" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="397" cy="179" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="304" cy="429" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="455" cy="266" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="293" cy="184" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="351" cy="271" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="189" cy="189" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="408" cy="358" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="247" cy="276" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="304" cy="363" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="455" cy="200" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="362" cy="450" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="351" cy="205" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="408" cy="292" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="247" cy="210" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="304" cy="297" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="362" cy="384" r="23" fill="url(#chloride)" stroke="#527568" />
+    <circle cx="408" cy="226" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="304" cy="231" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="362" cy="318" r="14.5" fill="url(#sodium)" stroke="#a14220" />
+    <circle cx="362" cy="252" r="23" fill="url(#chloride)" stroke="#527568" />
+  </g>
+</svg>

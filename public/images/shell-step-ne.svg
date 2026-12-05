@@ -1,28 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 232" role="img" aria-labelledby="title desc">
-  <title id="title">Neon shell model</title>
-  <desc id="desc">Neon has electron counts 2, 8 from the innermost level. The rings do not show paths.</desc>
-  <rect x="0" y="0" width="520" height="232" fill="#f2f5f2" stroke="none" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 232" role="img" aria-labelledby="title desc">
+  <title id="title">Neon electron shell occupancy</title>
+  <desc id="desc">The electron shell counts for neutral neon are 2, 8. The rings do not represent paths.</desc>
+  <rect x="0" y="0" width="720" height="232" fill="#f8f7f0" stroke="none" stroke-width="1" />
   <g font-family="system-ui, sans-serif">
-    <rect x="11" y="11" width="498" height="210" fill="#ffffff" stroke="#b8cbc1" />
-    <text x="198" y="55" font-size="25" font-weight="700" text-anchor="start" fill="#203b39">Neon</text>
-    <text x="198" y="84" font-size="14" font-weight="700" text-anchor="start" fill="#203b39">Occupied levels</text>
-    <circle cx="100" cy="122" r="17" fill="none" stroke="#b8cbc1" />
-    <text x="198" y="108" font-size="16" font-weight="500" text-anchor="start" fill="#203b39">K level</text>
-    <text x="306" y="108" font-size="15" font-weight="675" text-anchor="start" fill="#203b39">2 electrons</text>
-    <circle cx="100.0" cy="105.0" r="3.5" fill="#487d99" stroke="none" />
-    <circle cx="100.0" cy="139.0" r="3.5" fill="#487d99" stroke="none" />
-    <circle cx="100" cy="122" r="32" fill="none" stroke="#b8cbc1" />
-    <text x="198" y="130" font-size="16" font-weight="500" text-anchor="start" fill="#203b39">L level</text>
-    <text x="306" y="130" font-size="15" font-weight="675" text-anchor="start" fill="#203b39">8 electrons</text>
-    <circle cx="100.0" cy="90.0" r="3.5" fill="#487d99" stroke="none" />
-    <circle cx="122.6" cy="99.4" r="3.5" fill="#487d99" stroke="none" />
-    <circle cx="132.0" cy="122.0" r="3.5" fill="#487d99" stroke="none" />
-    <circle cx="122.6" cy="144.6" r="3.5" fill="#487d99" stroke="none" />
-    <circle cx="100.0" cy="154.0" r="3.5" fill="#487d99" stroke="none" />
-    <circle cx="77.4" cy="144.6" r="3.5" fill="#487d99" stroke="none" />
-    <circle cx="68.0" cy="122.0" r="3.5" fill="#487d99" stroke="none" />
-    <circle cx="77.4" cy="99.4" r="3.5" fill="#487d99" stroke="none" />
-    <circle cx="100" cy="122" r="9" fill="#b67332" stroke="none" />
-    <text x="27" y="208" font-size="13" font-weight="500" text-anchor="start" fill="#203b39">Levels are a counting model. Rings do not show electron paths.</text>
+    <text x="22" y="28" font-size="13" fill="#aa3f21" font-weight="600" text-anchor="start" font-family="monospace">NEUTRAL ATOM</text>
+    <text x="345" y="44" font-size="25" fill="#21342b" font-weight="685" text-anchor="start">Neon</text>
+    <text x="345" y="66" font-size="13" fill="#456055" font-weight="590" text-anchor="start">Shell occupancy</text>
+    <path d="M310 23 V201" fill="none" stroke="#92a99a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="158" cy="118" r="19" fill="none" stroke="#92a99a" stroke-width="1" />
+    <path d="M345 81 H681" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="345" y="98" font-size="15" fill="#456055" font-weight="700" text-anchor="start" font-family="monospace">K</text>
+    <text x="390" y="98" font-size="15" fill="#21342b" font-weight="600" text-anchor="start">2 electrons</text>
+    <circle cx="158" cy="118" r="38" fill="none" stroke="#92a99a" stroke-width="1" />
+    <path d="M345 106 H681" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="345" y="123" font-size="15" fill="#456055" font-weight="700" text-anchor="start" font-family="monospace">L</text>
+    <text x="390" y="123" font-size="15" fill="#21342b" font-weight="600" text-anchor="start">8 electrons</text>
+    <circle cx="176.25" cy="123.3" r="4.4" fill="#345f50" stroke="#fffdf7" stroke-width="1.2" />
+    <circle cx="139.75" cy="112.7" r="4.4" fill="#345f50" stroke="#fffdf7" stroke-width="1.2" />
+    <circle cx="188.74" cy="140.34" r="4.4" fill="#345f50" stroke="#fffdf7" stroke-width="1.2" />
+    <circle cx="163.94" cy="155.53" r="4.4" fill="#345f50" stroke="#fffdf7" stroke-width="1.2" />
+    <circle cx="135.66" cy="148.74" r="4.4" fill="#345f50" stroke="#fffdf7" stroke-width="1.2" />
+    <circle cx="120.47" cy="123.94" r="4.4" fill="#345f50" stroke="#fffdf7" stroke-width="1.2" />
+    <circle cx="127.26" cy="95.66" r="4.4" fill="#345f50" stroke="#fffdf7" stroke-width="1.2" />
+    <circle cx="152.06" cy="80.47" r="4.4" fill="#345f50" stroke="#fffdf7" stroke-width="1.2" />
+    <circle cx="180.34" cy="87.26" r="4.4" fill="#345f50" stroke="#fffdf7" stroke-width="1.2" />
+    <circle cx="195.53" cy="112.06" r="4.4" fill="#345f50" stroke="#fffdf7" stroke-width="1.2" />
+    <circle cx="158" cy="118" r="8" fill="#c77855" stroke="#aa3f21" stroke-width="1" />
+    <text x="345" y="193" font-size="16" fill="#aa3f21" font-weight="700" text-anchor="start" font-family="monospace">2, 8</text>
+    <text x="22" y="220" font-size="12" fill="#456055" font-weight="500" text-anchor="start">Rings mark energy levels. They are not electron paths.</text>
   </g>
 </svg>

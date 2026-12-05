@@ -20,13 +20,16 @@ import {
   useCourse,
 } from "@/lib/storage/store";
 import { Brand } from "./chrome";
+import { useFragmentTarget } from "./fragment-target";
 
 const helpers = [
   "English only",
   "English + Sinhala",
   "English + Tamil",
 ] as const;
+const authAnchors = ["examiner-preview"];
 export function AuthPage({ signup = false }: { signup?: boolean }) {
+  useFragmentTarget(authAnchors);
   const router = useRouter();
   const profiles = useCourse((state) => state.profiles);
   const [error, setError] = useState("");
@@ -180,6 +183,7 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
               <Button
                 variant="bare"
                 className="profile-choice"
+                id="examiner-preview"
                 aria-label="Start examiner tour"
                 aria-describedby="profile-examiner-help"
                 type="button"

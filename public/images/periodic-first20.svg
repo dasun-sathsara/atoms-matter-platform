@@ -1,87 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 273" role="img" aria-labelledby="title desc">
-  <title id="title">First twenty elements</title>
-  <desc id="desc">Table with period rows and main group columns. Helium is in period 1 and group 18. Boron and silicon are metalloids.</desc>
-  <rect x="0" y="0" width="720" height="273" fill="#f2f5f2" stroke="none" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 249" role="img" aria-labelledby="title desc">
+  <title id="title">First twenty elements in their main-group columns</title>
+  <desc id="desc">An excerpt from the first four periods. Helium is in Group 18. Boron and silicon are metalloids.</desc>
+  <rect x="0" y="0" width="720" height="249" fill="#f8f7f0" stroke="none" stroke-width="1" />
   <g font-family="system-ui, sans-serif">
-    <text x="20" y="29" font-size="14" font-weight="670" text-anchor="start" fill="#203b39">Period</text>
-    <text x="93" y="29" font-size="14" font-weight="670" text-anchor="start" fill="#203b39">IUPAC main group</text>
-    <text x="107" y="54" font-size="15" font-weight="700" text-anchor="middle" fill="#203b39">1</text>
-    <text x="181" y="54" font-size="15" font-weight="700" text-anchor="middle" fill="#203b39">2</text>
-    <text x="255" y="54" font-size="15" font-weight="700" text-anchor="middle" fill="#203b39">13</text>
-    <text x="329" y="54" font-size="15" font-weight="700" text-anchor="middle" fill="#203b39">14</text>
-    <text x="403" y="54" font-size="15" font-weight="700" text-anchor="middle" fill="#203b39">15</text>
-    <text x="477" y="54" font-size="15" font-weight="700" text-anchor="middle" fill="#203b39">16</text>
-    <text x="551" y="54" font-size="15" font-weight="700" text-anchor="middle" fill="#203b39">17</text>
-    <text x="625" y="54" font-size="15" font-weight="700" text-anchor="middle" fill="#203b39">18</text>
-    <text x="40" y="89" font-size="17" font-weight="700" text-anchor="middle" fill="#203b39">1</text>
-    <rect x="75" y="65" width="64" height="36" fill="#d7ebe2" stroke="#b8cbc1" />
-    <text x="81" y="77" font-size="10" font-weight="500" text-anchor="start" fill="#203b39">1</text>
-    <text x="109" y="92" font-size="19" font-weight="700" text-anchor="middle" fill="#203b39">H</text>
-    <rect x="593" y="65" width="64" height="36" fill="#d7ebe2" stroke="#28675d" />
-    <text x="599" y="77" font-size="10" font-weight="500" text-anchor="start" fill="#203b39">2</text>
-    <text x="627" y="92" font-size="19" font-weight="700" text-anchor="middle" fill="#203b39">He</text>
-    <text x="40" y="131" font-size="17" font-weight="700" text-anchor="middle" fill="#203b39">2</text>
-    <rect x="75" y="107" width="64" height="36" fill="#dcecf1" stroke="#b8cbc1" />
-    <text x="81" y="119" font-size="10" font-weight="500" text-anchor="start" fill="#203b39">3</text>
-    <text x="109" y="134" font-size="19" font-weight="700" text-anchor="middle" fill="#203b39">Li</text>
-    <rect x="149" y="107" width="64" height="36" fill="#dcecf1" stroke="#b8cbc1" />
-    <text x="155" y="119" font-size="10" font-weight="500" text-anchor="start" fill="#203b39">4</text>
-    <text x="183" y="134" font-size="19" font-weight="700" text-anchor="middle" fill="#203b39">Be</text>
-    <rect x="223" y="107" width="64" height="36" fill="#f4e6ce" stroke="#b8cbc1" />
-    <text x="229" y="119" font-size="10" font-weight="500" text-anchor="start" fill="#203b39">5</text>
-    <text x="257" y="134" font-size="19" font-weight="700" text-anchor="middle" fill="#203b39">B</text>
-    <rect x="297" y="107" width="64" height="36" fill="#d7ebe2" stroke="#b8cbc1" />
-    <text x="303" y="119" font-size="10" font-weight="500" text-anchor="start" fill="#203b39">6</text>
-    <text x="331" y="134" font-size="19" font-weight="700" text-anchor="middle" fill="#203b39">C</text>
-    <rect x="371" y="107" width="64" height="36" fill="#d7ebe2" stroke="#b8cbc1" />
-    <text x="377" y="119" font-size="10" font-weight="500" text-anchor="start" fill="#203b39">7</text>
-    <text x="405" y="134" font-size="19" font-weight="700" text-anchor="middle" fill="#203b39">N</text>
-    <rect x="445" y="107" width="64" height="36" fill="#d7ebe2" stroke="#b8cbc1" />
-    <text x="451" y="119" font-size="10" font-weight="500" text-anchor="start" fill="#203b39">8</text>
-    <text x="479" y="134" font-size="19" font-weight="700" text-anchor="middle" fill="#203b39">O</text>
-    <rect x="519" y="107" width="64" height="36" fill="#d7ebe2" stroke="#b8cbc1" />
-    <text x="525" y="119" font-size="10" font-weight="500" text-anchor="start" fill="#203b39">9</text>
-    <text x="553" y="134" font-size="19" font-weight="700" text-anchor="middle" fill="#203b39">F</text>
-    <rect x="593" y="107" width="64" height="36" fill="#d7ebe2" stroke="#b8cbc1" />
-    <text x="599" y="119" font-size="10" font-weight="500" text-anchor="start" fill="#203b39">10</text>
-    <text x="627" y="134" font-size="19" font-weight="700" text-anchor="middle" fill="#203b39">Ne</text>
-    <text x="40" y="173" font-size="17" font-weight="700" text-anchor="middle" fill="#203b39">3</text>
-    <rect x="75" y="149" width="64" height="36" fill="#dcecf1" stroke="#b8cbc1" />
-    <text x="81" y="161" font-size="10" font-weight="500" text-anchor="start" fill="#203b39">11</text>
-    <text x="109" y="176" font-size="19" font-weight="700" text-anchor="middle" fill="#203b39">Na</text>
-    <rect x="149" y="149" width="64" height="36" fill="#dcecf1" stroke="#b8cbc1" />
-    <text x="155" y="161" font-size="10" font-weight="500" text-anchor="start" fill="#203b39">12</text>
-    <text x="183" y="176" font-size="19" font-weight="700" text-anchor="middle" fill="#203b39">Mg</text>
-    <rect x="223" y="149" width="64" height="36" fill="#dcecf1" stroke="#b8cbc1" />
-    <text x="229" y="161" font-size="10" font-weight="500" text-anchor="start" fill="#203b39">13</text>
-    <text x="257" y="176" font-size="19" font-weight="700" text-anchor="middle" fill="#203b39">Al</text>
-    <rect x="297" y="149" width="64" height="36" fill="#f4e6ce" stroke="#b8cbc1" />
-    <text x="303" y="161" font-size="10" font-weight="500" text-anchor="start" fill="#203b39">14</text>
-    <text x="331" y="176" font-size="19" font-weight="700" text-anchor="middle" fill="#203b39">Si</text>
-    <rect x="371" y="149" width="64" height="36" fill="#d7ebe2" stroke="#b8cbc1" />
-    <text x="377" y="161" font-size="10" font-weight="500" text-anchor="start" fill="#203b39">15</text>
-    <text x="405" y="176" font-size="19" font-weight="700" text-anchor="middle" fill="#203b39">P</text>
-    <rect x="445" y="149" width="64" height="36" fill="#d7ebe2" stroke="#b8cbc1" />
-    <text x="451" y="161" font-size="10" font-weight="500" text-anchor="start" fill="#203b39">16</text>
-    <text x="479" y="176" font-size="19" font-weight="700" text-anchor="middle" fill="#203b39">S</text>
-    <rect x="519" y="149" width="64" height="36" fill="#d7ebe2" stroke="#b8cbc1" />
-    <text x="525" y="161" font-size="10" font-weight="500" text-anchor="start" fill="#203b39">17</text>
-    <text x="553" y="176" font-size="19" font-weight="700" text-anchor="middle" fill="#203b39">Cl</text>
-    <rect x="593" y="149" width="64" height="36" fill="#d7ebe2" stroke="#b8cbc1" />
-    <text x="599" y="161" font-size="10" font-weight="500" text-anchor="start" fill="#203b39">18</text>
-    <text x="627" y="176" font-size="19" font-weight="700" text-anchor="middle" fill="#203b39">Ar</text>
-    <text x="40" y="215" font-size="17" font-weight="700" text-anchor="middle" fill="#203b39">4</text>
-    <rect x="75" y="191" width="64" height="36" fill="#dcecf1" stroke="#b8cbc1" />
-    <text x="81" y="203" font-size="10" font-weight="500" text-anchor="start" fill="#203b39">19</text>
-    <text x="109" y="218" font-size="19" font-weight="700" text-anchor="middle" fill="#203b39">K</text>
-    <rect x="149" y="191" width="64" height="36" fill="#dcecf1" stroke="#b8cbc1" />
-    <text x="155" y="203" font-size="10" font-weight="500" text-anchor="start" fill="#203b39">20</text>
-    <text x="183" y="218" font-size="19" font-weight="700" text-anchor="middle" fill="#203b39">Ca</text>
-    <rect x="75" y="244" width="17" height="14" fill="#dcecf1" stroke="#b8cbc1" />
-    <text x="98" y="257" font-size="14" font-weight="500" text-anchor="start" fill="#203b39">Metal</text>
-    <rect x="211" y="244" width="17" height="14" fill="#f4e6ce" stroke="#b8cbc1" />
-    <text x="234" y="257" font-size="14" font-weight="500" text-anchor="start" fill="#203b39">Metalloid</text>
-    <rect x="347" y="244" width="17" height="14" fill="#d7ebe2" stroke="#b8cbc1" />
-    <text x="370" y="257" font-size="14" font-weight="500" text-anchor="start" fill="#203b39">Non-metal</text>
+    <text x="19" y="24" font-size="11" fill="#456055" font-weight="650" text-anchor="start" font-family="monospace">PERIOD</text>
+    <text x="96" y="24" font-size="12" fill="#aa3f21" font-weight="650" text-anchor="start" font-family="monospace">MAIN GROUPS SHOWN</text>
+    <text x="117" y="49" font-size="14" fill="#21342b" font-weight="700" text-anchor="middle" font-family="monospace">1</text>
+    <text x="191" y="49" font-size="14" fill="#21342b" font-weight="700" text-anchor="middle" font-family="monospace">2</text>
+    <text x="265" y="49" font-size="14" fill="#21342b" font-weight="700" text-anchor="middle" font-family="monospace">13</text>
+    <text x="339" y="49" font-size="14" fill="#21342b" font-weight="700" text-anchor="middle" font-family="monospace">14</text>
+    <text x="413" y="49" font-size="14" fill="#21342b" font-weight="700" text-anchor="middle" font-family="monospace">15</text>
+    <text x="487" y="49" font-size="14" fill="#21342b" font-weight="700" text-anchor="middle" font-family="monospace">16</text>
+    <text x="561" y="49" font-size="14" fill="#21342b" font-weight="700" text-anchor="middle" font-family="monospace">17</text>
+    <text x="635" y="49" font-size="14" fill="#21342b" font-weight="700" text-anchor="middle" font-family="monospace">18</text>
+    <text x="41" y="83" font-size="16" fill="#21342b" font-weight="650" text-anchor="middle" font-family="monospace">1</text>
+    <rect x="85" y="56" width="65" height="36" fill="#e1ebe0" stroke="#92a99a" stroke-width="1" />
+    <text x="91" y="68" font-size="9" fill="#456055" font-weight="650" text-anchor="start" font-family="monospace">1</text>
+    <text x="120" y="83" font-size="18" fill="#21342b" font-weight="700" text-anchor="middle">H</text>
+    <rect x="603" y="56" width="65" height="36" fill="#e1ebe0" stroke="#345f50" stroke-width="1.5" />
+    <text x="609" y="68" font-size="9" fill="#456055" font-weight="650" text-anchor="start" font-family="monospace">2</text>
+    <text x="638" y="83" font-size="18" fill="#21342b" font-weight="700" text-anchor="middle">He</text>
+    <text x="41" y="123" font-size="16" fill="#21342b" font-weight="650" text-anchor="middle" font-family="monospace">2</text>
+    <rect x="85" y="96" width="65" height="36" fill="#e4e9ef" stroke="#92a99a" stroke-width="1" />
+    <text x="91" y="108" font-size="9" fill="#456055" font-weight="650" text-anchor="start" font-family="monospace">3</text>
+    <text x="120" y="123" font-size="18" fill="#21342b" font-weight="700" text-anchor="middle">Li</text>
+    <rect x="159" y="96" width="65" height="36" fill="#e4e9ef" stroke="#92a99a" stroke-width="1" />
+    <text x="165" y="108" font-size="9" fill="#456055" font-weight="650" text-anchor="start" font-family="monospace">4</text>
+    <text x="194" y="123" font-size="18" fill="#21342b" font-weight="700" text-anchor="middle">Be</text>
+    <rect x="233" y="96" width="65" height="36" fill="#f0d9c7" stroke="#92a99a" stroke-width="1" />
+    <text x="239" y="108" font-size="9" fill="#456055" font-weight="650" text-anchor="start" font-family="monospace">5</text>
+    <text x="268" y="123" font-size="18" fill="#21342b" font-weight="700" text-anchor="middle">B</text>
+    <rect x="307" y="96" width="65" height="36" fill="#e1ebe0" stroke="#92a99a" stroke-width="1" />
+    <text x="313" y="108" font-size="9" fill="#456055" font-weight="650" text-anchor="start" font-family="monospace">6</text>
+    <text x="342" y="123" font-size="18" fill="#21342b" font-weight="700" text-anchor="middle">C</text>
+    <rect x="381" y="96" width="65" height="36" fill="#e1ebe0" stroke="#92a99a" stroke-width="1" />
+    <text x="387" y="108" font-size="9" fill="#456055" font-weight="650" text-anchor="start" font-family="monospace">7</text>
+    <text x="416" y="123" font-size="18" fill="#21342b" font-weight="700" text-anchor="middle">N</text>
+    <rect x="455" y="96" width="65" height="36" fill="#e1ebe0" stroke="#92a99a" stroke-width="1" />
+    <text x="461" y="108" font-size="9" fill="#456055" font-weight="650" text-anchor="start" font-family="monospace">8</text>
+    <text x="490" y="123" font-size="18" fill="#21342b" font-weight="700" text-anchor="middle">O</text>
+    <rect x="529" y="96" width="65" height="36" fill="#e1ebe0" stroke="#92a99a" stroke-width="1" />
+    <text x="535" y="108" font-size="9" fill="#456055" font-weight="650" text-anchor="start" font-family="monospace">9</text>
+    <text x="564" y="123" font-size="18" fill="#21342b" font-weight="700" text-anchor="middle">F</text>
+    <rect x="603" y="96" width="65" height="36" fill="#e1ebe0" stroke="#92a99a" stroke-width="1" />
+    <text x="609" y="108" font-size="9" fill="#456055" font-weight="650" text-anchor="start" font-family="monospace">10</text>
+    <text x="638" y="123" font-size="18" fill="#21342b" font-weight="700" text-anchor="middle">Ne</text>
+    <text x="41" y="163" font-size="16" fill="#21342b" font-weight="650" text-anchor="middle" font-family="monospace">3</text>
+    <rect x="85" y="136" width="65" height="36" fill="#e4e9ef" stroke="#92a99a" stroke-width="1" />
+    <text x="91" y="148" font-size="9" fill="#456055" font-weight="650" text-anchor="start" font-family="monospace">11</text>
+    <text x="120" y="163" font-size="18" fill="#21342b" font-weight="700" text-anchor="middle">Na</text>
+    <rect x="159" y="136" width="65" height="36" fill="#e4e9ef" stroke="#92a99a" stroke-width="1" />
+    <text x="165" y="148" font-size="9" fill="#456055" font-weight="650" text-anchor="start" font-family="monospace">12</text>
+    <text x="194" y="163" font-size="18" fill="#21342b" font-weight="700" text-anchor="middle">Mg</text>
+    <rect x="233" y="136" width="65" height="36" fill="#e4e9ef" stroke="#92a99a" stroke-width="1" />
+    <text x="239" y="148" font-size="9" fill="#456055" font-weight="650" text-anchor="start" font-family="monospace">13</text>
+    <text x="268" y="163" font-size="18" fill="#21342b" font-weight="700" text-anchor="middle">Al</text>
+    <rect x="307" y="136" width="65" height="36" fill="#f0d9c7" stroke="#92a99a" stroke-width="1" />
+    <text x="313" y="148" font-size="9" fill="#456055" font-weight="650" text-anchor="start" font-family="monospace">14</text>
+    <text x="342" y="163" font-size="18" fill="#21342b" font-weight="700" text-anchor="middle">Si</text>
+    <rect x="381" y="136" width="65" height="36" fill="#e1ebe0" stroke="#92a99a" stroke-width="1" />
+    <text x="387" y="148" font-size="9" fill="#456055" font-weight="650" text-anchor="start" font-family="monospace">15</text>
+    <text x="416" y="163" font-size="18" fill="#21342b" font-weight="700" text-anchor="middle">P</text>
+    <rect x="455" y="136" width="65" height="36" fill="#e1ebe0" stroke="#92a99a" stroke-width="1" />
+    <text x="461" y="148" font-size="9" fill="#456055" font-weight="650" text-anchor="start" font-family="monospace">16</text>
+    <text x="490" y="163" font-size="18" fill="#21342b" font-weight="700" text-anchor="middle">S</text>
+    <rect x="529" y="136" width="65" height="36" fill="#e1ebe0" stroke="#92a99a" stroke-width="1" />
+    <text x="535" y="148" font-size="9" fill="#456055" font-weight="650" text-anchor="start" font-family="monospace">17</text>
+    <text x="564" y="163" font-size="18" fill="#21342b" font-weight="700" text-anchor="middle">Cl</text>
+    <rect x="603" y="136" width="65" height="36" fill="#e1ebe0" stroke="#92a99a" stroke-width="1" />
+    <text x="609" y="148" font-size="9" fill="#456055" font-weight="650" text-anchor="start" font-family="monospace">18</text>
+    <text x="638" y="163" font-size="18" fill="#21342b" font-weight="700" text-anchor="middle">Ar</text>
+    <text x="41" y="203" font-size="16" fill="#21342b" font-weight="650" text-anchor="middle" font-family="monospace">4</text>
+    <rect x="85" y="176" width="65" height="36" fill="#e4e9ef" stroke="#92a99a" stroke-width="1" />
+    <text x="91" y="188" font-size="9" fill="#456055" font-weight="650" text-anchor="start" font-family="monospace">19</text>
+    <text x="120" y="203" font-size="18" fill="#21342b" font-weight="700" text-anchor="middle">K</text>
+    <rect x="159" y="176" width="65" height="36" fill="#e4e9ef" stroke="#92a99a" stroke-width="1" />
+    <text x="165" y="188" font-size="9" fill="#456055" font-weight="650" text-anchor="start" font-family="monospace">20</text>
+    <text x="194" y="203" font-size="18" fill="#21342b" font-weight="700" text-anchor="middle">Ca</text>
+    <rect x="85" y="223" width="16" height="13" fill="#e4e9ef" stroke="#92a99a" stroke-width="1" />
+    <text x="108" y="234" font-size="13" fill="#456055" font-weight="550" text-anchor="start">Metal</text>
+    <rect x="220" y="223" width="16" height="13" fill="#f0d9c7" stroke="#92a99a" stroke-width="1" />
+    <text x="243" y="234" font-size="13" fill="#456055" font-weight="550" text-anchor="start">Metalloid</text>
+    <rect x="355" y="223" width="16" height="13" fill="#e1ebe0" stroke="#92a99a" stroke-width="1" />
+    <text x="378" y="234" font-size="13" fill="#456055" font-weight="550" text-anchor="start">Non-Metal</text>
   </g>
 </svg>

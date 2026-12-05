@@ -1,83 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" role="img" aria-labelledby="title desc">
-  <title id="title">Transfer, lattice and two shared-pair diagrams</title>
-  <desc id="desc">Sodium transfers one electron to chlorine. Their ions form a repeating lattice. Water has two shared and two unshared pairs at oxygen. Methane has four shared pairs.</desc>
-  <rect x="0" y="0" width="720" height="352" fill="#f2f5f2" stroke="none" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" role="img" aria-labelledby="title desc">
+  <title id="title">Electron transfer and shared electron pairs</title>
+  <desc id="desc">One electron transfers from sodium to chlorine, creating two oppositely charged ions. The ions alternate in a repeating lattice. Water shows two shared pairs and two unshared pairs; methane shows four shared pairs.</desc>
+  <rect x="0" y="0" width="720" height="310" fill="#f8f7f0" stroke="none" stroke-width="1" />
   <g font-family="system-ui, sans-serif">
-    <rect x="13" y="14" width="346" height="116" fill="#ffffff" stroke="#b8cbc1" />
-    <rect x="370" y="14" width="337" height="116" fill="#ffffff" stroke="#b8cbc1" />
-    <rect x="13" y="141" width="346" height="196" fill="#ffffff" stroke="#b8cbc1" />
-    <rect x="370" y="141" width="337" height="196" fill="#ffffff" stroke="#b8cbc1" />
-    <text x="27" y="42" font-size="19" font-weight="700" text-anchor="start" fill="#203b39">1  Before transfer</text>
-    <text x="384" y="42" font-size="19" font-weight="700" text-anchor="start" fill="#203b39">2  After transfer</text>
-    <text x="27" y="77" font-size="17" font-weight="590" text-anchor="start" fill="#203b39">Na  2, 8, 1    +    Cl  2, 8, 7</text>
-    <text x="384" y="77" font-size="17" font-weight="590" text-anchor="start" fill="#203b39">Na⁺  2, 8    +    Cl⁻  2, 8, 8</text>
-    <text x="27" y="108" font-size="15" font-weight="500" text-anchor="start" fill="#203b39">Transfer one outer electron.</text>
-    <text x="384" y="108" font-size="15" font-weight="500" text-anchor="start" fill="#203b39">The charges are opposite.</text>
-    <text x="27" y="171" font-size="19" font-weight="700" text-anchor="start" fill="#203b39">3  Repeating lattice slice</text>
-    <circle cx="63" cy="213" r="16" fill="#f4e6ce" stroke="#b67332" />
-    <text x="63" y="218" font-size="13" font-weight="690" text-anchor="middle" fill="#203b39">Na⁺</text>
-    <circle cx="107" cy="213" r="16" fill="#d7ebe2" stroke="#28675d" />
-    <text x="107" y="218" font-size="13" font-weight="690" text-anchor="middle" fill="#203b39">Cl⁻</text>
-    <circle cx="151" cy="213" r="16" fill="#f4e6ce" stroke="#b67332" />
-    <text x="151" y="218" font-size="13" font-weight="690" text-anchor="middle" fill="#203b39">Na⁺</text>
-    <circle cx="195" cy="213" r="16" fill="#d7ebe2" stroke="#28675d" />
-    <text x="195" y="218" font-size="13" font-weight="690" text-anchor="middle" fill="#203b39">Cl⁻</text>
-    <circle cx="239" cy="213" r="16" fill="#f4e6ce" stroke="#b67332" />
-    <text x="239" y="218" font-size="13" font-weight="690" text-anchor="middle" fill="#203b39">Na⁺</text>
-    <circle cx="63" cy="257" r="16" fill="#d7ebe2" stroke="#28675d" />
-    <text x="63" y="262" font-size="13" font-weight="690" text-anchor="middle" fill="#203b39">Cl⁻</text>
-    <circle cx="107" cy="257" r="16" fill="#f4e6ce" stroke="#b67332" />
-    <text x="107" y="262" font-size="13" font-weight="690" text-anchor="middle" fill="#203b39">Na⁺</text>
-    <circle cx="151" cy="257" r="16" fill="#d7ebe2" stroke="#28675d" />
-    <text x="151" y="262" font-size="13" font-weight="690" text-anchor="middle" fill="#203b39">Cl⁻</text>
-    <circle cx="195" cy="257" r="16" fill="#f4e6ce" stroke="#b67332" />
-    <text x="195" y="262" font-size="13" font-weight="690" text-anchor="middle" fill="#203b39">Na⁺</text>
-    <circle cx="239" cy="257" r="16" fill="#d7ebe2" stroke="#28675d" />
-    <text x="239" y="262" font-size="13" font-weight="690" text-anchor="middle" fill="#203b39">Cl⁻</text>
-    <circle cx="63" cy="301" r="16" fill="#f4e6ce" stroke="#b67332" />
-    <text x="63" y="306" font-size="13" font-weight="690" text-anchor="middle" fill="#203b39">Na⁺</text>
-    <circle cx="107" cy="301" r="16" fill="#d7ebe2" stroke="#28675d" />
-    <text x="107" y="306" font-size="13" font-weight="690" text-anchor="middle" fill="#203b39">Cl⁻</text>
-    <circle cx="151" cy="301" r="16" fill="#f4e6ce" stroke="#b67332" />
-    <text x="151" y="306" font-size="13" font-weight="690" text-anchor="middle" fill="#203b39">Na⁺</text>
-    <circle cx="195" cy="301" r="16" fill="#d7ebe2" stroke="#28675d" />
-    <text x="195" y="306" font-size="13" font-weight="690" text-anchor="middle" fill="#203b39">Cl⁻</text>
-    <circle cx="239" cy="301" r="16" fill="#f4e6ce" stroke="#b67332" />
-    <text x="239" y="306" font-size="13" font-weight="690" text-anchor="middle" fill="#203b39">Na⁺</text>
-    <text x="384" y="171" font-size="19" font-weight="700" text-anchor="start" fill="#203b39">4  Shared pairs, shown flat</text>
-    <circle cx="458" cy="244" r="17" fill="#f4e6ce" stroke="#b67332" />
-    <text x="458" y="249" font-size="15" font-weight="700" text-anchor="middle" fill="#203b39">O</text>
-    <circle cx="406" cy="287.68" r="11" fill="#dcecf1" stroke="#487d99" />
-    <text x="406" y="291.68" font-size="11" font-weight="700" text-anchor="middle" fill="#203b39">H</text>
-    <circle cx="428.96000000000004" cy="263.2768" r="2.2" fill="#28675d" stroke="none" />
-    <path d="M432.0 267.2768 l4 4 m-4 0 4-4" fill="none" stroke="#285374" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="510" cy="287.68" r="11" fill="#dcecf1" stroke="#487d99" />
-    <text x="510" y="291.68" font-size="11" font-weight="700" text-anchor="middle" fill="#203b39">H</text>
-    <circle cx="482.0" cy="269.2768" r="2.2" fill="#28675d" stroke="none" />
-    <path d="M485.03999999999996 261.2768 l4 4 m-4 0 4-4" fill="none" stroke="#285374" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="446" cy="222" r="2.3" fill="#28675d" stroke="none" />
-    <circle cx="440" cy="225" r="2.3" fill="#28675d" stroke="none" />
-    <circle cx="470" cy="222" r="2.3" fill="#28675d" stroke="none" />
-    <circle cx="476" cy="225" r="2.3" fill="#28675d" stroke="none" />
-    <circle cx="624" cy="244" r="17" fill="#f4e6ce" stroke="#b67332" />
-    <text x="624" y="249" font-size="15" font-weight="700" text-anchor="middle" fill="#203b39">C</text>
-    <circle cx="575" cy="244" r="11" fill="#dcecf1" stroke="#487d99" />
-    <text x="575" y="248" font-size="11" font-weight="700" text-anchor="middle" fill="#203b39">H</text>
-    <circle cx="599.01" cy="241.0" r="2.2" fill="#28675d" stroke="none" />
-    <path d="M597.01 245.0 l4 4 m-4 0 4-4" fill="none" stroke="#285374" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="673" cy="244" r="11" fill="#dcecf1" stroke="#487d99" />
-    <text x="673" y="248" font-size="11" font-weight="700" text-anchor="middle" fill="#203b39">H</text>
-    <circle cx="648.99" cy="247.0" r="2.2" fill="#28675d" stroke="none" />
-    <path d="M646.99 239.0 l4 4 m-4 0 4-4" fill="none" stroke="#285374" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="624" cy="195" r="11" fill="#dcecf1" stroke="#487d99" />
-    <text x="624" y="199" font-size="11" font-weight="700" text-anchor="middle" fill="#203b39">H</text>
-    <circle cx="627.0" cy="219.01" r="2.2" fill="#28675d" stroke="none" />
-    <path d="M619.0 217.01 l4 4 m-4 0 4-4" fill="none" stroke="#285374" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="624" cy="293" r="11" fill="#dcecf1" stroke="#487d99" />
-    <text x="624" y="297" font-size="11" font-weight="700" text-anchor="middle" fill="#203b39">H</text>
-    <circle cx="621.0" cy="268.99" r="2.2" fill="#28675d" stroke="none" />
-    <path d="M625.0 266.99 l4 4 m-4 0 4-4" fill="none" stroke="#285374" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-    <text x="458" y="321" font-size="15" font-weight="650" text-anchor="middle" fill="#203b39">Water</text>
-    <text x="624" y="321" font-size="15" font-weight="650" text-anchor="middle" fill="#203b39">Methane</text>
+    <text x="16" y="30" font-size="17" fill="#21342b" font-weight="700" text-anchor="start">Electron transfer</text>
+    <text x="16" y="51" font-size="12" fill="#456055" font-weight="500" text-anchor="start" font-family="monospace">NEUTRAL ATOMS → IONS</text>
+    <text x="16" y="79" font-size="17" fill="#21342b" font-weight="660" text-anchor="start" font-family="monospace">Na   2, 8, 1</text>
+    <text x="16" y="108" font-size="17" fill="#21342b" font-weight="660" text-anchor="start" font-family="monospace">Cl   2, 8, 7</text>
+    <path d="M144 81 l26 0 m-7.28 -4.16 L170 81 l-7.28 4.16" fill="none" stroke="#aa3f21" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="185" y="79" font-size="17" fill="#21342b" font-weight="660" text-anchor="start" font-family="monospace">Na⁺  2, 8</text>
+    <text x="185" y="108" font-size="17" fill="#21342b" font-weight="660" text-anchor="start" font-family="monospace">Cl⁻  2, 8, 8</text>
+    <text x="16" y="137" font-size="12" fill="#456055" font-weight="500" text-anchor="start">One electron moves from sodium to chlorine.</text>
+    <path d="M16 152 H315 M347 16 V304" fill="none" stroke="#92a99a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="16" y="179" font-size="16" fill="#21342b" font-weight="670" text-anchor="start">Repeating neighbours</text>
+    <path d="M52 200 h40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M52 200 v40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M52 240 h40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M52 240 v40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M52 280 h40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M92 200 h40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M92 200 v40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M92 240 h40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M92 240 v40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M92 280 h40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M132 200 h40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M132 200 v40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M132 240 h40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M132 240 v40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M132 280 h40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M172 200 h40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M172 200 v40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M172 240 h40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M172 240 v40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M172 280 h40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M212 200 v40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M212 240 v40" fill="none" stroke="#cbd8cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="52" cy="200" r="7.3" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
+    <circle cx="52" cy="240" r="10.95" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
+    <circle cx="52" cy="280" r="7.3" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
+    <circle cx="92" cy="200" r="10.95" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
+    <circle cx="92" cy="240" r="7.3" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
+    <circle cx="92" cy="280" r="10.95" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
+    <circle cx="132" cy="200" r="7.3" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
+    <circle cx="132" cy="240" r="10.95" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
+    <circle cx="132" cy="280" r="7.3" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
+    <circle cx="172" cy="200" r="10.95" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
+    <circle cx="172" cy="240" r="7.3" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
+    <circle cx="172" cy="280" r="10.95" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
+    <circle cx="212" cy="200" r="7.3" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
+    <circle cx="212" cy="240" r="10.95" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
+    <circle cx="212" cy="280" r="7.3" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
+    <text x="368" y="30" font-size="17" fill="#21342b" font-weight="700" text-anchor="start">Shared pairs</text>
+    <text x="368" y="51" font-size="12" fill="#aa3f21" font-weight="600" text-anchor="start" font-family="monospace">DOT AND CROSS</text>
+    <circle cx="449" cy="130" r="25" fill="none" stroke="#92a99a" stroke-width="1" />
+    <text x="449" y="135" font-size="16" fill="#21342b" font-weight="700" text-anchor="middle">O</text>
+    <circle cx="416.592982860815" cy="155.11543828286835" r="18" fill="none" stroke="#85a9af" stroke-width="1" />
+    <text x="416.592982860815" y="159.11543828286835" font-size="13" fill="#21342b" font-weight="670" text-anchor="middle">H</text>
+    <circle cx="431.9902680771888" cy="147.2310481374203" r="2" fill="#345f50" stroke="none" stroke-width="1" />
+    <path d="M425.4698094183995 139.57239180349876 l5.2 5.2 m-5.2 0 5.2-5.2" fill="none" stroke="#aa3f21" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="481.407017139185" cy="155.11543828286835" r="18" fill="none" stroke="#85a9af" stroke-width="1" />
+    <text x="481.407017139185" y="159.11543828286835" font-size="13" fill="#21342b" font-weight="670" text-anchor="middle">H</text>
+    <circle cx="469.93019058160047" cy="142.17239180349875" r="2" fill="#345f50" stroke="none" stroke-width="1" />
+    <path d="M463.4097319228112 144.6310481374203 l5.2 5.2 m-5.2 0 5.2-5.2" fill="none" stroke="#aa3f21" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="439" cy="115" r="2" fill="#345f50" stroke="none" stroke-width="1" />
+    <circle cx="435" cy="118" r="2" fill="#345f50" stroke="none" stroke-width="1" />
+    <circle cx="459" cy="115" r="2" fill="#345f50" stroke="none" stroke-width="1" />
+    <circle cx="463" cy="118" r="2" fill="#345f50" stroke="none" stroke-width="1" />
+    <circle cx="611" cy="148" r="25" fill="none" stroke="#92a99a" stroke-width="1" />
+    <text x="611" y="153" font-size="16" fill="#21342b" font-weight="700" text-anchor="middle">C</text>
+    <circle cx="570.0" cy="148.0" r="18" fill="none" stroke="#85a9af" stroke-width="1" />
+    <text x="570.0" y="152.0" font-size="13" fill="#21342b" font-weight="670" text-anchor="middle">H</text>
+    <circle cx="587.0" cy="151.2" r="2" fill="#345f50" stroke="none" stroke-width="1" />
+    <path d="M584.4 142.20000000000002 l5.2 5.2 m-5.2 0 5.2-5.2" fill="none" stroke="#aa3f21" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="611.0" cy="107.0" r="18" fill="none" stroke="#85a9af" stroke-width="1" />
+    <text x="611.0" y="111.0" font-size="13" fill="#21342b" font-weight="670" text-anchor="middle">H</text>
+    <circle cx="607.8" cy="124.0" r="2" fill="#345f50" stroke="none" stroke-width="1" />
+    <path d="M611.6 121.4 l5.2 5.2 m-5.2 0 5.2-5.2" fill="none" stroke="#aa3f21" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="652.0" cy="148.0" r="18" fill="none" stroke="#85a9af" stroke-width="1" />
+    <text x="652.0" y="152.0" font-size="13" fill="#21342b" font-weight="670" text-anchor="middle">H</text>
+    <circle cx="635.0" cy="144.8" r="2" fill="#345f50" stroke="none" stroke-width="1" />
+    <path d="M632.4 148.6 l5.2 5.2 m-5.2 0 5.2-5.2" fill="none" stroke="#aa3f21" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="611.0" cy="189.0" r="18" fill="none" stroke="#85a9af" stroke-width="1" />
+    <text x="611.0" y="193.0" font-size="13" fill="#21342b" font-weight="670" text-anchor="middle">H</text>
+    <circle cx="614.2" cy="172.0" r="2" fill="#345f50" stroke="none" stroke-width="1" />
+    <path d="M605.1999999999999 169.4 l5.2 5.2 m-5.2 0 5.2-5.2" fill="none" stroke="#aa3f21" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="449" y="234" font-size="12" fill="#456055" font-weight="600" text-anchor="middle">Water · two shared pairs</text>
+    <text x="611" y="234" font-size="12" fill="#456055" font-weight="600" text-anchor="middle">Methane · four shared pairs</text>
+    <circle cx="375" cy="276" r="2" fill="#345f50" stroke="none" stroke-width="1" />
+    <text x="386" y="281" font-size="12" fill="#456055" font-weight="500" text-anchor="start">Central atom</text>
+    <path d="M513.4 273.4 l5.2 5.2 m-5.2 0 5.2-5.2" fill="none" stroke="#aa3f21" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="527" y="281" font-size="12" fill="#456055" font-weight="500" text-anchor="start">Hydrogen atom</text>
   </g>
 </svg>

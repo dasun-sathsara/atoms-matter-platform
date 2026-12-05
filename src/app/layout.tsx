@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Preferences } from "@/components/shell/preferences";
-import "@fontsource-variable/source-sans-3/wght.css";
-import "@fontsource-variable/source-serif-4/wght.css";
-import "@fontsource-variable/jetbrains-mono/wght.css";
+import "@fontsource/noto-sans-sinhala/sinhala-400.css";
+import "@fontsource/noto-sans-tamil/tamil-400.css";
+import { geistMono, geistSans, geistSerif } from "./fonts";
 import "./globals.css";
 import "./reading.css";
 
@@ -15,7 +15,15 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-type="software">
+    <html
+      lang="en"
+      data-type="software"
+      className={[
+        geistSans.variable,
+        geistSerif.variable,
+        geistMono.variable,
+      ].join(" ")}
+    >
       <body>
         <a className="skip" href="#main-content">
           Skip to content

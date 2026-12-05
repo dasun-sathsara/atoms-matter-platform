@@ -394,7 +394,7 @@ h4 {
 .prose > :is(p, ul, ol) {
   max-width: var(--reading-width);
   margin-block: 10px 13px;
-  font: 1.12rem / 1.57 var(--display);
+  font: 1.1rem / 1.66 var(--body);
 }
 .prose a:hover {
   text-decoration-thickness: 2px;
@@ -739,40 +739,6 @@ h4 {
   }
 }
 
-.hero-field {
-  background: #1b3537;
-  color: #f3f8f3;
-}
-.hero-field .hero-copy h1 span {
-  color: #ebc67c;
-}
-.hero-field .course-label,
-.hero-field .hero-facts {
-  color: #d9e8de;
-}
-.hero-field .hero-copy .button.primary {
-  background: #ebc67c;
-  border-color: #ebc67c;
-  color: #263a35;
-}
-.hero-field .hero-copy .button.secondary {
-  border-color: #91a79b;
-  background: transparent;
-  color: #f3f8f3;
-}
-.hero-field .hero-copy .button.secondary:hover {
-  background: #29484a;
-}
-.hero-field .hero-copy :focus-visible {
-  outline-color: #ebc67c;
-}
-.hero-field .hero-lab {
-  color: var(--ink-primary);
-}
-.hero-field .hero-lab .lab {
-  border-radius: var(--round);
-  box-shadow: 0 10px 25px #10252745;
-}
 .lesson-figure {
   margin-block: 15px 19px;
 }
