@@ -1,21 +1,25 @@
 /* Public field guide */
 .field-guide {
-  --field-paper: #f6f3eb;
-  --field-ink: #192922;
-  --field-muted: #44564b;
-  --field-rule: #a7b4a7;
+  --field-paper: #faf9f5;
+  --field-ink: #17201e;
+  --field-muted: #596360;
+  --field-rule: #e2e0d8;
+  --field-rule-strong: #c8c5bb;
   --field-reagent: #a1371d;
-  --field-deep: #1d3b32;
-  --field-plate: #e6ede3;
+  --field-deep: #164e48;
+  --field-deep-hover: #0f3b36;
+  --field-plate: #eef2ee;
+  --field-card: #ffffff;
   background: var(--field-paper);
   color: var(--field-ink);
 }
 .field-wrap {
-  width: min(1300px, calc(100% - clamp(48px, 9vw, 144px)));
+  width: min(1240px, calc(100% - clamp(32px, 7vw, 112px)));
   margin-inline: auto;
 }
 .field-header {
   border-bottom: 1px solid var(--field-rule);
+  background: var(--field-paper);
 }
 .field-header-inner {
   min-height: 68px;
@@ -27,12 +31,12 @@
 .field-mark {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   justify-self: start;
   color: var(--field-ink);
-  font-weight: 740;
-  letter-spacing: -0.057em;
-  font-size: 1.16rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  font-size: 1.04rem;
   white-space: nowrap;
   text-decoration: none;
 }
@@ -52,8 +56,8 @@
 .field-header nav a,
 .field-profile,
 .field-footer a {
-  font-size: 0.9rem;
-  font-weight: 610;
+  font-size: 0.88rem;
+  font-weight: 500;
   color: var(--field-ink);
   text-decoration: none;
 }
@@ -73,27 +77,32 @@
   text-decoration: underline;
 }
 .field-guide :focus-visible {
-  outline: 2px solid var(--field-reagent);
-  outline-offset: 4px;
+  outline: 2px solid color-mix(in srgb, var(--field-deep) 45%, transparent);
+  outline-offset: 2px;
+}
+.field-guide
+  :is(.button, .ui-input, .ui-textarea, .select-trigger):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--field-deep) 20%, transparent);
 }
 
 .field-masthead {
   display: grid;
-  grid-template-columns: minmax(0, 0.99fr) minmax(0, 1.07fr);
-  gap: clamp(35px, 5.1vw, 80px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  gap: clamp(32px, 5vw, 72px);
   align-items: center;
-  padding-block: clamp(36px, 4.3vw, 62px) clamp(26px, 3vw, 43px);
+  padding-block: clamp(36px, 5vw, 68px) clamp(40px, 5.5vw, 72px);
 }
 .field-label,
 .field-unit-week {
   color: var(--field-reagent);
-  font: 500 0.8rem / 1.5 var(--mono);
-  letter-spacing: 0.015em;
+  font: 550 0.78rem / 1.4 var(--mono);
+  letter-spacing: 0.02em;
 }
 .field-masthead h1 {
-  margin: 24px 0 23px -0.057em;
-  font: 575 clamp(4.1rem, 9.46vw, 9.3rem) / 0.9 var(--display);
-  letter-spacing: -0.068em;
+  margin: 0 0 20px -0.04em;
+  font: 590 clamp(3.6rem, 7.6vw, 6.4rem) / 0.94 var(--display);
+  letter-spacing: -0.04em;
   color: var(--field-ink);
 }
 .field-masthead h1 span {
@@ -104,46 +113,68 @@
   color: var(--field-reagent);
 }
 .field-summary {
-  font-size: clamp(1.02rem, 1.44vw, 1.21rem);
-  line-height: 1.48;
-  max-width: 37ch;
+  font-size: clamp(1.04rem, 1.35vw, 1.18rem);
+  line-height: 1.56;
+  max-width: 42ch;
   color: var(--field-muted);
 }
 .field-entry {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 19px;
+  gap: 10px 12px;
   align-items: center;
   margin-top: 26px;
 }
 .field-guide .button.primary {
-  min-height: 45px;
+  min-height: 38px;
   background: var(--field-deep);
   border-color: var(--field-deep);
   color: #fff;
-  border-radius: 2px;
-  padding-inline: 17px;
-  font-size: 0.92rem;
+  border-radius: var(--round);
+  padding: 7px 16px;
+  font-size: 0.88rem;
+  font-weight: 500;
 }
 .field-guide .button.primary:hover {
-  background: #122c24;
-  border-color: #122c24;
+  background: var(--field-deep-hover);
+  border-color: var(--field-deep-hover);
+}
+.field-guide .button.secondary {
+  min-height: 38px;
+  border-color: var(--field-rule-strong);
+  background: var(--field-card);
+  color: var(--field-ink);
+  border-radius: var(--round);
+  padding: 7px 15px;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.field-guide .button.secondary:hover {
+  background: var(--field-plate);
+  border-color: var(--field-deep);
+  color: var(--field-deep-hover);
 }
 .field-text-link {
-  font-weight: 630;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
   color: var(--field-deep);
   text-decoration: underline;
-  font-size: 0.92rem;
+  text-decoration-color: var(--field-rule-strong);
+  text-underline-offset: 4px;
+  font-size: 0.88rem;
 }
 .field-facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 22px;
+  gap: 8px 20px;
   border-top: 1px solid var(--field-rule);
-  padding: 15px 0 0;
-  margin: 30px 0 0;
+  padding: 16px 0 0;
+  margin: 28px 0 0;
   list-style: none;
-  font: 0.77rem / 1.5 var(--mono);
+  font: 0.8rem / 1.5 var(--mono);
+  font-variant-numeric: tabular-nums;
   color: var(--field-muted);
 }
 .field-facts strong {
@@ -152,37 +183,41 @@
 .field-specimen {
   margin: 0;
   min-width: 0;
-  border: 1px solid var(--field-rule);
+  border: 1px solid var(--field-rule-strong);
+  border-radius: 6px;
+  overflow: hidden;
   background: var(--field-plate);
 }
 .field-specimen-view {
   position: relative;
-  padding: 27px 14px 3px;
+  padding: 36px 20px 12px;
 }
 .field-specimen-note {
   position: absolute;
-  top: 16px;
-  inset-inline: 17px;
+  top: 14px;
+  inset-inline: 18px;
   display: flex;
   justify-content: space-between;
   gap: 12px;
   color: #3f5548;
-  font: 0.72rem / 1.4 var(--mono);
+  font: 0.74rem / 1.4 var(--mono);
 }
 .field-specimen img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: min(32vw, 425px);
+  max-height: min(32vw, 390px);
   object-fit: contain;
 }
 .field-specimen figcaption {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 7px 13px;
+  align-items: center;
+  gap: 8px 16px;
   border-top: 1px solid var(--field-rule);
-  padding: 12px 15px;
+  background: var(--field-card);
+  padding: 13px 18px;
 }
 .field-ion-key {
   display: flex;
@@ -218,68 +253,79 @@
 }
 
 .field-section {
-  border-top: 2px solid var(--field-ink);
-  padding-block: clamp(27px, 3vw, 42px) clamp(47px, 6vw, 87px);
+  border-top: 1px solid var(--field-rule-strong);
+  padding-block: clamp(36px, 4.5vw, 60px) clamp(48px, 6vw, 80px);
   scroll-margin-top: 18px;
 }
 .field-section-head h2 {
-  font: 510 clamp(2.45rem, 4.45vw, 4.35rem) / 1.02 var(--display);
-  letter-spacing: -0.056em;
+  font: 560 clamp(2rem, 3.6vw, 3.1rem) / 1.06 var(--display);
+  letter-spacing: -0.035em;
   color: var(--field-ink);
 }
 .field-section-head p {
   color: var(--field-muted);
-  max-width: 43ch;
-  line-height: 1.49;
+  max-width: 46ch;
+  line-height: 1.52;
 }
 .field-salt > .field-section-head,
 .field-curriculum > .field-section-head {
   display: grid;
   grid-template-columns: 1.14fr 0.86fr;
-  gap: 14px 25px;
+  gap: 12px 28px;
   align-items: end;
-  margin-bottom: 23px;
+  margin-bottom: 22px;
 }
 .field-salt-controls {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 5px;
-  border: 0;
-  padding: 0;
-  margin: 0 0 12px;
+  gap: 4px;
+  border: 1px solid var(--field-rule-strong);
+  border-radius: var(--round);
+  padding: 3px;
+  margin: 0 0 14px;
+  background: var(--field-card);
 }
 .field-salt-controls .button {
-  border: 1px solid var(--field-rule);
-  border-radius: 2px;
-  color: var(--field-ink);
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: var(--field-muted);
   background: transparent;
-  min-height: 40px;
+  min-height: 31px;
+  padding: 4px 12px;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+.field-salt-controls .button:hover {
+  color: var(--field-ink);
+  background: var(--field-paper);
 }
 .field-salt-controls .button[data-state="on"] {
-  color: var(--field-deep);
-  border-color: #6a8d7b;
+  color: var(--field-deep-hover);
+  border-color: #b4cec2;
   background: var(--field-plate);
-  box-shadow: inset 0 -2px #527765;
+  box-shadow: none;
 }
 .field-salt-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-  border: 1px solid var(--field-rule);
-  background: #faf9f4;
+  border: 1px solid var(--field-rule-strong);
+  border-radius: 6px 6px 0 0;
+  overflow: hidden;
+  background: var(--field-card);
 }
 .field-salt-grid > section {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 16px clamp(15px, 2.35vw, 32px) 19px;
+  padding: 20px clamp(18px, 2.5vw, 32px) 22px;
 }
 .field-salt-grid > section + section {
   border-left: 1px solid var(--field-rule);
 }
 .field-salt-grid h3,
 .field-notation h3 {
-  font-size: 0.83rem;
-  font-weight: 630;
+  font-size: 0.8rem;
+  font-weight: 500;
   color: var(--field-reagent);
   margin-bottom: 10px;
 }
@@ -321,26 +367,28 @@
 }
 .field-notation {
   display: grid;
-  grid-template-columns: 0.28fr 0.83fr 0.89fr;
-  gap: 11px 23px;
+  grid-template-columns: auto minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 10px 24px;
   align-items: baseline;
-  border: 1px solid var(--field-rule);
+  border: 1px solid var(--field-rule-strong);
   border-top: 0;
+  border-radius: 0 0 6px 6px;
   background: var(--field-plate);
-  padding: 13px clamp(15px, 2.45vw, 33px);
+  padding: 14px clamp(18px, 2.5vw, 32px);
 }
 .field-notation h3 {
   margin: 0;
 }
 .field-notation .field-equation {
-  font: 600 clamp(0.81rem, 1.22vw, 1rem) / 1.48 var(--mono);
+  font: 600 clamp(0.84rem, 1.2vw, 1rem) / 1.48 var(--mono);
+  font-variant-numeric: tabular-nums;
   color: var(--field-ink);
+  white-space: nowrap;
 }
 .field-particle {
   display: grid;
-  grid-template-columns: minmax(0, 900px);
-  justify-content: center;
-  gap: 17px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
 }
 .field-particle .field-section-head {
   display: flex;
@@ -350,33 +398,66 @@
   flex-wrap: wrap;
 }
 .field-lab-instruction {
-  margin-bottom: 12px;
-  max-width: 72ch;
+  margin-bottom: 16px;
+  max-width: 68ch;
   color: var(--field-muted);
 }
+.landing-particle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
 .landing-air-comparison {
-  padding-block: 15px 2px;
-  border-top: 1px solid var(--field-rule);
+  background: var(--field-card);
+  border: 1px solid var(--field-rule-strong);
+  border-radius: 6px;
+  padding: 20px;
+  min-width: 0;
+}
+.landing-air-comparison h3 {
+  margin: 0 0 6px;
+  font-family: var(--body);
+  font-size: 1.08rem;
+}
+.landing-air-comparison > p {
+  margin: 0 0 12px;
+  color: var(--field-muted);
+  font-size: 0.94rem;
 }
 .field-particle-model .static-model {
-  margin-bottom: 16px;
+  margin: 0;
+  padding: 20px;
+  background: var(--field-card);
+  border: 1px solid var(--field-rule-strong);
+  border-radius: 6px;
+  box-shadow: none;
+}
+.field-particle-model .static-model h3 {
+  margin: 0 0 6px;
+  font-family: var(--body);
+  font-size: 1.08rem;
+}
+.field-particle-model .static-model > p {
+  margin: 0 0 12px;
+  color: var(--field-muted);
+  font-size: 0.94rem;
 }
 .field-particle-model :is(.static-model, .landing-air-comparison) .diagram {
-  max-width: 720px;
+  width: 100%;
+  max-width: 100%;
   margin-inline: auto;
+  margin-bottom: 14px;
 }
 .field-particle-model {
   min-width: 0;
 }
-.field-particle-model .lab,
-.field-particle-model .static-model {
-  border-radius: 2px;
-  box-shadow: none;
-  border-color: var(--field-rule);
-}
 .field-particle-model .lab {
-  max-width: 900px;
-  background: #faf9f4;
+  border-radius: 6px;
+  box-shadow: none;
+  border-color: var(--field-rule-strong);
+  max-width: 100%;
+  background: var(--field-card);
 }
 .field-particle-model .lab-name > span {
   width: 30px;
@@ -406,39 +487,63 @@
 }
 .field-unit-list > li {
   display: grid;
-  grid-template-columns: minmax(84px, 0.27fr) 1fr 0.96fr;
+  grid-template-columns: minmax(80px, 0.22fr) 1fr 0.96fr;
   gap: 8px clamp(17px, 3vw, 44px);
   align-items: baseline;
-  padding: 20px 0;
+  padding: 20px 12px;
   border-top: 1px solid var(--field-rule);
+  transition: background-color 140ms ease;
+}
+.field-unit-list > li:hover {
+  background: #f0eee6;
 }
 .field-unit-list > li:last-child {
   border-bottom: 1px solid var(--field-rule);
 }
 .field-unit-list h3 {
-  font: 530 clamp(1.16rem, 2vw, 1.62rem) / 1.15 var(--display);
-  letter-spacing: -0.03em;
+  font: 560 clamp(1.14rem, 1.85vw, 1.48rem) / 1.2 var(--display);
+  letter-spacing: -0.025em;
 }
 .field-unit-list a {
   color: var(--field-ink);
   text-decoration: none;
 }
 .field-unit-list a:hover {
-  color: var(--field-reagent);
-  text-decoration: underline;
+  color: var(--field-deep);
 }
 .field-unit-list ul {
   display: grid;
-  gap: 5px;
+  gap: 4px;
   line-height: 1.4;
 }
 .field-unit-list ul a {
   color: var(--field-ink);
-  display: inline-block;
-  padding-block: 3px;
-  font-size: 0.96rem;
-  text-decoration: underline;
-  text-decoration-color: #829386;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.field-unit-list ul a:hover {
+  background: var(--field-plate);
+  color: var(--field-deep-hover);
+  text-decoration: none;
+}
+.field-unit-list ul a .app-icon {
+  color: var(--field-muted);
+  flex-shrink: 0;
+  transition: transform 140ms ease;
+}
+.field-unit-list ul a:hover .app-icon {
+  color: var(--field-deep);
+  transform: translateX(2px);
 }
 .field-scope {
   margin-top: 13px;
@@ -474,12 +579,13 @@
 
 @media (max-width: 1040px) {
   .field-wrap {
-    width: calc(100% - 64px);
+    width: calc(100% - 48px);
   }
   .field-masthead {
-    gap: 25px;
+    gap: 28px;
   }
-  .field-salt-grid {
+  .field-salt-grid,
+  .landing-particle-grid {
     grid-template-columns: 1fr;
   }
   .field-salt-grid > section + section {
@@ -487,7 +593,7 @@
     border-top: 1px solid var(--field-rule);
   }
   .field-masthead h1 {
-    font-size: clamp(4rem, 9.1vw, 6rem);
+    font-size: clamp(3.4rem, 8.2vw, 5.4rem);
   }
   .field-facts {
     gap: 7px 14px;
@@ -495,16 +601,17 @@
 }
 @media (max-width: 790px) {
   .field-wrap {
-    width: calc(100% - 42px);
+    width: calc(100% - 32px);
   }
   .field-header-inner {
     grid-template-columns: 1fr auto;
-    row-gap: 1px;
-    padding-block: 8px;
+    row-gap: 4px;
+    padding-block: 10px;
   }
   .field-header nav {
     grid-row: 2;
     grid-column: 1 / -1;
+    gap: 4px 18px;
   }
   .field-masthead {
     grid-template-columns: 1fr;
@@ -513,13 +620,29 @@
     display: inline;
   }
   .field-specimen img {
-    max-height: 390px;
+    max-height: 360px;
   }
-
+  .field-salt > .field-section-head,
+  .field-curriculum > .field-section-head {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .field-curriculum .field-section-head .field-text-link {
+    justify-self: start;
+  }
+  .field-notation {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .field-notation .field-equation {
+    white-space: normal;
+  }
   .field-unit-list > li {
-    grid-template-columns: 70px 1fr;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-inline: 0;
   }
   .field-unit-list ul {
-    grid-column: 2;
+    grid-column: auto;
   }
 }

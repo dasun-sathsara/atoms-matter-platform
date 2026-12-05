@@ -21,9 +21,6 @@ export function WriteResponse({ id, prompt }: { id: string; prompt: string }) {
   return (
     <Label className="prediction">
       {prompt}
-      <span className="small-note">
-        Saved in this browser. Keep personal details out.
-      </span>
       <Textarea
         rows={3}
         maxLength={1000}

@@ -51,11 +51,17 @@ export function ParticleLab() {
             Compare water in three states, then compare the air readings before
             and after pressing.
           </p>
-          <StaticModel {...particleFallback} />
-          <section className="landing-air-comparison">
-            <h3>Air in a sealed syringe</h3>
-            <AirComparison />
-          </section>
+          <div className="landing-particle-grid">
+            <StaticModel {...particleFallback} />
+            <section className="landing-air-comparison">
+              <h3>Air in a sealed syringe</h3>
+              <p>
+                Volume halves while temperature, particle count, and particle
+                size stay constant.
+              </p>
+              <AirComparison />
+            </section>
+          </div>
         </>
       )}
     </div>

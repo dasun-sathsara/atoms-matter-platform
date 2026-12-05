@@ -163,7 +163,7 @@ export function GlossaryPanel({
         open={open}
         onOpenChange={setOpen}
         title="Add a glossary term"
-        description="Learner contributions are visible to anyone using this browser. Keep personal details out."
+        description="Add a chemistry term, definition, and everyday example."
       >
         <form
           className="form-stack"
@@ -253,7 +253,6 @@ export function ForumThread({ threadId }: { threadId: string }) {
             </Avatar>
             <div>
               <strong>{author}</strong>
-              <small className="post-source">Sample</small>
               <p>{text}</p>
             </div>
           </article>
@@ -264,8 +263,7 @@ export function ForumThread({ threadId }: { threadId: string }) {
             <article key={reply.id}>
               <span className="avatar">{reply.author.charAt(0)}</span>
               <div>
-                <strong>{reply.author}</strong>{" "}
-                <small className="post-source">This browser</small>
+                <strong>{reply.author}</strong>
                 <p>{reply.text}</p>
                 {reply.ownerId === profile && (
                   <Button
@@ -302,7 +300,7 @@ export function ForumThread({ threadId }: { threadId: string }) {
           if (useCourse.getState().status[`${prefix}reply:${id}`] === "Saved") {
             draftId.current = null;
             setText("");
-            setStatus("Reply saved in this browser.");
+            setStatus("Reply posted.");
           } else
             setStatus(
               "Reply is open in this tab. Browser storage did not save it.",
@@ -310,10 +308,6 @@ export function ForumThread({ threadId }: { threadId: string }) {
         }}
       >
         <h3>Reply to the discussion</h3>
-        <p className="small-note">
-          Anyone using this browser can read your reply. Keep personal details
-          out.
-        </p>
         <ol>
           {peerChecklist.map((item) => (
             <li key={item}>{item}</li>
@@ -379,9 +373,11 @@ export function ForumsPage() {
 export function JournalEditor({
   week,
   prompt,
+  showPrompts = true,
 }: {
   week: number;
   prompt?: string;
+  showPrompts?: boolean;
 }) {
   const { journal } = useLearner();
   const profile = useCourse((state) => state.profile.id);
@@ -395,23 +391,21 @@ export function JournalEditor({
         <h3>
           <AppIcon glyph={IconNotebook} /> Week {week} reflection
         </h3>
-        <span className="private-label">On this browser</span>
       </div>
       {prompt && <p>{prompt}</p>}
-      <p className="small-note">
-        Anyone using this browser can reopen this note. Keep personal details
-        out.
-      </p>
-      <ul>
-        {journalPrompts.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
+      {showPrompts && (
+        <ul>
+          {journalPrompts.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      )}
       <Label>
         Your reflection
         <Textarea
           rows={5}
           maxLength={4000}
+          placeholder="Write what surprised you, what changed, or what is still unclear…"
           value={entry?.text ?? ""}
           onBlur={flush}
           onChange={(event) => save(week, event.target.value)}
@@ -470,7 +464,12 @@ export function ProgressPage({
       <section className="mastery-overview">
         <div className="section-head">
           <h2>Submitted mastery</h2>
-          <strong>{total === null ? "Unassessed" : `${total}%`}</strong>
+          <strong
+            className="status-pill"
+            data-state={total === null ? "empty" : "scored"}
+          >
+            {total === null ? "Unassessed" : `${total}%`}
+          </strong>
         </div>
         {total !== null && (
           <Progress max={100} value={total} aria-label="Submitted mastery" />
@@ -486,6 +485,12 @@ export function ProgressPage({
               const url = authored[id];
               const label =
                 index < 4 ? `Unit ${index + 1} mastery` : "KCl Capstone";
+              const state =
+                attempt?.status === "submitted"
+                  ? "scored"
+                  : attempt
+                    ? "provisional"
+                    : "empty";
               return (
                 <div className="score-row" key={id}>
                   <span>
@@ -501,7 +506,7 @@ export function ProgressPage({
                       <small>SOLO: {attempt.selfAssessment}</small>
                     )}
                   </span>
-                  <strong>
+                  <strong className="status-pill" data-state={state}>
                     {attempt?.status === "submitted"
                       ? `Submitted · ${attempt.score}%`
                       : attempt

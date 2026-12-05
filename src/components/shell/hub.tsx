@@ -21,7 +21,6 @@ import {
   canFinish,
   examiner,
   mastery,
-  student,
   useCourse,
   useLearner,
 } from "@/lib/storage/store";
@@ -58,9 +57,6 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
     <main className="wrap app-page" id="main-content">
       <div className="page-head">
         <h1>Course curriculum</h1>
-        {profile.id === student.id && (
-          <p className="small-note">Sample learner profile</p>
-        )}
       </div>
       {profile.id === examiner.id && <ExaminerTour reference={lessons[0]} />}
       <div className="course-overview">
@@ -143,15 +139,19 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
               key={unit.slug}
             >
               <header>
-                <div>
-                  <p className="week-label">Week {unit.week}</p>
-                  <h2 id={`${unit.slug}-heading`}>{unit.title}</h2>
-                  <p className="muted">
-                    {unit.nie} · {unit.clos.join(", ")}
+                <div className="unit-heading">
+                  <div className="unit-title-row">
+                    <span className="week-pill">Week {unit.week}</span>
+                    <h2 id={`${unit.slug}-heading`}>{unit.title}</h2>
+                  </div>
+                  <p className="unit-meta-line">
+                    {unit.nie} · {unit.clos.join(", ")} ·{" "}
+                    {unit.topics.join(" · ")} · {unit.owner}
                   </p>
                 </div>
                 <div className="unit-progress">
-                  <strong>{Math.round(pct)}% stages visited</strong>
+                  <strong>{Math.round(pct)}%</strong>
+                  <span className="small-note">visited</span>
                   <Progress
                     value={Math.min(pct, 100)}
                     max={100}
@@ -159,14 +159,6 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
                   />
                 </div>
               </header>
-              <div className="unit-meta">
-                <div className="tags">
-                  {unit.topics.map((t) => (
-                    <span key={t}>{t}</span>
-                  ))}
-                </div>
-                <p className="muted">{unit.owner}</p>
-              </div>
               {members.map((l) => {
                 const p = learner.lessons[l.id];
                 return (

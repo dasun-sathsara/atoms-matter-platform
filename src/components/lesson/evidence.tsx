@@ -71,9 +71,6 @@ export function PracticeEvidence() {
       <Label htmlFor="syringe-explanation">
         What changed between the two readings? Use the evidence above.
       </Label>
-      <p className="small-note">
-        Saved in this browser. Keep personal details out of your response.
-      </p>
       <Textarea
         id="syringe-explanation"
         rows={3}
@@ -96,9 +93,6 @@ export function TransferCheck() {
         A sealed football is pressed against the floor. What changes inside it?
         Explain using particles and the space between them.
       </Label>
-      <p className="small-note">
-        Saved in this browser. Keep personal details out of your response.
-      </p>
       <Textarea
         id="transfer-air"
         rows={3}

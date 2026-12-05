@@ -94,13 +94,18 @@ export function FormativeCheck({
   return (
     <section className="formative">
       {!insideMastery && <h3>Check your explanation</h3>}
-      {questions.map((question) => {
+      {questions.map((question, index) => {
         const key = `${id}-${question.id}`;
         const selected = saved[key];
         const feedback = question.options[selected];
         return (
           <fieldset key={question.id} className="question">
-            <legend>{question.question}</legend>
+            <legend>
+              <span className="q-index" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span>{question.question}</span>
+            </legend>
             <RadioOptions
               label={question.question}
               name={key}
@@ -206,9 +211,6 @@ export function MasteryCheck({
         <h4>Written response</h4>
         <Label>
           {writtenPrompt}
-          <span className="small-note">
-            Saved in this browser. Keep personal details out of your response.
-          </span>
           <Textarea
             rows={5}
             maxLength={4000}
@@ -240,38 +242,40 @@ export function MasteryCheck({
           ]}
         />
       </div>
-      <p className="assessment-status" role="status">
-        {submitted?.status === "submitted" && (
-          <AppIcon glyph={IconCircleCheck} size="small" />
-        )}
-        {submitted?.status === "submitted"
-          ? `Last submitted multiple-choice score: ${submitted.score}%.`
-          : selected.length
-            ? `Draft: ${selected.length} of ${questions.length} answered.`
-            : "Unassessed."}
-      </p>
-      <div className="assessment-actions">
-        <Button
-          variant="primary"
-          type="button"
-          disabled={
-            selected.length !== questions.length ||
-            !written.trim() ||
-            !learner.written[`${id}-solo`]
-          }
-          onClick={submit}
-        >
-          Submit checkpoint
-        </Button>
-        {submitted?.status === "submitted" && (
+      <div className="assessment-footer">
+        <p className="assessment-status" role="status">
+          {submitted?.status === "submitted" && (
+            <AppIcon glyph={IconCircleCheck} size="small" />
+          )}
+          {submitted?.status === "submitted"
+            ? `Last submitted multiple-choice score: ${submitted.score}%.`
+            : selected.length
+              ? `Draft: ${selected.length} of ${questions.length} answered.`
+              : "Not yet submitted"}
+        </p>
+        <div className="assessment-actions">
           <Button
+            variant="primary"
             type="button"
-            variant="secondary"
-            onClick={() => retake(lesson.id, id)}
+            disabled={
+              selected.length !== questions.length ||
+              !written.trim() ||
+              !learner.written[`${id}-solo`]
+            }
+            onClick={submit}
           >
-            Clear draft for retake
+            Submit checkpoint
           </Button>
-        )}
+          {submitted?.status === "submitted" && (
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => retake(lesson.id, id)}
+            >
+              Clear draft for retake
+            </Button>
+          )}
+        </div>
       </div>
       {submitted?.selfAssessment && (
         <Disclosure

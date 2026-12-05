@@ -178,13 +178,8 @@ export function TermCard({ term }: { term: Term }) {
       <p>{term.definition}</p>
       <p className="muted">{term.example}</p>
       <Glosses term={term} />
-      <p className="small-note">
-        Unit {term.unit} ·{" "}
-        {term.ownerId
-          ? "Learner entry · unreviewed"
-          : term.contributor === "Course team"
-            ? "Course glossary"
-            : "Earlier local entry · unreviewed"}
+      <p className="small-note term-meta">
+        <span className="term-unit-pill">Unit {term.unit}</span>
       </p>
       {term.ownerId === owner && (
         <Button

@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 export const geistSans = localFont({
   src: "../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
   variable: "--font-geist-sans",
-  weight: "100 900",
+  weight: "100 500",
   display: "swap",
   preload: false,
   adjustFontFallback: false,

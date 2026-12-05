@@ -1,4 +1,5 @@
 import { units } from "@content/course.meta";
+import IconArrowRight from "@tabler/icons-react/icons/IconArrowRight";
 import IconAtom from "@tabler/icons-react/icons/IconAtom";
 import Link from "next/link";
 import { ParticleLab, SaltExplorer } from "@/components/landing/labs";
@@ -31,7 +32,6 @@ export default function Home() {
       <main id="main-content" className="field-wrap">
         <section className="field-masthead" aria-labelledby="field-title">
           <div className="field-lead">
-            <p className="field-label">Sri Lankan O/L Science · Grades 9–10</p>
             <h1 id="field-title">
               Atoms{" "}
               <span>
@@ -39,15 +39,19 @@ export default function Home() {
               </span>
             </h1>
             <p className="field-summary">
-              Heat water, build atoms and explain what makes salt water conduct.
+              Heat water, build atoms, and explain why salt water conducts — an
+              interactive chemistry bridge for Sri Lankan O/L Science (Grades
+              9–10).
             </p>
             <div className="field-entry">
               <Button asChild variant="primary">
-                <Link href="/course">Start learning</Link>
+                <Link href="/course">
+                  Start learning <AppIcon glyph={IconArrowRight} inline />
+                </Link>
               </Button>
-              <Link className="field-text-link" href="/login#examiner-preview">
-                Examiner preview
-              </Link>
+              <Button asChild variant="secondary">
+                <Link href="/login#examiner-preview">Examiner preview</Link>
+              </Button>
             </div>
             <ul className="field-facts" aria-label="Course length">
               <li>
@@ -57,7 +61,10 @@ export default function Home() {
                 <strong>8</strong> lessons
               </li>
               <li>
-                <strong>45</strong> minutes per lesson
+                <strong>45</strong> min per lesson
+              </li>
+              <li>
+                <strong>NIE</strong> Grades 9–10
               </li>
             </ul>
           </div>
@@ -153,7 +160,8 @@ export default function Home() {
                         <Link
                           href={`/course/${lesson.unitSlug}/${lesson.lessonSlug}`}
                         >
-                          {lesson.title}
+                          <span>{lesson.title}</span>
+                          <AppIcon glyph={IconArrowRight} size="small" inline />
                         </Link>
                       </li>
                     ))}

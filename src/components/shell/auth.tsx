@@ -84,10 +84,6 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
             <AppIcon glyph={IconArrowLeft} size="small" inline /> Back to home
           </Link>
           <h1>{signup ? "Create a local alias" : "Choose a profile"}</h1>
-          <p className="muted">
-            Anyone using this browser can reopen its profiles and read notes.
-            Use an alias and keep personal details out of your work.
-          </p>
           {signup ? (
             <form className="form-stack" onSubmit={create}>
               <Label>

@@ -88,28 +88,30 @@ function ComparisonTable({
 }) {
   const visibleHeaders = hideLast ? headers.slice(0, -1) : headers;
   return (
-    <table id={id}>
-      <caption className="sr-only">{title}</caption>
-      <thead>
-        <tr>
-          {visibleHeaders.map((label) => (
-            <th key={label} scope="col">
-              {label}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map(([label, ...cells]) => (
-          <tr key={label}>
-            <th scope="row">{label}</th>
-            {(hideLast ? cells.slice(0, -1) : cells).map((cell, column) => (
-              <td key={headers[column + 1]}>{cell}</td>
+    <div className="table-scroll">
+      <table id={id}>
+        <caption className="sr-only">{title}</caption>
+        <thead>
+          <tr>
+            {visibleHeaders.map((label) => (
+              <th key={label} scope="col">
+                {label}
+              </th>
             ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {rows.map(([label, ...cells]) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              {(hideLast ? cells.slice(0, -1) : cells).map((cell, column) => (
+                <td key={headers[column + 1]}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 export function StaticModel({
