@@ -47,9 +47,6 @@ export function PracticeEvidence() {
           src="/images/syringe-evidence.svg"
           alt="Two chambers on the same scale. Air takes up half as much room after the plunger is pressed. The same 36 equal-sized marks appear in each chamber."
         />
-        <figcaption>
-          One sealed sample before and after pressing the plunger.
-        </figcaption>
       </figure>
       <dl className="observation-grid">
         <div>

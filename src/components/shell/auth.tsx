@@ -250,7 +250,6 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
                 className="profile-choice profile-choice-examiner"
                 id="examiner-preview"
                 aria-label="Start examiner tour"
-                aria-describedby="profile-examiner-help"
                 type="button"
                 onClick={() => enter(examiner, true)}
               >
@@ -259,9 +258,6 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
                 </span>
                 <span className="profile-choice-copy">
                   <strong>Start examiner tour</strong>
-                  <small id="profile-examiner-help">
-                    Open the guided course review.
-                  </small>
                 </span>
                 <AppIcon glyph={IconArrowRight} inline />
               </Button>

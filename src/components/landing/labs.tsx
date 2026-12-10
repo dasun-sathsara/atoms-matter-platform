@@ -207,9 +207,7 @@ export function SaltExplorer() {
                 ? "3D unavailable. The diagram shows the same particles."
                 : mode === "loading"
                   ? "Opening 3D…"
-                  : mode === "live"
-                    ? `${view} view.`
-                    : ""}
+                  : ""}
           </p>
           <p className="small-note">
             {showing && aqueous

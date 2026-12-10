@@ -56,9 +56,6 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
       <div className="course-overview">
         <section className="resume" aria-label="Next lesson">
           <div>
-            <p className="week-label">
-              {entry ? "Continue where you left off" : "Your next lesson"}
-            </p>
             <h2>
               Lesson {next.lessonNumber} · {next.title}
             </h2>

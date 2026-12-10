@@ -160,12 +160,7 @@ export function GlossaryPanel({
           </Button>
         </div>
       )}
-      <Overlay
-        open={open}
-        onOpenChange={setOpen}
-        title="Add a glossary term"
-        description="Add a chemistry term, definition, and everyday example."
-      >
+      <Overlay open={open} onOpenChange={setOpen} title="Add a glossary term">
         <form
           className="form-stack"
           onSubmit={async (event) => {

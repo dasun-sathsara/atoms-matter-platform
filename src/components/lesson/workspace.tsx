@@ -231,7 +231,6 @@ export function Workspace({
     <LessonContext.Provider value={{ lesson, current, open }}>
       <main className="wrap lesson-layout" id="main-content" tabIndex={-1}>
         <aside className="lesson-rail">
-          <p className="rail-title">In this lesson</p>
           <nav className="stage-stepper" aria-label="Lesson stages">
             {stages.map((stage, i) => (
               <Button
@@ -305,9 +304,7 @@ export function Workspace({
               className="lesson-metadata"
               label="Syllabus and outcomes"
             >
-              <p>
-                {lesson.nieAnchor} · {lesson.durationMinutes} min
-              </p>
+              <p>{lesson.nieAnchor}</p>
               {lesson.outcomes.map((outcome) => (
                 <p key={outcome.code}>
                   {outcome.code} · Bloom: {outcome.bloom} · SOLO: {outcome.solo}
@@ -403,7 +400,6 @@ export function Workspace({
         open={drawer}
         onOpenChange={setDrawer}
         title="Lesson tools"
-        description={`Lesson ${lesson.lessonNumber}`}
       >
         <Tabs
           className="lesson-tool-tabs"
@@ -438,7 +434,6 @@ export function Workspace({
 export function KolbStage({
   stage,
   title,
-  minutes,
   children,
 }: {
   stage: Stage;
@@ -461,7 +456,6 @@ export function KolbStage({
             <h2 id={`heading-${stage}`} tabIndex={-1}>
               {title}
             </h2>
-            <span>{minutes} min for this stage</span>
           </div>
           <div className="prose">{children}</div>
         </div>

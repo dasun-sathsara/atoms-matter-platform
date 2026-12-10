@@ -77,7 +77,6 @@ export default function Home() {
             <div className="field-specimen-view">
               <div className="field-specimen-note">
                 <span id="field-specimen-title">Solid sodium chloride</span>
-                <span>Structural model</span>
               </div>
               {/* biome-ignore lint/performance/noImgElement: A local vector has its intrinsic dimensions and needs no raster optimisation. */}
               <img
@@ -112,10 +111,6 @@ export default function Home() {
         >
           <header className="field-section-head">
             <h2 id="field-salt-title">Salt in a circuit</h2>
-            <p>
-              Switch the sample to compare what the bulb does and how the ions
-              are arranged.
-            </p>
           </header>
           <SaltExplorer />
         </section>

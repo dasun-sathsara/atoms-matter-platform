@@ -17,7 +17,7 @@ export function Overlay({
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
-  description: string;
+  description?: string;
   children: ReactNode;
   drawer?: boolean;
 }) {
@@ -45,9 +45,11 @@ export function Overlay({
           <header className="section-head">
             <div>
               <Dialog.Title>{title}</Dialog.Title>
-              <Dialog.Description className="muted">
-                {description}
-              </Dialog.Description>
+              {description && (
+                <Dialog.Description className="muted">
+                  {description}
+                </Dialog.Description>
+              )}
             </div>
             <Dialog.Close asChild>
               <Button variant="icon" aria-label="Close dialog">
