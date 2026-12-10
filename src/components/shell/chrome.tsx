@@ -74,9 +74,17 @@ export function CourseNav({ lessons }: { lessons: LessonNavEntry[] }) {
     reset = useCourse((state) => state.reset);
   const exportData = useCourse((state) => state.exportData);
   const setHelper = useCourse((state) => state.setHelper);
+  const account = useCourse((state) => state.account);
+  const profiles = useCourse((state) => state.profiles);
+  const signOutAccount = useCourse((state) => state.signOutAccount);
+  const importLocalWork = useCourse((state) => state.importLocalWork);
   const learner = useLearner();
   const [confirm, setConfirm] = useState(false);
   const [settings, setSettings] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
+  const [importSource, setImportSource] = useState("");
+  const [importStatus, setImportStatus] = useState("");
+  const [importBusy, setImportBusy] = useState(false);
   const [currentWeek, setCurrentWeek] = useState("");
   const inCurriculum = pathname === "/course";
   const WeekLink = inCurriculum ? "a" : Link;
@@ -178,11 +186,33 @@ export function CourseNav({ lessons }: { lessons: LessonNavEntry[] }) {
             >
               <DropdownMenuLabel>
                 <strong>{profile.name}</strong>
+                {account && <small> @{account.username}</small>}
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onSelect={() => router.push("/login")}>
-                Switch profile
-              </DropdownMenuItem>
+              {account ? (
+                <DropdownMenuItem
+                  onSelect={() => {
+                    void signOutAccount().then(() => router.push("/login"));
+                  }}
+                >
+                  Sign out
+                </DropdownMenuItem>
+              ) : (
+                <DropdownMenuItem onSelect={() => router.push("/login")}>
+                  Switch profile
+                </DropdownMenuItem>
+              )}
+              {account && profiles.length > 0 && (
+                <DropdownMenuItem
+                  onSelect={() => {
+                    setImportSource(profiles[0].id);
+                    setImportStatus("");
+                    setImportOpen(true);
+                  }}
+                >
+                  Import work from this browser
+                </DropdownMenuItem>
+              )}
               <DropdownMenuItem onSelect={() => setSettings(true)}>
                 Glossary language
               </DropdownMenuItem>
@@ -192,14 +222,16 @@ export function CourseNav({ lessons }: { lessons: LessonNavEntry[] }) {
               <DropdownMenuItem onSelect={() => setConfirm(true)}>
                 Delete this profile’s work
               </DropdownMenuItem>
-              <DropdownMenuItem
-                onSelect={() => {
-                  signIn(guest);
-                  router.push("/login");
-                }}
-              >
-                Close profile
-              </DropdownMenuItem>
+              {!account && (
+                <DropdownMenuItem
+                  onSelect={() => {
+                    signIn(guest);
+                    router.push("/login");
+                  }}
+                >
+                  Close profile
+                </DropdownMenuItem>
+              )}
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
@@ -221,7 +253,11 @@ export function CourseNav({ lessons }: { lessons: LessonNavEntry[] }) {
         open={confirm}
         onOpenChange={setConfirm}
         title="Delete this profile’s work?"
-        description={`Deletes saved responses, notes and contributions authored in the current version by ${profile.name}. Anyone using this browser can reopen any profile.`}
+        description={
+          account
+            ? `Deletes saved responses, notes and your glossary and forum posts from ${profile.name}’s account. Your account stays available for sign-in.`
+            : `Deletes saved responses, notes and contributions authored in the current version by ${profile.name}. Anyone using this browser can reopen any profile.`
+        }
         confirm="Delete work"
         onConfirm={reset}
       >
@@ -229,6 +265,47 @@ export function CourseNav({ lessons }: { lessons: LessonNavEntry[] }) {
           Export first
         </Button>
       </Confirmation>
+      <Overlay
+        open={importOpen}
+        onOpenChange={setImportOpen}
+        title="Import work from this browser"
+        description="Copy lessons, journal entries, written responses, glossary terms and replies from a local profile into your account. The local copy stays on this device. Nothing is published until you choose Import."
+      >
+        <div className="form-stack">
+          <SelectField
+            label="Local profile"
+            value={importSource}
+            onValueChange={setImportSource}
+            options={profiles.map((item) => ({
+              label: item.name,
+              value: item.id,
+            }))}
+          />
+          {importStatus && (
+            <p className="small-note" role="status">
+              {importStatus}
+            </p>
+          )}
+          <Button
+            variant="primary"
+            type="button"
+            disabled={importBusy || !importSource}
+            onClick={() => {
+              setImportBusy(true);
+              void importLocalWork(importSource).then((done) => {
+                setImportBusy(false);
+                setImportStatus(
+                  done
+                    ? "Imported into your account. Refreshing your work now."
+                    : "Import failed. The local copy is unchanged.",
+                );
+              });
+            }}
+          >
+            {importBusy ? "Importing…" : "Import into my account"}
+          </Button>
+        </div>
+      </Overlay>
     </header>
   );
 }

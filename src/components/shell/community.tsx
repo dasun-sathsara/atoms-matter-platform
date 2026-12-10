@@ -28,7 +28,7 @@ import { Progress } from "@/components/ui/progress";
 import { SelectField } from "@/components/ui/select-field";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { rubricDescriptions, soloLevels } from "@/lib/schemas/lesson";
-import { downloadLocal, prefix } from "@/lib/storage/adapter";
+import { downloadLocal } from "@/lib/storage/adapter";
 import {
   journalKey,
   mastery,
@@ -167,7 +167,7 @@ export function GlossaryPanel({
       >
         <form
           className="form-stack"
-          onSubmit={(event) => {
+          onSubmit={async (event) => {
             event.preventDefault();
             const fields = Object.fromEntries(
               new FormData(event.currentTarget),
@@ -189,11 +189,17 @@ export function GlossaryPanel({
               return;
             }
             const state = useCourse.getState();
-            state.addTerm({
+            const saved = await state.addTerm({
               ...result.data,
               id: crypto.randomUUID(),
               contributor: state.profile.name,
             });
+            if (!saved) {
+              setError(
+                "The term was not saved. Check your connection and try again.",
+              );
+              return;
+            }
             setQuery("");
             setUnit(result.data.unit);
             setOpen(false);
@@ -280,7 +286,7 @@ export function ForumThread({ threadId }: { threadId: string }) {
       </div>
       <form
         className="form-stack forum-form"
-        onSubmit={(event) => {
+        onSubmit={async (event) => {
           event.preventDefault();
           const clean = text.trim();
           if (clean.length < 5) {
@@ -290,20 +296,20 @@ export function ForumThread({ threadId }: { threadId: string }) {
           const state = useCourse.getState();
           const id = draftId.current ?? crypto.randomUUID();
           draftId.current = id;
-          state.reply({
+          const saved = await state.reply({
             id,
             thread: threadId,
             author: state.profile.name,
             text: clean,
             date: Date.now(),
           });
-          if (useCourse.getState().status[`${prefix}reply:${id}`] === "Saved") {
+          if (saved) {
             draftId.current = null;
             setText("");
             setStatus("Reply posted.");
           } else
             setStatus(
-              "Reply is open in this tab. Browser storage did not save it.",
+              "Reply is open in this tab. It did not save. Check your connection and post again.",
             );
         }}
       >

@@ -26,40 +26,68 @@ import { Brand } from "./chrome";
 import { useFragmentTarget } from "./fragment-target";
 
 const authAnchors = ["examiner-preview"];
+
+async function accountRequest(path: string, body: unknown) {
+  const res = await fetch(path, {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "x-am-request": "1", "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const data = (await res.json().catch(() => null)) as {
+    error?: string;
+  } | null;
+  if (!res.ok) throw Error(data?.error ?? "Something went wrong. Try again.");
+  return data;
+}
+
 export function AuthPage({ signup = false }: { signup?: boolean }) {
   useFragmentTarget(authAnchors);
   const router = useRouter();
   const profiles = useCourse((state) => state.profiles);
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
   function enter(profile: Profile, tour = false) {
     useCourse.getState().signIn(profile);
     router.push(tour ? "/course#examiner-tour" : "/course");
   }
-  function create(event: FormEvent<HTMLFormElement>) {
+  async function enterAccount(path: string, body: unknown) {
+    setBusy(true);
+    setError("");
+    try {
+      await accountRequest(path, body);
+      const restored = await useCourse.getState().restoreAccount();
+      if (!restored)
+        throw Error(
+          "Signed in, but account work could not load. Reload the page.",
+        );
+      router.push("/course");
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Something went wrong. Try again.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+  function signInAccount(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const name = String(data.get("alias") ?? "").trim();
-    if (name.length < 2 || name.length > 36 || /[@<>]|\d{7,}/.test(name)) {
-      setError("Enter a short alias without an email address or phone number.");
-      return;
-    }
-    if (
-      profiles.some(
-        (profile) => profile.name.toLowerCase() === name.toLowerCase(),
-      )
-    ) {
-      setError("That alias already exists on this browser.");
-      return;
-    }
-    useCourse.getState().register({
-      id: crypto.randomUUID(),
-      name,
-      grade: "Local practice",
+    void enterAccount("/api/auth/login", {
+      username: String(data.get("username") ?? "").trim(),
+      password: String(data.get("password") ?? ""),
+    });
+  }
+  function createAccount(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    void enterAccount("/api/auth/signup", {
+      username: String(data.get("username") ?? "").trim(),
+      password: String(data.get("password") ?? ""),
       helper:
         glossaryLanguages.find((item) => item === data.get("helper")) ??
         glossaryLanguages[0],
     });
-    router.push("/course");
   }
   return (
     <main id="main-content" className="auth-shell">
@@ -83,18 +111,37 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
           <Link href="/" className="back-link">
             <AppIcon glyph={IconArrowLeft} size="small" inline /> Back to home
           </Link>
-          <h1>{signup ? "Create a local alias" : "Choose a profile"}</h1>
+          <h1>
+            {signup ? "Create an account" : "Sign in or choose a profile"}
+          </h1>
           {signup ? (
-            <form className="form-stack" onSubmit={create}>
+            <form className="form-stack" onSubmit={createAccount}>
+              <p className="small-note">
+                Progress, journal entries and posts save to your account. Pick a
+                username that is not your real name, email address or phone
+                number. No email is asked for.
+              </p>
               <Label>
-                Alias
+                Username
                 <Input
-                  name="alias"
+                  name="username"
                   required
-                  maxLength={36}
-                  autoComplete="off"
+                  minLength={3}
+                  maxLength={24}
+                  autoComplete="username"
                   aria-invalid={Boolean(error)}
-                  aria-describedby={error ? "alias-error" : undefined}
+                  aria-describedby={error ? "account-error" : undefined}
+                />
+              </Label>
+              <Label>
+                Password
+                <Input
+                  name="password"
+                  type="password"
+                  required
+                  minLength={8}
+                  maxLength={128}
+                  autoComplete="new-password"
                 />
               </Label>
               <SelectField
@@ -108,15 +155,57 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
                 }))}
               />
               {error && (
-                <p id="alias-error" className="error" role="alert">
+                <p id="account-error" className="error" role="alert">
                   {error}
                 </p>
               )}
-              <Button variant="primary" type="submit">
-                Create profile <AppIcon glyph={IconArrowRight} inline />
+              <Button variant="primary" type="submit" disabled={busy}>
+                {busy ? "Creating account…" : "Create account"}{" "}
+                <AppIcon glyph={IconArrowRight} inline />
               </Button>
             </form>
           ) : (
+            <>
+              <form className="form-stack" onSubmit={signInAccount}>
+                <Label>
+                  Username
+                  <Input
+                    name="username"
+                    required
+                    autoComplete="username"
+                    aria-invalid={Boolean(error)}
+                    aria-describedby={error ? "account-error" : undefined}
+                  />
+                </Label>
+                <Label>
+                  Password
+                  <Input
+                    name="password"
+                    type="password"
+                    required
+                    autoComplete="current-password"
+                  />
+                </Label>
+                {error && (
+                  <p id="account-error" className="error" role="alert">
+                    {error}
+                  </p>
+                )}
+                <Button variant="primary" type="submit" disabled={busy}>
+                  {busy ? "Signing in…" : "Sign in"}{" "}
+                  <AppIcon glyph={IconArrowRight} inline />
+                </Button>
+              </form>
+              <p className="auth-switch">
+                No account yet? <Link href="/signup">Create an account</Link>
+              </p>
+              <p className="small-note">
+                Guest, sample and examiner profiles carry no account. Their work
+                stays in this browser.
+              </p>
+            </>
+          )}
+          {!signup && (
             <div className="demo-actions">
               <Button
                 variant="bare"
@@ -132,7 +221,7 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
                 <span className="profile-choice-copy">
                   <strong>Continue as guest</strong>
                   <small id="profile-guest-help">
-                    Start without creating an alias.
+                    Start without creating an account.
                   </small>
                 </span>
                 <AppIcon glyph={IconArrowRight} inline />
@@ -190,18 +279,18 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
                   </span>
                   <span className="profile-choice-copy">
                     <strong>Open {profile.name}</strong>
-                    <small>Local profile</small>
+                    <small>Local profile on this browser</small>
                   </span>
                   <AppIcon glyph={IconArrowRight} inline />
                 </Button>
               ))}
             </div>
           )}
-          <p className="auth-switch">
-            <Link href={signup ? "/login" : "/signup"}>
-              {signup ? "Choose a profile" : "Create a local alias"}
-            </Link>
-          </p>
+          {signup && (
+            <p className="auth-switch">
+              <Link href="/login">Sign in or choose a profile</Link>
+            </p>
+          )}
         </div>
       </section>
     </main>

@@ -18,7 +18,7 @@ export function Confirmation({
   title: string;
   description: string;
   confirm: string;
-  onConfirm: () => boolean;
+  onConfirm: () => boolean | Promise<boolean>;
   children?: ReactNode;
 }) {
   const opener = useRef<HTMLElement | null>(null);
@@ -67,8 +67,8 @@ export function Confirmation({
             <AlertDialogPrimitive.Action asChild>
               <Button
                 variant="destructive"
-                onClick={(event) => {
-                  if (!onConfirm()) event.preventDefault();
+                onClick={async (event) => {
+                  if (!(await onConfirm())) event.preventDefault();
                 }}
               >
                 {confirm}

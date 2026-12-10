@@ -11,70 +11,32 @@ import {
   writeStored,
 } from "./adapter";
 
-const id = z
-  .string()
-  .regex(/^[a-z\d-]+$/i)
-  .refine((value) => !Object.hasOwn(Object.prototype, value));
-const strings = z.record(z.string(), z.string());
-const integer = z.number().int().nonnegative();
-export const glossaryLanguages = [
-  "English only",
-  "English + Sinhala",
-  "English + Tamil",
-] as const;
-const profileSchema = z.object({
-  id,
-  name: z.string().min(1).max(80),
-  grade: z.string(),
-  helper: z.enum(glossaryLanguages),
-});
-const lessonSchema = z.object({
-  stage: integer.max(3),
-  complete: z.boolean().optional(),
-  visited: z.array(integer.max(3)).optional(),
-  answers: z.record(z.string(), integer),
-  prediction: z.string().optional(),
-  updatedAt: integer,
-});
-const journalSchema = z.object({ text: z.string(), updatedAt: integer });
-const assessmentSchema = z.object({
-  writtenResponse: z.string().optional(),
-  selfAssessment: z.enum(["Developing", "Proficient", "Strong"]).optional(),
-  score: integer.max(100),
-  status: z.enum(["provisional", "submitted"]),
-  evidence: z.record(z.string(), integer.max(100)).default({}),
-});
-const termSchema = z.object({
-  id,
-  title: z.string(),
-  definition: z.string(),
-  example: z.string(),
-  unit: integer,
-  contributor: z.string(),
-  ownerId: id.optional(),
-  si: z.string().optional(),
-  ta: z.string().optional(),
-  audio: z.string().optional(),
-});
-const replySchema = z.object({
-  id,
-  thread: z.string(),
-  author: z.string(),
-  text: z.string(),
-  date: integer,
-  ownerId: id.optional(),
-});
-export type Profile = z.infer<typeof profileSchema>;
-export type LessonProgress = z.infer<typeof lessonSchema>;
-export type Term = z.infer<typeof termSchema>;
-export type Reply = z.infer<typeof replySchema>;
-export type Assessment = z.infer<typeof assessmentSchema>;
-export type Learner = {
-  lessons: Record<string, LessonProgress>;
-  journal: Record<number, z.infer<typeof journalSchema>>;
-  assessments: Record<string, Assessment>;
-  written: Record<string, string>;
-};
+import {
+  type Assessment,
+  assessmentSchema,
+  recordId as id,
+  integer,
+  journalEntrySchema as journalSchema,
+  type Learner,
+  type LessonProgress,
+  lessonProgressSchema as lessonSchema,
+  type Profile,
+  profileSchema,
+  type Reply,
+  replySchema,
+  type Term,
+  termSchema,
+} from "./records";
+
+export type {
+  Assessment,
+  Learner,
+  LessonProgress,
+  Profile,
+  Reply,
+  Term,
+} from "./records";
+export { glossaryLanguages } from "./records";
 
 export const guest: Profile = {
   id: "guest",
@@ -128,10 +90,16 @@ type State = {
   terms: Term[];
   replies: Reply[];
   status: Record<string, SaveStatus>;
+  account: { id: string; username: string } | null;
+  enterAccount: (profile: Profile, learner: Learner, username: string) => void;
+  signOutAccount: () => Promise<void>;
+  restoreAccount: () => Promise<boolean>;
+  loadSharedCommunity: () => Promise<void>;
+  importLocalWork: (sourceId: string) => Promise<boolean>;
   setHelper: (helper: Profile["helper"]) => void;
   signIn: (profile: Profile) => void;
   register: (profile: Profile) => void;
-  reset: () => boolean;
+  reset: () => boolean | Promise<boolean>;
   exportData: () => void;
   removeContribution: (kind: "term" | "reply", target: string) => void;
   lesson: (id: string, patch: Partial<LessonProgress>) => void;
@@ -141,8 +109,8 @@ type State = {
   assess: (id: string, value: Assessment) => void;
   beginRetake: (lessonId: string, checkpointId: string) => void;
   writing: (id: string, value: string) => void;
-  addTerm: (term: Term) => void;
-  reply: (reply: Reply) => void;
+  addTerm: (term: Term) => boolean | Promise<boolean>;
+  reply: (reply: Reply) => boolean | Promise<boolean>;
 };
 const retiredMotionPreference = `${prefix}lite`;
 const sessionKey = `${prefix}session`;
@@ -153,6 +121,14 @@ const dirty = new Set<string>();
 const timers = new Map<string, ReturnType<typeof setTimeout>>();
 let active = guest.id;
 let migrated = false;
+let accountUser: { id: string; username: string } | null = null;
+let sharedTerms: Term[] = [];
+let sharedReplies: Reply[] = [];
+const apiPending = new Map<
+  string,
+  { kind: string; name: string; value: unknown }
+>();
+const apiTimers = new Map<string, ReturnType<typeof setTimeout>>();
 const legacySchema = z.object({
   state: z.object({
     accounts: z.array(z.object({ profile: profileSchema })).optional(),
@@ -163,7 +139,7 @@ const legacySchema = z.object({
           lessons: z.record(id, lessonSchema).optional(),
           journal: z.record(z.string(), journalSchema).optional(),
           scores: z.record(id, integer.max(100)).optional(),
-          written: strings.optional(),
+          written: z.record(z.string(), z.string()).optional(),
         }),
       )
       .optional(),
@@ -220,6 +196,10 @@ function migrate() {
   migrated = true;
 }
 function refresh() {
+  if (accountUser) {
+    useCourse.setState({ terms: sharedTerms, replies: sharedReplies });
+    return;
+  }
   const profiles = new Map(builtins.map((profile) => [profile.id, profile]));
   const learners: Record<string, Learner> = {};
   const terms: Term[] = [];
@@ -295,8 +275,16 @@ function refresh() {
       (p) => !builtins.some((b) => b.id === p.id),
     ),
     learners,
-    terms,
-    replies,
+    terms: [
+      ...sharedTerms,
+      ...terms.filter((term) => !sharedTerms.some((s) => s.id === term.id)),
+    ],
+    replies: [
+      ...sharedReplies,
+      ...replies.filter(
+        (reply) => !sharedReplies.some((s) => s.id === reply.id),
+      ),
+    ],
   });
 }
 function setStatus(key: string, status: SaveStatus) {
@@ -324,6 +312,38 @@ function persist(key: string) {
   }
 }
 function update(key: string, value: unknown, delay = 0) {
+  if (accountUser) {
+    if (key === `${prefix}profile:${accountUser.id}`) {
+      useCourse.setState({ profile: value as Profile });
+      setStatus(key, "Saving");
+      void accountFetch("/api/me", {
+        method: "PATCH",
+        body: JSON.stringify({ helper: (value as Profile).helper }),
+      }).then((res) => {
+        setStatus(key, res ? "Saved" : "Not saved");
+        if (!res)
+          useCourse.setState({
+            warning:
+              "The glossary language change was not saved to your account.",
+          });
+      });
+      return;
+    }
+    const learnerPrefix = `${prefix}learner:${accountUser.id}:`;
+    if (key.startsWith(learnerPrefix)) {
+      const [, , kind, name] = key.slice(prefix.length).split(":");
+      applyAccountRecord(accountUser.id, kind, name, value);
+      queueAccountRecord(key, kind, name, value, delay);
+      return;
+    }
+    if (
+      (key.startsWith(`${prefix}term:`) || key.startsWith(`${prefix}reply:`)) &&
+      value === null
+    ) {
+      void deleteCommunityRecord(key);
+      return;
+    }
+  }
   pending.set(key, value);
   if (!delay) {
     persist(key);
@@ -344,6 +364,229 @@ function update(key: string, value: unknown, delay = 0) {
 }
 function flush() {
   for (const key of pending.keys()) persist(key);
+  for (const key of [...apiPending.keys()]) void syncAccountRecord(key);
+}
+async function accountFetch(path: string, init?: RequestInit) {
+  try {
+    const res = await fetch(path, {
+      credentials: "same-origin",
+      headers: { "x-am-request": "1", "content-type": "application/json" },
+      ...init,
+    });
+    return res.ok ? res : null;
+  } catch {
+    return null;
+  }
+}
+function clearAccountQueue() {
+  for (const timer of apiTimers.values()) clearTimeout(timer);
+  apiTimers.clear();
+  apiPending.clear();
+}
+function applyAccountRecord(
+  owner: string,
+  kind: string,
+  name: string,
+  value: unknown,
+) {
+  useCourse.setState((state) => {
+    const learner = state.learners[owner] ?? emptyLearner;
+    const next: Learner = { ...learner };
+    if (kind === "lesson")
+      next.lessons = { ...learner.lessons, [name]: value as LessonProgress };
+    else if (kind === "journal")
+      next.journal = {
+        ...learner.journal,
+        [Number(name)]: value as Learner["journal"][number],
+      };
+    else if (kind === "assessment")
+      next.assessments = {
+        ...learner.assessments,
+        [name]: value as Assessment,
+      };
+    else if (kind === "written")
+      next.written = { ...learner.written, [name]: value as string };
+    else return state;
+    return { learners: { ...state.learners, [owner]: next } };
+  });
+}
+function queueAccountRecord(
+  key: string,
+  kind: string,
+  name: string,
+  value: unknown,
+  delay: number,
+) {
+  apiPending.set(key, { kind, name, value });
+  clearTimeout(apiTimers.get(key));
+  apiTimers.delete(key);
+  if (!delay) {
+    void syncAccountRecord(key);
+    return;
+  }
+  setStatus(key, "Saving");
+  apiTimers.set(
+    key,
+    setTimeout(() => void syncAccountRecord(key), delay),
+  );
+}
+async function syncAccountRecord(key: string): Promise<boolean> {
+  clearTimeout(apiTimers.get(key));
+  apiTimers.delete(key);
+  const entry = apiPending.get(key);
+  if (!entry) return true;
+  setStatus(key, "Saving");
+  const res = await accountFetch("/api/me/records", {
+    method: "PUT",
+    body: JSON.stringify(entry),
+  });
+  if (apiPending.get(key) !== entry) return Boolean(res);
+  if (res) {
+    apiPending.delete(key);
+    setStatus(key, "Saved");
+    return true;
+  }
+  setStatus(key, "Not saved");
+  useCourse.setState({
+    warning:
+      "A change was not saved to your account. Keep this tab open and try again.",
+  });
+  return false;
+}
+async function loadSharedCommunity(): Promise<void> {
+  try {
+    const res = await fetch("/api/community", { credentials: "same-origin" });
+    if (!res.ok) return;
+    const data = (await res.json()) as { terms?: Term[]; replies?: Reply[] };
+    sharedTerms = (data.terms ?? []).filter(
+      (t) => termSchema.safeParse(t).success,
+    );
+    sharedReplies = (data.replies ?? []).filter(
+      (r) => replySchema.safeParse(r).success,
+    );
+    refresh();
+  } catch {
+    /* Local work stays available when the server is unreachable. */
+  }
+}
+async function postAccountTerm(term: Term): Promise<boolean> {
+  const key = `${prefix}term:${term.id}`;
+  setStatus(key, "Saving");
+  useCourse.setState((state) => ({
+    terms: [...state.terms.filter((t) => t.id !== term.id), term],
+  }));
+  const res = await accountFetch("/api/community/terms", {
+    method: "POST",
+    body: JSON.stringify({
+      id: term.id,
+      title: term.title,
+      definition: term.definition,
+      example: term.example,
+      unit: term.unit,
+    }),
+  });
+  if (!res) {
+    useCourse.setState((state) => ({
+      terms: state.terms.filter((t) => t.id !== term.id),
+    }));
+    setStatus(key, "Not saved");
+    useCourse.setState({
+      warning: "The glossary term was not saved to your account.",
+    });
+    return false;
+  }
+  const data = (await res.json()) as { term: Term };
+  sharedTerms = [...sharedTerms.filter((t) => t.id !== term.id), data.term];
+  useCourse.setState((state) => ({
+    terms: [...state.terms.filter((t) => t.id !== term.id), data.term],
+  }));
+  setStatus(key, "Saved");
+  return true;
+}
+async function postAccountReply(reply: Reply): Promise<boolean> {
+  const key = `${prefix}reply:${reply.id}`;
+  setStatus(key, "Saving");
+  useCourse.setState((state) => ({
+    replies: [...state.replies.filter((r) => r.id !== reply.id), reply],
+  }));
+  const res = await accountFetch("/api/community/replies", {
+    method: "POST",
+    body: JSON.stringify({
+      id: reply.id,
+      thread: reply.thread,
+      text: reply.text,
+    }),
+  });
+  if (!res) {
+    useCourse.setState((state) => ({
+      replies: state.replies.filter((r) => r.id !== reply.id),
+    }));
+    setStatus(key, "Not saved");
+    useCourse.setState({ warning: "The reply was not saved to your account." });
+    return false;
+  }
+  const data = (await res.json()) as { reply: Reply };
+  sharedReplies = [
+    ...sharedReplies.filter((r) => r.id !== reply.id),
+    data.reply,
+  ];
+  useCourse.setState((state) => ({
+    replies: [...state.replies.filter((r) => r.id !== reply.id), data.reply],
+  }));
+  setStatus(key, "Saved");
+  return true;
+}
+async function deleteCommunityRecord(key: string): Promise<void> {
+  const isTerm = key.startsWith(`${prefix}term:`);
+  const id = key.slice((isTerm ? `${prefix}term:` : `${prefix}reply:`).length);
+  setStatus(key, "Saving");
+  if (isTerm) {
+    sharedTerms = sharedTerms.filter((t) => t.id !== id);
+    useCourse.setState((state) => ({
+      terms: state.terms.filter((t) => t.id !== id),
+    }));
+  } else {
+    sharedReplies = sharedReplies.filter((r) => r.id !== id);
+    useCourse.setState((state) => ({
+      replies: state.replies.filter((r) => r.id !== id),
+    }));
+  }
+  const res = await accountFetch(
+    `/api/community/${isTerm ? "terms" : "replies"}/${id}`,
+    { method: "DELETE" },
+  );
+  if (!res) {
+    setStatus(key, "Not saved");
+    useCourse.setState({
+      warning: "The deletion was not saved to your account.",
+    });
+    void loadSharedCommunity();
+    return;
+  }
+  setStatus(key, "Saved");
+}
+async function restoreAccount(): Promise<boolean> {
+  try {
+    const res = await fetch("/api/me", { credentials: "same-origin" });
+    if (!res.ok) return false;
+    const data = (await res.json()) as {
+      profile: Profile & { username: string };
+      learner: Learner;
+    };
+    useCourse.getState().enterAccount(
+      {
+        id: data.profile.id,
+        name: data.profile.name,
+        grade: data.profile.grade,
+        helper: data.profile.helper,
+      },
+      data.learner,
+      data.profile.username,
+    );
+    return true;
+  } catch {
+    return false;
+  }
 }
 export function observeStorage() {
   try {
@@ -370,6 +613,8 @@ export function observeStorage() {
     if (document.visibilityState === "hidden") flush();
   };
   refresh();
+  void loadSharedCommunity();
+  void restoreAccount();
   window.addEventListener("storage", sync);
   window.addEventListener("pagehide", flush);
   document.addEventListener("visibilitychange", flushWhenHidden);
@@ -402,13 +647,120 @@ export const useCourse = create<State>((set, get) => {
   };
   const signIn = (profile: Profile) => {
     flush();
+    clearAccountQueue();
+    accountUser = null;
     active = profile.id;
     try {
       sessionStorage.setItem(sessionKey, profile.id);
     } catch {
       /* Session stays in this tab. */
     }
-    set({ profile });
+    set({ profile, account: null });
+    refresh();
+  };
+  const enterAccount = (
+    profile: Profile,
+    learner: Learner,
+    username: string,
+  ) => {
+    flush();
+    clearAccountQueue();
+    accountUser = { id: profile.id, username };
+    active = profile.id;
+    set((state) => ({
+      account: accountUser,
+      profile,
+      learners: { ...state.learners, [profile.id]: learner },
+      terms: sharedTerms,
+      replies: sharedReplies,
+    }));
+    void loadSharedCommunity();
+  };
+  const signOutAccount = async () => {
+    await accountFetch("/api/auth/logout", { method: "POST" });
+    signIn(guest);
+  };
+  const readLocalLearner = (sourceId: string): Learner => {
+    const learner: Learner = {
+      lessons: {},
+      journal: {},
+      assessments: {},
+      written: {},
+    };
+    try {
+      for (const key of storageKeys()) {
+        const [group, owner, kind, name] = key.slice(prefix.length).split(":");
+        if (group !== "learner" || owner !== sourceId || !name) continue;
+        const value = readStored(key);
+        if (value === null) continue;
+        if (kind === "lesson")
+          learner.lessons[name] = lessonSchema.parse(value);
+        else if (kind === "journal" && /^[1-4]$/.test(name))
+          learner.journal[Number(name)] = journalSchema.parse(value);
+        else if (kind === "assessment")
+          learner.assessments[name] = assessmentSchema.parse(value);
+        else if (kind === "written")
+          learner.written[name] = z.string().parse(value);
+      }
+    } catch {
+      /* Import the records that can be read. */
+    }
+    return learner;
+  };
+  const readLocalContributions = (sourceId: string) => {
+    const terms: Term[] = [];
+    const replies: Reply[] = [];
+    try {
+      for (const key of storageKeys()) {
+        const head = key.slice(prefix.length);
+        const value = readStored(key);
+        if (value === null) continue;
+        if (head.startsWith("term:")) {
+          const term = termSchema.parse(value);
+          if (term.ownerId === sourceId) terms.push(term);
+        } else if (head.startsWith("reply:")) {
+          const reply = replySchema.parse(value);
+          if (reply.ownerId === sourceId) replies.push(reply);
+        }
+      }
+    } catch {
+      /* Import the contributions that can be read. */
+    }
+    return { terms, replies };
+  };
+  const importLocalWork = async (sourceId: string): Promise<boolean> => {
+    if (!accountUser) return false;
+    const { terms, replies } = readLocalContributions(sourceId);
+    const res = await accountFetch("/api/me/import", {
+      method: "POST",
+      body: JSON.stringify({
+        learner: readLocalLearner(sourceId),
+        terms: terms.map(
+          ({ id: termId, title, definition, example, unit }) => ({
+            id: termId,
+            title,
+            definition,
+            example,
+            unit,
+          }),
+        ),
+        replies: replies.map(({ id: replyId, thread, text }) => ({
+          id: replyId,
+          thread,
+          text,
+        })),
+      }),
+    });
+    if (!res) {
+      set({
+        warning:
+          "The import was not saved to your account. The local copy is unchanged.",
+      });
+      return false;
+    }
+    await restoreAccount();
+    await loadSharedCommunity();
+    return true;
   };
   return {
     ready: false,
@@ -419,6 +771,12 @@ export const useCourse = create<State>((set, get) => {
     terms: [],
     replies: [],
     status: {},
+    account: null,
+    enterAccount,
+    signOutAccount,
+    restoreAccount: () => restoreAccount(),
+    loadSharedCommunity: () => loadSharedCommunity(),
+    importLocalWork,
     signIn,
     flush,
     setHelper: (helper) => {
@@ -430,6 +788,31 @@ export const useCourse = create<State>((set, get) => {
       signIn(profile);
     },
     reset: () => {
+      if (accountUser) {
+        const owner = accountUser.id;
+        return (async () => {
+          clearAccountQueue();
+          const res = await accountFetch("/api/me", { method: "DELETE" });
+          if (!res) {
+            set({
+              warning:
+                "Could not delete account work. Check your connection and try again.",
+            });
+            return false;
+          }
+          sharedTerms = sharedTerms.filter((term) => term.ownerId !== owner);
+          sharedReplies = sharedReplies.filter(
+            (reply) => reply.ownerId !== owner,
+          );
+          set((state) => ({
+            learners: { ...state.learners, [owner]: emptyLearner },
+            terms: sharedTerms,
+            replies: sharedReplies,
+            warning: "",
+          }));
+          return true;
+        })();
+      }
       const profile = get().profile.id;
       const scope = `${prefix}learner:${profile}:`;
       try {
@@ -535,16 +918,18 @@ export const useCourse = create<State>((set, get) => {
       update(own("written", `${checkpointId}-solo`), "");
     },
     writing: (name, value) => update(own("written", name), value),
-    addTerm: (term) =>
-      update(`${prefix}term:${term.id}`, {
-        ...term,
-        ownerId: get().profile.id,
-      }),
-    reply: (reply) =>
-      update(`${prefix}reply:${reply.id}`, {
-        ...reply,
-        ownerId: get().profile.id,
-      }),
+    addTerm: (term) => {
+      const owned = { ...term, ownerId: get().profile.id };
+      if (accountUser) return postAccountTerm(owned);
+      update(`${prefix}term:${term.id}`, owned);
+      return true;
+    },
+    reply: (reply) => {
+      const owned = { ...reply, ownerId: get().profile.id };
+      if (accountUser) return postAccountReply(owned);
+      update(`${prefix}reply:${reply.id}`, owned);
+      return true;
+    },
   };
 });
 export function useLearner() {
