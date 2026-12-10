@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { threads } from "@content/seed-community";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import {
@@ -13,9 +14,11 @@ import { ensureMigrated, sql } from "@/lib/server/db";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+const threadIds = threads.map((thread) => thread.id);
 const replyInput = z.object({
-  id: z.string().optional(),
-  thread: z.string().trim().min(1).max(80),
+  id: z.string().uuid().optional(),
+  userId: z.string().max(80).optional(),
+  thread: z.enum(threadIds as [string, ...string[]]),
   text: z.string().trim().min(5).max(1800),
 });
 
@@ -27,6 +30,8 @@ export async function POST(request: Request) {
   const parsed = replyInput.safeParse(await readBody(request));
   if (!parsed.success)
     return errorJson("Write a reply of at least 5 characters.", 400);
+  if (parsed.data.userId && parsed.data.userId !== user.id)
+    return errorJson("This post belongs to a different account.", 409);
   await ensureMigrated();
   const db = sql();
   const id = parsed.data.id ?? randomUUID();

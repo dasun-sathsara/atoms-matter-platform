@@ -77,13 +77,17 @@
   text-decoration: underline;
 }
 .field-guide :focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--field-deep) 45%, transparent);
+  outline: 3px solid var(--field-deep);
   outline-offset: 2px;
 }
 .field-guide
   :is(.button, .ui-input, .ui-textarea, .select-trigger):focus-visible {
+  outline: 3px solid var(--field-deep);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--field-deep) 28%, transparent);
+}
+.field-guide .field-section:focus {
   outline: none;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--field-deep) 20%, transparent);
 }
 
 .field-masthead {

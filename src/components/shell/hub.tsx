@@ -47,14 +47,13 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
     lessons.find((lesson) => !learner.lessons[lesson.id]?.complete) ??
     lessons[0];
   const entry = learner.lessons[next.id];
-  const complete = lessons.filter(
-    (l) =>
-      learner.lessons[l.id]?.complete &&
-      canFinish(l, learner.lessons[l.id], learner.assessments),
-  ).length;
+  const isComplete = (l: Lesson) =>
+    !!learner.lessons[l.id]?.complete &&
+    canFinish(l, learner.lessons[l.id], learner.assessments);
+  const complete = lessons.filter(isComplete).length;
   const stage = entry?.stage ?? 0;
   return (
-    <main className="wrap app-page" id="main-content">
+    <main className="wrap app-page" id="main-content" tabIndex={-1}>
       <div className="page-head">
         <h1>Course curriculum</h1>
       </div>
@@ -123,10 +122,14 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
       <div className="unit-list">
         {units.map((unit) => {
           const members = lessons.filter((l) => l.unitSlug === unit.slug);
-          const pct =
+          const donePct =
+            (members.filter(isComplete).length / members.length) * 100;
+          const visitedPct =
             (members.reduce((sum, l) => {
               const p = learner.lessons[l.id];
-              return sum + (p?.visited?.length ?? (p ? 1 : 0)) / 4;
+              const stages = new Set(p?.visited ?? (p ? [p.stage] : []));
+              if (isComplete(l)) stages.add(3);
+              return sum + stages.size / 4;
             }, 0) /
               members.length) *
             100;
@@ -150,21 +153,24 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
                   </p>
                 </div>
                 <div className="unit-progress">
-                  <strong>{Math.round(pct)}%</strong>
-                  <span className="small-note">visited</span>
+                  <strong>{Math.round(donePct)}%</strong>
+                  <span className="small-note">
+                    completed · {Math.round(visitedPct)}% visited
+                  </span>
                   <Progress
-                    value={Math.min(pct, 100)}
+                    value={Math.min(donePct, 100)}
                     max={100}
-                    aria-label={`Week ${unit.week} progress`}
+                    aria-label={`Week ${unit.week} lessons completed: ${Math.round(donePct)} percent. Stages visited: ${Math.round(visitedPct)} percent.`}
                   />
                 </div>
               </header>
               {members.map((l) => {
                 const p = learner.lessons[l.id];
+                const done = isComplete(l);
                 return (
                   <div className="lesson-row" key={l.id}>
                     <span className="row-icon">
-                      {p?.complete ? (
+                      {done ? (
                         <>
                           <AppIcon glyph={IconCircleCheck} />
                           <span className="sr-only">Completed</span>
@@ -189,7 +195,7 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
                         </p>
                       </div>
                       <span className="lesson-row-action">
-                        {p?.complete ? "Review" : p ? "Resume" : "Start"}{" "}
+                        {done ? "Review" : p ? "Resume" : "Start"}{" "}
                         <AppIcon glyph={IconArrowRight} inline />
                       </span>
                     </Link>

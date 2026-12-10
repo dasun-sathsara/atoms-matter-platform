@@ -19,7 +19,11 @@ export default function CourseLayout({
   return (
     <div className="course-shell">
       <noscript>
-        <main className="wrap app-page course-no-script" id="main-content">
+        <main
+          className="wrap app-page course-no-script"
+          id="main-content"
+          tabIndex={-1}
+        >
           <h1>Download a lesson</h1>
           <p>Each HTML lesson includes the full narration transcript.</p>
           <ol>

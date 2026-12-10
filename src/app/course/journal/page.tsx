@@ -5,7 +5,7 @@ export const metadata = { title: "My journal" };
 
 export default function Page() {
   return (
-    <main id="main-content" className="wrap app-page">
+    <main id="main-content" tabIndex={-1} className="wrap app-page">
       <PageHeading title="My reflective journal" />
       <section className="journal-guide" aria-label="Reflection prompts">
         <h2>Prompts for each week</h2>

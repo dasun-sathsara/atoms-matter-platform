@@ -20,6 +20,7 @@ export function SelectField<T extends string>({
   onValueChange,
   name,
   required,
+  disabled,
   hideLabel,
   placeholder,
   invalid,
@@ -32,6 +33,7 @@ export function SelectField<T extends string>({
   onValueChange?: (value: T) => void;
   name?: string;
   required?: boolean;
+  disabled?: boolean;
   hideLabel?: boolean;
   placeholder?: string;
   invalid?: boolean;
@@ -55,6 +57,7 @@ export function SelectField<T extends string>({
       <Select
         name={name}
         required={required}
+        disabled={disabled}
         value={value}
         defaultValue={defaultValue}
         onValueChange={(next) => {

@@ -24,7 +24,10 @@ export const usernameSchema = z
     /^[a-z0-9][a-z0-9_.-]{2,23}$/i,
     "Use 3 to 24 letters, numbers, dots, hyphens or underscores.",
   );
-export const passwordSchema = z.string().min(8).max(128);
+export const passwordSchema = z
+  .string()
+  .min(8, "Use a password of at least 8 characters.")
+  .max(128, "Use a password of at most 128 characters.");
 
 export type AccountUser = {
   id: string;
@@ -69,22 +72,47 @@ export async function verifyPassword(
   const parts = stored.split("$");
   if (parts.length !== 6 || parts[0] !== "scrypt") return false;
   const [, nRaw, rRaw, pRaw, saltRaw, keyRaw] = parts;
+  const n = Number(nRaw);
+  const r = Number(rRaw);
+  const p = Number(pRaw);
   const expected = Buffer.from(keyRaw, "base64url");
-  if (!expected.length) return false;
+  const salt = Buffer.from(saltRaw, "base64url");
+  if (
+    !Number.isInteger(n) ||
+    n < 1024 ||
+    n > 65536 ||
+    (n & (n - 1)) !== 0 ||
+    !Number.isInteger(r) ||
+    r < 1 ||
+    r > 16 ||
+    !Number.isInteger(p) ||
+    p < 1 ||
+    p > 4 ||
+    expected.length < 16 ||
+    expected.length > 128 ||
+    salt.length < 8 ||
+    salt.length > 64
+  )
+    return false;
   try {
-    const key = await scrypt(
-      password,
-      Buffer.from(saltRaw, "base64url"),
-      expected.length,
-      {
-        N: Number(nRaw),
-        r: Number(rRaw),
-        p: Number(pRaw),
-      },
-    );
+    const key = await scrypt(password, salt, expected.length, { N: n, r, p });
     return key.length === expected.length && timingSafeEqual(key, expected);
   } catch {
     return false;
+  }
+}
+
+// Runs the same amount of work as a real check so a missing account does not
+// answer faster than a wrong password for an existing one.
+export async function dummyVerify(password: string): Promise<void> {
+  try {
+    await scrypt(password.slice(0, 128), Buffer.alloc(16, 7), 64, {
+      N: 16384,
+      r: 8,
+      p: 1,
+    });
+  } catch {
+    /* The caller reports a plain mismatch either way. */
   }
 }
 

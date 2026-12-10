@@ -81,11 +81,12 @@ export function GlossaryPanel({
       .replace(/[\s-]+/g, " ")
       .trim();
   const aliases: Record<string, string> = {
-    "sodium chloride": "table salt nacl",
-    "electronic configuration": "electron configuration",
+    "ionic lattice": "sodium chloride table salt nacl salt crystal",
+    "outer-shell electron": "electronic configuration electron configuration",
+    "mobile ion": "ion ions charged particle",
+    cation: "ion ions positive",
+    anion: "ion ions negative",
     isotope: "isotopes radioisotope",
-    ion: "ions ionic",
-    atom: "atoms atomic",
   };
   const results = all.filter(
     (term) =>
@@ -345,7 +346,7 @@ export function ForumThread({ threadId }: { threadId: string }) {
 export function ForumsPage() {
   const [thread, setThread] = useState(threads[0].id);
   return (
-    <main id="main-content" className="wrap app-page">
+    <main id="main-content" tabIndex={-1} className="wrap app-page">
       <PageHeading title="Discussion forums" />
       <Tabs
         className="forum-layout"
@@ -465,7 +466,7 @@ export function ProgressPage({
     learner.lessons["lesson-1-1"]?.answers ?? {},
   ).filter((key) => key.startsWith("motion-check-")).length;
   return (
-    <main id="main-content" className="wrap app-page">
+    <main id="main-content" tabIndex={-1} className="wrap app-page">
       <PageHeading title="Mastery and progress" />
       <section className="mastery-overview">
         <div className="section-head">

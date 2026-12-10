@@ -91,11 +91,20 @@ type State = {
   replies: Reply[];
   status: Record<string, SaveStatus>;
   account: { id: string; username: string } | null;
-  enterAccount: (profile: Profile, learner: Learner, username: string) => void;
-  signOutAccount: () => Promise<void>;
+  importSources: Profile[];
+  conflicts: string[];
+  enterAccount: (
+    profile: Profile,
+    learner: Learner,
+    username: string,
+    versions?: Record<string, string>,
+  ) => void;
+  signOutAccount: () => Promise<boolean>;
   restoreAccount: () => Promise<boolean>;
   loadSharedCommunity: () => Promise<void>;
-  importLocalWork: (sourceId: string) => Promise<boolean>;
+  importLocalWork: (sourceId: string) => Promise<string>;
+  forceConflicts: () => void;
+  reloadConflicts: () => Promise<void>;
   setHelper: (helper: Profile["helper"]) => void;
   signIn: (profile: Profile) => void;
   register: (profile: Profile) => void;
@@ -126,9 +135,18 @@ let sharedTerms: Term[] = [];
 let sharedReplies: Reply[] = [];
 const apiPending = new Map<
   string,
-  { kind: string; name: string; value: unknown }
+  {
+    kind: string;
+    name: string;
+    value: unknown;
+    ownerId: string;
+    force: boolean;
+  }
 >();
 const apiTimers = new Map<string, ReturnType<typeof setTimeout>>();
+const apiSyncing = new Map<string, Promise<boolean>>();
+const accountVersions = new Map<string, string>();
+let accountDeleting = false;
 const legacySchema = z.object({
   state: z.object({
     accounts: z.array(z.object({ profile: profileSchema })).optional(),
@@ -194,6 +212,130 @@ function migrate() {
     if (localStorage.getItem(key) === null) writeStored(key, value);
   localStorage.removeItem(legacyKey);
   migrated = true;
+}
+
+// Local reads skip one corrupt entry at a time. A bad record must not stop
+// the remaining lessons, journal entries or posts from being read or
+// imported, and the skipped count travels back to the caller.
+function readLocalLearner(sourceId: string): {
+  learner: Learner;
+  skipped: number;
+} {
+  const learner: Learner = {
+    lessons: {},
+    journal: {},
+    assessments: {},
+    written: {},
+  };
+  let skipped = 0;
+  let keys: string[] = [];
+  try {
+    keys = storageKeys();
+  } catch {
+    return { learner, skipped };
+  }
+  for (const key of keys) {
+    const [group, owner, kind, name] = key.slice(prefix.length).split(":");
+    if (group !== "learner" || owner !== sourceId || !name) continue;
+    try {
+      const value = readStored(key);
+      if (value === null) continue;
+      if (kind === "lesson") {
+        if (!id.safeParse(name).success) throw Error("name");
+        learner.lessons[name] = lessonSchema.parse(value);
+      } else if (kind === "journal") {
+        if (!/^[1-4]$/.test(name)) throw Error("week");
+        learner.journal[Number(name)] = journalSchema.parse(value);
+      } else if (kind === "assessment") {
+        if (!id.safeParse(name).success) throw Error("name");
+        learner.assessments[name] = assessmentSchema.parse(value);
+      } else if (kind === "written") {
+        if (!id.safeParse(name).success) throw Error("name");
+        learner.written[name] = z.string().max(20000).parse(value);
+      }
+    } catch {
+      skipped++;
+    }
+  }
+  return { learner, skipped };
+}
+
+function readLocalContributions(sourceId: string): {
+  terms: Term[];
+  replies: Reply[];
+  skipped: number;
+} {
+  const terms: Term[] = [];
+  const replies: Reply[] = [];
+  let skipped = 0;
+  let keys: string[] = [];
+  try {
+    keys = storageKeys();
+  } catch {
+    return { terms, replies, skipped };
+  }
+  for (const key of keys) {
+    const head = key.slice(prefix.length);
+    if (!head.startsWith("term:") && !head.startsWith("reply:")) continue;
+    try {
+      const value = readStored(key);
+      if (value === null) continue;
+      if (head.startsWith("term:")) {
+        const term = termSchema.parse(value);
+        if (term.ownerId === sourceId) terms.push(term);
+      } else {
+        const reply = replySchema.parse(value);
+        if (reply.ownerId === sourceId) replies.push(reply);
+      }
+    } catch {
+      skipped++;
+    }
+  }
+  return { terms, replies, skipped };
+}
+
+function collectImportSources(): Profile[] {
+  const sources: Profile[] = [];
+  const seen = new Set<string>();
+  try {
+    const guestLearner = readLocalLearner(guest.id).learner;
+    const guestWork =
+      Object.keys(guestLearner.lessons).length > 0 ||
+      Object.keys(guestLearner.journal).length > 0 ||
+      Object.keys(guestLearner.assessments).length > 0 ||
+      Object.keys(guestLearner.written).length > 0;
+    const guestPosts = readLocalContributions(guest.id);
+    if (guestWork || guestPosts.terms.length || guestPosts.replies.length) {
+      sources.push(guest);
+      seen.add(guest.id);
+    }
+    for (const key of storageKeys()) {
+      const [group, owner] = key.slice(prefix.length).split(":");
+      if (group !== "profile" || !owner || seen.has(owner)) continue;
+      if (owner === guest.id || owner === student.id || owner === examiner.id)
+        continue;
+      try {
+        const value = readStored(key);
+        const profile = profileSchema.safeParse(value);
+        if (profile.success && profile.data.id === owner) {
+          sources.push(profile.data);
+          seen.add(owner);
+        }
+      } catch {
+        /* One unreadable local profile does not block the rest. */
+      }
+    }
+  } catch {
+    /* Import sources stay empty when storage is unavailable. */
+  }
+  return sources;
+}
+
+function setConflicts(keys: string[]) {
+  useCourse.setState({ conflicts: [...new Set(keys)] });
+}
+function removeConflict(key: string) {
+  setConflicts(useCourse.getState().conflicts.filter((item) => item !== key));
 }
 function refresh() {
   if (accountUser) {
@@ -267,13 +409,26 @@ function refresh() {
       journal: { ...sampleLearner.journal, ...learner.journal },
     };
   }
+  const localProfiles = [...profiles.values()].filter(
+    (p) => !builtins.some((b) => b.id === p.id),
+  );
+  const guestLearner = learners[guest.id];
+  const guestHasWork =
+    !!guestLearner &&
+    (Object.keys(guestLearner.lessons).length > 0 ||
+      Object.keys(guestLearner.journal).length > 0 ||
+      Object.keys(guestLearner.assessments).length > 0 ||
+      Object.keys(guestLearner.written).length > 0 ||
+      terms.some((term) => term.ownerId === guest.id) ||
+      replies.some((reply) => reply.ownerId === guest.id));
   useCourse.setState({
     ready: true,
     warning,
     profile: profiles.get(active) ?? guest,
-    profiles: [...profiles.values()].filter(
-      (p) => !builtins.some((b) => b.id === p.id),
-    ),
+    profiles: localProfiles,
+    importSources: guestHasWork
+      ? [profiles.get(guest.id) ?? guest, ...localProfiles]
+      : localProfiles,
     learners,
     terms: [
       ...sharedTerms,
@@ -314,12 +469,14 @@ function persist(key: string) {
 function update(key: string, value: unknown, delay = 0) {
   if (accountUser) {
     if (key === `${prefix}profile:${accountUser.id}`) {
+      const owner = accountUser.id;
       useCourse.setState({ profile: value as Profile });
       setStatus(key, "Saving");
       void accountFetch("/api/me", {
         method: "PATCH",
         body: JSON.stringify({ helper: (value as Profile).helper }),
       }).then((res) => {
+        if (accountUser?.id !== owner) return;
         setStatus(key, res ? "Saved" : "Not saved");
         if (!res)
           useCourse.setState({
@@ -370,12 +527,30 @@ async function accountFetch(path: string, init?: RequestInit) {
   try {
     const res = await fetch(path, {
       credentials: "same-origin",
+      keepalive: true,
       headers: { "x-am-request": "1", "content-type": "application/json" },
       ...init,
     });
     return res.ok ? res : null;
   } catch {
     return null;
+  }
+}
+async function accountRequestJson(path: string, init?: RequestInit) {
+  try {
+    const res = await fetch(path, {
+      credentials: "same-origin",
+      keepalive: true,
+      headers: { "x-am-request": "1", "content-type": "application/json" },
+      ...init,
+    });
+    const data = (await res.json().catch(() => null)) as Record<
+      string,
+      unknown
+    > | null;
+    return { ok: res.ok, status: res.status, data };
+  } catch {
+    return { ok: false, status: 0, data: null };
   }
 }
 function clearAccountQueue() {
@@ -417,7 +592,14 @@ function queueAccountRecord(
   value: unknown,
   delay: number,
 ) {
-  apiPending.set(key, { kind, name, value });
+  const existing = apiPending.get(key);
+  apiPending.set(key, {
+    kind,
+    name,
+    value,
+    ownerId: accountUser?.id ?? "",
+    force: existing?.force ?? false,
+  });
   clearTimeout(apiTimers.get(key));
   apiTimers.delete(key);
   if (!delay) {
@@ -431,27 +613,84 @@ function queueAccountRecord(
   );
 }
 async function syncAccountRecord(key: string): Promise<boolean> {
-  clearTimeout(apiTimers.get(key));
-  apiTimers.delete(key);
-  const entry = apiPending.get(key);
-  if (!entry) return true;
-  setStatus(key, "Saving");
-  const res = await accountFetch("/api/me/records", {
-    method: "PUT",
-    body: JSON.stringify(entry),
-  });
-  if (apiPending.get(key) !== entry) return Boolean(res);
-  if (res) {
-    apiPending.delete(key);
-    setStatus(key, "Saved");
-    return true;
+  const running = apiSyncing.get(key);
+  if (running) return running;
+  const run = (async (): Promise<boolean> => {
+    let ok = true;
+    for (;;) {
+      clearTimeout(apiTimers.get(key));
+      apiTimers.delete(key);
+      const entry = apiPending.get(key);
+      if (!entry) break;
+      if (accountDeleting) {
+        ok = false;
+        break;
+      }
+      if (!accountUser || entry.ownerId !== accountUser.id) {
+        apiPending.delete(key);
+        removeConflict(key);
+        setStatus(key, "Not saved");
+        useCourse.setState({
+          warning:
+            "A queued save belonged to the previous account and was not sent. Sign in to that account and check your work.",
+        });
+        ok = false;
+        break;
+      }
+      const dispatchOwner = accountUser.id;
+      const versionKey = `${entry.kind}:${entry.name}`;
+      setStatus(key, "Saving");
+      const res = await accountRequestJson("/api/me/records", {
+        method: "PUT",
+        body: JSON.stringify({
+          kind: entry.kind,
+          name: entry.name,
+          value: entry.value,
+          userId: entry.ownerId,
+          baseUpdatedAt: accountVersions.get(versionKey) ?? null,
+          force: entry.force,
+        }),
+      });
+      // The account changed while this save was in flight. The server has
+      // already judged it by the account named in the body, so nothing here
+      // may be applied to the account now on screen.
+      if (accountUser?.id !== dispatchOwner) return res.ok;
+      if (res.ok) {
+        const updatedAt = res.data?.updatedAt;
+        if (typeof updatedAt === "string")
+          accountVersions.set(versionKey, updatedAt);
+        removeConflict(key);
+        if (apiPending.get(key) === entry) apiPending.delete(key);
+        if (!apiPending.has(key)) setStatus(key, "Saved");
+        ok = true;
+        continue;
+      }
+      if (res.status === 409) {
+        setConflicts([...useCourse.getState().conflicts, key]);
+        setStatus(key, "Not saved");
+        useCourse.setState({
+          warning:
+            "Another tab or device saved a newer version of this record. Your draft is still open in this tab. Use Retry in the notice above to keep this tab’s version, or reload the saved account work.",
+        });
+        ok = false;
+        break;
+      }
+      setStatus(key, "Not saved");
+      useCourse.setState({
+        warning:
+          "A change was not saved to your account. Keep this tab open and try again.",
+      });
+      ok = false;
+      break;
+    }
+    return ok;
+  })();
+  apiSyncing.set(key, run);
+  try {
+    return await run;
+  } finally {
+    if (apiSyncing.get(key) === run) apiSyncing.delete(key);
   }
-  setStatus(key, "Not saved");
-  useCourse.setState({
-    warning:
-      "A change was not saved to your account. Keep this tab open and try again.",
-  });
-  return false;
 }
 async function loadSharedCommunity(): Promise<void> {
   try {
@@ -470,6 +709,8 @@ async function loadSharedCommunity(): Promise<void> {
   }
 }
 async function postAccountTerm(term: Term): Promise<boolean> {
+  const ownerId = accountUser?.id;
+  if (!ownerId) return false;
   const key = `${prefix}term:${term.id}`;
   setStatus(key, "Saving");
   useCourse.setState((state) => ({
@@ -479,12 +720,14 @@ async function postAccountTerm(term: Term): Promise<boolean> {
     method: "POST",
     body: JSON.stringify({
       id: term.id,
+      userId: ownerId,
       title: term.title,
       definition: term.definition,
       example: term.example,
       unit: term.unit,
     }),
   });
+  if (accountUser?.id !== ownerId) return Boolean(res);
   if (!res) {
     useCourse.setState((state) => ({
       terms: state.terms.filter((t) => t.id !== term.id),
@@ -504,6 +747,8 @@ async function postAccountTerm(term: Term): Promise<boolean> {
   return true;
 }
 async function postAccountReply(reply: Reply): Promise<boolean> {
+  const ownerId = accountUser?.id;
+  if (!ownerId) return false;
   const key = `${prefix}reply:${reply.id}`;
   setStatus(key, "Saving");
   useCourse.setState((state) => ({
@@ -513,10 +758,12 @@ async function postAccountReply(reply: Reply): Promise<boolean> {
     method: "POST",
     body: JSON.stringify({
       id: reply.id,
+      userId: ownerId,
       thread: reply.thread,
       text: reply.text,
     }),
   });
+  if (accountUser?.id !== ownerId) return Boolean(res);
   if (!res) {
     useCourse.setState((state) => ({
       replies: state.replies.filter((r) => r.id !== reply.id),
@@ -537,6 +784,8 @@ async function postAccountReply(reply: Reply): Promise<boolean> {
   return true;
 }
 async function deleteCommunityRecord(key: string): Promise<void> {
+  const ownerId = accountUser?.id;
+  if (!ownerId) return;
   const isTerm = key.startsWith(`${prefix}term:`);
   const id = key.slice((isTerm ? `${prefix}term:` : `${prefix}reply:`).length);
   setStatus(key, "Saving");
@@ -555,6 +804,7 @@ async function deleteCommunityRecord(key: string): Promise<void> {
     `/api/community/${isTerm ? "terms" : "replies"}/${id}`,
     { method: "DELETE" },
   );
+  if (accountUser?.id !== ownerId) return;
   if (!res) {
     setStatus(key, "Not saved");
     useCourse.setState({
@@ -566,27 +816,52 @@ async function deleteCommunityRecord(key: string): Promise<void> {
   setStatus(key, "Saved");
 }
 async function restoreAccount(): Promise<boolean> {
+  let res: Response;
   try {
-    const res = await fetch("/api/me", { credentials: "same-origin" });
-    if (!res.ok) return false;
-    const data = (await res.json()) as {
-      profile: Profile & { username: string };
-      learner: Learner;
-    };
-    useCourse.getState().enterAccount(
-      {
-        id: data.profile.id,
-        name: data.profile.name,
-        grade: data.profile.grade,
-        helper: data.profile.helper,
-      },
-      data.learner,
-      data.profile.username,
-    );
-    return true;
+    res = await fetch("/api/me/session", { credentials: "same-origin" });
   } catch {
+    if (accountUser)
+      useCourse.setState({
+        warning:
+          "Account work could not load. Your open drafts are still in this tab.",
+      });
     return false;
   }
+  if (res.status === 503) {
+    useCourse.setState({
+      warning:
+        "Account work is unavailable right now. Local profiles still work in this browser.",
+    });
+    return false;
+  }
+  if (!res.ok) return false;
+  const data = (await res.json().catch(() => null)) as {
+    authenticated?: boolean;
+    expired?: boolean;
+    profile?: Profile & { username: string };
+    learner?: Learner;
+    versions?: Record<string, string>;
+  } | null;
+  if (!data?.authenticated || !data.profile || !data.learner) {
+    if (data?.expired)
+      useCourse.setState({
+        warning:
+          "Your sign-in has expired. Sign in again to load your account work. Work in this browser is unchanged.",
+      });
+    return false;
+  }
+  useCourse.getState().enterAccount(
+    {
+      id: data.profile.id,
+      name: data.profile.name,
+      grade: data.profile.grade,
+      helper: data.profile.helper,
+    },
+    data.learner,
+    data.profile.username,
+    data.versions ?? {},
+  );
+  return true;
 }
 export function observeStorage() {
   try {
@@ -648,6 +923,8 @@ export const useCourse = create<State>((set, get) => {
   const signIn = (profile: Profile) => {
     flush();
     clearAccountQueue();
+    accountVersions.clear();
+    accountDeleting = false;
     accountUser = null;
     active = profile.id;
     try {
@@ -655,16 +932,21 @@ export const useCourse = create<State>((set, get) => {
     } catch {
       /* Session stays in this tab. */
     }
-    set({ profile, account: null });
+    set({ profile, account: null, conflicts: [] });
     refresh();
   };
   const enterAccount = (
     profile: Profile,
     learner: Learner,
     username: string,
+    versions?: Record<string, string>,
   ) => {
     flush();
     clearAccountQueue();
+    accountVersions.clear();
+    for (const [key, value] of Object.entries(versions ?? {}))
+      accountVersions.set(key, value);
+    accountDeleting = false;
     accountUser = { id: profile.id, username };
     active = profile.id;
     set((state) => ({
@@ -673,69 +955,52 @@ export const useCourse = create<State>((set, get) => {
       learners: { ...state.learners, [profile.id]: learner },
       terms: sharedTerms,
       replies: sharedReplies,
+      conflicts: [],
+      importSources: collectImportSources(),
     }));
     void loadSharedCommunity();
   };
-  const signOutAccount = async () => {
-    await accountFetch("/api/auth/logout", { method: "POST" });
+  const signOutAccount = async (): Promise<boolean> => {
+    const owner = accountUser?.id;
+    const res = await accountFetch("/api/auth/logout", { method: "POST" });
+    if (!res) {
+      if (accountUser?.id === owner)
+        set({
+          warning:
+            "Sign out did not finish. You are still signed in on this device. Check your connection and try again.",
+        });
+      return false;
+    }
     signIn(guest);
+    return true;
   };
-  const readLocalLearner = (sourceId: string): Learner => {
-    const learner: Learner = {
-      lessons: {},
-      journal: {},
-      assessments: {},
-      written: {},
+  const importLocalWork = async (sourceId: string): Promise<string> => {
+    if (!accountUser) return "";
+    if (sourceId === student.id || sourceId === examiner.id) {
+      set({
+        warning:
+          "Sample and examiner demo work is not imported. Choose Guest or a local profile with your own work.",
+      });
+      return "";
+    }
+    const owner = accountUser.id;
+    const local = readLocalLearner(sourceId);
+    const contributions = readLocalContributions(sourceId);
+    const localCounts = {
+      records:
+        Object.keys(local.learner.lessons).length +
+        Object.keys(local.learner.journal).length +
+        Object.keys(local.learner.assessments).length +
+        Object.keys(local.learner.written).length,
+      terms: contributions.terms.length,
+      replies: contributions.replies.length,
     };
-    try {
-      for (const key of storageKeys()) {
-        const [group, owner, kind, name] = key.slice(prefix.length).split(":");
-        if (group !== "learner" || owner !== sourceId || !name) continue;
-        const value = readStored(key);
-        if (value === null) continue;
-        if (kind === "lesson")
-          learner.lessons[name] = lessonSchema.parse(value);
-        else if (kind === "journal" && /^[1-4]$/.test(name))
-          learner.journal[Number(name)] = journalSchema.parse(value);
-        else if (kind === "assessment")
-          learner.assessments[name] = assessmentSchema.parse(value);
-        else if (kind === "written")
-          learner.written[name] = z.string().parse(value);
-      }
-    } catch {
-      /* Import the records that can be read. */
-    }
-    return learner;
-  };
-  const readLocalContributions = (sourceId: string) => {
-    const terms: Term[] = [];
-    const replies: Reply[] = [];
-    try {
-      for (const key of storageKeys()) {
-        const head = key.slice(prefix.length);
-        const value = readStored(key);
-        if (value === null) continue;
-        if (head.startsWith("term:")) {
-          const term = termSchema.parse(value);
-          if (term.ownerId === sourceId) terms.push(term);
-        } else if (head.startsWith("reply:")) {
-          const reply = replySchema.parse(value);
-          if (reply.ownerId === sourceId) replies.push(reply);
-        }
-      }
-    } catch {
-      /* Import the contributions that can be read. */
-    }
-    return { terms, replies };
-  };
-  const importLocalWork = async (sourceId: string): Promise<boolean> => {
-    if (!accountUser) return false;
-    const { terms, replies } = readLocalContributions(sourceId);
-    const res = await accountFetch("/api/me/import", {
+    const res = await accountRequestJson("/api/me/import", {
       method: "POST",
       body: JSON.stringify({
-        learner: readLocalLearner(sourceId),
-        terms: terms.map(
+        userId: owner,
+        learner: local.learner,
+        terms: contributions.terms.map(
           ({ id: termId, title, definition, example, unit }) => ({
             id: termId,
             title,
@@ -744,23 +1009,72 @@ export const useCourse = create<State>((set, get) => {
             unit,
           }),
         ),
-        replies: replies.map(({ id: replyId, thread, text }) => ({
+        replies: contributions.replies.map(({ id: replyId, thread, text }) => ({
           id: replyId,
           thread,
           text,
         })),
       }),
     });
-    if (!res) {
+    if (accountUser?.id !== owner) return "";
+    if (!res.ok) {
       set({
         warning:
           "The import was not saved to your account. The local copy is unchanged.",
       });
-      return false;
+      return "";
     }
+    const data = res.data ?? {};
+    const counts = (group: string) =>
+      (data[group] as Record<string, number> | undefined) ?? {
+        records: 0,
+        terms: 0,
+        replies: 0,
+      };
+    const imported = counts("imported");
+    const skipped = counts("skipped");
+    const unsupported = counts("unsupported");
+    const unreadable = local.skipped + contributions.skipped;
+    const zero = (value: number) => (value ? `, ${value} skipped` : "");
     await restoreAccount();
     await loadSharedCommunity();
-    return true;
+    return [
+      `Imported ${imported.records} of ${localCounts.records} records${zero(skipped.records + unsupported.records)}.`,
+      `Imported ${imported.terms} of ${localCounts.terms} glossary terms${zero(skipped.terms + unsupported.terms)}.`,
+      `Imported ${imported.replies} of ${localCounts.replies} replies${zero(skipped.replies + unsupported.replies)}.`,
+      unreadable ? `${unreadable} unreadable local entries were left out.` : "",
+      "Existing account records were kept where they conflicted. The local copy stays on this device.",
+    ]
+      .filter(Boolean)
+      .join(" ");
+  };
+  const forceConflicts = () => {
+    for (const key of get().conflicts) {
+      const entry = apiPending.get(key);
+      if (entry) entry.force = true;
+      void syncAccountRecord(key);
+    }
+  };
+  const reloadConflicts = async () => {
+    const conflicted = new Set(get().conflicts);
+    if (!conflicted.size || !accountUser) return;
+    const keep = [...apiPending.entries()].filter(
+      ([key]) => !conflicted.has(key),
+    );
+    for (const key of conflicted) {
+      clearTimeout(apiTimers.get(key));
+      apiTimers.delete(key);
+      apiPending.delete(key);
+    }
+    setConflicts([]);
+    const restored = await restoreAccount();
+    if (!restored || !accountUser) return;
+    for (const [key, entry] of keep) {
+      if (entry.ownerId !== accountUser.id) continue;
+      applyAccountRecord(entry.ownerId, entry.kind, entry.name, entry.value);
+      apiPending.set(key, entry);
+      void syncAccountRecord(key);
+    }
   };
   return {
     ready: false,
@@ -772,11 +1086,15 @@ export const useCourse = create<State>((set, get) => {
     replies: [],
     status: {},
     account: null,
+    importSources: [],
+    conflicts: [],
     enterAccount,
     signOutAccount,
     restoreAccount: () => restoreAccount(),
     loadSharedCommunity: () => loadSharedCommunity(),
     importLocalWork,
+    forceConflicts,
+    reloadConflicts,
     signIn,
     flush,
     setHelper: (helper) => {
@@ -791,15 +1109,23 @@ export const useCourse = create<State>((set, get) => {
       if (accountUser) {
         const owner = accountUser.id;
         return (async () => {
-          clearAccountQueue();
+          if (accountDeleting) return false;
+          accountDeleting = true;
+          for (const timer of apiTimers.values()) clearTimeout(timer);
+          apiTimers.clear();
+          await Promise.allSettled([...apiSyncing.values()]);
           const res = await accountFetch("/api/me", { method: "DELETE" });
+          accountDeleting = false;
           if (!res) {
             set({
               warning:
-                "Could not delete account work. Check your connection and try again.",
+                "Could not delete account work. Check your connection and try again. Your queued saves were kept.",
             });
+            flush();
             return false;
           }
+          clearAccountQueue();
+          accountVersions.clear();
           sharedTerms = sharedTerms.filter((term) => term.ownerId !== owner);
           sharedReplies = sharedReplies.filter(
             (reply) => reply.ownerId !== owner,
@@ -808,6 +1134,7 @@ export const useCourse = create<State>((set, get) => {
             learners: { ...state.learners, [owner]: emptyLearner },
             terms: sharedTerms,
             replies: sharedReplies,
+            conflicts: [],
             warning: "",
           }));
           return true;
@@ -916,6 +1243,11 @@ export const useCourse = create<State>((set, get) => {
       }));
       update(own("written", checkpointId), "");
       update(own("written", `${checkpointId}-solo`), "");
+      update(own("assessment", checkpointId), {
+        status: "provisional",
+        score: 0,
+        evidence: {},
+      });
     },
     writing: (name, value) => update(own("written", name), value),
     addTerm: (term) => {

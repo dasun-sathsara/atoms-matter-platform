@@ -118,7 +118,7 @@
   outline: none;
   border-color: var(--accent-primary);
   box-shadow: 0 0 0 3px
-    color-mix(in srgb, var(--accent-primary) 16%, transparent);
+    color-mix(in srgb, var(--accent-primary) 30%, transparent);
 }
 .ui-textarea {
   resize: vertical;
@@ -158,7 +158,7 @@
   outline: none;
   border-color: var(--accent-primary);
   box-shadow: 0 0 0 3px
-    color-mix(in srgb, var(--accent-primary) 16%, transparent);
+    color-mix(in srgb, var(--accent-primary) 30%, transparent);
 }
 .question-options .radio-group-item:focus-visible {
   outline: none;

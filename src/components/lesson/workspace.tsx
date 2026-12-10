@@ -114,8 +114,12 @@ export function Workspace({
   const entry = learner.lessons[lesson.id];
   const save = useCourse((state) => state.lesson);
   const ready = useCourse((state) => state.ready);
-  const profile = useCourse((state) => state.profile);
-  const current = entry?.stage ?? 0;
+  // The stage on screen and the stored resume stage are different things.
+  // A stage link or a Back step sets the viewed stage only. The stepper sets
+  // both, because choosing a stage there is the learner moving their resume
+  // point. viewStage null means follow the stored stage.
+  const [viewStage, setViewStage] = useState<number | null>(null);
+  const current = viewStage ?? entry?.stage ?? 0;
   const [tool, setTool] = useState<Tool>("forum");
   const [drawer, setDrawer] = useState(false);
   const [offlineStatus, setOfflineStatus] = useState("");
@@ -129,10 +133,7 @@ export function Workspace({
       const url = new URL(window.location.href);
       const stage = stages.indexOf(url.searchParams.get("stage") as Stage);
       const target = practiceAnchor(url.hash, lesson.checkpointIds);
-      const record =
-        useCourse.getState().learners[profile.id]?.lessons[lesson.id];
-      const requested = target ? 3 : stage >= 0 ? stage : (record?.stage ?? 0);
-      if (record?.stage !== requested) save(lesson.id, { stage: requested });
+      setViewStage(target ? 3 : stage >= 0 ? stage : null);
     };
     readLocation();
     window.addEventListener("popstate", readLocation);
@@ -141,7 +142,14 @@ export function Workspace({
       window.removeEventListener("popstate", readLocation);
       window.removeEventListener("hashchange", readLocation);
     };
-  }, [lesson.id, lesson.checkpointIds, profile.id, ready, save]);
+  }, [lesson.checkpointIds, ready]);
+  useEffect(() => {
+    if (!ready || viewStage !== null) return;
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("stage")) return;
+    url.searchParams.set("stage", stages[entry?.stage ?? 0]);
+    window.history.replaceState(null, "", url);
+  }, [entry?.stage, ready, viewStage]);
   useEffect(() => {
     if (!ready || current !== 3) return;
     let frame = 0;
@@ -172,7 +180,8 @@ export function Workspace({
     const url = new URL(window.location.href);
     url.searchParams.set("stage", stages[index]);
     url.hash = "";
-    window.history.replaceState(null, "", url);
+    window.history.pushState(null, "", url);
+    setViewStage(index);
     save(lesson.id, { stage: index });
     requestAnimationFrame(() => {
       const heading = activeHeading.current?.querySelector<HTMLElement>(
@@ -212,7 +221,7 @@ export function Workspace({
   const actionable = canFinish(lesson, entry, learner.assessments);
   return (
     <LessonContext.Provider value={{ lesson, current, open }}>
-      <main className="wrap lesson-layout" id="main-content">
+      <main className="wrap lesson-layout" id="main-content" tabIndex={-1}>
         <aside className="lesson-rail">
           <p className="rail-title">In this lesson</p>
           <nav className="stage-stepper" aria-label="Lesson stages">

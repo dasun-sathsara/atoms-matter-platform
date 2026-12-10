@@ -75,7 +75,7 @@ export function CourseNav({ lessons }: { lessons: LessonNavEntry[] }) {
   const exportData = useCourse((state) => state.exportData);
   const setHelper = useCourse((state) => state.setHelper);
   const account = useCourse((state) => state.account);
-  const profiles = useCourse((state) => state.profiles);
+  const importSources = useCourse((state) => state.importSources);
   const signOutAccount = useCourse((state) => state.signOutAccount);
   const importLocalWork = useCourse((state) => state.importLocalWork);
   const learner = useLearner();
@@ -192,20 +192,27 @@ export function CourseNav({ lessons }: { lessons: LessonNavEntry[] }) {
               {account ? (
                 <DropdownMenuItem
                   onSelect={() => {
-                    void signOutAccount().then(() => router.push("/login"));
+                    void signOutAccount().then((done) => {
+                      if (done) router.push("/login");
+                    });
                   }}
                 >
                   Sign out
                 </DropdownMenuItem>
               ) : (
-                <DropdownMenuItem onSelect={() => router.push("/login")}>
+                <DropdownMenuItem
+                  onSelect={() => {
+                    signIn(guest);
+                    router.push("/login");
+                  }}
+                >
                   Switch profile
                 </DropdownMenuItem>
               )}
-              {account && profiles.length > 0 && (
+              {account && importSources.length > 0 && (
                 <DropdownMenuItem
                   onSelect={() => {
-                    setImportSource(profiles[0].id);
+                    setImportSource(importSources[0].id);
                     setImportStatus("");
                     setImportOpen(true);
                   }}
@@ -269,15 +276,15 @@ export function CourseNav({ lessons }: { lessons: LessonNavEntry[] }) {
         open={importOpen}
         onOpenChange={setImportOpen}
         title="Import work from this browser"
-        description="Copy lessons, journal entries, written responses, glossary terms and replies from a local profile into your account. The local copy stays on this device. Nothing is published until you choose Import."
+        description="Copy lessons, journal entries, written responses, glossary terms and replies from Guest or a local profile into your account. Sample and examiner demo work is not imported. Where your account already holds a record, the account record is kept and the import report counts it as skipped. The local copy stays on this device. Nothing is published until you choose Import."
       >
         <div className="form-stack">
           <SelectField
             label="Local profile"
             value={importSource}
             onValueChange={setImportSource}
-            options={profiles.map((item) => ({
-              label: item.name,
+            options={importSources.map((item) => ({
+              label: item.id === guest.id ? "Guest (this browser)" : item.name,
               value: item.id,
             }))}
           />
@@ -292,12 +299,10 @@ export function CourseNav({ lessons }: { lessons: LessonNavEntry[] }) {
             disabled={importBusy || !importSource}
             onClick={() => {
               setImportBusy(true);
-              void importLocalWork(importSource).then((done) => {
+              void importLocalWork(importSource).then((message) => {
                 setImportBusy(false);
                 setImportStatus(
-                  done
-                    ? "Imported into your account. Refreshing your work now."
-                    : "Import failed. The local copy is unchanged.",
+                  message || "Import failed. The local copy is unchanged.",
                 );
               });
             }}

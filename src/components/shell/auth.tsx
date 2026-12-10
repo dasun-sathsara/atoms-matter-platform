@@ -90,7 +90,7 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
     });
   }
   return (
-    <main id="main-content" className="auth-shell">
+    <main id="main-content" tabIndex={-1} className="auth-shell">
       <aside className="auth-aside">
         <Brand />
         <figure className="auth-art">

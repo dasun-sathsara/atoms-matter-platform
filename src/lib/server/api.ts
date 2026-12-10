@@ -5,16 +5,25 @@ import { type AccountUser, sessionCookie, userByToken } from "./auth";
 import { ensureMigrated } from "./db";
 
 export function json(data: unknown, status = 200) {
-  return NextResponse.json(data, { status });
+  return NextResponse.json(data, {
+    status,
+    headers: { "cache-control": "private, no-store" },
+  });
 }
 
 export function errorJson(message: string, status: number) {
-  return NextResponse.json({ error: message }, { status });
+  return json({ error: message }, status);
 }
+
+const maxBodyCharacters = 1_000_000;
 
 export async function readBody(request: Request): Promise<unknown> {
   try {
-    return await request.json();
+    const declared = Number(request.headers.get("content-length"));
+    if (Number.isFinite(declared) && declared > maxBodyCharacters) return null;
+    const text = await request.text();
+    if (text.length > maxBodyCharacters) return null;
+    return text ? JSON.parse(text) : null;
   } catch {
     return null;
   }

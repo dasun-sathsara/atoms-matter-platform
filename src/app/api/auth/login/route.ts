@@ -1,18 +1,12 @@
 import { cookies } from "next/headers";
 import { z } from "zod";
-import {
-  checkMutation,
-  errorJson,
-  firstError,
-  json,
-  readBody,
-} from "@/lib/server/api";
+import { checkMutation, errorJson, json, readBody } from "@/lib/server/api";
 import {
   clearLoginFailures,
   cookieOptions,
   createSession,
+  dummyVerify,
   loginLocked,
-  passwordSchema,
   publicProfile,
   recordLoginFailure,
   sessionCookie,
@@ -24,16 +18,21 @@ import {
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+// Login failures always read the same way. Length and format checks on this
+// route must not tell a caller whether a username exists or how a password
+// was judged, so validation detail stays out of the response.
 const loginSchema = z.object({
   username: usernameSchema,
-  password: passwordSchema,
+  password: z.string().min(1).max(1024),
 });
+
+const mismatch = () => errorJson("Username or password does not match.", 401);
 
 export async function POST(request: Request) {
   const blocked = checkMutation(request);
   if (blocked) return errorJson(blocked, 403);
   const parsed = loginSchema.safeParse(await readBody(request));
-  if (!parsed.success) return errorJson(firstError(parsed.error), 400);
+  if (!parsed.success) return mismatch();
   const username = parsed.data.username.toLowerCase();
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
@@ -45,12 +44,16 @@ export async function POST(request: Request) {
         429,
       );
     const user = await userByUsername(username);
-    const ok = user
-      ? await verifyPassword(parsed.data.password, user.passwordHash)
-      : false;
+    const password = parsed.data.password;
+    const tooLong = password.length > 128;
+    const ok =
+      user && !tooLong
+        ? await verifyPassword(password, user.passwordHash)
+        : false;
+    if (!user || tooLong) await dummyVerify(password);
     if (!user || !ok) {
       await recordLoginFailure(key);
-      return errorJson("Username or password does not match.", 401);
+      return mismatch();
     }
     await clearLoginFailures(key);
     const token = await createSession(user.id);

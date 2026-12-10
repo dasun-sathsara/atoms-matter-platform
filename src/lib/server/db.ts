@@ -100,7 +100,19 @@ async function runMigrations(db: NeonQueryFunction<false, false>) {
 
 export function ensureMigrated(): Promise<void> {
   const db = sql();
-  migrationPromise ??= runMigrations(db).catch((error) => {
+  migrationPromise ??= (async () => {
+    // A cold database can refuse the first try. Each migration statement is
+    // idempotent and the version row is written last, so a full retry is safe.
+    for (let attempt = 1; ; attempt++) {
+      try {
+        await runMigrations(db);
+        return;
+      } catch (error) {
+        if (attempt >= 3) throw error;
+        await new Promise((resolve) => setTimeout(resolve, 250 * attempt));
+      }
+    }
+  })().catch((error) => {
     migrationPromise = null;
     throw error;
   });

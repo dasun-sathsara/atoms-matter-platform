@@ -3,6 +3,7 @@ import IconArrowRight from "@tabler/icons-react/icons/IconArrowRight";
 import IconAtom from "@tabler/icons-react/icons/IconAtom";
 import Link from "next/link";
 import { ParticleLab, SaltExplorer } from "@/components/landing/labs";
+import { FragmentFocus } from "@/components/shell/fragment-focus";
 import { Button } from "@/components/ui/button";
 import { Disclosure } from "@/components/ui/collapsible";
 import { AppIcon } from "@/components/ui/icon";
@@ -13,6 +14,7 @@ export default function Home() {
   const lessons = lessonOverview();
   return (
     <div className="field-guide">
+      <FragmentFocus anchors={["how-it-works", "particle-lab", "curriculum"]} />
       <header className="field-header">
         <div className="field-wrap field-header-inner">
           <Link href="/" className="field-mark">
@@ -29,7 +31,7 @@ export default function Home() {
           </Link>
         </div>
       </header>
-      <main id="main-content" className="field-wrap">
+      <main id="main-content" tabIndex={-1} className="field-wrap">
         <section className="field-masthead" aria-labelledby="field-title">
           <div className="field-lead">
             <h1 id="field-title">
@@ -104,6 +106,7 @@ export default function Home() {
 
         <section
           id="how-it-works"
+          tabIndex={-1}
           className="field-section field-salt"
           aria-labelledby="field-salt-title"
         >
@@ -119,6 +122,7 @@ export default function Home() {
 
         <section
           id="particle-lab"
+          tabIndex={-1}
           className="field-section field-particle"
           aria-labelledby="field-particle-title"
         >
@@ -136,6 +140,7 @@ export default function Home() {
 
         <section
           id="curriculum"
+          tabIndex={-1}
           className="field-section field-curriculum"
           aria-labelledby="field-curriculum-title"
         >

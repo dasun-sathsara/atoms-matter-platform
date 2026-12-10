@@ -15,15 +15,21 @@ export type GlossaryLanguage = (typeof glossaryLanguages)[number];
 export const profileSchema = z.object({
   id: recordId,
   name: z.string().min(1).max(80),
-  grade: z.string(),
+  grade: z.string().max(80),
   helper: z.enum(glossaryLanguages),
 });
+export const recordName = z
+  .string()
+  .regex(/^[a-z0-9][a-z0-9-]*$/i)
+  .max(80);
 export const lessonProgressSchema = z.object({
   stage: integer.max(3),
   complete: z.boolean().optional(),
-  visited: z.array(integer.max(3)).optional(),
-  answers: z.record(z.string(), integer),
-  prediction: z.string().optional(),
+  visited: z.array(integer.max(3)).max(4).optional(),
+  answers: z
+    .record(z.string().max(120), integer)
+    .refine((entries) => Object.keys(entries).length <= 500),
+  prediction: z.string().max(5000).optional(),
   updatedAt: integer,
 });
 export const journalEntrySchema = z.object({
@@ -45,9 +51,9 @@ export const termSchema = z.object({
   unit: integer.max(9),
   contributor: z.string().min(1).max(80),
   ownerId: recordId.optional(),
-  si: z.string().optional(),
-  ta: z.string().optional(),
-  audio: z.string().optional(),
+  si: z.string().max(1000).optional(),
+  ta: z.string().max(1000).optional(),
+  audio: z.string().max(1000).optional(),
 });
 export const replySchema = z.object({
   id: recordId,

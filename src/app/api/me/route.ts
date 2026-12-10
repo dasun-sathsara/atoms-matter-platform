@@ -19,19 +19,25 @@ import {
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function loadLearner(userId: string): Promise<Learner> {
+export async function loadAccountWork(userId: string): Promise<{
+  learner: Learner;
+  versions: Record<string, string>;
+}> {
   await ensureMigrated();
   const rows = (await sql().query(
-    `SELECT kind, name, value FROM learner_records WHERE user_id = $1`,
+    `SELECT kind, name, value, updated_at::text AS updated_at
+     FROM learner_records WHERE user_id = $1`,
     [userId],
-  )) as { kind: string; name: string; value: unknown }[];
+  )) as { kind: string; name: string; value: unknown; updated_at: string }[];
   const learner: Learner = {
     lessons: {},
     journal: {},
     assessments: {},
     written: {},
   };
+  const versions: Record<string, string> = {};
   for (const row of rows) {
+    versions[`${row.kind}:${row.name}`] = row.updated_at;
     if (row.kind === "lesson") learner.lessons[row.name] = row.value as never;
     else if (row.kind === "journal")
       learner.journal[Number(row.name)] = row.value as never;
@@ -40,7 +46,11 @@ export async function loadLearner(userId: string): Promise<Learner> {
     else if (row.kind === "written")
       learner.written[row.name] = row.value as string;
   }
-  return learner;
+  return { learner, versions };
+}
+
+export async function loadLearner(userId: string): Promise<Learner> {
+  return (await loadAccountWork(userId)).learner;
 }
 
 export async function GET() {
@@ -48,7 +58,7 @@ export async function GET() {
   if (user instanceof NextResponse) return user;
   return json({
     profile: publicProfile(user),
-    learner: await loadLearner(user.id),
+    ...(await loadAccountWork(user.id)),
   });
 }
 
@@ -80,8 +90,10 @@ export async function DELETE(request: Request) {
   if (user instanceof NextResponse) return user;
   await ensureMigrated();
   const db = sql();
-  await db.query(`DELETE FROM learner_records WHERE user_id = $1`, [user.id]);
-  await db.query(`DELETE FROM terms WHERE owner_id = $1`, [user.id]);
-  await db.query(`DELETE FROM replies WHERE owner_id = $1`, [user.id]);
+  await db.transaction((tx) => [
+    tx.query(`DELETE FROM learner_records WHERE user_id = $1`, [user.id]),
+    tx.query(`DELETE FROM terms WHERE owner_id = $1`, [user.id]),
+    tx.query(`DELETE FROM replies WHERE owner_id = $1`, [user.id]),
+  ]);
   return json({ ok: true, kinds: recordKinds });
 }

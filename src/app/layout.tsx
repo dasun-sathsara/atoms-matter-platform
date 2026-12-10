@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Preferences } from "@/components/shell/preferences";
+import { Preferences, SkipLink } from "@/components/shell/preferences";
 import "@fontsource/noto-sans-sinhala/sinhala-400.css";
 import "@fontsource/noto-sans-tamil/tamil-400.css";
 import { geistMono, geistSans, geistSerif } from "./fonts";
@@ -26,9 +26,7 @@ export default function RootLayout({
       ].join(" ")}
     >
       <body>
-        <a className="skip" href="#main-content">
-          Skip to content
-        </a>
+        <SkipLink />
         <Preferences />
         {children}
       </body>

@@ -82,11 +82,13 @@ export function FormativeCheck({
   questions,
   onAttempt,
   insideMastery = false,
+  locked = false,
 }: {
   id: string;
   questions: QuizQuestion[];
   onAttempt?: () => void;
   insideMastery?: boolean;
+  locked?: boolean;
 }) {
   const { lesson } = useLesson();
   const saved = useLearner().lessons[lesson.id]?.answers ?? {};
@@ -111,7 +113,9 @@ export function FormativeCheck({
               name={key}
               options={question.options.map((option) => option.label)}
               selected={selected}
+              locked={locked}
               onSelect={(index) => {
+                if (locked) return;
                 answer(lesson.id, key, index);
                 onAttempt?.();
               }}
@@ -162,7 +166,9 @@ export function MasteryCheck({
     (100 * questions.filter(correct).length) / questions.length,
   );
   const submitted = learner.assessments[id];
+  const isSubmitted = submitted?.status === "submitted";
   function submit() {
+    if (isSubmitted) return;
     const byOutcome: Record<string, number> = {};
     for (const outcome of new Set(Object.values(evidence))) {
       const group = questions.filter(
@@ -201,9 +207,10 @@ export function MasteryCheck({
       <FormativeCheck
         id={id}
         insideMastery
+        locked={isSubmitted}
         questions={questions}
         onAttempt={() => {
-          if (!submitted)
+          if (!submitted && !isSubmitted)
             assess(id, { status: "provisional", score: 0, evidence: {} });
         }}
       />
@@ -214,6 +221,7 @@ export function MasteryCheck({
           <Textarea
             rows={5}
             maxLength={4000}
+            readOnly={isSubmitted}
             value={written}
             onChange={(e) => save(id, e.target.value)}
           />
@@ -232,6 +240,7 @@ export function MasteryCheck({
         <SelectField
           label="My SOLO level (self-assessed)"
           placeholder="Choose a level"
+          disabled={isSubmitted}
           value={learner.written[`${id}-solo`] ?? ""}
           onValueChange={(value) =>
             save(`${id}-solo`, value === "unset" ? "" : value)
@@ -258,6 +267,7 @@ export function MasteryCheck({
             variant="primary"
             type="button"
             disabled={
+              isSubmitted ||
               selected.length !== questions.length ||
               !written.trim() ||
               !learner.written[`${id}-solo`]
@@ -266,14 +276,21 @@ export function MasteryCheck({
           >
             Submit checkpoint
           </Button>
-          {submitted?.status === "submitted" && (
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => retake(lesson.id, id)}
-            >
-              Clear draft for retake
-            </Button>
+          {isSubmitted && (
+            <>
+              <p className="small-note">
+                Submitted answers are locked. Starting a retake clears this
+                checkpoint to a draft and removes its submitted score until you
+                submit again. Other lessons keep their scores.
+              </p>
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => retake(lesson.id, id)}
+              >
+                Retake this checkpoint
+              </Button>
+            </>
           )}
         </div>
       </div>

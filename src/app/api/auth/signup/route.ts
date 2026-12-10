@@ -12,8 +12,10 @@ import {
   createSession,
   createUser,
   hashPassword,
+  loginLocked,
   passwordSchema,
   publicProfile,
+  recordLoginFailure,
   sessionCookie,
   usernameSchema,
 } from "@/lib/server/auth";
@@ -34,7 +36,16 @@ export async function POST(request: Request) {
   const parsed = signupSchema.safeParse(await readBody(request));
   if (!parsed.success) return errorJson(firstError(parsed.error), 400);
   const username = parsed.data.username.toLowerCase();
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const key = `signup:${ip}`;
   try {
+    if (await loginLocked(key))
+      return errorJson(
+        "Too many attempts. Wait a few minutes and try again.",
+        429,
+      );
+    await recordLoginFailure(key);
     const user = await createUser({
       username,
       displayName: parsed.data.username.trim(),
