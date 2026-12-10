@@ -127,6 +127,7 @@ export function Workspace({
     threads.find((t) => t.lesson === lesson.lessonNumber)?.id ?? "",
   );
   const activeHeading = useRef<HTMLElement | null>(null);
+  const normalisedStage = useRef<string | null>(null);
   useEffect(() => {
     if (!ready) return;
     const readLocation = () => {
@@ -146,8 +147,15 @@ export function Workspace({
   useEffect(() => {
     if (!ready || viewStage !== null) return;
     const url = new URL(window.location.href);
-    if (url.searchParams.has("stage")) return;
-    url.searchParams.set("stage", stages[entry?.stage ?? 0]);
+    const stored = stages[entry?.stage ?? 0];
+    const currentParam = url.searchParams.get("stage");
+    // The first write can happen before an account session restores and a
+    // different stored stage appears. Only rewrite a value this effect put
+    // there itself, never one the learner arrived with.
+    if (currentParam && normalisedStage.current !== currentParam) return;
+    if (currentParam === stored) return;
+    normalisedStage.current = stored;
+    url.searchParams.set("stage", stored);
     window.history.replaceState(null, "", url);
   }, [entry?.stage, ready, viewStage]);
   useEffect(() => {

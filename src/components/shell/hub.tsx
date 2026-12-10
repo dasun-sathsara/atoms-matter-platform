@@ -33,23 +33,18 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
   const learner = useLearner();
   const profile = useCourse((state) => state.profile);
   const score = mastery(learner);
+  const isComplete = (l: Lesson) =>
+    !!learner.lessons[l.id]?.complete &&
+    canFinish(l, learner.lessons[l.id], learner.assessments);
   const latest = lessons
-    .filter(
-      (lesson) =>
-        learner.lessons[lesson.id] && !learner.lessons[lesson.id].complete,
-    )
+    .filter((lesson) => learner.lessons[lesson.id] && !isComplete(lesson))
     .toSorted(
       (a, b) =>
         learner.lessons[b.id].updatedAt - learner.lessons[a.id].updatedAt,
     )[0];
   const next =
-    latest ??
-    lessons.find((lesson) => !learner.lessons[lesson.id]?.complete) ??
-    lessons[0];
+    latest ?? lessons.find((lesson) => !isComplete(lesson)) ?? lessons[0];
   const entry = learner.lessons[next.id];
-  const isComplete = (l: Lesson) =>
-    !!learner.lessons[l.id]?.complete &&
-    canFinish(l, learner.lessons[l.id], learner.assessments);
   const complete = lessons.filter(isComplete).length;
   const stage = entry?.stage ?? 0;
   return (
@@ -80,7 +75,7 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
           </div>
           <Button asChild variant="primary">
             <Link href={href(next)}>
-              {entry?.complete
+              {isComplete(next)
                 ? "Review Lesson"
                 : entry
                   ? "Resume Lesson"

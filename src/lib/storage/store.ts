@@ -660,6 +660,13 @@ async function syncAccountRecord(key: string): Promise<boolean> {
         if (typeof updatedAt === "string")
           accountVersions.set(versionKey, updatedAt);
         removeConflict(key);
+        if (
+          !useCourse.getState().conflicts.length &&
+          useCourse
+            .getState()
+            .warning.includes("Another tab or device saved a newer version")
+        )
+          useCourse.setState({ warning: "" });
         if (apiPending.get(key) === entry) apiPending.delete(key);
         if (!apiPending.has(key)) setStatus(key, "Saved");
         ok = true;
@@ -670,7 +677,7 @@ async function syncAccountRecord(key: string): Promise<boolean> {
         setStatus(key, "Not saved");
         useCourse.setState({
           warning:
-            "Another tab or device saved a newer version of this record. Your draft is still open in this tab. Use Retry in the notice above to keep this tab’s version, or reload the saved account work.",
+            "Another tab or device saved a newer version of this record. Your draft is still open in this tab. Keep this tab’s version in this notice to overwrite it, or load the saved account work.",
         });
         ok = false;
         break;
@@ -956,6 +963,8 @@ export const useCourse = create<State>((set, get) => {
       terms: sharedTerms,
       replies: sharedReplies,
       conflicts: [],
+      warning: "",
+      status: {},
       importSources: collectImportSources(),
     }));
     void loadSharedCommunity();
