@@ -121,7 +121,10 @@ export function FormativeCheck({
               }}
             />
             {feedback && (
-              <Alert className={feedback.correct ? "correct" : undefined}>
+              <Alert className={feedback.correct ? "correct" : "incorrect"}>
+                <span className="sr-only">
+                  {feedback.correct ? "Correct. " : "Incorrect. "}
+                </span>
                 {feedback.feedback}
               </Alert>
             )}

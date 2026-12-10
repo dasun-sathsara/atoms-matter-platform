@@ -109,9 +109,6 @@ export default function Home() {
           className="field-section field-salt"
           aria-labelledby="field-salt-title"
         >
-          <header className="field-section-head">
-            <h2 id="field-salt-title">Salt in a circuit</h2>
-          </header>
           <SaltExplorer />
         </section>
 

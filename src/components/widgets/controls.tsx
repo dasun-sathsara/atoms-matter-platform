@@ -54,6 +54,33 @@ export function Choices<T extends string>({
       aria-label={label}
       className={className}
       value={current}
+      onKeyDown={(event) => {
+        const keys = [
+          "ArrowRight",
+          "ArrowLeft",
+          "ArrowDown",
+          "ArrowUp",
+          "Home",
+          "End",
+        ];
+        if (!keys.includes(event.key)) return;
+        const buttons = [
+          ...event.currentTarget.querySelectorAll<HTMLButtonElement>("button"),
+        ];
+        const focused = (event.target as HTMLElement).closest("button");
+        const index = focused ? buttons.indexOf(focused) : -1;
+        if (index < 0 || values.length < 2) return;
+        event.preventDefault();
+        let next = index;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown")
+          next = (index + 1) % values.length;
+        else if (event.key === "ArrowLeft" || event.key === "ArrowUp")
+          next = (index - 1 + values.length) % values.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = values.length - 1;
+        onChange(values[next]);
+        buttons[next]?.focus();
+      }}
       onValueChange={(next) => {
         const chosen = values.find((value) => value === (next || current));
         if (chosen) onChange(chosen);

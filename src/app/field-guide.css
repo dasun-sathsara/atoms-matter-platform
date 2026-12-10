@@ -31,6 +31,7 @@
 .field-mark {
   display: inline-flex;
   align-items: center;
+  min-height: 36px;
   gap: 8px;
   justify-self: start;
   color: var(--field-ink);
@@ -56,6 +57,9 @@
 .field-header nav a,
 .field-profile,
 .field-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
   font-size: 0.88rem;
   font-weight: 500;
   color: var(--field-ink);
@@ -161,6 +165,7 @@
 .field-text-link {
   display: inline-flex;
   align-items: center;
+  min-height: 36px;
   gap: 5px;
   font-weight: 500;
   color: var(--field-deep);
@@ -279,6 +284,9 @@
   align-items: end;
   margin-bottom: 22px;
 }
+.field-salt-head .field-salt-controls {
+  justify-self: end;
+}
 .field-salt-controls {
   display: inline-flex;
   flex-wrap: wrap;
@@ -286,7 +294,7 @@
   border: 1px solid var(--field-rule-strong);
   border-radius: var(--round);
   padding: 3px;
-  margin: 0 0 14px;
+  margin: 0;
   background: var(--field-card);
 }
 .field-salt-controls .button {
@@ -294,7 +302,7 @@
   border-radius: 3px;
   color: var(--field-muted);
   background: transparent;
-  min-height: 31px;
+  min-height: 36px;
   padding: 4px 12px;
   font-size: 0.84rem;
   font-weight: 500;
@@ -410,7 +418,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
-  align-items: start;
+  align-items: stretch;
 }
 .landing-air-comparison {
   background: var(--field-card);
@@ -498,7 +506,8 @@
   border-top: 1px solid var(--field-rule);
   transition: background-color 140ms ease;
 }
-.field-unit-list > li:hover {
+.field-unit-list > li:hover,
+.field-unit-list > li:focus-within {
   background: #f0eee6;
 }
 .field-unit-list > li:last-child {
@@ -512,7 +521,13 @@
   color: var(--field-ink);
   text-decoration: none;
 }
-.field-unit-list a:hover {
+.field-unit-list h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
+.field-unit-list a:hover,
+.field-unit-list a:focus-visible {
   color: var(--field-deep);
 }
 .field-unit-list ul {
@@ -527,7 +542,8 @@
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  padding: 5px 8px;
+  min-height: 40px;
+  padding: 8px;
   border-radius: 4px;
   font-size: 0.95rem;
   text-decoration: none;
@@ -535,7 +551,8 @@
     background-color 140ms ease,
     color 140ms ease;
 }
-.field-unit-list ul a:hover {
+.field-unit-list ul a:hover,
+.field-unit-list ul a:focus-visible {
   background: var(--field-plate);
   color: var(--field-deep-hover);
   text-decoration: none;
@@ -545,7 +562,8 @@
   flex-shrink: 0;
   transition: transform 140ms ease;
 }
-.field-unit-list ul a:hover .app-icon {
+.field-unit-list ul a:hover .app-icon,
+.field-unit-list ul a:focus-visible .app-icon {
   color: var(--field-deep);
   transform: translateX(2px);
 }
@@ -556,7 +574,7 @@
   font-size: 0.88rem;
 }
 .field-scope [data-slot="collapsible-trigger"] {
-  min-height: 34px;
+  min-height: 38px;
   font-size: 0.94rem;
   font-weight: 640;
 }

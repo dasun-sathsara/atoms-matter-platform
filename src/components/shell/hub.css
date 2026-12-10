@@ -1,0 +1,22 @@
+/* Curriculum hub only. Imported by hub.tsx. */
+.app-page .unit-progress.hub-unit-progress {
+  min-width: 160px;
+}
+.app-page .unit-progress.hub-unit-progress .small-note {
+  white-space: nowrap;
+}
+.app-page .lesson-row:focus-within {
+  background: var(--bg-subtle);
+}
+.app-page .lesson-row-link:focus-visible h3 {
+  color: var(--accent-primary-hover);
+}
+.app-page .lesson-row-link:focus-visible .lesson-row-action {
+  color: var(--accent-primary-hover);
+}
+.app-page .lesson-row-link:focus-visible .lesson-row-action .app-icon {
+  transform: translateX(2px);
+}
+.app-page .examiner-tour .tour-reset {
+  min-height: 38px;
+}

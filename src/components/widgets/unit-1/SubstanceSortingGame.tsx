@@ -220,7 +220,8 @@ export default function SubstanceSortingGame() {
           )}
           <div className="actions">
             <p role="status">
-              {count}/12 samples sorted. {feedback}
+              {count}/12 samples sorted.
+              {feedback && <span className="sort-feedback"> {feedback}</span>}
             </p>
             {locked && index < cards.length - 1 && (
               <Button
@@ -269,7 +270,16 @@ export default function SubstanceSortingGame() {
               );
             }}
           />
-          <p className="lab-note" role="status">
+          <p
+            className={`lab-note${
+              feedback
+                ? feedback === situation[3]
+                  ? " sort-feedback correct"
+                  : " sort-feedback"
+                : ""
+            }`}
+            role="status"
+          >
             {feedback}
           </p>
         </TabsContent>

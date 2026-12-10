@@ -39,6 +39,7 @@ import {
 } from "@/lib/schemas/lesson";
 import { canFinish, useCourse, useLearner } from "@/lib/storage/store";
 import { NarrationPlayer } from "./narration-player";
+import "./lesson-workspace.css";
 
 type Tool = "forum" | "glossary" | "journal";
 type Value = {
@@ -344,6 +345,16 @@ export function Workspace({
           <article className="lesson-stream" ref={activeHeading}>
             {children}
             <div className="stage-controls">
+              {current > 0 && (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  onClick={() => go(current - 1)}
+                >
+                  <AppIcon glyph={IconArrowLeft} inline /> Back to{" "}
+                  {titles[current - 1]}
+                </Button>
+              )}
               {current === 3 ? (
                 <>
                   <Button

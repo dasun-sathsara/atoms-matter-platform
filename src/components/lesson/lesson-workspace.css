@@ -1,0 +1,92 @@
+/* Lesson workspace refinements. Imported by the lesson workspace only. */
+
+/* Wrong-answer feedback in lesson questions. Correct feedback keeps the
+   existing green tint. Diagnostic probes keep the neutral note style. */
+.lesson-stage .question:not(.diagnostic) .notice:not(.correct) {
+  border-color: #d9c08a;
+  background: #faf3e3;
+  color: #5f4716;
+}
+
+/* Sorting lab feedback text inside the status line. */
+.lesson-stage .sort-feedback {
+  color: #8a5a16;
+  font-weight: 600;
+}
+
+.lesson-stage .sort-feedback.correct {
+  color: #215c3a;
+}
+
+/* Full-height slider hit area for the temperature and narration seek sliders. */
+.lesson-stage .ui-slider,
+.lesson-narration .ui-slider {
+  min-height: 44px;
+}
+
+.lesson-narration .narration-play {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-stage .flowing-ions span {
+    animation: none;
+  }
+}
+
+@media (max-width: 1130px) {
+  .lesson-layout .lesson-rail .stage-stepper {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .lesson-layout .lesson-rail .stage-stepper button {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .lesson-stage .lab-counter .icon-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .lesson-stage .lab-switcher .button,
+  .lesson-stage .course-lab [data-slot="select-trigger"] {
+    min-height: 44px;
+  }
+
+  .lesson-stage .question-options label {
+    min-height: 44px;
+  }
+
+  .lesson-layout .lesson-tools-trigger {
+    min-height: 40px;
+  }
+
+  .lesson-narration .narration-speed,
+  .lesson-narration .narration-chapter-trigger {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .lesson-layout .lesson-rail .stage-stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lesson-layout .lesson-rail .stage-stepper button {
+    min-height: 44px;
+  }
+
+  .lesson-stage .lesson-table {
+    max-width: 100%;
+  }
+
+  /* Row header cells hold whole phrases in some lessons. Let them wrap
+     instead of pushing the table past a narrow viewport. */
+  .lesson-stage .lesson-table th {
+    white-space: normal;
+  }
+}

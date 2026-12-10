@@ -100,13 +100,16 @@ export function SaltExplorer() {
   const showing = !staticMode && (mode === "live" || mode === "loading");
   return (
     <>
-      <Choices
-        label="Salt sample"
-        values={["Solid salt", "Salt water"] as const}
-        current={aqueous ? "Salt water" : "Solid salt"}
-        onChange={(sample) => setAqueous(sample === "Salt water")}
-        className="field-salt-controls"
-      />
+      <div className="field-section-head field-salt-head">
+        <h2 id="field-salt-title">Salt in a circuit</h2>
+        <Choices
+          label="Salt sample"
+          values={["Solid salt", "Salt water"] as const}
+          current={aqueous ? "Salt water" : "Solid salt"}
+          onChange={(sample) => setAqueous(sample === "Salt water")}
+          className="field-salt-controls"
+        />
+      </div>
       <div className="field-salt-grid">
         <section aria-labelledby="salt-circuit-label">
           <h3 id="salt-circuit-label">Circuit</h3>

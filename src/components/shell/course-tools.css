@@ -1,0 +1,60 @@
+/* Course chrome and tools only. Imported by chrome.tsx, auth.tsx and
+   community.tsx. Raises hit areas that measured 25 to 39px tall. */
+
+/* Auth form controls and the back link. */
+.auth-card > .back-link {
+  min-height: 44px;
+  align-items: center;
+}
+.auth-card .form-stack .ui-input,
+.auth-card .form-stack .select-trigger {
+  min-height: 44px;
+}
+.auth-card .form-stack .button {
+  min-height: 44px;
+}
+
+/* Course sidebar links and the profile button. */
+.course-sidebar nav.course-links a,
+.course-sidebar nav.course-weeks a {
+  min-height: 40px;
+}
+.course-sidebar .course-profile .profile-button {
+  min-height: 44px;
+}
+
+/* Profile menu items. The menu renders in a portal, outside the sidebar. */
+body .menu [role="menuitem"] {
+  min-height: 40px;
+  padding-block: 8px;
+}
+
+/* Glossary tools row and the empty-state reset. */
+.community-tools .ui-input,
+.community-tools .select-trigger,
+.community-tools .button {
+  min-height: 44px;
+}
+.glossary-empty .button {
+  min-height: 44px;
+}
+
+/* Pronunciation buttons on the full glossary page grid. */
+.terms-grid .term-card .icon-button {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Forum reply, remove-reply and journal actions. */
+.forum-form .button,
+.post-list .button,
+.journal-actions .button {
+  min-height: 44px;
+}
+
+/* Progress checkpoint links. */
+.progress-grid .checkpoint-link {
+  min-height: 44px;
+}

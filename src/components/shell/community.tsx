@@ -18,6 +18,7 @@ import { useRef, useState } from "react";
 import { z } from "zod";
 import { TermCard } from "@/components/lesson/glossary";
 import { useFragmentTarget } from "@/components/shell/fragment-target";
+import "./course-tools.css";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Overlay } from "@/components/ui/dialog";
@@ -406,6 +407,7 @@ export function JournalEditor({
         Your reflection
         <Textarea
           rows={5}
+          aria-label={`Your reflection for week ${week}`}
           maxLength={4000}
           placeholder="Write what surprised you, what changed, or what is still unclear…"
           value={entry?.text ?? ""}

@@ -46,6 +46,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { AppIcon } from "@/components/ui/icon";
+import "./course-tools.css";
 
 export function Brand({ href = "/" }: { href?: string }) {
   return (

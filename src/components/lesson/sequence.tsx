@@ -1,6 +1,12 @@
 "use client";
 
-import { type ReactNode, useId, useState } from "react";
+import {
+  type KeyboardEvent,
+  type ReactNode,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import { Button } from "@/components/ui/button";
 
 export function ModelSequence({
@@ -12,7 +18,23 @@ export function ModelSequence({
 }) {
   const id = useId();
   const [step, setStep] = useState(0);
+  const stepRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const frame = frames[step];
+  function onStepKeyDown(
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) {
+    const last = frames.length - 1;
+    let next: number | null = null;
+    if (event.key === "ArrowRight") next = Math.min(index + 1, last);
+    else if (event.key === "ArrowLeft") next = Math.max(index - 1, 0);
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = last;
+    if (next === null) return;
+    event.preventDefault();
+    setStep(next);
+    stepRefs.current[next]?.focus();
+  }
   return (
     <figure className="model-sequence" aria-labelledby={id}>
       <figcaption id={id}>{title}</figcaption>
@@ -20,9 +42,13 @@ export function ModelSequence({
         {frames.map(({ name }, index) => (
           <li key={name}>
             <Button
+              ref={(element) => {
+                stepRefs.current[index] = element;
+              }}
               variant="bare"
               aria-current={index === step ? "step" : undefined}
               onClick={() => setStep(index)}
+              onKeyDown={(event) => onStepKeyDown(event, index)}
             >
               <span aria-hidden="true">{index + 1}</span> {name}
             </Button>

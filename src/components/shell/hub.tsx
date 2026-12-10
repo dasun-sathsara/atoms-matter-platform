@@ -11,6 +11,7 @@ import IconTargetArrow from "@tabler/icons-react/icons/IconTargetArrow";
 import Link from "next/link";
 import { useState } from "react";
 import { useFragmentTarget } from "@/components/shell/fragment-target";
+import "./hub.css";
 import { Confirmation } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -144,7 +145,7 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
                     {unit.topics.join(" · ")} · {unit.owner}
                   </p>
                 </div>
-                <div className="unit-progress">
+                <div className="unit-progress hub-unit-progress">
                   <strong>{Math.round(donePct)}%</strong>
                   <span className="small-note">
                     completed · {Math.round(visitedPct)}% visited

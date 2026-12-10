@@ -7,6 +7,7 @@ import IconPlayerPlay from "@tabler/icons-react/icons/IconPlayerPlay";
 import IconRotate from "@tabler/icons-react/icons/IconRotate";
 import IconTemperature from "@tabler/icons-react/icons/IconTemperature";
 import { useEffect, useId, useRef, useState } from "react";
+import { useStaticMode } from "@/components/shell/preferences";
 import { Button } from "@/components/ui/button";
 import { AppIcon } from "@/components/ui/icon";
 import { Label } from "@/components/ui/label";
@@ -49,6 +50,10 @@ export default function ParticleSimulator({
   const [running, setRunning] = useState(true);
   const [announcement, setAnnouncement] = useState("");
   const canvas = useRef<HTMLCanvasElement>(null);
+  const staticMode = useStaticMode();
+  useEffect(() => {
+    if (staticMode) setRunning(false);
+  }, [staticMode]);
   const temperatureLabel = useId();
   const time = useRef(0);
   const wall = useRef(width);

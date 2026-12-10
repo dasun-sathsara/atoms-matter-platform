@@ -23,6 +23,7 @@ import {
   useCourse,
 } from "@/lib/storage/store";
 import { Brand } from "./chrome";
+import "./course-tools.css";
 import { useFragmentTarget } from "./fragment-target";
 
 const authAnchors = ["examiner-preview"];
@@ -130,8 +131,15 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
                   maxLength={24}
                   autoComplete="username"
                   aria-invalid={Boolean(error)}
-                  aria-describedby={error ? "account-error" : undefined}
+                  aria-describedby={
+                    error
+                      ? "signup-username-hint account-error"
+                      : "signup-username-hint"
+                  }
                 />
+                <small id="signup-username-hint" className="small-note">
+                  3 to 24 characters.
+                </small>
               </Label>
               <Label>
                 Password
@@ -142,7 +150,11 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
                   minLength={8}
                   maxLength={128}
                   autoComplete="new-password"
+                  aria-describedby="signup-password-hint"
                 />
+                <small id="signup-password-hint" className="small-note">
+                  At least 8 characters.
+                </small>
               </Label>
               <SelectField
                 label="Glossary language"
