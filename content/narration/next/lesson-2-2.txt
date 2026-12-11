@@ -1,0 +1,37 @@
+## Observe
+
+In a neutral atom, the electron count matches the proton count. For sodium, both counts equal eleven. A shell model sorts the electrons by energy level. Read the rings from the centre outward. The first occupied level contains two electrons, the second contains eight, and the third contains one. A comma list reads two, eight, one. Count the entries for occupied levels and the final entry for outer electrons.
+
+The circles are an index to the counts, and their dots are markers. They do not give actual electron paths or draw the atom to scale. Rearranging the markers around one ring would not change its count. An empty level should not be copied as an extra entry in the list.
+
+Sodium reacts violently with water, but neon does nothing at all. The difference comes from the electrons in the outer shell.
+
+## Explain
+
+Consider the lowest energy arrangements of the first twenty neutral elements. The first level, called the K shell, holds up to two electrons. The L shell is level two. It holds up to eight electrons. Hydrogen and helium occupy K alone. Lithium begins L and neon completes it. Sodium begins M, the third level. Argon has the pattern two, eight, eight. Potassium starts the fourth level, called the N shell. For neutral potassium, the first available place in the fourth level has lower energy than the next empty place in the third. That is why the nineteenth electron goes to the fourth level. In atoms beyond the first twenty, the third level can hold more than eight electrons.
+
+A full outer level depends on which level you mean. Helium has two electrons in K. Neon has eight in L. Both outer levels are full. Count from the inside first to decide what the last number represents.
+
+For the first twenty elements, the first shell holds up to two electrons and the next two shells hold up to eight each. Electrons in the outermost shell are called valence electrons. Their number is the last figure in the shell list.
+
+Helium, neon and argon have full outer shells and are very unreactive. Other atoms gain, lose or share electrons to reach the same arrangement as the nearest noble gas.
+
+## Worked examples
+
+Compare chlorine and argon. The list two, eight, seven for chlorine totals seventeen electrons. The two and eight toward the centre agree with argon. The third level is the difference. Argon's list is two, eight, eight, which totals eighteen and still has three occupied levels.
+
+Now compare argon and potassium. Argon has three occupied levels. Potassium has nineteen electrons overall and begins a fourth occupied level. Write two, eight, eight, one. For calcium, mark two electrons in the first level and eight in each of the next two. The fourth level contains two electrons. When the fourth level appears, the final entry changes from eight to one even though the total has increased. The final number belongs to a different level.
+
+For an independent check, find oxygen with atomic number eight. A neutral atom has eight electrons. Put two in K and read the remaining six in L. The sum is eight, the list has two entries, and the outer count is six. This gives separate checks for total, levels and outer count.
+
+Draw aluminium. Its atomic number is thirteen. Two go in the first shell, eight in the second and three in the third, so the shell list is two, eight, three. Aluminium has three valence electrons.
+
+Metals with one, two or three valence electrons tend to lose them. Sodium, two, eight, one, loses one electron to become a sodium ion, two, eight, the same as neon. Non-metals with five, six or seven valence electrons tend to gain electrons. Chlorine, two, eight, seven, gains one to become a chloride ion, two, eight, eight, the same as argon. Calcium, two, eight, eight, two, loses two electrons. Its ion is two, eight, eight, and the nucleus still has twenty protons, so the charge is plus two.
+
+## Lab guide
+
+In the lab, compare the ring model with comma notation. Start with lithium, oxygen, and neon, then use sodium and chlorine. Point to the first entry that changes when you move from neon to sodium. Compare argon, potassium, and calcium using the diagram frames or the worksheet. For each, write the total, count the occupied levels and circle the outer count. Keep these three results separate.
+
+Use the rhythm card to practise the order of the first twenty elements. Then set it aside and reconstruct the shell lists from atomic numbers. For your peer explanation or journal, choose one atom and describe what the picture can tell you about its outer level and what it cannot tell you about an electron's position.
+
+After the lab, put the five steps for drawing a shell diagram in order. Then decide whether each of six atoms tends to lose electrons, gain them, or neither.

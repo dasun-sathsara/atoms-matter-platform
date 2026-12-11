@@ -6,7 +6,7 @@
   "lessonNumber": "2.2",
   "title": "Electron Shells of the First 20 Elements",
   "week": 2,
-  "durationMinutes": 45,
+  "durationMinutes": 60,
   "subtopics": [
     "2.3"
   ],
@@ -28,23 +28,56 @@
 }
 ---
 
-<KolbStage stage="concrete" title="Count electrons in neutral sodium" minutes={7}>
+<KolbStage stage="concrete" title="Count electrons in neutral sodium" minutes={9}>
 
 A neutral sodium atom has 11 protons and 11 electrons. Count its rings from the centre outward. There are two, eight and one electrons, written <MathNotation tex="2,8,1" label="two, eight, one" />.
 
 Add the entries to find the electron total. Count the entries to find the occupied levels. The last entry gives the outer electron count.
 
+### Why shells matter
+
+The electrons in the outer shell decide how an atom behaves in a reaction. Sodium reacts violently with water, but neon does nothing at all. The difference comes from the way their electrons are arranged.
+
 </KolbStage>
 
-<KolbStage stage="reflective" title="Follow the first twenty elements" minutes={7}>
+<KolbStage stage="reflective" title="Follow the first twenty elements" minutes={12}>
 
 Hydrogen and helium occupy only K, the first level. L starts with lithium and holds eight electrons in neon. Sodium opens M. Argon has eight in M. Potassium opens N with one electron, and calcium has two there.
 
 For neutral potassium, the next place in the fourth level has lower energy than the next empty place in the third. The nineteenth electron goes in the fourth. The third level can hold more than eight electrons in atoms beyond the first 20. Rings show counts, not paths or distances.
 
+### Rules for filling shells
+
+Electrons fill the shell closest to the nucleus first, because it has the lowest energy.
+
+<LessonTable
+  caption="How many electrons each shell holds in the first 20 elements"
+  headers={["Shell", "Also called", "Most electrons for elements 1–20"]}
+  rows={[["First", "K", "2"], ["Second", "L", "8"], ["Third", "M", "8, then the fourth shell starts"], ["Fourth", "N", "2 by calcium"]]}
+/>
+
+The electrons in the outermost occupied shell are called **valence electrons**. Their number is the same as the last entry of the shell list.
+
+### Draw a shell diagram in four steps
+
+1. Find the atomic number. It equals the number of electrons in a neutral atom.
+2. Split the electrons into shells: 2 first, then up to 8, then up to 8, then the rest.
+3. Draw the nucleus with the symbol and as many circles as there are occupied shells.
+4. Put the electrons on each circle, spacing them out. Check that the total matches the atomic number.
+
+**Worked example: aluminium.** Atomic number 13. Two in K leaves 11. Eight in L leaves 3. Three in M. The shell list is 2, 8, 3, so aluminium has three valence electrons.
+
+<OrderActivity id="shell-order" bloom="Apply" title="Draw a shell diagram" instruction="Put the steps for drawing the shell diagram of an atom in order." explanation="Filling the inner shell first follows the energy order, and the final count checks your work." steps={[
+  "Find the atomic number",
+  "Split the electrons into shells: 2, then 8, then 8",
+  "Draw the nucleus and one circle for each occupied shell",
+  "Place the electrons on the circles",
+  "Check that the total matches the atomic number"
+]} />
+
 </KolbStage>
 
-<KolbStage stage="abstract" title="Read a ring diagram and a shell list" minutes={12}>
+<KolbStage stage="abstract" title="Read a ring diagram and a shell list" minutes={19}>
 
 Chlorine’s <MathNotation tex="2,8,7" label="two, eight, seven" /> totals 17. Argon also occupies three levels, with eight <GlossaryTerm termId="outer-electron">outer-shell electrons</GlossaryTerm>. Only the M count differs.
 
@@ -77,9 +110,62 @@ Oxygen has atomic number eight, so its neutral atom has eight electrons. Put two
   ]}
 />
 
+### Noble gases have full outer shells
+
+Helium (2), neon (2, 8) and argon (2, 8, 8) have full outer shells. These elements are very unreactive. A full outer shell is a stable arrangement. Other atoms tend to gain, lose or share electrons until they reach the same arrangement as the nearest noble gas.
+
+### Shell lists for ions
+
+<Diagram src="/images/ion-shells.svg" alt="A sodium atom with 2, 8, 1 loses one electron to become a sodium ion with 2, 8, the same as neon. A chlorine atom with 2, 8, 7 gains one electron to become a chloride ion with 2, 8, 8, the same as argon." />
+
+Metal atoms with one, two or three valence electrons tend to **lose** them. Non-metal atoms with five, six or seven valence electrons tend to **gain** electrons to fill the shell.
+
+<LessonTable
+  caption="Shell lists of common ions"
+  headers={["Ion", "Atom's shell list", "Change", "Ion's shell list", "Same as"]}
+  rows={[["Na⁺", "2, 8, 1", "Loses 1", "2, 8", "Neon"], ["Mg²⁺", "2, 8, 2", "Loses 2", "2, 8", "Neon"], ["Al³⁺", "2, 8, 3", "Loses 3", "2, 8", "Neon"], ["F⁻", "2, 7", "Gains 1", "2, 8", "Neon"], ["Cl⁻", "2, 8, 7", "Gains 1", "2, 8, 8", "Argon"], ["S²⁻", "2, 8, 6", "Gains 2", "2, 8, 8", "Argon"], ["K⁺", "2, 8, 8, 1", "Loses 1", "2, 8, 8", "Argon"], ["Ca²⁺", "2, 8, 8, 2", "Loses 2", "2, 8, 8", "Argon"]]}
+/>
+
+**Worked example.** Write the shell list of the calcium ion. *Calcium is 2, 8, 8, 2. It loses its two valence electrons to form Ca²⁺, which is 2, 8, 8. The nucleus still has 20 protons, so the charge is 20 − 18 = +2.*
+
+<SortActivity id="ion-sort" bloom="Apply" title="Lose, gain or neither?" instruction="Decide what each atom tends to do to reach a full outer shell." groups={["Loses electrons", "Gains electrons", "Neither"]} items={[
+  {
+    "label": "Sodium, 2, 8, 1",
+    "group": "Loses electrons",
+    "feedback": "Losing one electron leaves 2, 8, like neon."
+  },
+  {
+    "label": "Fluorine, 2, 7",
+    "group": "Gains electrons",
+    "feedback": "Gaining one electron gives 2, 8, like neon."
+  },
+  {
+    "label": "Aluminium, 2, 8, 3",
+    "group": "Loses electrons",
+    "feedback": "Losing three electrons is easier than gaining five."
+  },
+  {
+    "label": "Neon, 2, 8",
+    "group": "Neither",
+    "feedback": "Neon already has a full outer shell."
+  },
+  {
+    "label": "Sulfur, 2, 8, 6",
+    "group": "Gains electrons",
+    "feedback": "Gaining two electrons gives 2, 8, 8, like argon."
+  },
+  {
+    "label": "Calcium, 2, 8, 8, 2",
+    "group": "Loses electrons",
+    "feedback": "Losing two electrons leaves 2, 8, 8, like argon."
+  }
+]} />
+
+<AudioGlossaryStrip termIds={["valence-electron", "noble-gas"]} />
+
 </KolbStage>
 
-<KolbStage stage="active" title="Switch views and compare atoms" minutes={19}>
+<KolbStage stage="active" title="Switch views and compare atoms" minutes={20}>
 
 <InteractiveSlot
   instructions={["Use Ring model and Comma notation to compare lithium, oxygen, neon, sodium, chlorine and calcium. Check that the number of occupied levels and the outer count agree in the two views. Finish by comparing argon, potassium and calcium. Copy the total, number of occupied levels and outer count for each before switching views."]}
@@ -140,6 +226,106 @@ Oxygen has atomic number eight, so its neutral atom has eight electrons. Put two
 />
 
 <WriteResponse id="potassium-prediction" prompt="A classmate writes 2, 8, 9 for neutral potassium. The total is 19. Correct the list and explain why the total alone cannot check a shell list. Compare the total, the occupied levels and the outer count in the two lists." />
+
+<WriteResponse id="own-words" prompt="Explain why sodium forms Na⁺ but chlorine forms Cl⁻. Use their shell lists and the idea of a stable outer shell." />
+
+<FormativeCheck id="lesson-2-2-topics" questions={[
+  {
+    "id": "valence",
+    "question": "How many valence electrons does phosphorus (atomic number 15) have?",
+    "options": [
+      {
+        "label": "3",
+        "feedback": "Three shells are occupied, but the question asks about the outer count."
+      },
+      {
+        "label": "5",
+        "feedback": "2, 8, 5: the last entry gives five valence electrons.",
+        "correct": true
+      },
+      {
+        "label": "15",
+        "feedback": "Fifteen is the total, not the outer-shell count."
+      }
+    ]
+  },
+  {
+    "id": "noble",
+    "question": "Why is argon very unreactive?",
+    "options": [
+      {
+        "label": "It has a full outer shell.",
+        "feedback": "Argon is 2, 8, 8, a stable arrangement.",
+        "correct": true
+      },
+      {
+        "label": "It has no electrons.",
+        "feedback": "Argon has 18 electrons."
+      },
+      {
+        "label": "It is a metal.",
+        "feedback": "Argon is a noble gas, a non-metal."
+      }
+    ]
+  },
+  {
+    "id": "mg-ion",
+    "question": "What is the shell list of Mg²⁺?",
+    "options": [
+      {
+        "label": "2, 8, 2",
+        "feedback": "This is the neutral magnesium atom."
+      },
+      {
+        "label": "2, 8",
+        "feedback": "Magnesium loses its two outer electrons.",
+        "correct": true
+      },
+      {
+        "label": "2, 8, 4",
+        "feedback": "Magnesium loses electrons rather than gaining them."
+      }
+    ]
+  },
+  {
+    "id": "gain-lose",
+    "question": "An atom has the shell list 2, 6. What does it tend to do in a reaction?",
+    "options": [
+      {
+        "label": "Lose six electrons",
+        "feedback": "Losing six is far harder than gaining two."
+      },
+      {
+        "label": "Gain two electrons",
+        "feedback": "Gaining two gives 2, 8, the same as neon.",
+        "correct": true
+      },
+      {
+        "label": "Keep all its electrons",
+        "feedback": "It does not yet have a full outer shell."
+      }
+    ]
+  },
+  {
+    "id": "same-as",
+    "question": "Which ion has the same shell list as argon?",
+    "options": [
+      {
+        "label": "Na⁺",
+        "feedback": "Na⁺ is 2, 8, like neon."
+      },
+      {
+        "label": "K⁺",
+        "feedback": "K⁺ is 2, 8, 8, like argon.",
+        "correct": true
+      },
+      {
+        "label": "F⁻",
+        "feedback": "F⁻ is 2, 8, like neon."
+      }
+    ]
+  }
+]} />
 
 </LessonReview>
 

@@ -6,7 +6,7 @@
   "lessonNumber": "1.2",
   "title": "Pure Substances, Mixtures, and Separation",
   "week": 1,
-  "durationMinutes": 45,
+  "durationMinutes": 60,
   "subtopics": [
     "1.2–1.3"
   ],
@@ -28,7 +28,7 @@
 }
 ---
 
-<KolbStage stage="concrete" title="Four samples on the bench" minutes={6}>
+<KolbStage stage="concrete" title="Four samples on the bench" minutes={8}>
 
 Salt water and distilled water look alike in the photo. Grains settling in muddy water are visible evidence of a mixture. A clear beaker gives no such clue.
 
@@ -36,9 +36,13 @@ Bending copper changes its shape. Adding water to salt solution changes its conc
 
 <Diagram src="/images/samples.svg" alt="From left: clear salt solution, muddy water with sediment, copper wire, and distilled water. The two clear samples look alike." />
 
+### Mixtures in a Sri Lankan kitchen
+
+Look around your kitchen. Sea water, a cup of plain tea, curd, coconut milk and air are all mixtures. Sugar, table salt and distilled water are pure substances. A pure substance has a fixed composition and a fixed melting and boiling point. Pure water always boils at 100 °C at sea level. Salt water boils at a higher temperature, and its boiling point depends on how much salt it holds.
+
 </KolbStage>
 
-<KolbStage stage="reflective" title="Elements, compounds and mixtures" minutes={6}>
+<KolbStage stage="reflective" title="Elements, compounds and mixtures" minutes={12}>
 
 An **element** contains one kind of atom. Copper contains copper atoms. Each molecule of <Chem formula="O2" label="oxygen, O subscript two" /> contains two oxygen atoms, so oxygen gas is an element too.
 
@@ -46,9 +50,62 @@ A **compound** contains different elements chemically combined in a fixed propor
 
 A **mixture** contains more than one substance, and their proportions can vary. A stirred salt solution is uniform. Water molecules and dissolved sodium and chloride ions spread throughout it. Muddy water becomes non-uniform when grains settle.
 
+### Solutions: solute and solvent
+
+When salt dissolves in water, the salt is the **<GlossaryTerm termId="solute">solute</GlossaryTerm>** and the water is the **<GlossaryTerm termId="solvent">solvent</GlossaryTerm>**. Together they make a **solution**. A substance that dissolves is **soluble**. Sand does not dissolve in water, so it is **insoluble**.
+
+Water is not the only solvent. Nail polish remover dissolves nail polish. Alcohol dissolves the green pigments in leaves. Only so much solute can dissolve in a given amount of solvent at a given temperature. When no more will dissolve, the solution is **saturated**. More sugar dissolves in hot tea than in cold tea.
+
+### Uniform and non-uniform mixtures
+
+<LessonTable
+  caption="Two kinds of mixture"
+  headers={["Kind", "What you see", "Examples"]}
+  rows={[["Uniform (homogeneous)", "The same all the way through; you cannot see separate parts", "Salt water, air, a sugar solution, brass"], ["Non-uniform (heterogeneous)", "You can see different parts or layers", "Muddy water, oil and water, sand and iron filings"]]}
+/>
+
+### Physical and chemical changes
+
+Separating a mixture is a **physical change**. No new substance forms, and the change can usually be reversed. Dissolving salt, melting wax and evaporating water are physical changes.
+
+A **chemical change** makes a new substance and is hard to reverse. Burning paper, cooking an egg, rusting iron and souring milk are chemical changes. A compound such as water can only be split into its elements by a chemical change. That is why we cannot get hydrogen from water by filtering it.
+
+<SortActivity id="change-sort" bloom="Understand" title="Physical or chemical change?" instruction="Decide whether each change makes a new substance." groups={["Physical change", "Chemical change"]} items={[
+  {
+    "label": "Salt dissolving in water",
+    "group": "Physical change",
+    "feedback": "No new substance forms, and evaporation gets the salt back."
+  },
+  {
+    "label": "Paper burning",
+    "group": "Chemical change",
+    "feedback": "Burning makes ash, smoke and gases that were not there before."
+  },
+  {
+    "label": "Wax melting around a wick",
+    "group": "Physical change",
+    "feedback": "Melted wax is still wax, and it turns solid again as it cools."
+  },
+  {
+    "label": "An iron gate rusting",
+    "group": "Chemical change",
+    "feedback": "Rust is a new substance that cannot easily be turned back into iron."
+  },
+  {
+    "label": "Milk going sour",
+    "group": "Chemical change",
+    "feedback": "Souring makes new substances with a different taste and smell."
+  },
+  {
+    "label": "Water evaporating from a saltern",
+    "group": "Physical change",
+    "feedback": "The water becomes vapour but is still water."
+  }
+]} />
+
 </KolbStage>
 
-<KolbStage stage="abstract" title="Recover sand, salt and water" minutes={12}>
+<KolbStage stage="abstract" title="Recover sand, salt and water" minutes={19}>
 
 Stir clean sand and dry salt into water. The salt dissolves. <GlossaryTerm termId="filtration">Filtration</GlossaryTerm> traps the insoluble sand on the paper as **residue**. The clear liquid that passes through is the **filtrate**. It still contains dissolved salt.
 
@@ -136,7 +193,77 @@ A magnet attracts iron more strongly than sulfur, so it lifts iron from a dry mi
   ]}
 />
 
-<AudioGlossaryStrip termIds={["particulate","solution","filtration","chromatography"]} />
+### More ways to separate a mixture
+
+<Diagram src="/images/more-separation.svg" alt="Three methods. A separating funnel holds a layer of oil above water with a tap at the bottom. A beaker is tilted to pour liquid off a layer of sediment. A dish of hot strong solution cools and crystals grow in it." />
+
+- **Decanting.** Let a heavy solid settle, then carefully pour off the liquid. This is quick but leaves some liquid behind.
+- **Separating funnel.** Liquids that do not mix, such as kerosene and water, form two layers. Open the tap to run off the lower layer first.
+- **Crystallisation.** Heat a solution until it is nearly saturated, then let it cool. Pure crystals grow and can be filtered off. This gives better-shaped crystals than evaporating to dryness, and impurities stay in the liquid.
+- **Sublimation.** In a mixture of salt and ammonium chloride, gentle heating turns only the ammonium chloride into vapour, which forms a solid again on a cool surface. The salt stays behind.
+- **Fractional distillation.** Separates liquids that mix but boil at different temperatures. The Sapugaskanda refinery separates crude oil into petrol, kerosene and diesel this way.
+
+Sri Lanka makes salt on a large scale at the salterns of Hambantota and Puttalam. Sea water is let into shallow ponds and the sun evaporates the water. Salt crystals are then raked out.
+
+### Paper chromatography step by step
+
+<Diagram src="/images/chromatography.svg" alt="At the start, a black ink spot and a red ink spot sit on a pencil line above the solvent. After the solvent rises, the black ink has split into blue, yellow and red spots and the red ink stays as one red spot." />
+
+1. Draw a line in **pencil** near the bottom of the paper. Ink would run and spoil the result.
+2. Put a small spot of each sample on the line.
+3. Stand the paper in a little solvent. The solvent level must be **below** the line, or the spots would dissolve into the solvent.
+4. As the solvent rises, each dye moves at its own speed and the spots separate.
+5. Mark the solvent front before the paper dries.
+
+A sample that gives several spots is a mixture. Here the black ink contains at least three dyes. Chromatography is used to check food colourings and to compare inks.
+
+### Choose a method
+
+<LessonTable
+  caption="Matching a mixture to a separation method"
+  headers={["Mixture", "Property that differs", "Method"]}
+  rows={[["Sand and water", "Sand is insoluble", "Filtration or decanting"], ["Salt from salt water", "Water evaporates; salt does not", "Evaporation or crystallisation"], ["Pure water from sea water", "Water boils; salt does not", "Simple distillation"], ["Kerosene and water", "They do not mix and form layers", "Separating funnel"], ["Petrol, kerosene and diesel", "Different boiling points", "Fractional distillation"], ["Dyes in an ink", "Move at different speeds on paper", "Paper chromatography"], ["Iron filings and sulfur", "Iron is magnetic", "Magnet"]]}
+/>
+
+**Worked example.** A mixture contains sand, salt and iron filings. Plan a separation. *First use a magnet to lift out the iron filings. Add water to the rest and stir so the salt dissolves. Filter to collect the sand as residue. Evaporate or crystallise the filtrate to recover the salt.*
+
+<OrderActivity id="chroma-order" bloom="Apply" title="Run a chromatography test" instruction="Put the steps for testing a black ink in the right order." explanation="The pencil line stays put, and keeping the solvent below it stops the spots washing away." steps={[
+  "Draw a pencil line near the bottom of the paper",
+  "Put a small spot of ink on the line",
+  "Stand the paper in solvent below the line",
+  "Wait while the solvent rises and the dyes separate",
+  "Mark the solvent front and let the paper dry"
+]} />
+
+<SortActivity id="method-sort" bloom="Apply" title="Choose a separation method" instruction="Pick the best method for each mixture." groups={["Filtration", "Evaporation", "Distillation", "Separating funnel"]} items={[
+  {
+    "label": "Sand from river water",
+    "group": "Filtration",
+    "feedback": "Sand is insoluble, so the filter paper traps it."
+  },
+  {
+    "label": "Salt from sea water",
+    "group": "Evaporation",
+    "feedback": "The water evaporates and the salt is left behind."
+  },
+  {
+    "label": "Drinking water from sea water",
+    "group": "Distillation",
+    "feedback": "The water is boiled off and condensed, so it can be collected."
+  },
+  {
+    "label": "Kerosene floating on water",
+    "group": "Separating funnel",
+    "feedback": "The liquids form two layers, and the tap runs off the lower one."
+  },
+  {
+    "label": "Tea leaves from a cup of tea",
+    "group": "Filtration",
+    "feedback": "The leaves are solid pieces that a strainer or filter holds back."
+  }
+]} />
+
+<AudioGlossaryStrip termIds={["particulate", "solution", "filtration", "chromatography", "solute", "solvent", "crystallisation", "distillation"]} />
 
 </KolbStage>
 
@@ -259,6 +386,106 @@ Add a separation term and a familiar example to the [glossary](/course/glossary)
     }
   ]}
 />
+
+<WriteResponse id="own-words" prompt="Choose one mixture from your home. Name the method you would use to separate it and explain which property of the substances makes that method work." />
+
+<FormativeCheck id="lesson-1-2-topics" questions={[
+  {
+    "id": "solute-solvent",
+    "question": "In a cup of sugar water, which is the solute?",
+    "options": [
+      {
+        "label": "Water",
+        "feedback": "Water is the solvent, the substance that does the dissolving."
+      },
+      {
+        "label": "Sugar",
+        "feedback": "Sugar is dissolved, so it is the solute.",
+        "correct": true
+      },
+      {
+        "label": "The whole cup of liquid",
+        "feedback": "The whole mixture is the solution."
+      }
+    ]
+  },
+  {
+    "id": "funnel",
+    "question": "Which method separates kerosene from water?",
+    "options": [
+      {
+        "label": "Filtration",
+        "feedback": "Both liquids would pass through filter paper."
+      },
+      {
+        "label": "Separating funnel",
+        "feedback": "The two liquids form layers, and the tap lets you run off the lower one.",
+        "correct": true
+      },
+      {
+        "label": "Chromatography",
+        "feedback": "Chromatography separates small amounts of dissolved dyes, not two layers of liquid."
+      }
+    ]
+  },
+  {
+    "id": "pencil-line",
+    "question": "Why is the starting line on chromatography paper drawn in pencil?",
+    "options": [
+      {
+        "label": "Pencil lead does not dissolve and move with the solvent.",
+        "feedback": "Ink would separate and spoil the result. Pencil stays put.",
+        "correct": true
+      },
+      {
+        "label": "Pencil is easier to see.",
+        "feedback": "Visibility is not the reason; ink is just as easy to see."
+      },
+      {
+        "label": "The solvent only rises over pencil lines.",
+        "feedback": "The solvent rises through the whole paper regardless."
+      }
+    ]
+  },
+  {
+    "id": "chemical-change",
+    "question": "Which of these is a chemical change?",
+    "options": [
+      {
+        "label": "Salt dissolving in water",
+        "feedback": "This is physical. The salt can be recovered by evaporation."
+      },
+      {
+        "label": "Rice cooking in boiling water",
+        "feedback": "Cooking makes new substances and cannot be reversed.",
+        "correct": true
+      },
+      {
+        "label": "Coconut oil turning solid",
+        "feedback": "This is a change of state, which is physical."
+      }
+    ]
+  },
+  {
+    "id": "fractional",
+    "question": "Petrol and diesel are separated from crude oil because they have different",
+    "options": [
+      {
+        "label": "colours",
+        "feedback": "Colour does not drive the separation."
+      },
+      {
+        "label": "boiling points",
+        "feedback": "Fractional distillation collects each liquid as it boils off at its own temperature range.",
+        "correct": true
+      },
+      {
+        "label": "magnetic properties",
+        "feedback": "Neither is magnetic."
+      }
+    ]
+  }
+]} />
 
 </LessonReview>
 

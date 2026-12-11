@@ -6,7 +6,7 @@
   "lessonNumber": "3.1",
   "title": "Reading the Periodic Table Through Shells",
   "week": 3,
-  "durationMinutes": 45,
+  "durationMinutes": 60,
   "subtopics": [
     "3.1–3.2"
   ],
@@ -28,13 +28,30 @@
 }
 ---
 
-<KolbStage stage="concrete" title="Helium and neon in the same column" minutes={8}>
+<KolbStage stage="concrete" title="Helium and neon in the same column" minutes={11}>
 
 Helium in a balloon and neon in a sign have different electron totals. Helium has two electrons in its first level, and neon has eight in its outer level. Each outer level is full, which is the feature these two noble gases share.
 
+### How the periodic table was built
+
+<Diagram src="/images/periodic-history.svg" alt="Four steps. Döbereiner, 1829: triads such as lithium, sodium and potassium. Newlands, 1864: every eighth element repeats the first. Mendeleev, 1869: left gaps and predicted germanium, found in 1886. Moseley, 1913: order by atomic number." />
+
+- **Döbereiner (1829)** noticed groups of three similar elements, such as lithium, sodium and potassium.
+- **Newlands (1864)** arranged elements by mass and saw that every eighth element was similar to the first, like notes in music.
+- **Mendeleev (1869)** grouped elements by their properties and left gaps for elements not yet discovered. He predicted the properties of an element below silicon. When germanium was found in 1886, it matched his predictions.
+- **Moseley (1913)** showed that elements should be ordered by atomic number, not by mass. This is the order used today.
+
+<OrderActivity id="history-order" bloom="Remember" title="Build the periodic table" instruction="Put these events in the order they happened." explanation="Each scientist built on the earlier pattern, and Mendeleev's correct prediction convinced others." steps={[
+  "Döbereiner groups elements in threes",
+  "Newlands notices every eighth element repeats",
+  "Mendeleev leaves gaps for missing elements",
+  "Germanium is discovered and fits a gap",
+  "Moseley orders elements by atomic number"
+]} />
+
 </KolbStage>
 
-<KolbStage stage="reflective" title="Read a row and a column" minutes={7}>
+<KolbStage stage="reflective" title="Read a row and a column" minutes={13}>
 
 A <GlossaryTerm termId="period">period</GlossaryTerm> is a row. For the neutral atoms in this chart, count occupied levels to find the period. A <GlossaryTerm termId="group">group</GlossaryTerm> is a column. One or two outer electrons usually correspond to Group 1 or 2. Three through eight correspond to Groups 13 through 18. Helium belongs in Group 18 because its first level is already full.
 
@@ -45,9 +62,53 @@ Older charts label these same main-group columns I to VIII. Boron and silicon ar
   alt="Chart of the first 20 elements in periods 1 to 4. Helium, neon and argon share Group 18. The key marks boron and silicon as metalloids."
 />
 
+### Families of elements
+
+Elements in the same group have the same number of valence electrons, so they behave in similar ways.
+
+<Diagram src="/images/families.svg" alt="Group 1 alkali metals lithium, sodium and potassium: soft shiny metals that react with water, more vigorously down the group. Group 17 halogens fluorine, chlorine, bromine and iodine: coloured non-metals. Group 18 noble gases helium, neon and argon: full outer level, very unreactive." />
+
+- **Group 1, the <GlossaryTerm termId="alkali-metal">alkali metals</GlossaryTerm>.** Soft metals that can be cut with a knife. They react with water to give hydrogen gas. Lithium fizzes gently, sodium darts across the water and potassium catches fire. They are stored under oil.
+- **Group 2, the alkaline earth metals.** Magnesium and calcium are harder and less reactive than Group 1 metals.
+- **Group 17, the <GlossaryTerm termId="halogen">halogens</GlossaryTerm>.** Fluorine and chlorine are gases, bromine is a red-brown liquid and iodine is a grey-black solid. Chlorine is used to make drinking water safe.
+- **Group 18, the noble gases.** Helium fills balloons, neon glows in signs and argon fills light bulbs.
+
+<SortActivity id="family-sort" bloom="Understand" title="Which family?" instruction="Place each element in its family." groups={["Alkali metal", "Halogen", "Noble gas"]} items={[
+  {
+    "label": "Potassium",
+    "group": "Alkali metal",
+    "feedback": "Potassium is in Group 1 and catches fire on water."
+  },
+  {
+    "label": "Bromine",
+    "group": "Halogen",
+    "feedback": "Bromine is the red-brown liquid in Group 17."
+  },
+  {
+    "label": "Neon",
+    "group": "Noble gas",
+    "feedback": "Neon has a full outer shell and glows in signs."
+  },
+  {
+    "label": "Lithium",
+    "group": "Alkali metal",
+    "feedback": "Lithium has one valence electron and fizzes in water."
+  },
+  {
+    "label": "Iodine",
+    "group": "Halogen",
+    "feedback": "Iodine is a grey-black solid in Group 17."
+  },
+  {
+    "label": "Argon",
+    "group": "Noble gas",
+    "feedback": "Argon is unreactive enough to fill light bulbs."
+  }
+]} />
+
 </KolbStage>
 
-<KolbStage stage="abstract" title="Locate an unknown element" minutes={12}>
+<KolbStage stage="abstract" title="Locate an unknown element" minutes={18}>
 
 An atom has the list <MathNotation tex="2,8,6" label="two, eight, six" />. Three occupied levels give Period 3. Six outer electrons give Group 16, or VI on the older chart. Adding the counts gives 16. The atom is neutral, so it has 16 protons and is sulfur, <Chem formula="S" label="sulfur" />.
 
@@ -63,7 +124,56 @@ Compare aluminium and silicon. Both have three occupied levels. Their different 
   ]}
 />
 
-<AudioGlossaryStrip termIds={["period","group","outer-electron","metalloid"]} />
+### Metals, non-metals and metalloids
+
+<LessonTable
+  caption="Typical properties"
+  headers={["Property", "Metals", "Non-metals"]}
+  rows={[["Appearance", "Shiny", "Usually dull"], ["Electricity and heat", "Good conductors", "Poor conductors (graphite is an exception)"], ["When hammered", "Bend into sheets (malleable)", "Solids shatter (brittle)"], ["Drawn into wire", "Yes (ductile)", "No"], ["State at room temperature", "Solids, except mercury", "Many are gases; bromine is a liquid"], ["Valence electrons", "Usually 1, 2 or 3", "Usually 4 to 8"]]}
+/>
+
+Metals sit on the left and in the middle of the table. Non-metals sit on the right. **Metalloids** such as boron and silicon lie between them and have some properties of each. Silicon is used to make the chips in phones and computers.
+
+### Sri Lanka's minerals
+
+Sri Lanka is rich in useful elements. The Bogala and Kahatagaha mines produce some of the purest vein graphite in the world, a form of carbon. The mineral sands at Pulmoddai contain ilmenite and rutile, sources of titanium, and zircon, a source of zirconium. The phosphate deposit at Eppawala supplies phosphorus for fertiliser.
+
+**Worked example.** Element X has the shell list 2, 8, 2. Predict its group, period and type. *Two valence electrons put it in Group 2. Three occupied shells put it in Period 3. With only two valence electrons it is a metal. X is magnesium.*
+
+<SortActivity id="type-sort" bloom="Understand" title="Metal, non-metal or metalloid?" instruction="Classify each element." groups={["Metal", "Non-metal", "Metalloid"]} items={[
+  {
+    "label": "Copper",
+    "group": "Metal",
+    "feedback": "Copper is shiny and conducts well, so it is used in wires."
+  },
+  {
+    "label": "Sulfur",
+    "group": "Non-metal",
+    "feedback": "Sulfur is a dull yellow solid that does not conduct."
+  },
+  {
+    "label": "Silicon",
+    "group": "Metalloid",
+    "feedback": "Silicon has some properties of each and is used in computer chips."
+  },
+  {
+    "label": "Magnesium",
+    "group": "Metal",
+    "feedback": "Magnesium has two valence electrons and sits in Group 2."
+  },
+  {
+    "label": "Chlorine",
+    "group": "Non-metal",
+    "feedback": "Chlorine is a gas on the right of the table."
+  },
+  {
+    "label": "Boron",
+    "group": "Metalloid",
+    "feedback": "Boron lies on the border between metals and non-metals."
+  }
+]} />
+
+<AudioGlossaryStrip termIds={["period", "group", "outer-electron", "metalloid", "alkali-metal", "halogen"]} />
 
 </KolbStage>
 
@@ -217,6 +327,106 @@ In the [glossary](/course/glossary), add a Period 2 or 3 element with an everyda
 />
 
 <PatternBingo  />
+
+<WriteResponse id="own-words" prompt="Explain why potassium reacts with water like sodium does. Use the idea of valence electrons and groups." />
+
+<FormativeCheck id="lesson-3-1-topics" questions={[
+  {
+    "id": "mendeleev",
+    "question": "Why do we still praise Mendeleev's table?",
+    "options": [
+      {
+        "label": "He left gaps and predicted missing elements.",
+        "feedback": "Germanium matched his predictions when it was found.",
+        "correct": true
+      },
+      {
+        "label": "He ordered elements by atomic number.",
+        "feedback": "That was Moseley's work in 1913."
+      },
+      {
+        "label": "He discovered the electron.",
+        "feedback": "Thomson discovered the electron."
+      }
+    ]
+  },
+  {
+    "id": "alkali",
+    "question": "Which statement describes the Group 1 metals?",
+    "options": [
+      {
+        "label": "They are hard and unreactive.",
+        "feedback": "They are soft and very reactive."
+      },
+      {
+        "label": "They react with water, more strongly down the group.",
+        "feedback": "Lithium fizzes, sodium darts about and potassium catches fire.",
+        "correct": true
+      },
+      {
+        "label": "They are coloured gases.",
+        "feedback": "That describes some halogens."
+      }
+    ]
+  },
+  {
+    "id": "halogen-state",
+    "question": "Which halogen is a liquid at room temperature?",
+    "options": [
+      {
+        "label": "Chlorine",
+        "feedback": "Chlorine is a greenish-yellow gas."
+      },
+      {
+        "label": "Bromine",
+        "feedback": "Bromine is a red-brown liquid.",
+        "correct": true
+      },
+      {
+        "label": "Iodine",
+        "feedback": "Iodine is a grey-black solid."
+      }
+    ]
+  },
+  {
+    "id": "metal-property",
+    "question": "A shiny solid conducts electricity and bends when hammered. It is most likely",
+    "options": [
+      {
+        "label": "a metal",
+        "feedback": "Shiny, conducting and malleable are properties of metals.",
+        "correct": true
+      },
+      {
+        "label": "a non-metal",
+        "feedback": "Solid non-metals are usually dull and brittle."
+      },
+      {
+        "label": "a noble gas",
+        "feedback": "Noble gases are gases at room temperature."
+      }
+    ]
+  },
+  {
+    "id": "predict",
+    "question": "Element Y has the shell list 2, 8, 7. Which group is it in?",
+    "options": [
+      {
+        "label": "Group 7, also called Group 17",
+        "feedback": "Seven valence electrons place it with the halogens. Y is chlorine.",
+        "correct": true
+      },
+      {
+        "label": "Group 3",
+        "feedback": "Three is the number of occupied shells, which gives the period."
+      },
+      {
+        "label": "Group 18",
+        "feedback": "Group 18 elements have full outer shells."
+      }
+    ]
+  }
+]} />
 
 </LessonReview>
 

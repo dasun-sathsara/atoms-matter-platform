@@ -1,5 +1,6 @@
 import { evaluate } from "@mdx-js/mdx";
 import * as runtime from "react/jsx-runtime";
+import { OrderActivity, SortActivity } from "@/components/lesson/activities";
 import {
   AnimatedDiagram,
   DiagnosticProbe,
@@ -116,6 +117,8 @@ const components = {
   LessonTable,
   Diagram,
   ObservationStrip,
+  SortActivity,
+  OrderActivity,
   KolbStage,
   DiagnosticProbe,
   InteractiveSlot,

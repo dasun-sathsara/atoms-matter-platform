@@ -16,7 +16,7 @@ A four-week bridge course on atoms, molecules and matter, following the NIE syll
 
 ## Positioning
 
-Eight 45-minute lessons where each idea is observed, explained, worked through and then tested in a browser lab, with narration, offline copies and a Sinhala and Tamil glossary.
+Eight 60-minute lessons where each idea is observed, explained, worked through and then tested in a browser lab, with narration, offline copies and a Sinhala and Tamil glossary.
 
 ## Operating Context
 

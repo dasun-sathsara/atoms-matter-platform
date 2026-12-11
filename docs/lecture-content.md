@@ -1,6 +1,6 @@
 # Lecture traceability
 
-All lessons have four Kolb stages totalling 45 minutes. The current build preserves the unit authors and independent widget manifests.
+All lessons have four Kolb stages totalling 60 minutes. The current build preserves the unit authors and independent widget manifests.
 
 | Lesson                                        | Instruction and lab                                                                                                                                      | Assessment and collaboration                                                                                                 |
 | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -12,6 +12,35 @@ All lessons have four Kolb stages totalling 45 minutes. The current build preser
 | 3.2 Valency and Building Chemical Formulae    | Three slot-balancing challenges, explanation gate, static ratio worksheet.                                                                               | Unit 3 six-item mastery and MgCl₂ explanation, Formula Mix-up poll, subscript peer check and journal.                        |
 | 4.1 Electron Transfer and Shared Pairs        | Transfer and zoom-out, repeating 2D/3D NaCl lattice, stepwise dot-and-cross and optional bent water/tetrahedral methane models. Four-panel static model. | Four comparison items, Share or Give, lattice conversation and journal.                                                      |
 | 4.2 Bonding, Conductivity, and Capstone Check | Five circuit cases with a fixed/mobile ion view, selected Grade 10 Table 10.5 values and a static observation worksheet.                                 | Unit 4 mastery, KCl transfer capstone, personal SOLO reflection, journey poll, local badge, peer review and final journal.   |
+
+## Expanded content and activities
+
+Each lesson adds topics within the same Grade 9 to Grade 10 bridge, with diagrams, tables, a worked example, a five-item "topics" check and one explain-in-your-own-words prompt. Content exclusions are unchanged.
+
+| Lesson | Added topics                                                                                                                                                     | Activities (Bloom level)                |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| 1.1    | Six changes of state, evaporation and boiling, diffusion and Brownian motion, heating curve, expansion                                                           | Sort (Understand), order (Understand)   |
+| 1.2    | Solute, solvent and solubility, physical and chemical change, decanting, crystallisation, separating funnel, sublimation, fractional distillation, method choice | Sort (Understand, Apply), order (Apply) |
+| 2.1    | Atomic models, gold foil experiment, particle table, uses of radioactive isotopes, average atomic mass of chlorine                                               | Order (Remember), sort (Remember)       |
+| 2.2    | Shell capacities, valence electrons, noble gases, ion shell lists                                                                                                | Order (Apply), sort (Apply)             |
+| 3.1    | History of the table, alkali metals, halogens and noble gases, metals and metalloids, Sri Lankan minerals                                                        | Order (Remember), sort (Understand)     |
+| 3.2    | Valencies, polyatomic ions, naming, swap-and-drop, molecular formulae                                                                                            | Sort (Understand), order (Apply)        |
+| 4.1    | Magnesium chloride, single, double and triple bonds, ammonia and hydrogen chloride                                                                               | Sort (Analyse, Apply), order (Apply)    |
+| 4.2    | Ionic and covalent properties, diamond and graphite                                                                                                              | Sort (Analyse)                          |
+
+### How the Lessons 1–4 slides are applied
+
+| Slide principle                   | Where it appears                                                                                                         |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Kolb's cycle                      | The four lesson stages. New material sits in the stage that matches it: experience, reflection, concept, then trying it. |
+| Active over passive learning      | Sort and order activities placed next to the text they practise.                                                         |
+| Behaviourism (immediate feedback) | Every choice and order check answers at once, with a hint after a wrong sort.                                            |
+| Cognitivism (chunking, recall)    | Short headed sections, one summary table or diagram per idea, ordering from memory.                                      |
+| Constructivism                    | Own-words prompts that ask the learner to connect an observation to a particle explanation.                              |
+| Bloom's revised taxonomy          | Each activity shows its level.                                                                                           |
+| SOLO                              | Own-words prompts ask for linked reasons (relational), not lists.                                                        |
+
+The activities are ungraded practice. Their state is not saved and they do not change mastery weighting. Lectures also describe VARK-style learning styles; the course offers diagrams, narration, text and hands-on tasks to everyone and does not sort learners by style.
 
 ## Sources
 

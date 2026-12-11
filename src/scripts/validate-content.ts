@@ -151,7 +151,9 @@ async function validate() {
               if (
                 node.name === "DiagnosticProbe" ||
                 node.name === "FormativeCheck" ||
-                node.name === "MasteryCheck"
+                node.name === "MasteryCheck" ||
+                node.name === "SortActivity" ||
+                node.name === "OrderActivity"
               )
                 checkId(props.id);
               if (node.name === "MasteryCheck") {

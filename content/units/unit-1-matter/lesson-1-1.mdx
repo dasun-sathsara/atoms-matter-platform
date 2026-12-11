@@ -6,7 +6,7 @@
   "lessonNumber": "1.1",
   "title": "Heating, Cooling, and Particle Motion",
   "week": 1,
-  "durationMinutes": 45,
+  "durationMinutes": 60,
   "subtopics": [
     "1.1"
   ],
@@ -54,9 +54,15 @@ Press a capped syringe and the air takes up less space. It stays a gas and pushe
   ]}
 />
 
+### Six everyday changes of state
+
+Water is not the only substance that changes state. Coconut oil turns solid in a cool kitchen in Nuwara Eliya. Wax melts around a lit candle and turns solid again as it drips. Camphor (kapuru) in a cupboard slowly disappears without leaving a puddle. On a cold morning, dew forms on grass and on the outside of a cold glass of water.
+
+Each of these is a **change of state**. The substance stays the same substance. Only the arrangement and motion of its particles change.
+
 </KolbStage>
 
-<KolbStage stage="reflective" title="Particles and their spacing" minutes={8}>
+<KolbStage stage="reflective" title="Particles and their spacing" minutes={13}>
 
 A <GlossaryTerm termId="particulate">particulate model</GlossaryTerm> treats matter as many separate particles. In ice, they vibrate near fixed positions, so the cube holds its shape. In liquid water, they stay close and slide past one another, so the puddle spreads. Gas particles move in all directions between collisions and fill the space available.
 
@@ -64,9 +70,77 @@ In both drawings the air occupies the space between the sealed tip and the pisto
 
 <Diagram src="/images/compression.svg" alt="Two sealed syringe chambers both contain eight equal circles. The chamber with its plunger pressed in has half the space and smaller gaps." />
 
+### Naming each change
+
+There are six changes between the three states. Changes that need energy taken in are melting, evaporation (or boiling) and sublimation. Changes that give energy out are freezing, condensation and deposition.
+
+<Diagram src="/images/state-changes.svg" alt="Solid, liquid and gas boxes joined by arrows. Melting goes from solid to liquid and freezing back. Evaporation goes from liquid to gas and condensation back. Sublimation goes from solid to gas and deposition back." />
+
+- **Melting**: solid to liquid. Ice in a drink.
+- **Freezing**: liquid to solid. Water in an ice tray.
+- **Evaporation and boiling**: liquid to gas. Clothes drying on a line, a boiling kettle.
+- **Condensation**: gas to liquid. Droplets on a cold bottle from the fridge.
+- **Sublimation**: solid straight to gas. Camphor and naphthalene balls.
+- **Deposition**: gas straight to solid. Frost forming on a freezer wall.
+
+### Evaporation and boiling are different
+
+Both turn a liquid into a gas, but they happen in different ways.
+
+<LessonTable
+  caption="Evaporation compared with boiling"
+  headers={["Feature", "Evaporation", "Boiling"]}
+  rows={[["Where it happens", "Only at the surface", "Throughout the liquid, with bubbles"], ["Temperature", "Any temperature", "Only at the boiling point"], ["Speed", "Slow", "Fast"], ["Everyday example", "Paddy drying in the sun", "Water in a rice cooker"]]}
+/>
+
+Evaporation is faster on a hot, windy day and when the liquid is spread out. That is why paddy is spread thinly on a mat to dry.
+
+### Evidence that particles move
+
+We cannot see particles, but we can see what they do. Put one purple potassium permanganate crystal at the bottom of a beaker of still water. Without stirring, the colour slowly spreads until the whole beaker is evenly purple. This spreading is **<GlossaryTerm termId="diffusion">diffusion</GlossaryTerm>**. Moving water particles knock the dye particles around until they are spread evenly.
+
+<Diagram src="/images/diffusion.svg" alt="Three beakers of water. At the start a purple crystal sits at the bottom. After an hour colour has spread upward. The next day the whole beaker is evenly purple." />
+
+You notice diffusion in gases every day. The smell of incense or a frying papadam spreads across a room even when the air seems still. Diffusion is faster in gases than in liquids, because gas particles move faster and have more space between them. It is also faster when the temperature is higher.
+
+Under a microscope, tiny pollen grains in water jiggle about in random directions. This **Brownian motion** happens because the grains are hit unevenly by moving water particles that are far too small to see.
+
+<SortActivity id="energy-sort" bloom="Understand" title="Energy in or energy out?" instruction="Choose whether each change takes in energy or gives it out." groups={["Takes in energy", "Gives out energy"]} items={[
+  {
+    "label": "Ice melting in a drink",
+    "group": "Takes in energy",
+    "feedback": "Melting needs energy to free particles from fixed positions."
+  },
+  {
+    "label": "Dew forming on grass at dawn",
+    "group": "Gives out energy",
+    "feedback": "Condensation happens when water vapour cools and gives out energy."
+  },
+  {
+    "label": "Camphor slowly disappearing",
+    "group": "Takes in energy",
+    "feedback": "Sublimation needs energy to separate particles completely."
+  },
+  {
+    "label": "Water freezing in an ice tray",
+    "group": "Gives out energy",
+    "feedback": "The freezer removes energy so the particles settle into fixed positions."
+  },
+  {
+    "label": "Clothes drying on a line",
+    "group": "Takes in energy",
+    "feedback": "Evaporation takes energy from the sun and the air."
+  },
+  {
+    "label": "Frost forming in a freezer",
+    "group": "Gives out energy",
+    "feedback": "Deposition gives out energy as gas particles lock into a solid."
+  }
+]} />
+
 </KolbStage>
 
-<KolbStage stage="abstract" title="Read the syringe measurements" minutes={12}>
+<KolbStage stage="abstract" title="Read the syringe measurements" minutes={20}>
 
 Water stays liquid at 20 °C and 60 °C. At 60 °C its particles move faster on average. At ordinary atmospheric pressure, pure ice melts around 0 °C and pure water boils around 100 °C. During melting or boiling, added energy helps rearrange or separate particles. Two states can coexist, although the simulator shows one at a time.
 
@@ -88,11 +162,49 @@ At half the volume, the sealed-air model still shows 36 markers, each 12 screen 
 
 <Diagram src="/images/particles.svg" alt="Solid particles are arranged in rows, liquid particles are closely packed without fixed rows, and gas particles are spread across the container." />
 
-<AudioGlossaryStrip termIds={["particulate","vibration","compression","empty-space"]} />
+### Read a heating curve
+
+Heat crushed ice steadily and record its temperature every minute. The graph has two flat parts.
+
+<Diagram src="/images/heating-curve.svg" alt="Temperature against heating time for water. The line rises for ice, stays flat at 0 °C while ice melts, rises for liquid water, stays flat at 100 °C while water boils, then rises for steam." />
+
+1. The temperature of the ice rises until it reaches 0 °C.
+2. The line is flat while the ice melts. The energy taken in breaks up the fixed arrangement instead of making the particles move faster.
+3. When all the ice has melted, the temperature of the water rises again.
+4. The line is flat again at 100 °C while the water boils. The energy now separates the particles completely.
+5. Only after all the water has turned to steam does the temperature rise again.
+
+A cooling curve runs the other way. Its flat parts show freezing and condensation, when energy is given out.
+
+**Worked example.** A student heats pure ice and notices the thermometer stays at 0 °C for four minutes even though the burner is on. Explain why. *The energy from the burner is being used to change the arrangement of the particles from fixed positions to sliding past one another. The average motion of the particles, and so the temperature, does not rise until melting is complete.*
+
+### Expansion on heating
+
+Most solids, liquids and gases take up more space when they are heated. The particles do not get bigger. They move more and push slightly further apart. This is why:
+
+- railway lines have small gaps between rails so they do not buckle on hot days,
+- the liquid in a thermometer rises when it gets warmer,
+- a tight metal lid on a glass bottle loosens when you run hot water over it.
+
+<LessonTable
+  caption="Properties of the three states"
+  headers={["Property", "Solid", "Liquid", "Gas"]}
+  rows={[["Shape", "Fixed", "Takes the shape of its container", "Fills the whole container"], ["Volume", "Fixed", "Fixed", "Changes with the container"], ["Can it flow?", "No", "Yes", "Yes"], ["Can it be compressed?", "Hardly", "Hardly", "Easily"], ["Particle arrangement", "Regular, touching", "Irregular, touching", "Far apart, random"], ["Particle motion", "Vibrate in place", "Slide past one another", "Move fast in all directions"]]}
+/>
+
+<OrderActivity id="heating-order" bloom="Understand" title="Order the heating curve" instruction="Put the five parts of the heating curve for ice in the order they happen." explanation="Temperature rises within one state and stays flat while the state changes." steps={[
+  "Ice warms up to 0 °C",
+  "Ice melts at a steady 0 °C",
+  "Liquid water warms up to 100 °C",
+  "Water boils at a steady 100 °C",
+  "Steam warms above 100 °C"
+]} />
+
+<AudioGlossaryStrip termIds={["particulate", "vibration", "compression", "empty-space", "diffusion", "sublimation", "evaporation", "condensation"]} />
 
 </KolbStage>
 
-<KolbStage stage="active" title="Heat water and compress air" minutes={15}>
+<KolbStage stage="active" title="Heat water and compress air" minutes={17}>
 
 <InteractiveSlot instructions={["In Heat water, compare 20 °C and 60 °C while both samples are liquid. Pause to look at spacing, then resume to compare motion. Use 0 °C and 105 °C to compare the model’s solid and gas.", "Switch to Compress air. Record the reading at full volume. Press the plunger and record the second reading. Pause the motion to compare the gaps, then release the plunger to check whether the comparison repeats."]} widgetId="particle-simulator" title="Temperature-Controlled Particle Simulator" height={360} fallbackTitle="Compare sealed air before and after pressing" fallbackImage="/images/syringe-evidence.svg" fallbackAlt="The piston reduces the occupied chamber from full to half volume. Both drawings show the same number and size of air markers." fallbackSummary="Use the state plate and the water comparison table above for heating. Then compare the two capped air chambers. Record the reading that changes and the three that stay fixed." fallbackHeaders={["Reading", "Before pressing", "After pressing"]} fallbackTable={[["Volume","100%","50%"],["Temperature","20 °C","20 °C"],["Marker count","36","36"],["Marker diameter","12 px","12 px"]]} />
 
@@ -190,6 +302,106 @@ At half the volume, the sealed-air model still shows 36 markers, each 12 screen 
 ]} />
 
 <EnjoymentCard kind="poll" title="Kitchen State Detective" items={[{"question":"What makes the white cloud above a kettle visible?","options":["Liquid water droplets","Water vapour"],"note":"Water vapour is invisible. As some vapour cools, it condenses into visible droplets."},{"question":"Coconut oil solidifies on a cool morning. What changes?","options":["Average motion decreases","The sample loses particles"],"note":"Cooling reduces average motion. The same material stays in the jar."},{"question":"Camphor slowly shrinks in an open dish. Which change can explain it?","options":["Solid to gas","Solid to liquid first"],"note":"Camphor can change directly from solid to gas. This is sublimation."}]} />
+
+<WriteResponse id="own-words" prompt="Explain in your own words why the temperature stays at 0 °C while ice melts, even though heat is still being supplied. Use the words particles and energy." />
+
+<FormativeCheck id="lesson-1-1-topics" questions={[
+  {
+    "id": "name-change",
+    "question": "Frost forms on the inside wall of a freezer from water vapour in the air. Which change of state is this?",
+    "options": [
+      {
+        "label": "Condensation",
+        "feedback": "Condensation gives a liquid. Frost is a solid that forms straight from the gas."
+      },
+      {
+        "label": "Deposition",
+        "feedback": "Gas changes straight to solid without becoming liquid first.",
+        "correct": true
+      },
+      {
+        "label": "Freezing",
+        "feedback": "Freezing starts from a liquid. Here the starting state is a gas."
+      }
+    ]
+  },
+  {
+    "id": "evap-boil",
+    "question": "Which statement is true of evaporation but not of boiling?",
+    "options": [
+      {
+        "label": "It happens only at the surface of the liquid.",
+        "feedback": "Evaporation is a surface process. Boiling forms bubbles throughout the liquid.",
+        "correct": true
+      },
+      {
+        "label": "It needs energy to be taken in.",
+        "feedback": "Both evaporation and boiling take in energy."
+      },
+      {
+        "label": "It turns a liquid into a gas.",
+        "feedback": "Both change a liquid into a gas, so this does not tell them apart."
+      }
+    ]
+  },
+  {
+    "id": "flat-curve",
+    "question": "On a heating curve for water, why is the line flat at 100 °C?",
+    "options": [
+      {
+        "label": "The burner has stopped giving out heat.",
+        "feedback": "The burner is still on. The energy is going somewhere."
+      },
+      {
+        "label": "The energy is separating the particles, not speeding them up.",
+        "feedback": "During boiling, energy goes into separating particles, so the temperature stays the same until all the water is gas.",
+        "correct": true
+      },
+      {
+        "label": "Water particles cannot move faster than this.",
+        "feedback": "Steam particles move faster still once boiling is complete."
+      }
+    ]
+  },
+  {
+    "id": "diffusion-fast",
+    "question": "Incense smoke smell spreads across a room. Why does a smell spread faster on a hot day?",
+    "options": [
+      {
+        "label": "The particles become larger.",
+        "feedback": "Particle size does not change with temperature."
+      },
+      {
+        "label": "The particles move faster.",
+        "feedback": "Higher temperature means faster average motion, so diffusion is faster.",
+        "correct": true
+      },
+      {
+        "label": "There are more particles in hot air.",
+        "feedback": "The amount of incense, not the temperature, sets the number of particles."
+      }
+    ]
+  },
+  {
+    "id": "rail-gap",
+    "question": "Why are small gaps left between railway rails?",
+    "options": [
+      {
+        "label": "The rails expand when they get hot.",
+        "feedback": "Heating makes the particles vibrate more and push further apart, so the rails get slightly longer.",
+        "correct": true
+      },
+      {
+        "label": "The particles in the rails grow in summer.",
+        "feedback": "The particles stay the same size. The spacing between them changes."
+      },
+      {
+        "label": "To let rainwater drain away.",
+        "feedback": "The gaps are there for expansion, not drainage."
+      }
+    ]
+  }
+]} />
 
 </LessonReview>
 

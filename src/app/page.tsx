@@ -83,7 +83,7 @@ export default function Home() {
           <div className="home-head">
             <h2 id="course-title">Four weeks, four zoom levels</h2>
             <p>
-              Eight lessons of 45 minutes, following the NIE syllabus for Grades
+              Eight lessons of 60 minutes, following the NIE syllabus for Grades
               9 and 10.
             </p>
           </div>

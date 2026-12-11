@@ -6,7 +6,7 @@
   "lessonNumber": "4.1",
   "title": "Electron Transfer and Shared Pairs",
   "week": 4,
-  "durationMinutes": 45,
+  "durationMinutes": 60,
   "subtopics": [
     "4.1–4.2"
   ],
@@ -28,7 +28,7 @@
 }
 ---
 
-<KolbStage stage="concrete" title="A grain of salt" minutes={8}>
+<KolbStage stage="concrete" title="A grain of salt" minutes={10}>
 
 A grain of table salt is a crystal. The formula <Chem formula="NaCl" label="sodium chloride" /> tells you which ions are present and gives their count ratio. The repeating model shows how neighbours continue in three directions throughout the crystal.
 
@@ -39,17 +39,69 @@ A grain of table salt is a crystal. The formula <Chem formula="NaCl" label="sodi
   className="specimen-plate"
 />
 
+### Why atoms bond
+
+Atoms of most elements are not stable on their own. Only the noble gases exist as single atoms in nature. Other atoms join by **transferring** or **sharing** electrons until each has a full outer shell, like the nearest noble gas.
+
+- A **metal and a non-metal** usually transfer electrons. The result is an **<GlossaryTerm termId="ionic-bond">ionic bond</GlossaryTerm>**.
+- **Two non-metals** usually share electrons. The result is a **<GlossaryTerm termId="covalent-bond">covalent bond</GlossaryTerm>**.
+
+<SortActivity id="bond-sort" bloom="Analyse" title="Ionic or covalent?" instruction="Decide how each compound is bonded." groups={["Ionic", "Covalent"]} items={[
+  {
+    "label": "MgCl₂",
+    "group": "Ionic",
+    "feedback": "Magnesium is a metal and chlorine is a non-metal, so electrons are transferred."
+  },
+  {
+    "label": "CH₄",
+    "group": "Covalent",
+    "feedback": "Carbon and hydrogen are both non-metals, so they share electrons."
+  },
+  {
+    "label": "KF",
+    "group": "Ionic",
+    "feedback": "Potassium gives one electron to fluorine."
+  },
+  {
+    "label": "NH₃",
+    "group": "Covalent",
+    "feedback": "Nitrogen shares one pair with each hydrogen."
+  },
+  {
+    "label": "CaF₂",
+    "group": "Ionic",
+    "feedback": "Calcium gives one electron to each of two fluorine atoms."
+  },
+  {
+    "label": "HCl",
+    "group": "Covalent",
+    "feedback": "Hydrogen and chlorine share one pair of electrons."
+  }
+]} />
+
 </KolbStage>
 
-<KolbStage stage="reflective" title="Transfer an electron or share a pair" minutes={7}>
+<KolbStage stage="reflective" title="Transfer an electron or share a pair" minutes={13}>
 
 Neutral sodium has the shell list <MathNotation tex="2,8,1" label="two, eight, one" />, and neutral chlorine has <MathNotation tex="2,8,7" label="two, eight, seven" />. In the transfer model, sodium loses one electron to chlorine. The products are a sodium <GlossaryTerm termId="cation">cation</GlossaryTerm> and a chloride <GlossaryTerm termId="anion">anion</GlossaryTerm>. Their proton counts stay the same.
 
 A covalent model uses shared pairs. In water, an oxygen atom shares one pair with each of its two hydrogen neighbours.
 
+### Ionic bonding with more than one electron
+
+<Diagram src="/images/mgcl2-transfer.svg" alt="A magnesium atom with 2, 8, 2 gives one electron to each of two chlorine atoms. The result is one Mg²⁺ ion with 2, 8 and two Cl⁻ ions with 2, 8, 8. The charge +2 balances two charges of −1." />
+
+Magnesium has two valence electrons, but one chlorine atom only needs one. So magnesium gives one electron to each of two chlorine atoms. The ions attract each other strongly because they have opposite charges. This attraction is the ionic bond.
+
+<LessonTable
+  caption="More ionic compounds"
+  headers={["Compound", "Metal atom", "Non-metal atom", "Electrons moved", "Ions"]}
+  rows={[["NaCl", "Na (2, 8, 1)", "Cl (2, 8, 7)", "1", "Na⁺ and Cl⁻"], ["MgCl₂", "Mg (2, 8, 2)", "Cl (2, 8, 7)", "2, one to each Cl", "Mg²⁺ and 2 Cl⁻"], ["KF", "K (2, 8, 8, 1)", "F (2, 7)", "1", "K⁺ and F⁻"], ["CaF₂", "Ca (2, 8, 8, 2)", "F (2, 7)", "2, one to each F", "Ca²⁺ and 2 F⁻"], ["Na₂S", "Na (2, 8, 1)", "S (2, 8, 6)", "2, one from each Na", "2 Na⁺ and S²⁻"]]}
+/>
+
 </KolbStage>
 
-<KolbStage stage="abstract" title="Compare a lattice with a molecule" minutes={13}>
+<KolbStage stage="abstract" title="Compare a lattice with a molecule" minutes={20}>
 
 Each sodium ion has several chloride neighbours. The 1:1 count ratio repeats through the solid. Opposite charges attract throughout the <GlossaryTerm termId="ionic-lattice">ionic lattice</GlossaryTerm>.
 
@@ -63,7 +115,71 @@ In the comparison example, one <Chem formula="Mg^{2+}" label="magnesium ion with
 
 <Diagram src="/images/lattice.svg" alt="Alternating sodium and chloride ions shown in a repeating pattern." />
 
-<AudioGlossaryStrip termIds={["cation","anion","ionic-lattice","shared-pair","molecule"]} />
+### Single, double and triple covalent bonds
+
+In a **dot-and-cross diagram**, the electrons of one atom are shown as dots and the electrons of the other as crosses. Draw only the outer shells. Each shared pair is one covalent bond.
+
+<Diagram src="/images/covalent-bonds.svg" alt="Dot-and-cross diagrams. Hydrogen H₂ shares one pair, a single bond. Oxygen O₂ shares two pairs, a double bond. Nitrogen N₂ shares three pairs, a triple bond. Carbon dioxide CO₂ has two double bonds, O=C=O." />
+
+- **H₂**: each hydrogen has one electron. Sharing one pair gives each the same arrangement as helium. H–H is a **single bond**.
+- **O₂**: each oxygen (2, 6) needs two more. The atoms share two pairs, a **<GlossaryTerm termId="double-bond">double bond</GlossaryTerm>**, O=O.
+- **N₂**: each nitrogen (2, 5) needs three more. The atoms share three pairs, a **triple bond**, N≡N. This strong bond is why nitrogen in the air is so unreactive.
+- **CO₂**: carbon (2, 4) needs four more. It shares two pairs with each oxygen, O=C=O.
+
+<Diagram src="/images/ammonia-hcl.svg" alt="Ammonia NH₃: nitrogen shares one pair with each of three hydrogens and keeps one lone pair. Hydrogen chloride HCl: hydrogen and chlorine share one pair, and chlorine keeps three lone pairs." />
+
+**Steps for a dot-and-cross diagram.**
+
+1. Write the shell list of each atom and count its valence electrons.
+2. Work out how many electrons each atom needs to fill its outer shell. This is its valency.
+3. Draw overlapping circles and place shared pairs where the circles overlap.
+4. Add the remaining outer electrons as lone pairs.
+5. Check every atom: hydrogen has 2 outer electrons, the others have 8.
+
+**Worked example: ammonia.** Nitrogen is 2, 5 and needs three more. Each hydrogen needs one more. Nitrogen shares one pair with each of three hydrogens. Nitrogen ends with 3 shared pairs and 1 lone pair, which is 8 outer electrons.
+
+<SortActivity id="multiple-sort" bloom="Apply" title="Single, double or triple?" instruction="Choose the kind of covalent bond in each molecule." groups={["Single", "Double", "Triple"]} items={[
+  {
+    "label": "H₂",
+    "group": "Single",
+    "feedback": "Each hydrogen needs one more electron, so one pair is shared."
+  },
+  {
+    "label": "O₂",
+    "group": "Double",
+    "feedback": "Each oxygen needs two more electrons, so two pairs are shared."
+  },
+  {
+    "label": "N₂",
+    "group": "Triple",
+    "feedback": "Each nitrogen needs three more electrons, so three pairs are shared."
+  },
+  {
+    "label": "HCl",
+    "group": "Single",
+    "feedback": "Hydrogen can share only one pair."
+  },
+  {
+    "label": "Each C–O link in CO₂",
+    "group": "Double",
+    "feedback": "Carbon shares two pairs with each oxygen."
+  },
+  {
+    "label": "Cl₂",
+    "group": "Single",
+    "feedback": "Each chlorine needs one more electron."
+  }
+]} />
+
+<OrderActivity id="dot-order" bloom="Apply" title="Draw a dot-and-cross diagram" instruction="Put the steps for drawing ammonia in order." explanation="Working out what each atom needs first tells you how many pairs to share." steps={[
+  "Write the shell lists: N is 2, 5 and H is 1",
+  "Work out that N needs three more electrons and each H needs one",
+  "Draw overlapping circles for N and three H atoms",
+  "Put one shared pair in each overlap",
+  "Add the lone pair on nitrogen and check for 8 outer electrons"
+]} />
+
+<AudioGlossaryStrip termIds={["cation", "anion", "ionic-lattice", "shared-pair", "molecule", "ionic-bond", "covalent-bond", "double-bond"]} />
 
 </KolbStage>
 
@@ -223,6 +339,106 @@ In the comparison example, one <Chem formula="Mg^{2+}" label="magnesium ion with
     }
   ]}
 />
+
+<WriteResponse id="own-words" prompt="Compare how magnesium chloride and ammonia form. Explain why one transfers electrons and the other shares them." />
+
+<FormativeCheck id="lesson-4-1-topics" questions={[
+  {
+    "id": "bond-type",
+    "question": "Which pair of elements would most likely form an ionic bond?",
+    "options": [
+      {
+        "label": "Potassium and fluorine",
+        "feedback": "A metal transfers an electron to a non-metal.",
+        "correct": true
+      },
+      {
+        "label": "Carbon and hydrogen",
+        "feedback": "Two non-metals share electrons."
+      },
+      {
+        "label": "Oxygen and oxygen",
+        "feedback": "Two identical non-metal atoms share electrons."
+      }
+    ]
+  },
+  {
+    "id": "mgcl2-count",
+    "question": "How many electrons does one magnesium atom lose when MgCl₂ forms?",
+    "options": [
+      {
+        "label": "1",
+        "feedback": "Each chlorine gains one, but there are two chlorine atoms."
+      },
+      {
+        "label": "2",
+        "feedback": "One electron goes to each of the two chlorine atoms.",
+        "correct": true
+      },
+      {
+        "label": "7",
+        "feedback": "Seven is the number of valence electrons in chlorine."
+      }
+    ]
+  },
+  {
+    "id": "n2-bond",
+    "question": "How many pairs of electrons are shared in a nitrogen molecule, N₂?",
+    "options": [
+      {
+        "label": "One",
+        "feedback": "One pair would leave each nitrogen two electrons short."
+      },
+      {
+        "label": "Two",
+        "feedback": "Two pairs make a double bond, as in O₂."
+      },
+      {
+        "label": "Three",
+        "feedback": "Each nitrogen needs three more electrons, so three pairs are shared.",
+        "correct": true
+      }
+    ]
+  },
+  {
+    "id": "co2-bonds",
+    "question": "Which describes the bonds in carbon dioxide?",
+    "options": [
+      {
+        "label": "Two double bonds",
+        "feedback": "Carbon shares two pairs with each oxygen, O=C=O.",
+        "correct": true
+      },
+      {
+        "label": "Four single bonds",
+        "feedback": "Carbon is bonded to only two atoms."
+      },
+      {
+        "label": "One ionic bond",
+        "feedback": "Carbon and oxygen are both non-metals and share electrons."
+      }
+    ]
+  },
+  {
+    "id": "lone-pair",
+    "question": "How many lone pairs does the nitrogen atom in ammonia have?",
+    "options": [
+      {
+        "label": "0",
+        "feedback": "Nitrogen has five valence electrons but only three are used in bonds."
+      },
+      {
+        "label": "1",
+        "feedback": "Three shared pairs plus one lone pair gives eight outer electrons.",
+        "correct": true
+      },
+      {
+        "label": "3",
+        "feedback": "Three is the number of shared pairs."
+      }
+    ]
+  }
+]} />
 
 </LessonReview>
 

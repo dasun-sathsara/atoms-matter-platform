@@ -76,8 +76,49 @@ const observationStripSchema = z.strictObject({
 });
 export type ObservationStripProps = z.infer<typeof observationStripSchema>;
 
+const unique = (values: string[]) => new Set(values).size === values.length;
+export const bloomLevels = [
+  "Remember",
+  "Understand",
+  "Apply",
+  "Analyse",
+  "Evaluate",
+  "Create",
+] as const;
+const sortActivitySchema = z
+  .strictObject({
+    id,
+    bloom: z.enum(bloomLevels),
+    title: text,
+    instruction: text,
+    groups: z.array(text).min(2).max(4),
+    items: z
+      .array(z.strictObject({ label: text, group: text, feedback: text }))
+      .min(3),
+  })
+  .refine(
+    ({ groups, items }) =>
+      unique(groups) &&
+      unique(items.map((item) => item.label)) &&
+      items.every((item) => groups.includes(item.group)) &&
+      groups.every((group) => items.some((item) => item.group === group)),
+    "Use unique groups and items, and give every item one of the groups.",
+  );
+const orderActivitySchema = z
+  .strictObject({
+    id,
+    bloom: z.enum(bloomLevels),
+    title: text,
+    instruction: text,
+    explanation: text,
+    steps: z.array(text).min(3).max(8),
+  })
+  .refine(({ steps }) => unique(steps), "Use unique steps.");
+
 export const blockSchemas = {
   ObservationStrip: observationStripSchema,
+  SortActivity: sortActivitySchema,
+  OrderActivity: orderActivitySchema,
   KolbStage: z.strictObject({
     stage: z.enum(stages),
     title: text,

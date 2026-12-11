@@ -169,6 +169,28 @@ function render(node: Ast, plates: Map<string, string>): string {
     }
     case "LessonTable":
       return table(p.caption, p.headers, p.rows);
+    case "SortActivity":
+      return (
+        `<section><h3>Sort it (${escapeHtml(p.bloom)}) · ${escapeHtml(p.title)}</h3><p>${escapeHtml(p.instruction)} Choose from: ${p.groups.map(escapeHtml).join(", ")}.</p><ol>` +
+        p.items
+          .map(
+            (item: { label: string; group: string; feedback: string }) =>
+              `<li>${escapeHtml(item.label)}<details><summary>Show answer</summary><p><strong>${escapeHtml(item.group)}.</strong> ${escapeHtml(item.feedback)}</p></details></li>`,
+          )
+          .join("") +
+        "</ol></section>"
+      );
+    case "OrderActivity":
+      return (
+        `<section><h3>Put in order (${escapeHtml(p.bloom)}) · ${escapeHtml(p.title)}</h3><p>${escapeHtml(p.instruction)}</p><ul>` +
+        [...p.steps]
+          .sort()
+          .map((step: string) => `<li>${escapeHtml(step)}</li>`)
+          .join("") +
+        "</ul><details><summary>Show the correct order</summary><ol>" +
+        p.steps.map((step: string) => `<li>${escapeHtml(step)}</li>`).join("") +
+        `</ol><p>${escapeHtml(p.explanation)}</p></details></section>`
+      );
     case "InteractiveSlot": {
       const title = escapeHtml(p.fallbackTitle);
       const earlierPlate = plates.get(p.fallbackImage);

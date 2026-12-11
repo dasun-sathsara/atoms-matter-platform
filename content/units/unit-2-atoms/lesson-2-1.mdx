@@ -6,7 +6,7 @@
   "lessonNumber": "2.1",
   "title": "Inside the Atom and Isotopes",
   "week": 2,
-  "durationMinutes": 45,
+  "durationMinutes": 60,
   "subtopics": [
     "2.1–2.2"
   ],
@@ -28,15 +28,35 @@
 }
 ---
 
-<KolbStage stage="concrete" title="Read the magnesium label" minutes={8}>
+<KolbStage stage="concrete" title="Read the magnesium label" minutes={11}>
 
 The label <Chem formula="^{24}_{12}Mg" label="magnesium twenty-four with atomic number twelve" /> describes one atom in magnesium ribbon. The lower left 12 counts its protons and identifies the element. The upper left 24 counts protons and neutrons together.
 
 The tiny nucleus contains positive protons and uncharged neutrons, together called nucleons. Negative electrons occupy the space outside it. In neutral magnesium, 12 electrons balance the charge of 12 protons.
 
+### How we found out what is inside an atom
+
+Nobody has seen inside an atom with their eyes. Scientists built better models as new experiments gave new evidence.
+
+<Diagram src="/images/atom-models.svg" alt="Four atom models. Dalton, 1803: a solid ball. Thomson, 1897: electrons spread in a ball of positive charge. Rutherford, 1911: a tiny positive nucleus with electrons around it and mostly empty space. Bohr, 1913: electrons in fixed energy levels around the nucleus." />
+
+- **John Dalton (1803)** said all matter is made of tiny atoms that cannot be divided, and that atoms of one element are all alike.
+- **J. J. Thomson (1897)** discovered the electron, a tiny negative particle. He pictured the atom as a ball of positive charge with electrons spread through it.
+- **Ernest Rutherford (1911)** studied what happened when alpha particles were fired at very thin gold foil.
+- **Niels Bohr (1913)** suggested that electrons occupy fixed energy levels, or shells, around the nucleus.
+- **James Chadwick (1932)** discovered the neutron in the nucleus.
+
+<OrderActivity id="model-order" bloom="Remember" title="Put the atom models in order" instruction="Arrange the discoveries from earliest to latest." explanation="Each model changed when a new experiment gave evidence the old one could not explain." steps={[
+  "Dalton: atoms are solid balls that cannot be divided",
+  "Thomson: discovers the electron",
+  "Rutherford: finds a tiny positive nucleus",
+  "Bohr: electrons sit in fixed shells",
+  "Chadwick: discovers the neutron"
+]} />
+
 </KolbStage>
 
-<KolbStage stage="reflective" title="Separate identity, mass number and charge" minutes={8}>
+<KolbStage stage="reflective" title="Separate identity, mass number and charge" minutes={13}>
 
 The **atomic number** counts protons and identifies the element. The **mass number** counts protons and neutrons. It is a whole-number count. The average atomic mass on a periodic table is a different quantity.
 
@@ -44,9 +64,58 @@ Carbon-12 and carbon-14 each have six protons. The plate shows six neutrons in c
 
 Carbon-14 and nitrogen-14 each have 14 nucleons. Carbon has six protons and nitrogen has seven, so they are different elements.
 
+### The gold foil experiment
+
+<Diagram src="/images/gold-foil.svg" alt="Alpha particles from a source hit a thin gold foil. Most pass straight through. A few are deflected at an angle and one bounces back." />
+
+Most alpha particles went straight through the gold, so most of an atom must be empty space. A few were deflected, and a very small number bounced straight back. Rutherford explained this with a tiny, dense, positive **nucleus** at the centre of each atom. Only an alpha particle that came very close to a nucleus was pushed away strongly.
+
+### The three subatomic particles
+
+<LessonTable
+  caption="Protons, neutrons and electrons"
+  headers={["Particle", "Where it is", "Relative charge", "Relative mass"]}
+  rows={[["Proton", "In the nucleus", "+1", "1"], ["Neutron", "In the nucleus", "0", "1"], ["Electron", "Outside the nucleus", "−1", "About 1/1840"]]}
+/>
+
+Almost all the mass of an atom is in the nucleus. If an atom were the size of a cricket ground, the nucleus would be about the size of a pea at the centre.
+
+<SortActivity id="particle-sort" bloom="Remember" title="Proton, neutron or electron?" instruction="Match each description to the particle it describes." groups={["Proton", "Neutron", "Electron"]} items={[
+  {
+    "label": "Has no charge",
+    "group": "Neutron",
+    "feedback": "Neutrons are neutral, which is how they got their name."
+  },
+  {
+    "label": "Has about 1/1840 of the mass of a proton",
+    "group": "Electron",
+    "feedback": "Electrons are so light that they add almost nothing to an atom's mass."
+  },
+  {
+    "label": "Its number decides which element an atom is",
+    "group": "Proton",
+    "feedback": "The atomic number is the number of protons."
+  },
+  {
+    "label": "Gained or lost when an ion forms",
+    "group": "Electron",
+    "feedback": "Ions form when electrons move. The nucleus does not change."
+  },
+  {
+    "label": "Mass number minus atomic number gives how many there are",
+    "group": "Neutron",
+    "feedback": "The mass number counts protons and neutrons together."
+  },
+  {
+    "label": "Has a relative charge of +1",
+    "group": "Proton",
+    "feedback": "Protons carry the positive charge of the nucleus."
+  }
+]} />
+
 </KolbStage>
 
-<KolbStage stage="abstract" title="Decode the nucleus and charge" minutes={12}>
+<KolbStage stage="abstract" title="Decode the nucleus and charge" minutes={19}>
 
 Read <Chem formula="^{37}_{17}Cl^{-}" label="chlorine thirty-seven with atomic number seventeen and charge minus one" /> from left to right. The lower left 17 counts protons. Subtract it from the upper left 37 to find 20 neutrons. The raised minus sign shows a charge of minus one, which means 18 electrons.
 
@@ -120,7 +189,35 @@ Neutral chlorine-37 has 17 electrons. The chloride ion has one more, with the sa
   ]}
 />
 
-<AudioGlossaryStrip termIds={["nucleus","nucleon","atomic-number","mass-number","isotope"]} />
+### Isotopes at work
+
+Isotopes of an element have the same chemical behaviour because they have the same number of electrons. Some isotopes have an unstable nucleus and give out radiation. These **radioactive isotopes** have important uses.
+
+<LessonTable
+  caption="Uses of radioactive isotopes"
+  headers={["Isotope", "Use"]}
+  rows={[["Carbon-14", "Finding the age of old wood, bone and cloth (carbon dating)"], ["Cobalt-60", "Treating cancer and sterilising medical equipment"], ["Iodine-131", "Finding and treating problems in the thyroid gland"], ["Uranium-235", "Fuel in nuclear power stations"]]}
+/>
+
+Radiation can damage living cells, so radioactive isotopes are handled with shielding and kept for as short a time as needed.
+
+### Why the periodic table shows 35.5 for chlorine
+
+Natural chlorine is a mixture of chlorine-35 and chlorine-37. About three out of every four chlorine atoms are chlorine-35. The **relative atomic mass** on the periodic table is an average for the natural mixture, so it is 35.5 and not a whole number. A mass number is always a whole number because it counts particles in one atom.
+
+### Forming ions
+
+An atom becomes an **ion** when it gains or loses electrons. The nucleus does not change.
+
+<LessonTable
+  caption="Counting particles in atoms and ions"
+  headers={["Particle", "Protons", "Electrons", "Charge"]}
+  rows={[["Na atom", "11", "11", "0"], ["Na⁺ ion", "11", "10", "+1"], ["F atom", "9", "9", "0"], ["F⁻ ion", "9", "10", "−1"], ["Al³⁺ ion", "13", "10", "+3"]]}
+/>
+
+**Worked example.** An ion has 16 protons, 16 neutrons and 18 electrons. Identify it. *Sixteen protons means sulfur. The charge is 16 − 18 = −2. The mass number is 16 + 16 = 32. The ion is sulfide-32, written* ³²S²⁻.
+
+<AudioGlossaryStrip termIds={["nucleus", "nucleon", "atomic-number", "mass-number", "isotope", "proton", "electron", "neutron", "radioactive-isotope"]} />
 
 </KolbStage>
 
@@ -286,6 +383,106 @@ Neutral chlorine-37 has 17 electrons. The chloride ion has one more, with the sa
     }
   ]}
 />
+
+<WriteResponse id="own-words" prompt="Explain in your own words how the gold foil experiment showed that an atom has a small, dense, positive nucleus. Link each observation to a conclusion." />
+
+<FormativeCheck id="lesson-2-1-topics" questions={[
+  {
+    "id": "gold-foil",
+    "question": "Most alpha particles passed straight through the gold foil. What did this show?",
+    "options": [
+      {
+        "label": "Atoms are mostly empty space.",
+        "feedback": "Particles met nothing in their path most of the time.",
+        "correct": true
+      },
+      {
+        "label": "Gold atoms have no nucleus.",
+        "feedback": "A few particles bounced back, which showed there is a dense nucleus."
+      },
+      {
+        "label": "Electrons are heavier than protons.",
+        "feedback": "Electrons are far lighter than protons."
+      }
+    ]
+  },
+  {
+    "id": "electron-mass",
+    "question": "Which particle has the smallest mass?",
+    "options": [
+      {
+        "label": "Proton",
+        "feedback": "A proton has a relative mass of 1."
+      },
+      {
+        "label": "Neutron",
+        "feedback": "A neutron has a relative mass of about 1."
+      },
+      {
+        "label": "Electron",
+        "feedback": "An electron has about 1/1840 of the mass of a proton.",
+        "correct": true
+      }
+    ]
+  },
+  {
+    "id": "thomson",
+    "question": "Which scientist discovered the electron?",
+    "options": [
+      {
+        "label": "Dalton",
+        "feedback": "Dalton thought atoms could not be divided at all."
+      },
+      {
+        "label": "Thomson",
+        "feedback": "Thomson discovered the electron in 1897.",
+        "correct": true
+      },
+      {
+        "label": "Chadwick",
+        "feedback": "Chadwick discovered the neutron in 1932."
+      }
+    ]
+  },
+  {
+    "id": "carbon-dating",
+    "question": "Which isotope is used to find the age of an old wooden boat?",
+    "options": [
+      {
+        "label": "Carbon-14",
+        "feedback": "Carbon dating uses the slow decay of carbon-14.",
+        "correct": true
+      },
+      {
+        "label": "Cobalt-60",
+        "feedback": "Cobalt-60 is used in cancer treatment."
+      },
+      {
+        "label": "Uranium-235",
+        "feedback": "Uranium-235 is a nuclear fuel."
+      }
+    ]
+  },
+  {
+    "id": "ion-count",
+    "question": "An ion has 12 protons and 10 electrons. What is its charge?",
+    "options": [
+      {
+        "label": "−2",
+        "feedback": "There are more protons than electrons, so the charge is positive."
+      },
+      {
+        "label": "+2",
+        "feedback": "12 − 10 = +2. This is a magnesium ion, Mg²⁺.",
+        "correct": true
+      },
+      {
+        "label": "0",
+        "feedback": "Equal numbers would give zero, but these numbers differ."
+      }
+    ]
+  }
+]} />
 
 </LessonReview>
 

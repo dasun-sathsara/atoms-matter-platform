@@ -1,0 +1,35 @@
+## Observe
+
+Helium in a balloon has the smallest full outer level in this lesson. Its first level holds two electrons. Neon in a sign has a full second level with eight outer electrons. Those different counts fit in the same column because in each case the occupied outer level is full. These elements are noble gases.
+
+Follow the chart across one row and then down one column. Across a row, you find different elements with the same number of occupied levels. Down a column, you can compare atoms with similar outer arrangements even though they occupy different numbers of levels. Checking both directions gives you two independent clues to the location.
+
+The periodic table was built over almost a century. Döbereiner grouped similar elements in threes. Newlands noticed that every eighth element was like the first. Mendeleev left gaps and predicted an element below silicon. When germanium was found in eighteen eighty six, it matched his prediction. Moseley then showed that elements should be ordered by atomic number.
+
+## Explain
+
+A period is a row. For the first twenty neutral elements, count occupied levels to find the period. A group is a column. One or two outer electrons usually indicate Groups One or Two. Helium is the exception to that two-electron shortcut. Its first level is full, so it appears in Group Eighteen with neon and argon.
+
+Three through eight outer electrons lead to Groups Thirteen through Eighteen in the first twenty. For those columns, the older chart uses Roman numerals Three through Eight. A heading change does not move an element. Some elements do not fit a simple metals versus nonmetals division. Boron and silicon are labelled metalloids. Check the key before using position to name a class.
+
+Elements in a group have the same number of valence electrons, so they behave alike. The alkali metals in Group one are soft and react with water to give hydrogen. Lithium fizzes, sodium darts across the water and potassium catches fire. The halogens in Group seventeen are coloured non-metals. Fluorine and chlorine are gases, bromine is a red-brown liquid and iodine is a grey-black solid. The noble gases in Group eighteen are very unreactive. Helium fills balloons and neon glows in signs.
+
+## Worked examples
+
+Suppose the shell list of a neutral atom reads two, eight, six. There are three entries, so start in Period Three. There are six electrons in the last entry, so use Group Sixteen. An older chart calls it Group Six. Add the counts to get sixteen electrons. The atom is neutral, so it also has sixteen protons. The row and column meet at sulfur, whose symbol is S.
+
+Aluminium and silicon sit in that same third period. They both have three occupied levels, but aluminium has three outer electrons and silicon has four. That places them in adjacent columns. Sodium and potassium give the opposite comparison. They share Group One and one outer electron, but potassium occupies a fourth level and sodium occupies three.
+
+Metals are shiny, conduct electricity and heat, and bend when hammered. Most non-metals are dull and brittle and do not conduct. Metalloids such as boron and silicon sit between them. Silicon is used to make computer chips.
+
+Sri Lanka is rich in useful elements. Bogala and Kahatagaha produce some of the purest graphite in the world. The sands at Pulmoddai contain ilmenite, a source of titanium. Eppawala supplies phosphate for fertiliser.
+
+Predict an element with the shell list two, eight, two. Two valence electrons place it in Group two. Three shells place it in Period three. It is a metal, magnesium.
+
+## Lab guide
+
+In the explorer or on the printed chart, compare helium, neon and argon first. Locate the highlighted column. Record the outer count for each and the number of occupied levels. Try the older headings and see which numbers change. The three positions and the electron counts remain fixed.
+
+Next pick a metal, a metalloid and a nonmetal. Trace each element's path along its row and down its column. Record one pair in different periods with the same outer count. For a peer explanation or journal entry, state which clue locates each direction and then add the electron counts to confirm the atomic number. Use a neutral atom throughout this exercise.
+
+After the lab, put the history of the table in order. Then sort six elements into their families, and classify six more as metal, non-metal or metalloid.

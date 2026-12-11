@@ -6,6 +6,7 @@ import "./figures/unit2";
 import "./figures/unit3";
 import "./figures/unit4";
 import "./figures/circuits";
+import "./figures/topics";
 
 const entries = Object.entries(sizes)
   .sort(([a], [b]) => a.localeCompare(b))

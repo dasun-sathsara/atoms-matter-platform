@@ -1,0 +1,39 @@
+## Observe
+
+The formula for one chlorine molecule is C L subscript two. The small two tells you that one molecule has two chlorine atoms. A large two written before that formula counts two whole molecules. The two molecules therefore contain four chlorine atoms altogether. A leading number can change the number of copies without changing what a copy contains.
+
+Look for the position of a number before doing arithmetic. A number down low belongs to the symbol immediately before it. An omitted subscript means one. A raised sign gives an ion's charge. These three marks can all appear in the same explanation, but each counts something different.
+
+Chemical formulae are printed on everyday products. Baking soda is sodium hydrogen carbonate. Farmers spread ammonium sulfate on paddy fields, and water treatment plants add aluminium sulfate to make dirty water clear.
+
+## Explain
+
+Valency describes combining capacity. Think of the builder's tiles as slots to match. One magnesium tile has two slots. One chlorine tile has only one, so two chlorine tiles match a single magnesium tile. For the ionic solid, one magnesium ion with charge plus two balances two chloride ions with charge minus one each. Their charges sum to zero.
+
+This count describes the ratio throughout the solid lattice. M G C L subscript two gives one magnesium ion for every two chloride ions. It does not assign each magnesium a separate pair of neighbours. In a molecular formula the count means something different. C H subscript four names methane, whose molecules each contain one carbon atom and four hydrogen atoms.
+
+Some ions are groups of atoms with an overall charge. These polyatomic ions include hydroxide, nitrate and hydrogen carbonate, each with a charge of minus one; sulfate and carbonate, with minus two; phosphate, with minus three; and ammonium, with plus one. A polyatomic ion stays together as one unit in a formula.
+
+A compound of a metal and one non-metal ends in ide, as in sodium chloride or calcium fluoride. An ion that also contains oxygen usually ends in ate, as in sulfate, nitrate and carbonate.
+
+## Worked examples
+
+In aluminium oxide, two aluminium ions supply a total charge of plus six. Three oxide ions supply a total charge of minus six. Read the formula as the letters A and L followed by subscript two, then O followed by subscript three. This records a two to three ratio. Four to six also balances the charges but represents the same composition. Use the smallest whole number ratio for the ionic formula.
+
+Read the magnesium diagram from left to right. The count on each side tells you how many ions you used. The signs on the ions tell you their individual charges. Add those charges to check the model. The formula tells you the counts and leaves off the individual ion charges.
+
+For comparison, water has two hydrogen atoms for one oxygen atom per molecule. Two copies of water have four hydrogen atoms and two oxygen atoms in total. Moving a subscript to oxygen would change the composition of each molecule. It would not give an alternative way to write water.
+
+Use swap and drop for aluminium sulfate. The ions are aluminium three plus and sulfate two minus. Swap the numbers, so aluminium gets two and sulfate gets three. Put brackets around the sulfate group. Two times plus three is plus six, and three times minus two is minus six, so the charges balance.
+
+Simplify when you can. Magnesium two plus and sulfide two minus would give two of each, which simplifies to one magnesium and one sulfur. For calcium nitrate, one calcium two plus needs two nitrate ions, so the nitrate goes in brackets with a two outside.
+
+Valency works for molecules too. Hydrogen, with valency one, and oxygen, with valency two, give water. Nitrogen and hydrogen give ammonia, and carbon and oxygen give carbon dioxide.
+
+## Lab guide
+
+Choose a pair in the builder or sketch both types of tile on paper. Add tiles until the slot totals match. Keep the number of tiles separate from the number of slots per tile. Record the proportions and double both counts. Compare the balance and see whether the doubled set represents a new composition.
+
+Try the magnesium and chlorine pair, the aluminium and oxygen pair, and the carbon and hydrogen example for methane. When you describe the result, name what one subscript counts. For an ionic substance use the count ratio in a lattice. For methane describe the atoms in a single molecule. Share a correction from your work by explaining which number you read differently the second time.
+
+After the lab, sort six formulae by whether their names end in ide or ate. Then put the swap and drop steps for aluminium sulfate in order.

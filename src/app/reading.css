@@ -1414,3 +1414,148 @@ h4 {
 .branch-comparison .branch-photo .diagram {
   max-inline-size: 26rem;
 }
+
+/* Sort and order activities */
+.lesson-stage .activity {
+  margin-block: 28px;
+  padding: 20px 22px 16px;
+  border: 1px solid var(--border-default);
+  border-top: 3px solid var(--unit);
+  border-radius: 5px;
+  background: var(--bg-surface);
+}
+.act-activity-head h3 {
+  font: 500 1.22rem / 1.2 var(--display);
+  letter-spacing: -0.02em;
+  margin: 2px 0 6px;
+}
+.act-activity-head p {
+  margin: 0 0 14px;
+  font-size: 0.93rem;
+  color: var(--ink-secondary);
+}
+.act-activity-kicker {
+  font: 500 0.72rem / 1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--unit);
+}
+.act-sort-items,
+.act-order-steps {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.act-sort-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 5px;
+}
+.act-sort-label {
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+.act-sort-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.act-sort-choice {
+  min-height: 34px;
+  padding: 5px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  font: inherit;
+  font-size: 0.86rem;
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+.act-sort-choice:hover {
+  border-color: var(--border-strong);
+}
+.act-sort-choice:focus-visible {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--accent-primary) 16%, transparent);
+}
+.act-sort-choice[aria-pressed="true"] {
+  border-color: var(--unit);
+  background: var(--unit-soft);
+  font-weight: 500;
+}
+.act-sort-feedback {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+:is(.act-sort-item, .act-order-step)[data-result="correct"] {
+  border-color: #b7d4c4;
+  background: #ecf5f0;
+}
+:is(.act-sort-item, .act-order-step)[data-result="incorrect"] {
+  border-color: #e6c2b8;
+  background: #fbf0ec;
+}
+.act-order-step {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 5px;
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+.act-order-number {
+  font: 500 0.82rem / 1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--unit);
+}
+.act-order-moves {
+  display: flex;
+  gap: 2px;
+}
+.act-activity-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 14px;
+}
+.act-activity-foot p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+@media (max-width: 600px) {
+  .act-sort-item {
+    grid-template-columns: 1fr;
+  }
+  .act-sort-choices {
+    justify-content: flex-start;
+  }
+}
+.lesson-stage .activity :is(.act-sort-items, .act-order-steps) {
+  max-width: none;
+  padding-left: 0;
+  list-style: none;
+}
+.lesson-stage .act-sort-feedback {
+  font-weight: 400;
+  color: var(--ink-primary);
+}
+.lesson-stage .act-sort-feedback strong {
+  font-weight: 600;
+}

@@ -6,7 +6,7 @@
   "lessonNumber": "3.2",
   "title": "Valency and Building Chemical Formulae",
   "week": 3,
-  "durationMinutes": 45,
+  "durationMinutes": 60,
   "subtopics": [
     "3.3"
   ],
@@ -28,19 +28,76 @@
 }
 ---
 
-<KolbStage stage="concrete" title="Count a molecule and its copies" minutes={7}>
+<KolbStage stage="concrete" title="Count a molecule and its copies" minutes={9}>
 
 <Chem formula="Cl2" label="C L subscript two" /> is a molecule containing two chlorine atoms. In <Chem formula="2Cl2" label="coefficient two, C L subscript two" />, the leading 2 counts whole molecules. The small 2 applies to chlorine within each molecule, so two molecules contain four chlorine atoms altogether.
 
+### Formulae on labels at home
+
+Chemical formulae appear on everyday products. Baking soda is sodium hydrogen carbonate, NaHCO₃. Chalk and limestone are calcium carbonate, CaCO₃. Farmers spread ammonium sulfate, (NH₄)₂SO₄, on paddy fields. Water treatment plants add aluminium sulfate, Al₂(SO₄)₃, to make dirty water clear. By the end of this lesson you can work out each of these formulae yourself.
+
 </KolbStage>
 
-<KolbStage stage="reflective" title="Balance combining capacities" minutes={7}>
+<KolbStage stage="reflective" title="Balance combining capacities" minutes={13}>
 
 <GlossaryTerm termId="valency">Valency</GlossaryTerm> describes a combining capacity. In the model, one magnesium tile has two slots and each chlorine tile has one. One magnesium tile and two chlorine tiles fill the same number of slots. At the particle level one <Chem formula="Mg^{2+}" label="magnesium ion with charge plus two" /> balances two <Chem formula="Cl^{-}" label="chloride ions with charge minus one each" />.
 
+### Valencies to remember
+
+<LessonTable
+  caption="Common valencies"
+  headers={["Valency", "Elements"]}
+  rows={[["1", "H, Li, Na, K, F, Cl"], ["2", "Mg, Ca, O, S"], ["3", "Al, N (in NH₃)"], ["4", "C, Si"]]}
+/>
+
+### Groups of atoms with a charge
+
+Some ions are made of several atoms bonded together. These **<GlossaryTerm termId="polyatomic-ion">polyatomic ions</GlossaryTerm>** stay together as one unit in a formula.
+
+<Diagram src="/images/polyatomic.svg" alt="Seven polyatomic ion cards: hydroxide OH⁻, nitrate NO₃⁻, hydrogen carbonate HCO₃⁻, sulfate SO₄²⁻, carbonate CO₃²⁻, phosphate PO₄³⁻ and ammonium NH₄⁺." />
+
+### Naming compounds
+
+- A compound of a metal and one non-metal ends in **-ide**: sodium chloride, potassium bromide, calcium fluoride.
+- An ion that contains oxygen as well usually ends in **-ate**: sulfate, nitrate, carbonate.
+- The metal or ammonium is named first: potassium nitrate, ammonium chloride.
+
+<SortActivity id="name-sort" bloom="Understand" title="-ide or -ate?" instruction="Choose the ending for the name of each compound." groups={["Ends in -ide", "Ends in -ate"]} items={[
+  {
+    "label": "NaCl",
+    "group": "Ends in -ide",
+    "feedback": "Sodium chloride has a metal and one non-metal."
+  },
+  {
+    "label": "K₂SO₄",
+    "group": "Ends in -ate",
+    "feedback": "Potassium sulfate contains the oxygen-containing SO₄²⁻ ion."
+  },
+  {
+    "label": "NaNO₃",
+    "group": "Ends in -ate",
+    "feedback": "Sodium nitrate contains NO₃⁻, which has oxygen."
+  },
+  {
+    "label": "CaF₂",
+    "group": "Ends in -ide",
+    "feedback": "Calcium fluoride has a metal and one non-metal."
+  },
+  {
+    "label": "CaCO₃",
+    "group": "Ends in -ate",
+    "feedback": "Calcium carbonate contains CO₃²⁻."
+  },
+  {
+    "label": "MgS",
+    "group": "Ends in -ide",
+    "feedback": "Magnesium sulfide has only magnesium and sulfur."
+  }
+]} />
+
 </KolbStage>
 
-<KolbStage stage="abstract" title="Build the smallest ionic ratio" minutes={12}>
+<KolbStage stage="abstract" title="Build the smallest ionic ratio" minutes={19}>
 
 For aluminium and oxygen, two aluminium ions contribute a total charge of plus six. Three oxide ions contribute minus six. The charges balance, so the formula is <Chem formula="Al2O3" label="aluminium oxide in a two to three ion ratio" />. A 4:6 ratio would describe the same composition, so the ionic formula uses 2:3.
 
@@ -58,7 +115,44 @@ The <GlossaryTerm termId="subscript">subscript</GlossaryTerm> 2 in <Chem formula
   ]}
 />
 
-<AudioGlossaryStrip termIds={["valency","subscript","formula-unit"]} />
+### The swap-and-drop method
+
+For ionic compounds there is a quick method. Swap the sizes of the charges and drop them as subscripts.
+
+<Diagram src="/images/swap-drop.svg" alt="Three steps for aluminium sulfate. Write the ions Al³⁺ and SO₄²⁻. Swap the numbers 3 and 2 so aluminium gets 2 and sulfate gets 3. Write Al₂(SO₄)₃ and check that 2 × (+3) = +6 balances 3 × (−2) = −6." />
+
+1. Write each ion with its charge.
+2. Swap the numbers: the charge of one ion becomes the subscript of the other.
+3. Simplify if both subscripts share a factor. Mg²⁺ and S²⁻ give Mg₂S₂, which simplifies to MgS.
+4. Put brackets around a polyatomic ion when you need more than one of it.
+5. Check that the charges add up to zero.
+
+<LessonTable
+  caption="Worked formulae"
+  headers={["Ions", "Swap", "Formula", "Name"]}
+  rows={[["Na⁺ and Cl⁻", "1 and 1", "NaCl", "Sodium chloride"], ["Ca²⁺ and Cl⁻", "1 and 2", "CaCl₂", "Calcium chloride"], ["Al³⁺ and Cl⁻", "1 and 3", "AlCl₃", "Aluminium chloride"], ["Ca²⁺ and OH⁻", "1 and 2", "Ca(OH)₂", "Calcium hydroxide"], ["NH₄⁺ and SO₄²⁻", "2 and 1", "(NH₄)₂SO₄", "Ammonium sulfate"], ["Na⁺ and HCO₃⁻", "1 and 1", "NaHCO₃", "Sodium hydrogen carbonate"]]}
+/>
+
+### Formulae of simple molecules
+
+Valency also works for molecules of non-metals.
+
+- Hydrogen (1) and oxygen (2): two hydrogen atoms bond to one oxygen, H₂O.
+- Nitrogen (3) and hydrogen (1): NH₃, ammonia.
+- Carbon (4) and oxygen (2): one carbon bonds to two oxygen atoms, CO₂.
+- Carbon (4) and chlorine (1): CCl₄, carbon tetrachloride.
+
+**Worked example.** Write the formula of calcium nitrate. *The ions are Ca²⁺ and NO₃⁻. Swapping gives one calcium and two nitrate groups. The nitrate needs brackets: Ca(NO₃)₂. Check: +2 and 2 × (−1) = 0.*
+
+<OrderActivity id="formula-order" bloom="Apply" title="Write the formula of aluminium sulfate" instruction="Put the swap-and-drop steps in order." explanation="Swapping the charge numbers always gives a formula whose charges add to zero." steps={[
+  "Write the ions: Al³⁺ and SO₄²⁻",
+  "Swap the numbers 3 and 2",
+  "Put brackets around the sulfate group",
+  "Write the formula Al₂(SO₄)₃",
+  "Check: 2 × (+3) and 3 × (−2) add up to zero"
+]} />
+
+<AudioGlossaryStrip termIds={["valency", "subscript", "formula-unit", "polyatomic-ion"]} />
 
 </KolbStage>
 
@@ -137,6 +231,106 @@ The <GlossaryTerm termId="subscript">subscript</GlossaryTerm> 2 in <Chem formula
     }
   ]}
 />
+
+<WriteResponse id="own-words" prompt="A classmate writes calcium nitrate as CaNO₃₂. Explain the mistake and write the correct formula, showing how the charges balance." />
+
+<FormativeCheck id="lesson-3-2-topics" questions={[
+  {
+    "id": "cacl2",
+    "question": "What is the formula of calcium chloride?",
+    "options": [
+      {
+        "label": "CaCl",
+        "feedback": "Ca²⁺ needs two Cl⁻ ions to balance its charge."
+      },
+      {
+        "label": "CaCl₂",
+        "feedback": "One Ca²⁺ balances two Cl⁻.",
+        "correct": true
+      },
+      {
+        "label": "Ca₂Cl",
+        "feedback": "This has the ratio the wrong way round."
+      }
+    ]
+  },
+  {
+    "id": "bracket",
+    "question": "Why is calcium hydroxide written Ca(OH)₂ and not CaOH₂?",
+    "options": [
+      {
+        "label": "The brackets show two whole OH groups.",
+        "feedback": "CaOH₂ would mean one oxygen and two hydrogens. The brackets keep each hydroxide together.",
+        "correct": true
+      },
+      {
+        "label": "Brackets are only decoration.",
+        "feedback": "Without brackets the formula means something different."
+      },
+      {
+        "label": "Calcium has a valency of 1.",
+        "feedback": "Calcium has a valency of 2."
+      }
+    ]
+  },
+  {
+    "id": "sulfate-name",
+    "question": "Which name matches Na₂SO₄?",
+    "options": [
+      {
+        "label": "Sodium sulfide",
+        "feedback": "A sulfide contains only sulfur, S²⁻, with no oxygen."
+      },
+      {
+        "label": "Sodium sulfate",
+        "feedback": "SO₄²⁻ is the sulfate ion.",
+        "correct": true
+      },
+      {
+        "label": "Sodium sulfur oxide",
+        "feedback": "This is not how ionic compounds are named."
+      }
+    ]
+  },
+  {
+    "id": "nh3",
+    "question": "Nitrogen has a valency of 3 and hydrogen has a valency of 1. What is the formula of their compound?",
+    "options": [
+      {
+        "label": "NH",
+        "feedback": "One hydrogen fills only one of nitrogen's three bonds."
+      },
+      {
+        "label": "NH₃",
+        "feedback": "Three hydrogens match nitrogen's valency of 3.",
+        "correct": true
+      },
+      {
+        "label": "N₃H",
+        "feedback": "This has the ratio the wrong way round."
+      }
+    ]
+  },
+  {
+    "id": "ammonium",
+    "question": "What is the formula of ammonium chloride?",
+    "options": [
+      {
+        "label": "NH₄Cl",
+        "feedback": "NH₄⁺ and Cl⁻ balance in a 1:1 ratio.",
+        "correct": true
+      },
+      {
+        "label": "(NH₄)₂Cl",
+        "feedback": "Two ammonium ions would give a charge of +2 against −1."
+      },
+      {
+        "label": "NH₃Cl",
+        "feedback": "The ammonium ion is NH₄⁺, not NH₃."
+      }
+    ]
+  }
+]} />
 
 </LessonReview>
 

@@ -6,7 +6,7 @@
   "lessonNumber": "4.2",
   "title": "Bonding, Conductivity, and Capstone Check",
   "week": 4,
-  "durationMinutes": 45,
+  "durationMinutes": 60,
   "subtopics": [
     "4.3 · Synthesis"
   ],
@@ -28,21 +28,29 @@
 }
 ---
 
-<KolbStage stage="concrete" title="One salt, three circuit readings" minutes={6}>
+<KolbStage stage="concrete" title="One salt, three circuit readings" minutes={8}>
 
 A dry salt crystal, molten salt and salt water contain sodium and chloride ions. The virtual circuit lights for the last two samples. The particle views show which charges can travel through each sample.
 
+### Everyday conductors and non-conductors
+
+Oral rehydration salts (Jeevani) dissolve in water to give a solution full of sodium, potassium and chloride ions. The solution conducts electricity. This is why wet hands near a switch or a fallen power line are dangerous. Tap water and sweat contain dissolved ions too. Pure sugar water and kerosene contain no ions and do not conduct.
+
 </KolbStage>
 
-<KolbStage stage="reflective" title="Identify the mobile charge carrier" minutes={6}>
+<KolbStage stage="reflective" title="Identify the mobile charge carrier" minutes={10}>
 
 Ions can vibrate in a solid salt crystal, but they stay near their lattice positions. When the crystal melts, both types of ion can move through the sample. In salt water, water surrounds the separated ions. These <GlossaryTerm termId="mobile-ion">mobile ions</GlossaryTerm> can travel through the solution.
 
 Sugar dissolves mainly as neutral molecules. Distilled water has very few ions of its own. Both samples leave this model bulb off. The bulb cannot detect every weak current.
 
+### Copper sulfate and sugar
+
+The Grade 10 textbook activity compares four liquids with carbon rods, a battery and a bulb. The bulb lights for common salt solution and copper sulfate solution. It stays off for sugar solution and distilled water. Salt and copper sulfate are ionic compounds. Sugar and water are covalent compounds made of molecules.
+
 </KolbStage>
 
-<KolbStage stage="abstract" title="Link the reading to symbols" minutes={9}>
+<KolbStage stage="abstract" title="Link the reading to symbols" minutes={18}>
 
 When sodium chloride dissolves, the ions separate and disperse in water.
 
@@ -72,7 +80,94 @@ Compare the melting points of the named substances in the textbook table. Each v
   ]}
 />
 
-<AudioGlossaryStrip termIds={["conductivity","mobile-ion","dissolved","molten"]} />
+### Comparing ionic and covalent compounds
+
+<LessonTable
+  caption="Properties of ionic and covalent compounds"
+  headers={["Property", "Ionic compounds", "Simple covalent compounds"]}
+  rows={[["Particles", "Positive and negative ions in a lattice", "Separate molecules"], ["State at room temperature", "Mostly crystalline solids", "Often liquids or gases"], ["Melting and boiling points", "High", "Low"], ["Electricity when solid", "Does not conduct", "Does not conduct"], ["Electricity when molten or dissolved", "Conducts, because ions can move", "Does not conduct"], ["Solubility in water", "Most dissolve", "Some dissolve, such as sugar"], ["Examples", "Sodium chloride, potassium chloride, copper sulfate", "Water, ammonia, sugar, ethanol"]]}
+/>
+
+Ionic compounds have high melting points because each ion is held by strong attractions to many neighbours in every direction. A lot of energy is needed to free them. Ionic crystals are also **brittle**. A sharp blow shifts a layer of ions so that like charges line up next to each other. They repel, and the crystal splits.
+
+### Covalent lattices: diamond and graphite
+
+Most covalent substances are made of small molecules with low melting points. Diamond and graphite are exceptions. In each, carbon atoms are joined by covalent bonds into a giant **<GlossaryTerm termId="atomic-lattice">atomic lattice</GlossaryTerm>**. Both have very high melting points.
+
+<Diagram src="/images/carbon-lattices.svg" alt="Diamond: every carbon atom bonded to four others in a rigid network, very hard with a very high melting point and no current. Graphite: carbon atoms in flat hexagon layers that slide over each other, soft and slippery and able to conduct." />
+
+- In **diamond**, each carbon atom is bonded to four others. The rigid network makes diamond the hardest natural substance. It is used in drill tips and glass cutters. It does not conduct electricity.
+- In **graphite**, each carbon atom is bonded to three others in flat layers. The layers slide over each other, so graphite is soft and slippery. It is used in pencils and as a dry lubricant. Each carbon atom has one electron that is free to move, so graphite conducts electricity and is used for electrodes, such as the carbon rods in the textbook activity. Sri Lanka's Bogala mine is famous for very pure graphite.
+
+**Worked example.** Substance Z melts at 714 °C. It does not conduct as a solid but conducts when molten. What type of bonding does it have? *The high melting point and conduction only when molten show that Z is made of ions that become free to move when it melts. Z is an ionic compound. (Z is magnesium chloride.)*
+
+<SortActivity id="property-sort" bloom="Analyse" title="Ionic or simple covalent?" instruction="Decide which kind of substance each property points to." groups={["Ionic", "Simple covalent"]} items={[
+  {
+    "label": "Melts at 801 °C",
+    "group": "Ionic",
+    "feedback": "A high melting point means strong attractions between ions."
+  },
+  {
+    "label": "Liquid at room temperature",
+    "group": "Simple covalent",
+    "feedback": "Molecules are easy to separate, so the melting point is low."
+  },
+  {
+    "label": "Conducts when dissolved in water",
+    "group": "Ionic",
+    "feedback": "Dissolved ions are free to move and carry charge."
+  },
+  {
+    "label": "Shatters when struck",
+    "group": "Ionic",
+    "feedback": "A shifted layer lines up like charges, which repel."
+  },
+  {
+    "label": "Does not conduct even when molten",
+    "group": "Simple covalent",
+    "feedback": "Molecules have no charge, so nothing carries the current."
+  },
+  {
+    "label": "Boils at 78 °C",
+    "group": "Simple covalent",
+    "feedback": "A low boiling point points to separate molecules, as in ethanol."
+  }
+]} />
+
+<SortActivity id="carbon-sort" bloom="Analyse" title="Diamond or graphite?" instruction="Match each fact to the form of carbon." groups={["Diamond", "Graphite"]} items={[
+  {
+    "label": "Used in pencils",
+    "group": "Graphite",
+    "feedback": "Layers rub off onto the paper."
+  },
+  {
+    "label": "Hardest natural substance",
+    "group": "Diamond",
+    "feedback": "Every carbon is locked to four others."
+  },
+  {
+    "label": "Conducts electricity",
+    "group": "Graphite",
+    "feedback": "Each carbon has one electron free to move."
+  },
+  {
+    "label": "Each carbon bonded to four others",
+    "group": "Diamond",
+    "feedback": "The four bonds make a rigid network."
+  },
+  {
+    "label": "Layers slide over each other",
+    "group": "Graphite",
+    "feedback": "The flat layers are only weakly held together."
+  },
+  {
+    "label": "Used in glass cutters",
+    "group": "Diamond",
+    "feedback": "Its hardness lets it scratch glass."
+  }
+]} />
+
+<AudioGlossaryStrip termIds={["conductivity", "mobile-ion", "dissolved", "molten", "atomic-lattice"]} />
 
 </KolbStage>
 
@@ -164,6 +259,106 @@ The capstone uses a different salt containing potassium and chlorine. Potassium 
     }
   ]}
 />
+
+<WriteResponse id="own-words" prompt="Diamond and graphite are both pure carbon. Explain why one conducts electricity and the other does not." />
+
+<FormativeCheck id="lesson-4-2-topics" questions={[
+  {
+    "id": "brittle",
+    "question": "Why does a salt crystal shatter when it is struck hard?",
+    "options": [
+      {
+        "label": "Like charges are pushed next to each other and repel.",
+        "feedback": "A shifted layer puts positive beside positive and negative beside negative.",
+        "correct": true
+      },
+      {
+        "label": "The ions are very weak.",
+        "feedback": "The attractions between ions are strong, which is why the melting point is high."
+      },
+      {
+        "label": "Salt contains water.",
+        "feedback": "Dry salt crystals still shatter."
+      }
+    ]
+  },
+  {
+    "id": "graphite-conduct",
+    "question": "Why does graphite conduct electricity although it is covalent?",
+    "options": [
+      {
+        "label": "Each carbon has one electron free to move.",
+        "feedback": "Each carbon uses three electrons in bonds, leaving one free.",
+        "correct": true
+      },
+      {
+        "label": "Graphite contains ions.",
+        "feedback": "Graphite contains only carbon atoms."
+      },
+      {
+        "label": "Graphite is a metal.",
+        "feedback": "Graphite is a form of carbon, a non-metal."
+      }
+    ]
+  },
+  {
+    "id": "diamond-hard",
+    "question": "Diamond is very hard because",
+    "options": [
+      {
+        "label": "each carbon is bonded to four others in a rigid network",
+        "feedback": "The strong bonds run in every direction.",
+        "correct": true
+      },
+      {
+        "label": "its layers slide over each other",
+        "feedback": "Sliding layers describe graphite, which is soft."
+      },
+      {
+        "label": "it is made of ions",
+        "feedback": "Diamond contains only covalently bonded carbon atoms."
+      }
+    ]
+  },
+  {
+    "id": "ethanol",
+    "question": "Ethanol melts at −117 °C and does not conduct. It is most likely",
+    "options": [
+      {
+        "label": "an ionic compound",
+        "feedback": "Ionic compounds have high melting points."
+      },
+      {
+        "label": "a simple covalent compound",
+        "feedback": "A low melting point and no conduction point to separate molecules.",
+        "correct": true
+      },
+      {
+        "label": "a metal",
+        "feedback": "Metals conduct electricity."
+      }
+    ]
+  },
+  {
+    "id": "ors",
+    "question": "Why does oral rehydration salt solution conduct electricity?",
+    "options": [
+      {
+        "label": "It contains dissolved ions that can move.",
+        "feedback": "Sodium, potassium and chloride ions carry the charge.",
+        "correct": true
+      },
+      {
+        "label": "It contains sugar.",
+        "feedback": "Dissolved sugar is made of neutral molecules."
+      },
+      {
+        "label": "Water always conducts strongly.",
+        "feedback": "Pure water hardly conducts; dissolved ions make the difference."
+      }
+    ]
+  }
+]} />
 
 </LessonReview>
 
