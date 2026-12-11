@@ -369,9 +369,6 @@ h4 {
   ) {
   max-inline-size: min(100%, var(--lesson-plate-width));
 }
-.lesson-stage .prose > .diagram[src$=".webp"] {
-  inline-size: auto;
-}
 .stage-enter .prose > .diagram {
   height: auto;
   background: var(--model-paper);
@@ -862,11 +859,6 @@ h4 {
   grid-template-columns: minmax(0, min(45%, 10rem)) minmax(0, 1fr);
   align-items: center;
   gap: 0.8rem;
-}
-.lesson-stage .lesson-figure .specimen-plate {
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: 50% 62%;
 }
 .lesson-figure figcaption {
   margin-top: 6px;
@@ -1393,4 +1385,32 @@ h4 {
       background-color 180ms ease-out,
       border-color 180ms ease-out;
   }
+}
+
+/* Lesson figures are drawn with their own frames; the picture only sizes them. */
+.diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lesson-stage .prose .diagram,
+.stage-enter .prose > .diagram,
+.lesson-figure .diagram,
+.observation-strip .diagram,
+.branch-comparison .branch-photo .diagram {
+  border-radius: 0;
+  background: transparent;
+}
+.observation-strip .diagram img,
+.branch-comparison .branch-photo .diagram img {
+  height: 100%;
+  object-fit: contain;
+}
+/* The separation drawings carry labels, so they get the full figure width. */
+.branch-comparison .branch-photo {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+.branch-comparison .branch-photo .diagram {
+  max-inline-size: 26rem;
 }

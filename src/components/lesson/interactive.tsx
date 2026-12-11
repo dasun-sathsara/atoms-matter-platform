@@ -4,7 +4,7 @@ import { type CSSProperties, useId, useState } from "react";
 import { useStaticMode } from "@/components/shell/preferences";
 import { Button } from "@/components/ui/button";
 import { widgetRegistry } from "@/components/widgets/generated";
-import { figureSizes } from "@/lib/figure-sizes";
+import { figureSizes, narrowFigures } from "@/lib/figure-sizes";
 import { airComparison } from "@/lib/particle-model";
 
 export type Fallback = {
@@ -53,16 +53,22 @@ export function Diagram({
   caption?: string;
 }) {
   const [width, height] = figureSizes[src] ?? [520, 185];
+  const stacked = narrowFigures.has(src)
+    ? src.replace(/\.svg$/, ".sm.svg")
+    : null;
+  const [smallWidth, smallHeight] = (stacked && figureSizes[stacked]) || [];
   const image = (
-    // biome-ignore lint/performance/noImgElement: local lesson figures are already optimized.
-    <img
-      src={src}
-      alt={alt}
-      loading="lazy"
-      width={width}
-      height={height}
-      className={`diagram ${className}`}
-    />
+    <picture className={`diagram ${className}`}>
+      {stacked && (
+        <source
+          media="(max-width: 600px)"
+          srcSet={stacked}
+          width={smallWidth}
+          height={smallHeight}
+        />
+      )}
+      <img src={src} alt={alt} loading="lazy" width={width} height={height} />
+    </picture>
   );
   return caption ? (
     <figure className="lesson-figure">

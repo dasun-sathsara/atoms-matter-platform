@@ -23,7 +23,9 @@ function Plate({
     <>
       <h4>{plate.heading}</h4>
       <figure
-        className={plate.image.endsWith(".webp") ? "branch-photo" : undefined}
+        className={
+          plate.image.includes("/lesson-concepts/") ? "branch-photo" : undefined
+        }
       >
         <div className="branch-plate-image">
           <Diagram src={plate.image} alt={plate.alt} />
@@ -45,7 +47,7 @@ function StatePlate({ frame }: { frame: Frame }) {
   return (
     <figure
       className={
-        frame.image.endsWith(".webp")
+        frame.image.includes("/lesson-concepts/")
           ? "branch-state branch-photo"
           : "branch-state"
       }
