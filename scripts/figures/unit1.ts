@@ -23,6 +23,20 @@ type Point = [number, number];
 function airMarkers(count: number, left: number, width: number, seed: number) {
   const r = count > 10 ? 6 : 10;
   const found: Point[] = [];
+  // Few markers: a jittered grid reads as evenly spread; random ones clump.
+  if (count <= 10)
+    return Array.from({ length: count }, (_, i) =>
+      ball(
+        left +
+          ((Math.floor(i / 2) + 0.5) * width) / (count / 2) +
+          ((i % 3) - 1) * 4,
+        (i % 2 ? 120 : 78) + (((Math.floor(i / 2) + i) % 3) - 1) * 8,
+        r,
+        c.coral,
+        "",
+        'data-particle="air"',
+      ),
+    );
   const random = () => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     return seed / 4294967296;
@@ -264,7 +278,7 @@ scene(
   496,
   () =>
     `<g transform="translate(-36 0)">${rect(70, 448, 170, 20, c.steel, 8, 3)}${rect(104, 52, 14, 398, c.steel, 6, 3)}
-${path("M116 190H252", { width: 13 })}${path("M116 190H252", { stroke: c.steel, width: 7 })}
+${path("M116 190H284", { width: 13 })}${path("M116 190H284", { stroke: c.steel, width: 7 })}
 ${path("M214 96H426L336 220V292H304V220Z", { fill: c.glass, width: 4 })}
 ${path("M232 100H408L320 214Z", { fill: "#fff3d6" })}
 ${path("M262 140q58-18 116 0L320 214Z", { fill: c.orange })}
@@ -285,22 +299,23 @@ ${leader("M378 150H428")}${t("Sand stays", 436, 148, { anchor: "start", size: 22
 ${leader("M386 440H428")}${t("Filtrate", 436, 438, { anchor: "start", size: 22, weight: "x" })}${t("salt water", 436, 464, { anchor: "start", size: 18, weight: "r" })}</g>`,
 );
 
+const flame = (x: number, y: number, s = 1) =>
+  `<g transform="translate(${x} ${y}) scale(${s})">${path("M0 0q-26-14-20-34q4-12 12-20q0 14 8 16q-6-26 8-42q2 18 16 32q14 16 8 30q-6 18-32 18Z", { fill: c.orange, width: 3 })}${path("M0-4q-14-6-10-18q3-7 8-12q0 10 8 14q8 12-6 16Z", { fill: c.sun, width: 0, stroke: "none" })}</g>`;
+/** A burner under (x, top). The flame shows only while heating. */
+const burner = (x: number, top: number, lit: boolean) =>
+  lit &&
+  `${flame(x, top + 46, 0.8)}${rect(x - 12, top + 44, 24, 30, c.steel, 4, 3)}${rect(x - 44, top + 72, 88, 14, c.steel, 6, 3)}`;
+
 function dish(level: number, extra = "") {
-  const liquid =
+  const water =
     level === 2
-      ? path("M112 236q144-40 288 0q-30 46-144 46t-144-46Z", {
-          fill: c.water,
-          width: 2.5,
-        })
+      ? `<ellipse cx="256" cy="228" rx="148" ry="31" fill="${c.water}" stroke="${c.ink}" stroke-width="2.5"/>`
       : level === 1
-        ? path("M152 262q104-24 208 0q-40 22-104 22t-104-22Z", {
-            fill: c.water,
-            width: 2.5,
-          })
+        ? `<ellipse cx="256" cy="242" rx="98" ry="18" fill="${c.water}" stroke="${c.ink}" stroke-width="2.5"/>`
         : "";
   return `${path("M76 220q0 128 180 128t180-128Z", { fill: c.white, width: 4.5 })}
 <ellipse cx="256" cy="220" rx="180" ry="46" fill="${c.paper}" stroke="${c.ink}" stroke-width="4.5"/>
-${liquid}${extra}`;
+${water}${extra}`;
 }
 const crystal = (x: number, y: number, s: number) =>
   path(
@@ -308,7 +323,7 @@ const crystal = (x: number, y: number, s: number) =>
     { fill: c.white, width: 2.5 },
   ) +
   path(
-    `M${x - s} ${y - s * 0.5}l${s} ${s * 0.5}l${s} ${-s * 0.5}M${x} ${y}v${s * 1.5}`,
+    `M${x - s} ${y - s * 0.5}l${s} ${s * 0.5}l${s} ${-s * 0.5}M${x} ${y}v${s}`,
     { width: 2 },
   );
 const heading = (title: string, w: number) =>
@@ -317,21 +332,21 @@ const heading = (title: string, w: number) =>
 scene(
   "evaporation-before",
   512,
-  400,
+  460,
   () => `${heading("Salt solution", 512)}${dish(2)}`,
 );
 scene(
   "evaporation-during",
   512,
-  400,
+  460,
   () =>
-    `${heading("Water leaving as vapour", 512)}${dish(1)}
+    `${heading("Heat: water leaves as vapour", 512)}${dish(1)}${burner(256, 348, true) || ""}
 ${[190, 256, 322].map((x) => arrow(x, 196, x, 106, unit[1], 5)).join("")}`,
 );
 scene(
   "evaporation-after",
   512,
-  400,
+  460,
   () =>
     `${heading("Solid salt remains", 512)}${dish(
       0,
@@ -351,9 +366,13 @@ scene(
 
 function still(step: "before" | "during" | "after") {
   const tube = "M142 128L366 214";
-  return `${path("M124 70h36v150a76 76 0 1 1-36 0Z", { fill: c.white, width: 4 })}
+  const stub = (d: string) =>
+    `${path(d, { width: 14 })}${path(d, { stroke: c.glass, width: 8 })}`;
+  return `${burner(142, 366, step === "during") || ""}${path("M124 70h36v150a76 76 0 1 1-36 0Z", { fill: c.white, width: 4 })}
 ${path(`M${step === "after" ? "84 332h116q-20 36-58 36t-58-36" : "68 292h148q0 76-74 76t-74-76"}Z`, { fill: c.water, width: 2.5 })}
 ${rect(120, 60, 44, 20, unit[2], 5, 3)}
+${path("M142 26V122", { width: 11 })}${path("M142 26V122", { stroke: c.white, width: 5 })}${path("M142 70V122", { stroke: c.coral, width: 4 })}<circle cx="142" cy="126" r="8" fill="${c.coral}" stroke="${c.ink}" stroke-width="2.5"/>
+${stub("M210 154l11-30")}${stub("M318 196l-11 30")}
 ${path(tube, { width: 40 })}${path(tube, { stroke: c.glass, width: 33 })}
 ${path("M142 128L366 214L388 236v52", { width: 14 })}${path("M142 128L366 214L388 236v52", { stroke: c.white, width: 7 })}
 ${beaker(390, 384, 104, 110, step === "after" ? 56 : 0)}
@@ -387,26 +406,26 @@ ${[
       : ""
 }`;
 }
+const stillLabels = (flask: string, receiver: string) =>
+  `${t(flask, 142, 482, { size: 20 })}${t(receiver, 390, 482, { size: 20 })}`;
 scene(
   "distillation-before",
   512,
-  432,
-  () =>
-    `${still("before")}${t("Salt solution", 142, 408, { size: 20 })}${t("Empty receiver", 390, 408, { size: 20 })}`,
+  504,
+  () => `${still("before")}${stillLabels("Salt solution", "Empty receiver")}`,
 );
 scene(
   "distillation-during",
   512,
-  432,
+  504,
   () =>
-    `${still("during")}${t("Cooling tube", 322, 140, { size: 20 })}${t("Water boils", 142, 408, { size: 20 })}${t("Drops form", 390, 408, { size: 20 })}`,
+    `${still("during")}${t("Thermometer", 160, 40, { size: 17, anchor: "start" })}${t("Water out", 232, 114, { size: 17, anchor: "start", fill: unit[1] })}${arrow(226, 140, 232, 122, unit[1], 3)}${t("Condenser", 322, 158, { size: 20, anchor: "start" })}${t("Cold water in", 300, 258, { size: 17, fill: unit[1] })}${arrow(298, 238, 305, 220, unit[1], 3)}${stillLabels("Heat: water boils", "Pure water drips")}`,
 );
 scene(
   "distillation-after",
   512,
-  432,
-  () =>
-    `${still("after")}${t("Salt stays here", 142, 408, { size: 20 })}${t("Water collects", 390, 408, { size: 20 })}`,
+  504,
+  () => `${still("after")}${stillLabels("Salt stays here", "Water collects")}`,
 );
 
 const plate = (cx: number, cy: number) =>
@@ -428,9 +447,9 @@ ${path("M390 214q12 17 0 25q-12-8 0-25ZM182 218q9 13 0 19q-9-6 0-19Z", { fill: c
 scene(
   "boiling-water",
   570,
-  379,
+  440,
   () =>
-    `${path("M394 160q100-6 76 76q-12 38-74 44", { width: 24 })}${path("M394 160q100-6 76 76q-12 38-74 44", { stroke: c.steel, width: 15 })}
+    `${burner(286, 343, true) || ""}${path("M394 160q100-6 76 76q-12 38-74 44", { width: 24 })}${path("M394 160q100-6 76 76q-12 38-74 44", { stroke: c.steel, width: 15 })}
 ${path("M188 244L96 132l34-14l76 72Z", { fill: c.white, width: 4 })}
 ${path("M180 150q-40 60-22 130q12 52 60 58h136q48-6 60-58q18-70-22-130Z", { fill: c.white, width: 4.5 })}
 ${path("M162 236q30-14 60 0t60 0t60 0t66 0q6 24-6 50q-12 46-48 48H218q-36-2-48-48q-10-26-8-50Z", { fill: c.water, width: 2.5 })}
@@ -450,16 +469,7 @@ ${[
   )
   .join("")}
 ${rect(196, 128, 180, 26, c.steel, 12, 4)}${ball(286, 112, 18, c.coral)}
-${[
-  [98, 96, 18],
-  [72, 66, 24],
-  [102, 40, 17],
-]
-  .map(
-    ([x, y, r]) =>
-      `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${c.ink}" stroke-width="3"/>`,
-  )
-  .join("")}`,
+${path("M100 112q-26-16-6-36t-4-44M130 104q-18-18 2-36t-2-40M76 128q-30-10-22-34t-18-34", { stroke: c.white, width: 15 })}${path("M100 112q-26-16-6-36t-4-44M130 104q-18-18 2-36t-2-40M76 128q-30-10-22-34t-18-34", { stroke: c.steel, width: 4 })}`,
 );
 
 scene(

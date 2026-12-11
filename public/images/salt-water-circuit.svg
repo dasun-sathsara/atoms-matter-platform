@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="420" height="340" viewBox="0 0 420 340"><defs><path id="x844" d="M346-42L224-42L224-226L40-226L40-347L224-347L224-532L346-532L346-347L530-347L530-226L346-226L346-42Z"/><path id="x845" d="M504-226L40-226L40-347L504-347L504-226Z"/></defs><g transform="translate(5 0) scale(1.78)"><path d="M52 126H178V188H52Z" fill="#5fd0fa" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
-<g data-molecule="H2O" transform="translate(76 178) rotate(0) scale(0.5)">
+<g data-molecule="H2O" transform="translate(80 180) rotate(0) scale(0.5)">
 <g><circle cx="-12" cy="9" r="8" fill="#ffffff" stroke="#16143d" stroke-width="2.8"/>
 <ellipse cx="-14.72" cy="5.32" rx="2.24" ry="1.36" fill="#fff" opacity="0.7" transform="rotate(-30 -14.72 5.32)"/>
 </g><g><circle cx="12" cy="9" r="8" fill="#ffffff" stroke="#16143d" stroke-width="2.8"/>
 <ellipse cx="9.28" cy="5.32" rx="2.24" ry="1.36" fill="#fff" opacity="0.7" transform="rotate(-30 9.28 5.32)"/>
 </g><g><circle cx="0" cy="-2" r="13" fill="#ff5d73" stroke="#16143d" stroke-width="2.8"/>
 <ellipse cx="-4.42" cy="-7.98" rx="3.64" ry="2.21" fill="#fff" opacity="0.7" transform="rotate(-30 -4.42 -7.98)"/>
-</g></g><g data-molecule="H2O" transform="translate(164 146) rotate(70) scale(0.5)">
+</g></g><g data-molecule="H2O" transform="translate(122 180) rotate(70) scale(0.5)">
 <g><circle cx="-12" cy="9" r="8" fill="#ffffff" stroke="#16143d" stroke-width="2.8"/>
 <ellipse cx="-14.72" cy="5.32" rx="2.24" ry="1.36" fill="#fff" opacity="0.7" transform="rotate(-30 -14.72 5.32)"/>
 </g><g><circle cx="12" cy="9" r="8" fill="#ffffff" stroke="#16143d" stroke-width="2.8"/>
 <ellipse cx="9.28" cy="5.32" rx="2.24" ry="1.36" fill="#fff" opacity="0.7" transform="rotate(-30 9.28 5.32)"/>
 </g><g><circle cx="0" cy="-2" r="13" fill="#ff5d73" stroke="#16143d" stroke-width="2.8"/>
 <ellipse cx="-4.42" cy="-7.98" rx="3.64" ry="2.21" fill="#fff" opacity="0.7" transform="rotate(-30 -4.42 -7.98)"/>
-</g></g><g data-molecule="H2O" transform="translate(120 138) rotate(140) scale(0.5)">
+</g></g><g data-molecule="H2O" transform="translate(96 138) rotate(140) scale(0.5)">
 <g><circle cx="-12" cy="9" r="8" fill="#ffffff" stroke="#16143d" stroke-width="2.8"/>
 <ellipse cx="-14.72" cy="5.32" rx="2.24" ry="1.36" fill="#fff" opacity="0.7" transform="rotate(-30 -14.72 5.32)"/>
 </g><g><circle cx="12" cy="9" r="8" fill="#ffffff" stroke="#16143d" stroke-width="2.8"/>
 <ellipse cx="9.28" cy="5.32" rx="2.24" ry="1.36" fill="#fff" opacity="0.7" transform="rotate(-30 9.28 5.32)"/>
 </g><g><circle cx="0" cy="-2" r="13" fill="#ff5d73" stroke="#16143d" stroke-width="2.8"/>
 <ellipse cx="-4.42" cy="-7.98" rx="3.64" ry="2.21" fill="#fff" opacity="0.7" transform="rotate(-30 -4.42 -7.98)"/>
-</g></g><g data-molecule="H2O" transform="translate(168 180) rotate(210) scale(0.5)">
+</g></g><g data-molecule="H2O" transform="translate(170 180) rotate(210) scale(0.5)">
 <g><circle cx="-12" cy="9" r="8" fill="#ffffff" stroke="#16143d" stroke-width="2.8"/>
 <ellipse cx="-14.72" cy="5.32" rx="2.24" ry="1.36" fill="#fff" opacity="0.7" transform="rotate(-30 -14.72 5.32)"/>
 </g><g><circle cx="12" cy="9" r="8" fill="#ffffff" stroke="#16143d" stroke-width="2.8"/>
@@ -39,4 +39,4 @@
 <g fill="#16143d" transform="translate(145.26 179.36) scale(1)"><use href="#x844" transform="translate(0 0) scale(0.0096)"/></g></g><g data-ion="Cl-"><circle cx="142" cy="140" r="10" fill="#2fcf98" stroke="#16143d" stroke-width="2.8"/>
 <ellipse cx="138.6" cy="135.4" rx="2.8" ry="1.7" fill="#fff" opacity="0.7" transform="rotate(-30 138.6 135.4)"/>
 <g fill="#16143d" transform="translate(138.74 144.2) scale(1)"><use href="#x845" transform="translate(0 0) scale(0.012)"/></g></g>
-<path d="M50 108V190H180V108" fill="none" stroke="#16143d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 120V46H62M76 46H119M161 46H198V120" fill="none" stroke="#16143d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 30v32" fill="none" stroke="#16143d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 37v18" fill="none" stroke="#16143d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="140" cy="46" r="36" fill="#ffc933" opacity="0.35"/><path d="M140 4v-1M174 18l7-7M106 18l-7-7M186 46h9M94 46h-9" fill="none" stroke="#ffae2b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="140" cy="46" r="21" fill="#ffc933" stroke="#16143d" stroke-width="3.5"/><path d="M132 56q4-28 8-10q4-18 8 10" fill="none" stroke="#16143d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 120H64V136M198 120H166V136" fill="none" stroke="#16143d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="58" y="118" width="12" height="52" rx="4" fill="#8d94c4" stroke="#16143d" stroke-width="2.5"/><rect x="160" y="118" width="12" height="52" rx="4" fill="#8d94c4" stroke="#16143d" stroke-width="2.5"/></g></svg>
+<path d="M50 108V190H180V108" fill="none" stroke="#16143d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 120V46H62M76 46H119M161 46H198V120" fill="none" stroke="#16143d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 30v32" fill="none" stroke="#16143d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 37v18" fill="none" stroke="#16143d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="140" cy="46" r="36" fill="#ffc933" opacity="0.35"/><path d="M140 4v-1M174 18l7-7M106 18l-7-7M186 46h9M94 46h-9" fill="none" stroke="#ffae2b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="140" cy="46" r="21" fill="#ffc933" stroke="#16143d" stroke-width="3.5"/><path d="M125 31l30 30M155 31l-30 30" fill="none" stroke="#16143d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 120H64V136M198 120H166V136" fill="none" stroke="#16143d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="58" y="118" width="12" height="52" rx="4" fill="#8d94c4" stroke="#16143d" stroke-width="2.5"/><rect x="160" y="118" width="12" height="52" rx="4" fill="#8d94c4" stroke="#16143d" stroke-width="2.5"/></g></svg>

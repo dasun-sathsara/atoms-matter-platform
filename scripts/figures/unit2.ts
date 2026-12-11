@@ -98,7 +98,7 @@ figure("isotope", () =>
   ).map(
     ([mass, neutrons]): Panel => ({
       w: 353,
-      h: 276,
+      h: 292,
       color: green,
       title: `Carbon-${mass}`,
       tag: `${neutrons} neutrons`,

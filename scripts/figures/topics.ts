@@ -158,6 +158,23 @@ responsive(
   [400, 320, () => heatingCurve(400, 320, true)],
 );
 
+/** Coloured particles: clustered, then spreading, then even. */
+const dye = (tint: number) =>
+  Array.from({ length: 24 }, (_, i) => {
+    const u = ((i * 7) % 24) / 24;
+    const v = ((i * 11 + 3) % 24) / 24;
+    const x = tint === 0 ? 96 + u * 38 : 56 + ((i % 6) + 0.2 + v * 0.6) * 20;
+    const y =
+      tint === 0
+        ? 186 + v * 10
+        : tint < 1
+          ? 202 - v * v * 78
+          : 102 + (Math.floor(i / 6) + 0.2 + u * 0.6) * 25;
+    return tint === 0 && i % 3
+      ? ""
+      : `<circle data-particle="dye" cx="${n(x)}" cy="${n(y)}" r="4.5" fill="#6a1b8a" stroke="#fff" stroke-width="1.2"/>`;
+  }).join("");
+
 function glass(cx: number, base: number, inside: string, tint: number) {
   const x = cx - 70;
   return `${rect(x, base - 150, 140, 150, c.white, 10)}
@@ -186,7 +203,7 @@ figure("diffusion", () =>
       h: 296,
       color: blue,
       title: title as string,
-      body: `${glass(115, 210, extra as string, tint as number)}${t(note as string, 115, 236, { size: 15, max: 210 })}`,
+      body: `${glass(115, 210, `${extra}${dye(tint as number)}`, tint as number)}${t(note as string, 115, 236, { size: 15, max: 210 })}`,
     }),
   ),
 );
@@ -222,7 +239,7 @@ ${done ? rect(118, front, 106, 210 - front, "#e6f6ff") : ""}${done ? path(`M116 
 ${path("M116 206H226", { stroke: c.muted, width: 2.5 })}${spots}
 ${path("M92 150V270q0 8 8 8H254q8 0 8-8V150", { width: 3.5 })}
 ${t("Pencil", 268, 204, { size: 13, anchor: "start" })}${t("line", 268, 220, { size: 13, anchor: "start" })}${done ? t("Solvent", 232, front - 4, { size: 13, anchor: "start", fill: blue }) + t("front", 232, front + 12, { size: 13, anchor: "start", fill: blue }) : ""}
-${t("Black ink", 128, 306, { size: 13, weight: "r" })}${t("Red ink", 214, 306, { size: 13, weight: "r" })}${path("M148 296V282M196 296V282", { stroke: c.muted, width: 2 })}`;
+${t("Black", 148, 236, { size: 13 })}${t("Red", 196, 236, { size: 13 })}${rect(72, 8, 208, 13, c.steel, 6, 3)}`;
 }
 function dot(x: number, y: number, fill: string) {
   return `<ellipse cx="${x}" cy="${y}" rx="11" ry="8" fill="${fill}" stroke="${c.ink}" stroke-width="2"/>`;
@@ -234,10 +251,10 @@ figure("more-separation", () => [
     h: 318,
     color: blue,
     title: "Separating funnel",
-    body: `${path("M80 26h70v12l-12 120h-46l-12-120Z", { fill: c.white, width: 3.5 })}
-${path("M84 52h62l-4 42H88Z", { fill: c.sun, width: 2 })}${path("M88 94h54l-6 62h-42Z", { fill: c.water, width: 2 })}
-${path("M104 158v40", { width: 8 })}${rect(92, 172, 46, 12, c.coral, 4, 2.5)}
-${t("Oil", 160, 78, { size: 14, anchor: "start" })}${t("Water", 160, 126, { size: 14, anchor: "start" })}
+    body: `${path("M115 28C64 44 62 92 108 150h14C168 92 166 44 115 28Z", { fill: c.white, width: 3.5 })}
+${path("M80 66h70q4 18-8 38H88q-12-20-8-38Z", { fill: c.sun, width: 2 })}${path("M88 104h54l-22 40h-10Z", { fill: c.water, width: 2 })}
+${rect(104, 16, 22, 15, c.mud, 4, 2.5)}${path("M115 150v34", { width: 10 })}${rect(94, 154, 42, 11, c.coral, 4, 2.5)}${path("M115 188q6 8 0 12q-6-4 0-12Z", { fill: c.water, width: 2 })}
+${path("M146 78h16M132 122h30", { width: 2 })}${t("Oil", 168, 83, { size: 15, anchor: "start" })}${t("Water", 168, 127, { size: 15, anchor: "start" })}
 ${t("Liquids that do", 115, 226, { size: 15 })}${t("not mix", 115, 246, { size: 15 })}`,
   },
   {
@@ -245,8 +262,10 @@ ${t("Liquids that do", 115, 226, { size: 15 })}${t("not mix", 115, 246, { size: 
     h: 318,
     color: blue,
     title: "Decanting",
-    body: `<g transform="rotate(-28 86 128)">${rect(42, 60, 90, 110, c.white, 8, 3.5)}${rect(45, 104, 84, 63, c.water, 6)}${rect(45, 146, 84, 21, c.mud, 4)}</g>
-${path("M138 112q22 20 26 58", { stroke: c.water, width: 7 })}${rect(132, 152, 72, 48, c.white, 6, 3.5)}${rect(135, 174, 66, 23, c.water, 4)}
+    body: `${path("M86 47L140 92L68 178L14 133Z", { fill: c.white, width: 0, stroke: "none" })}
+${path("M47 94H138L68 178L14 133Z", { fill: c.water, width: 2 })}${path("M32 148H93L68 178Z", { fill: c.mud, width: 2 })}
+${path("M86 47L140 92", { stroke: c.steel, width: 2.5 })}${path("M86 47L14 133L68 178L140 92l8-1", { width: 3.5 })}
+${path("M141 94q21 4 21 34v50", { stroke: c.water, width: 8 })}${path("M126 154v46q0 6 6 6h60q6 0 6-6v-46", { width: 3.5 })}${rect(129, 178, 66, 25, c.water, 4)}
 ${t("Pour off liquid,", 115, 226, { size: 15 })}${t("sediment stays", 115, 246, { size: 15 })}`,
   },
   {
@@ -254,22 +273,23 @@ ${t("Pour off liquid,", 115, 226, { size: 15 })}${t("sediment stays", 115, 246, 
     h: 318,
     color: blue,
     title: "Crystallisation",
-    body: `${path("M44 120q0 70 71 70t71-70Z", { fill: c.white, width: 3.5 })}<ellipse cx="115" cy="120" rx="71" ry="18" fill="${c.water}" stroke="${c.ink}" stroke-width="3.5"/>
+    body: `${path("M34 96q0 100 81 100t81-100Z", { fill: c.white, width: 3.5 })}
+${path("M42 112h146q-12 76-73 76t-73-76Z", { fill: c.water, width: 2 })}
 ${[
-  [86, 150],
-  [118, 160],
-  [148, 146],
-  [104, 132],
-  [134, 128],
+  [78, 166],
+  [100, 177],
+  [124, 176],
+  [147, 165],
+  [112, 160],
 ]
   .map(([x, y]) =>
-    path(`M${x} ${y - 10}l10 5v10l-10 5l-10-5v-10Z`, {
+    path(`M${x} ${y - 11}l10 6v10l-10 6l-10-6v-10Z`, {
       fill: c.white,
       width: 2.5,
     }),
   )
   .join("")}
-${path("M70 60q10-16 0-30M115 64q10-16 0-30M160 60q10-16 0-30", { stroke: c.steel, width: 3 })}
+${path("M70 70q10-16 0-30M115 74q10-16 0-30M160 70q10-16 0-30", { stroke: c.steel, width: 3 })}
 ${t("Cool a hot, strong", 115, 226, { size: 15 })}${t("solution; crystals grow", 115, 246, { size: 15, max: 210 })}`,
   },
 ]);
@@ -350,27 +370,44 @@ figure(
   2,
 );
 
-function goldFoil(w: number, h: number, small: boolean) {
-  const s = small ? 0.55 : 1;
-  const cy = h / 2 + 10;
-  const fx = w * 0.62;
-  const src = `${rect(24, cy - 30 * s, 70 * s, 60 * s, c.steel, 8, 3)}${t("Alpha source", 24 + 35 * s, cy + 52 * s, { size: small ? 11 : 15 })}`;
-  const foil = `${rect(fx - 6, cy - 110 * s, 12, 208 * s, c.sun, 3, 3)}${t("Gold foil", fx, cy - 120 * s, { size: small ? 11 : 15 })}`;
-  const beam = (dy: number, end: string, color = c.coral) =>
-    path(`M${24 + 70 * s} ${cy + dy}H${fx}${end}`, { stroke: color, width: 3 });
-  return `${frame(w, h)}${src}
-${[-24, -8, 8, 24].map((dy) => beam(dy * s, `H${w - 30}`)).join("")}
-${beam(-40 * s, `L${w - 50} ${cy - 120 * s}`, red)}
-${path(`M${24 + 70 * s} ${cy + 40 * s}H${fx - 8}L${fx - 120 * s} ${cy + 90 * s}`, { stroke: red, width: 3.5 })}
-${foil}
-${t("Most pass", fx + 16, cy + 50 * s, { size: small ? 11 : 15, anchor: "start", fill: blue })}${t("straight through", fx + 16, cy + 50 * s + (small ? 14 : 19), { size: small ? 11 : 15, anchor: "start", fill: blue })}
-${t("A few bend; very few bounce back", w / 2, h - 12, { size: small ? 12 : 16, fill: red })}${border(w, h)}`;
-}
-responsive(
-  "gold-foil",
-  [720, 300, () => goldFoil(720, 300, false)],
-  [400, 260, () => goldFoil(400, 260, true)],
-);
+const ray = (d: string, tip: [number, number, number, number], color: string) =>
+  `${path(d, { stroke: color, width: 3 })}${arrow(...tip, color, 3)}`;
+const nucleus = (x: number, y: number) => ball(x, y, 13, c.coral, "+");
+figure("gold-foil", () => [
+  {
+    w: 353,
+    h: 348,
+    color: green,
+    title: "What they saw",
+    body: `${rect(14, 112, 48, 52, c.steel, 8, 3)}${t("Alpha", 38, 188, { size: 14 })}${t("source", 38, 205, { size: 14 })}
+${[124, 138, 152].map((y) => ray(`M62 ${y}H322`, [300, y, 328, y], c.coral)).join("")}
+${ray("M62 116H236L306 52", [292, 65, 310, 49], red)}${ray("M62 160H236L292 212", [280, 201, 296, 216], red)}
+${ray("M62 131H228L150 58", [164, 71, 146, 54], plum)}
+${rect(230, 46, 12, 178, c.sun, 3, 3)}${t("Gold foil", 236, 32, { size: 15 })}
+${t("Most go straight through", 176, 238, { size: 16, fill: red })}${t("A few bend sharply", 176, 258, { size: 16, fill: red })}${t("Very few bounce back", 176, 278, { size: 16, fill: plum })}`,
+  },
+  {
+    w: 353,
+    h: 348,
+    color: green,
+    title: "Why: inside the foil",
+    body: `${[
+      [150, 70],
+      [150, 170],
+      [262, 70],
+      [262, 170],
+    ]
+      .map(
+        ([x, y]) =>
+          `<circle cx="${x}" cy="${y}" r="50" fill="${c.sun}" fill-opacity="0.16" stroke="${c.ink}" stroke-width="2" stroke-dasharray="5 5"/>`,
+      )
+      .join("")}
+${ray("M16 120H326", [310, 120, 338, 120], c.coral)}${ray("M16 52H92Q142 52 190 14", [176, 25, 196, 9], red)}
+${ray("M16 170H112Q140 170 112 184L58 214", [74, 205, 50, 218], plum)}
+${nucleus(150, 70)}${nucleus(150, 170)}${nucleus(262, 70)}${nucleus(262, 170)}
+${t("Each atom is mostly empty space", 176, 246, { size: 16 })}${t("A tiny positive nucleus pushes", 176, 266, { size: 16 })}${t("back the few that come close", 176, 286, { size: 16 })}`,
+  },
+]);
 
 // ---------- Lesson 2.2 ----------
 
@@ -458,7 +495,7 @@ figure(
       color: plum,
       title: "Mendeleev's gaps",
       tag: "1869",
-      body: `${tile(96, 74, "Si", c.white)}${tile(176, 74, "?", c.sun)}${tile(256, 74, "Sn", c.white)}${arrow(176, 106, 176, 140, plum)}${pill("Germanium, found 1886", 176, 162, c.sun, 15, 230)}${t("Left gaps and predicted them", 176, 214, { size: 15 })}`,
+      body: `${tile(78, 44, "Si", c.white)}${tile(78, 96, "?", c.sun)}${tile(78, 148, "Sn", c.white)}${arrow(108, 96, 134, 96, plum)}${pill("Germanium, found 1886", 240, 96, c.sun, 14, 200)}${t("One column", 78, 192, { size: 13, weight: "r", fill: c.muted })}${t("Left gaps and predicted them", 176, 218, { size: 15 })}`,
     },
     {
       w: 353,
@@ -472,32 +509,63 @@ figure(
   2,
 );
 
-figure("families", () => [
+const families = [
   {
-    w: 230,
-    h: 330,
-    color: plum,
     title: "Group 1",
-    body: `${t("Alkali metals", 115, 30, { size: 17 })}${tile(64, 76, "Li", c.sun)}${tile(115, 76, "Na", c.sun)}${tile(166, 76, "K", c.sun)}
-${["Soft, shiny metals", "React with water", "More vigorous", "down the group"].map((l, i) => t(l, 115, 136 + i * 24, { size: 14, weight: i > 1 ? "r" : "b" })).join("")}`,
+    name: "Alkali metals",
+    tiles: [["Li"], ["Na"], ["K"]].map(([s]) => [s, c.sun]),
+    example: ["Na", [2, 8, 1]],
+    outer: "1 outer electron",
+    notes: [
+      "Soft metals that react",
+      "with water, more",
+      "strongly down the group",
+    ],
   },
   {
-    w: 230,
-    h: 330,
-    color: plum,
     title: "Group 17",
-    body: `${t("Halogens", 115, 30, { size: 17 })}${tile(40, 76, "F", "#f2f08a", 42)}${tile(90, 76, "Cl", "#c8e86a", 42)}${tile(140, 76, "Br", "#b8573a", 42)}${tile(190, 76, "I", "#5a4a6e", 42)}
-${["Coloured non-metals", "Gas, gas, liquid, solid", "at room temperature", "7 outer electrons"].map((l, i) => t(l, 115, 136 + i * 24, { size: 14, weight: i === 0 || i === 3 ? "b" : "r", max: 210 })).join("")}`,
+    name: "Halogens",
+    tiles: [
+      ["F", "#f2f08a"],
+      ["Cl", "#c8e86a"],
+      ["Br", "#b8573a"],
+      ["I", "#5a4a6e"],
+    ],
+    example: ["Cl", [2, 8, 7]],
+    outer: "7 outer electrons",
+    notes: [
+      "Coloured non-metals",
+      "Gas, gas, liquid, solid",
+      "at room temperature",
+    ],
   },
   {
-    w: 230,
-    h: 330,
-    color: plum,
     title: "Group 18",
-    body: `${t("Noble gases", 115, 30, { size: 17 })}${tile(64, 76, "He", c.mint)}${tile(115, 76, "Ne", c.mint)}${tile(166, 76, "Ar", c.mint)}
-${["Full outer level", "Very unreactive", "Balloons, signs,", "light bulbs"].map((l, i) => t(l, 115, 136 + i * 24, { size: 14, weight: i < 2 ? "b" : "r" })).join("")}`,
+    name: "Noble gases",
+    tiles: [["He"], ["Ne"], ["Ar"]].map(([s]) => [s, c.mint]),
+    example: ["Ne", [2, 8]],
+    outer: "Full outer level",
+    notes: ["Very unreactive", "Balloons, signs,", "light bulbs"],
   },
-]);
+] as const;
+figure("families", () =>
+  families.map(
+    (f): Panel => ({
+      w: 230,
+      h: 380,
+      color: plum,
+      title: f.title,
+      body: `${t(f.name, 115, 30, { size: 17 })}${f.tiles
+        .map(([s, fill], i) =>
+          tile(115 + (i - (f.tiles.length - 1) / 2) * 50, 68, s, fill, 42),
+        )
+        .join("")}
+${atomShells(115, 164, f.example[0], [...f.example[1]], { r0: 24, step: 15, e: 5, core: 15 })}
+${pill(f.outer, 115, 242, c.sun, 15, 180)}
+${f.notes.map((line, i) => t(line, 115, 278 + i * 21, { size: 14, weight: "r", max: 210 })).join("")}`,
+    }),
+  ),
+);
 
 // ---------- Lesson 3.2 ----------
 
@@ -710,7 +778,8 @@ figure("mgcl2-transfer", () => [
     title: "Before",
     tag: "Mg 2, 8, 2",
     body: `${atomShells(176, 100, "Mg", [2, 8, 2], { r0: 24, step: 15, e: 5, core: 15 })}${chloride(52, 100, 26, "Cl")}${chloride(300, 100, 26, "Cl")}
-${path("M226 92q30-20 46-6", { stroke: red, width: 3.5, dash: "6 5" })}${path("M126 92q-30-20-46-6", { stroke: red, width: 3.5, dash: "6 5" })}
+${path("M222 90Q252 56 282 74", { stroke: red, width: 3.5, dash: "6 5" })}${arrow(276, 70, 286, 79, red)}${ball(252, 66, 7, c.sun)}
+${path("M130 90Q100 56 70 74", { stroke: red, width: 3.5, dash: "6 5" })}${arrow(76, 70, 66, 79, red)}${ball(100, 66, 7, c.sun)}
 ${t("One electron to each chlorine", 176, 206, { size: 15 })}`,
   },
   {
@@ -726,38 +795,101 @@ ${t("2, 8", 176, 166, { size: 16 })}${t("2, 8, 8", 66, 166, { size: 16 })}${t("2
 
 // ---------- Lesson 4.2 ----------
 
-function hexGrid(
-  x0: number,
-  y0: number,
-  cols: number,
-  rows: number,
-  s: number,
-) {
+type Vec = [number, number, number];
+/** One carbon, its four neighbours and theirs, turned so the depth reads. */
+function diamond() {
+  const steps: Vec[] = [
+    [1, 1, 1],
+    [1, -1, -1],
+    [-1, 1, -1],
+    [-1, -1, 1],
+  ];
+  const atoms: Vec[] = [
+    [0, 0, 0],
+    ...steps,
+    ...steps.flatMap((a, i) =>
+      steps.flatMap((b, j): Vec[] =>
+        i === j ? [] : [[a[0] - b[0], a[1] - b[1], a[2] - b[2]]],
+      ),
+    ),
+  ];
+  const yaw = 0.5;
+  const pitch = 0.1;
+  const project = ([x, y, z]: Vec): Vec => {
+    const u = x * Math.cos(yaw) + z * Math.sin(yaw);
+    const w = z * Math.cos(yaw) - x * Math.sin(yaw);
+    return [
+      n(176 + u * 38),
+      n(100 + (y * Math.cos(pitch) + w * Math.sin(pitch)) * 33),
+      y * Math.sin(pitch) - w * Math.cos(pitch),
+    ];
+  };
+  const focus = "0,0,0";
+  const bonds = atoms.flatMap((p, i) =>
+    atoms
+      .slice(i + 1)
+      .filter((q) => q.reduce((sum, v, k) => sum + (v - p[k]) ** 2, 0) === 3)
+      .map((q) => ({
+        a: project(p),
+        b: project(q),
+        hot: p.join() === focus || q.join() === focus,
+      })),
+  );
+  const drawn = [
+    ...bonds.map(({ a, b, hot }) => ({
+      depth: (a[2] + b[2]) / 2,
+      art: path(`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`, {
+        stroke: hot ? red : c.ink,
+        width: hot ? 6 : 3,
+      }),
+    })),
+    ...atoms.map((p) => {
+      const [x, y, depth] = project(p);
+      return {
+        depth: depth + 0.01,
+        art: ball(x, y, 10, p.join() === focus ? c.coral : c.steel),
+      };
+    }),
+  ];
+  return drawn
+    .sort((a, b) => a.depth - b.depth)
+    .map((item) => item.art)
+    .join("");
+}
+
+/** A flat sheet of hexagons seen at an angle. */
+function sheet(top: number) {
+  const s = 19;
+  const at = (x: number, y: number) =>
+    `${n(x + (44 - y) * 0.45)} ${n(top + y * 0.42)}`;
   const bonds: string[] = [];
-  const atoms: string[] = [];
-  const pts = new Map<string, [number, number]>();
-  const w = Math.sqrt(3) * s;
-  for (let r = 0; r < rows; r++)
-    for (let q = 0; q < cols; q++) {
-      const cx = x0 + q * w + (r % 2) * (w / 2);
-      const cy = y0 + r * 1.5 * s;
+  const atoms = new Map<string, string>();
+  for (let row = 0; row < 2; row++)
+    for (let q = 0; q < 7; q++) {
+      const cx = 52 + q * Math.sqrt(3) * s + (row * Math.sqrt(3) * s) / 2;
+      const cy = 10 + row * 1.5 * s;
       const corners = Array.from({ length: 6 }, (_, k) => {
         const a = (Math.PI / 3) * k + Math.PI / 6;
-        return [n(cx + s * Math.cos(a)), n(cy + s * Math.sin(a))] as [
-          number,
-          number,
-        ];
+        return at(cx + s * Math.cos(a), cy + s * Math.sin(a));
       });
-      bonds.push(`M${corners.map((p) => p.join(" ")).join("L")}Z`);
+      bonds.push(`M${corners.join("L")}Z`);
       for (const p of corners)
-        pts.set(p.map((v) => Math.round(v)).join(","), p);
+        atoms.set(
+          p
+            .split(" ")
+            .map((v) => Math.round(Number(v)))
+            .join(),
+          p,
+        );
     }
-  for (const [x, y] of pts.values())
-    atoms.push(
-      `<circle cx="${x}" cy="${y}" r="5.5" fill="${c.steel}" stroke="${c.ink}" stroke-width="1.8"/>`,
-    );
-  return path(bonds.join(""), { stroke: c.ink, width: 2.5 }) + atoms.join("");
+  return `${path(bonds.join(""), { width: 2.5 })}${[...atoms.values()]
+    .map((p) => {
+      const [x, y] = p.split(" ").map(Number);
+      return `<circle cx="${x}" cy="${y}" r="4.5" fill="${c.steel}" stroke="${c.ink}" stroke-width="1.8"/>`;
+    })
+    .join("")}`;
 }
+
 figure("carbon-lattices", () => [
   {
     w: 353,
@@ -765,23 +897,8 @@ figure("carbon-lattices", () => [
     color: red,
     title: "Diamond",
     tag: "4 bonds each",
-    body: `${rect(0, 0, 353, 200, c.mist)}${(() => {
-      const nodes: [number, number][] = [];
-      for (let r = 0; r < 4; r++)
-        for (let q = 0; q < 5; q++)
-          nodes.push([70 + q * 52 + (r % 2) * 26, 40 + r * 40]);
-      const links = nodes.flatMap(([x, y], i) =>
-        nodes
-          .slice(i + 1)
-          .filter(([a, b]) => Math.hypot(a - x, b - y) < 50)
-          .map(([a, b]) => `M${x} ${y}L${a} ${b}`),
-      );
-      return (
-        path(links.join(""), { width: 3 }) +
-        nodes.map(([x, y]) => ball(x, y, 10, c.steel)).join("")
-      );
-    })()}
-${t("Very hard, very high", 176, 230, { size: 15 })}${t("melting point, no current", 176, 252, { size: 15 })}`,
+    body: `${rect(0, 0, 353, 200, c.mist)}${diamond()}
+${t("Rigid 3D network: very hard,", 176, 230, { size: 15 })}${t("very high melting point, no current", 176, 252, { size: 15 })}`,
   },
   {
     w: 353,
@@ -789,9 +906,13 @@ ${t("Very hard, very high", 176, 230, { size: 15 })}${t("melting point, no curre
     color: red,
     title: "Graphite",
     tag: "Layers",
-    body: `${rect(0, 0, 353, 200, c.mist)}<g transform="translate(0 0)">${hexGrid(58, 34, 6, 2, 17)}</g><g transform="translate(0 92)">${hexGrid(74, 34, 6, 2, 17)}</g>
-${path("M30 104h293", { stroke: blue, width: 2, dash: "6 6" })}${t("layers slide", 300, 98, { size: 12, anchor: "end", fill: blue })}
-${t("Soft, slippery, conducts:", 176, 230, { size: 15 })}${t("pencils and electrodes", 176, 252, { size: 15 })}`,
+    body: `${rect(0, 0, 353, 200, c.mist)}${[132, 74, 16]
+      .map(
+        (top, i) =>
+          `${i ? path(`M96 ${top + 34}v32M176 ${top + 34}v32M256 ${top + 34}v32`, { stroke: blue, width: 2, dash: "4 5" }) : ""}${sheet(top)}`,
+      )
+      .join("")}
+${t("Weakly held layers slide:", 176, 230, { size: 15 })}${t("soft, slippery, conducts", 176, 252, { size: 15 })}`,
   },
 ]);
 

@@ -3,6 +3,7 @@ import {
   c,
   chloride,
   figure,
+  n,
   type Panel,
   path,
   pill,
@@ -77,7 +78,7 @@ figure("molecular-shapes", (): Panel[] => [
     title: "Water, H_{2}O",
     tag: "Bent",
     body: `${bond(176, 88, 90, 155)}${bond(176, 88, 262, 155)}
-${path("M143 114q33 36 66 0", { stroke: red, width: 4 })}
+${path("M127 126A62 62 0 0 0 225 126", { stroke: red, width: 4, dash: "7 5" })}
 ${atom(176, 88, "O", 40, c.coral)}${atom(90, 155, "H", 28, c.white)}${atom(262, 155, "H", 28, c.white)}
 ${pill("about 104.5°", 176, 232, c.sun, 21, 180)}`,
   },
@@ -88,6 +89,7 @@ ${pill("about 104.5°", 176, 232, c.sun, 21, 180)}`,
     title: "Methane, CH_{4}",
     tag: "Tetrahedral",
     body: `${bond(176, 108, 82, 50)}${bond(176, 108, 276, 58)}
+${path("M126 77A59 59 0 0 1 229 82", { stroke: red, width: 4, dash: "7 5" })}
 ${path("M176 108L82 178L108 198Z", { fill: c.ink, width: 3 })}
 ${[0, 1, 2, 3, 4, 5].map((i) => path(`M${190 + i * 13 - (2 + i)} ${118 + i * 9 + (3 + i * 1.5)}L${190 + i * 13 + (2 + i)} ${118 + i * 9 - (3 + i * 1.5)}`, { width: 4 })).join("")}
 ${atom(176, 108, "C", 38, c.neutron)}${atom(82, 50, "H", 27, c.white)}${atom(276, 58, "H", 27, c.white)}${atom(92, 188, "H", 30, c.white)}${atom(272, 177, "H", 24, c.white)}
@@ -103,24 +105,39 @@ function shared(
   symbol: "O" | "C",
   fill: string,
   centre: [number, number],
-  ends: [number, number][],
+  angles: number[],
 ) {
   const [x, y] = centre;
-  const pairs = ends.map(([hx, hy]) => {
-    const dx = hx - x;
-    const dy = hy - y;
-    return `<g data-shared-pair="">${central(x + dx * 0.5 - dy * 0.0, y + dy * 0.5)}${fromHydrogen(x + dx * 0.66, y + dy * 0.66)}</g>${ball(hx, hy, 19, c.white, "H")}`;
+  const at = (deg: number, d: number): [number, number] => [
+    x + Math.cos((deg * Math.PI) / 180) * d,
+    y + Math.sin((deg * Math.PI) / 180) * d,
+  ];
+  const shell = (cx: number, cy: number, r: number, tint: string) =>
+    `<circle cx="${n(cx)}" cy="${n(cy)}" r="${r}" fill="${tint}" fill-opacity="0.28" stroke="${c.ink}" stroke-width="2.5"/>`;
+  const hydrogens = angles.map((deg) => at(deg, 64));
+  const shells =
+    shell(x, y, 50, fill) +
+    hydrogens.map(([hx, hy]) => shell(hx, hy, 34, c.white)).join("");
+  const pairs = angles.map((deg) => {
+    const [mx, my] = at(deg, 40);
+    const rad = (deg * Math.PI) / 180;
+    const [sx, sy] = [-Math.sin(rad) * 7.5, Math.cos(rad) * 7.5];
+    return `<g data-shared-pair="">${central(n(mx + sx), n(my + sy))}${fromHydrogen(n(mx - sx), n(my - sy))}</g>`;
   });
   const lone =
     symbol === "O"
-      ? [-34, 34]
-          .map(
-            (off) =>
-              `<g data-lone-pair="">${central(x + off - 7, y - 30)}${central(x + off + 7, y - 30)}</g>`,
-          )
-          .join("")
-      : "";
-  return ball(x, y, 27, fill, symbol) + pairs.join("") + lone;
+      ? [-125, -55].map((deg) => {
+          const [mx, my] = at(deg, 39);
+          return `<g data-lone-pair="">${central(n(mx - 7), n(my))}${central(n(mx + 7), n(my))}</g>`;
+        })
+      : [];
+  const names = hydrogens
+    .map((_, i) => {
+      const [lx, ly] = at(angles[i], 72);
+      return t("H", lx, ly + 8, { size: 22, weight: "x" });
+    })
+    .join("");
+  return `${shells}${pairs.join("")}${lone.join("")}${t(symbol, x, y + 10, { size: 30, weight: "x" })}${names}`;
 }
 const key = (y: number) =>
   `${central(34, y)}${t("from O or C", 48, y + 5, { anchor: "start", size: 14, weight: "r" })}${fromHydrogen(216, y)}${t("from H", 230, y + 5, { anchor: "start", size: 14, weight: "r" })}`;
@@ -152,15 +169,7 @@ ${sodium(48, 220, 13)}${t("Na^{+}", 68, 226, { anchor: "start" })}${chloride(200
       color: red,
       title: "Water shares 2 pairs",
       tag: "H_{2}O",
-      body: `${shared(
-        "O",
-        c.coral,
-        [176, 88],
-        [
-          [84, 164],
-          [268, 164],
-        ],
-      )}${t("2 shared pairs · 2 lone pairs", 176, 208, { size: 17 })}${key(236)}`,
+      body: `${shared("O", c.coral, [176, 86], [35, 145])}${t("2 shared pairs · 2 lone pairs", 176, 208, { size: 17 })}${key(236)}`,
     },
     {
       w: 353,
@@ -168,17 +177,7 @@ ${sodium(48, 220, 13)}${t("Na^{+}", 68, 226, { anchor: "start" })}${chloride(200
       color: red,
       title: "Methane shares 4 pairs",
       tag: "CH_{4}",
-      body: `${shared(
-        "C",
-        c.neutron,
-        [176, 102],
-        [
-          [176, 24],
-          [176, 180],
-          [88, 102],
-          [264, 102],
-        ],
-      )}${key(236)}`,
+      body: `${shared("C", c.neutron, [176, 106], [-90, 90, 180, 0])}${key(236)}`,
     },
   ],
   2,
