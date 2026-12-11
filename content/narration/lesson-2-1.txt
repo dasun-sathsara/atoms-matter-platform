@@ -4,11 +4,17 @@ A piece of magnesium ribbon names the element. The nuclide label for one magnesi
 
 The nucleus takes up a tiny region of the atom. Protons have positive charge and neutrons have no charge. Together these particles are called nucleons. Electrons have negative charge and occupy the region outside the nucleus. A neutral magnesium atom has twelve electrons to balance its twelve protons.
 
+Nobody has looked inside an atom with their eyes. Our model grew step by step. Dalton, in eighteen oh three, pictured atoms as solid balls. Thomson discovered the electron in eighteen ninety seven. Rutherford found the nucleus in nineteen eleven, Bohr placed electrons in shells in nineteen thirteen, and Chadwick discovered the neutron in nineteen thirty two.
+
 ## Explain
 
 The atomic number, called Z, gives the proton count and identifies the element. The mass number, called A, counts protons and neutrons together. Mass number is a whole number of particles. It is not a mass measurement or the average atomic mass on a periodic table. Subtract Z from A to calculate the number of neutrons.
 
 Carbon twelve and carbon fourteen both have six protons. They have six and eight neutrons respectively, which makes them different isotopes of carbon. In the plate, count the dark markers using the key first. They show why the element stays the same. Then compare the neutron markers to explain the difference in mass numbers. Two nuclides with the same mass number can still be different elements. Carbon fourteen and nitrogen fourteen have different proton counts.
+
+In Rutherford's experiment, alpha particles were fired at very thin gold foil. Most went straight through, so an atom is mostly empty space. A few were deflected and a very small number bounced back. Only a tiny, dense, positive nucleus could do that.
+
+A proton has a relative charge of plus one and a relative mass of one. A neutron has no charge and a relative mass of one. An electron has a charge of minus one and only about one eighteen hundred and fortieth of the mass of a proton. So almost all of an atom's mass is in its nucleus.
 
 ## Worked examples
 
@@ -16,8 +22,16 @@ Read chlorine thirty seven with charge minus one. The lower left seventeen gives
 
 A neutral chlorine thirty seven atom has seventeen electrons. Adding one electron changes the charge to minus one and leaves its nucleus alone. Neutral magnesium has twelve protons and twelve electrons. If it loses two electrons it has ten left, and the charge is plus two. A plus charge means fewer electrons than protons. It does not mean the atom gained protons. To check the sign, subtract the electron count from the proton count.
 
+Some isotopes have an unstable nucleus and give out radiation. Carbon fourteen is used to date old wood and bone. Cobalt sixty treats cancer and sterilises medical equipment. Iodine one thirty one is used for the thyroid gland. Radiation can harm living cells, so these isotopes are handled with care.
+
+Natural chlorine is a mixture of chlorine thirty five and chlorine thirty seven, with about three of every four atoms being chlorine thirty five. The periodic table shows the average, thirty five point five, which is why it is not a whole number.
+
+Now identify an ion with sixteen protons, sixteen neutrons and eighteen electrons. Sixteen protons means sulfur. Sixteen minus eighteen gives a charge of minus two. The mass number is thirty two. This is a sulfide ion.
+
 ## Lab guide
 
 Record the counts for a neutral magnesium twenty four atom in the builder. Then use the model controls to draw a separate magnesium twenty five atom. It has thirteen neutrons. Both drawings have twelve protons and twelve electrons. The controls change the drawing. In the ion comparison, start with neutral magnesium twenty four and remove two electrons. The mass number stays at twenty four. The charge becomes plus two.
 
 Compare the two carbon isotopes and then the two chlorine isotopes. Work from the label rather than adding every marker in the nucleus at once. Turn the neutral chlorine thirty seven atom into the ion with one extra electron and check the charge. Use the same three readings for the mystery atom. In your explanation show two independent calculations, one for the neutron count and one for the net charge.
+
+After the lab, put the five atom models in order from earliest to latest. Then sort six descriptions into proton, neutron or electron.

@@ -2,11 +2,15 @@
 
 Connect the virtual circuit to a dry sodium chloride crystal, molten sodium chloride, and sodium chloride in water. The solid leaves the lamp off. The melt and the salt solution light it. All three contain sodium and chloride ions, so the presence of ions alone does not explain the difference.
 
+Oral rehydration salts dissolve to give a solution full of ions, and the solution conducts electricity. Tap water and sweat contain dissolved ions too. That is why wet hands near a switch are dangerous. Pure sugar water and kerosene contain no ions and do not conduct.
+
 ## Explain
 
 The charge carrier must be able to travel through the whole sample. In solid salt, ions can vibrate near their lattice positions. That movement cannot carry charge through the sample. In the melt, both positive and negative ions can move through the liquid. In salt water, water surrounds separated ions that can move through the solution. Dissolving salt in cold water and melting dry salt are two different changes.
 
 Sugar also dissolves in water. In this exercise its molecules stay mainly neutral, so it does not provide moving ions as the salt does. Distilled water has very few ions. The model lamp stays off for both of these samples. A dark lamp shows the current is too weak for this circuit to display, and cannot rule out every weak current.
+
+Ionic compounds are mostly crystalline solids with high melting points, because each ion is held by strong attractions to many neighbours. They conduct only when molten or dissolved, when the ions can move. A sharp blow shifts a layer of ions so that like charges line up and repel, so the crystal shatters. Simple covalent compounds are made of separate molecules. They often have low melting points and do not conduct.
 
 ## Worked examples
 
@@ -14,8 +18,14 @@ Read the dissolution arrow as follows. Solid sodium chloride separates into ions
 
 The melting points in the Grade Ten table are in degrees Celsius. Sodium chloride melts at eight hundred one. Potassium chloride melts at seven hundred seventy six. Water melts at zero. The table gives minus seventy eight for ammonia, minus two hundred eighteen for oxygen, minus one hundred seventeen for ethanol and minus seventy three for sulfur dioxide. These values describe named substances. A few examples alone cannot prove a melting point rule for every ionic or molecular substance.
 
+Diamond and graphite are both pure carbon, joined by covalent bonds into giant atomic lattices. In diamond, each carbon is bonded to four others. The rigid network makes it the hardest natural substance, used in drill tips and glass cutters. In graphite, each carbon is bonded to three others in flat layers that slide over each other. Graphite is soft and slippery and is used in pencils. Each carbon has one free electron, so graphite conducts and is used for electrodes. Sri Lanka's Bogala mine is famous for its pure graphite.
+
+A substance melts at seven hundred and fourteen degrees Celsius. It does not conduct as a solid but conducts when molten. The high melting point and conduction only when molten show that it is ionic.
+
 ## Lab guide
 
 There are five samples. Test them all in the virtual circuit. On paper, use the printed circuit and worksheet to record the results. For each sample keep two separate records. The lamp is the observation. The kind of charge carrier and its ability to move give the explanation. Compare dry salt and molten salt first. Then compare sugar solution and salt water. Use the melting point table to connect the named materials with their data. Only use the virtual version for high temperature tests.
 
 For the capstone, begin again with neutral potassium and chlorine. Read their outer counts and carry those clues through your own drawing of ions, a formula, and a prediction for solid and molten samples. Use your test observations to support the reasoning. In the peer and journal work, choose one link you can explain from electron count to bonding to a property.
+
+After the lab, sort six properties into ionic and simple covalent. Then match six facts to diamond or graphite.
