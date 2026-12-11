@@ -9,6 +9,7 @@ import IconUserCircle from "@tabler/icons-react/icons/IconUserCircle";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
+import { UnitEmblem } from "@/components/art/parts";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/fields";
 import { AppIcon } from "@/components/ui/icon";
@@ -94,18 +95,14 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
     <main id="main-content" tabIndex={-1} className="auth-shell">
       <aside className="auth-aside">
         <Brand />
-        <figure className="auth-art">
-          {/* biome-ignore lint/performance/noImgElement: the local vector has intrinsic dimensions. */}
-          <img
-            src="/images/salt-specimen.svg"
-            alt=""
-            width="690"
-            height="568"
-          />
-          <figcaption>
-            Sodium chloride · 1 sodium ion per chloride ion
-          </figcaption>
-        </figure>
+        <div className="auth-art">
+          <p>Four weeks, from ice cubes to chemical bonds.</p>
+          <div>
+            {[1, 2, 3, 4].map((week) => (
+              <UnitEmblem week={week} key={week} />
+            ))}
+          </div>
+        </div>
       </aside>
       <section className="auth-main">
         <div className="auth-card">

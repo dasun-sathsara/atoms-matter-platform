@@ -1,79 +1,79 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 215" role="img" aria-labelledby="title desc">
   <title id="title">Compare copper, water and salt water</title>
   <desc id="desc">Copper contains one kind of atom. Pure water contains one kind of molecule. Salt water also contains separate positive sodium and negative chloride ions.</desc>
-  <rect x="0" y="0" width="720" height="215" fill="#f8f7f0" stroke="none" stroke-width="1" />
+  <rect x="0" y="0" width="720" height="215" fill="#f7f7ff" stroke="none" stroke-width="1" />
   <g font-family="system-ui, sans-serif">
-    <text x="13" y="30" font-size="17" fill="#21342b" font-weight="700" text-anchor="start">Copper</text>
-    <text x="13" y="51" font-size="12" fill="#456055" font-weight="500" text-anchor="start" font-family="monospace">One kind of atom</text>
-    <rect x="13" y="62" width="222" height="104" fill="#fffdf7" stroke="#92a99a" stroke-width="1" />
-    <circle cx="56" cy="91" r="8.5" fill="#d09568" stroke="#aa3f21" stroke-width="1" />
-    <circle cx="123" cy="90" r="8.5" fill="#d09568" stroke="#aa3f21" stroke-width="1" />
-    <circle cx="188" cy="93" r="8.5" fill="#d09568" stroke="#aa3f21" stroke-width="1" />
-    <circle cx="55" cy="134" r="8.5" fill="#d09568" stroke="#aa3f21" stroke-width="1" />
-    <circle cx="123" cy="135" r="8.5" fill="#d09568" stroke="#aa3f21" stroke-width="1" />
-    <circle cx="188" cy="132" r="8.5" fill="#d09568" stroke="#aa3f21" stroke-width="1" />
-    <text x="248" y="30" font-size="17" fill="#21342b" font-weight="700" text-anchor="start">Pure water</text>
-    <text x="248" y="51" font-size="12" fill="#456055" font-weight="500" text-anchor="start" font-family="monospace">One kind of molecule</text>
-    <rect x="248" y="62" width="222" height="104" fill="#fffdf7" stroke="#92a99a" stroke-width="1" />
+    <text x="13" y="30" font-size="17" fill="#16143d" font-weight="700" text-anchor="start">Copper</text>
+    <text x="13" y="51" font-size="12" fill="#454375" font-weight="500" text-anchor="start" font-family="monospace">One kind of atom</text>
+    <rect x="13" y="62" width="222" height="104" fill="#ffffff" stroke="#9c9bc4" stroke-width="1" />
+    <circle cx="56" cy="91" r="8.5" fill="#ffa41f" stroke="#aa3f21" stroke-width="1" />
+    <circle cx="123" cy="90" r="8.5" fill="#ffa41f" stroke="#aa3f21" stroke-width="1" />
+    <circle cx="188" cy="93" r="8.5" fill="#ffa41f" stroke="#aa3f21" stroke-width="1" />
+    <circle cx="55" cy="134" r="8.5" fill="#ffa41f" stroke="#aa3f21" stroke-width="1" />
+    <circle cx="123" cy="135" r="8.5" fill="#ffa41f" stroke="#aa3f21" stroke-width="1" />
+    <circle cx="188" cy="132" r="8.5" fill="#ffa41f" stroke="#aa3f21" stroke-width="1" />
+    <text x="248" y="30" font-size="17" fill="#16143d" font-weight="700" text-anchor="start">Pure water</text>
+    <text x="248" y="51" font-size="12" fill="#454375" font-weight="500" text-anchor="start" font-family="monospace">One kind of molecule</text>
+    <rect x="248" y="62" width="222" height="104" fill="#ffffff" stroke="#9c9bc4" stroke-width="1" />
     <path d="M277.0 102.2 291 91 305.0 102.2" fill="none" stroke="#3c6b7c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
     <circle cx="291" cy="91" r="10.92" fill="#85a9af" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="278.4" cy="100.8" r="5.6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="303.6" cy="100.8" r="5.6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
+    <circle cx="278.4" cy="100.8" r="5.6" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
+    <circle cx="303.6" cy="100.8" r="5.6" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
     <path d="M344.0 101.2 358 90 372.0 101.2" fill="none" stroke="#3c6b7c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
     <circle cx="358" cy="90" r="10.92" fill="#85a9af" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="345.4" cy="99.8" r="5.6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="370.6" cy="99.8" r="5.6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
+    <circle cx="345.4" cy="99.8" r="5.6" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
+    <circle cx="370.6" cy="99.8" r="5.6" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
     <path d="M409.0 104.2 423 93 437.0 104.2" fill="none" stroke="#3c6b7c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
     <circle cx="423" cy="93" r="10.92" fill="#85a9af" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="410.4" cy="102.8" r="5.6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="435.6" cy="102.8" r="5.6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
+    <circle cx="410.4" cy="102.8" r="5.6" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
+    <circle cx="435.6" cy="102.8" r="5.6" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
     <path d="M276.0 145.2 290 134 304.0 145.2" fill="none" stroke="#3c6b7c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
     <circle cx="290" cy="134" r="10.92" fill="#85a9af" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="277.4" cy="143.8" r="5.6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="302.6" cy="143.8" r="5.6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
+    <circle cx="277.4" cy="143.8" r="5.6" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
+    <circle cx="302.6" cy="143.8" r="5.6" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
     <path d="M344.0 146.2 358 135 372.0 146.2" fill="none" stroke="#3c6b7c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
     <circle cx="358" cy="135" r="10.92" fill="#85a9af" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="345.4" cy="144.8" r="5.6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="370.6" cy="144.8" r="5.6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
+    <circle cx="345.4" cy="144.8" r="5.6" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
+    <circle cx="370.6" cy="144.8" r="5.6" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
     <path d="M409.0 143.2 423 132 437.0 143.2" fill="none" stroke="#3c6b7c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
     <circle cx="423" cy="132" r="10.92" fill="#85a9af" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="410.4" cy="141.8" r="5.6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="435.6" cy="141.8" r="5.6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <text x="483" y="30" font-size="17" fill="#21342b" font-weight="700" text-anchor="start">Salt water</text>
-    <text x="483" y="51" font-size="12" fill="#456055" font-weight="500" text-anchor="start" font-family="monospace">Molecules and separate ions</text>
-    <rect x="483" y="62" width="222" height="104" fill="#fffdf7" stroke="#92a99a" stroke-width="1" />
+    <circle cx="410.4" cy="141.8" r="5.6" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
+    <circle cx="435.6" cy="141.8" r="5.6" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
+    <text x="483" y="30" font-size="17" fill="#16143d" font-weight="700" text-anchor="start">Salt water</text>
+    <text x="483" y="51" font-size="12" fill="#454375" font-weight="500" text-anchor="start" font-family="monospace">Molecules and separate ions</text>
+    <rect x="483" y="62" width="222" height="104" fill="#ffffff" stroke="#9c9bc4" stroke-width="1" />
     <path d="M512.0 102.2 526 91 540.0 102.2" fill="none" stroke="#3c6b7c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
     <circle cx="526" cy="91" r="10.92" fill="#85a9af" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="513.4" cy="100.8" r="5.6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="538.6" cy="100.8" r="5.6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="593" cy="90" r="11" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
-    <text x="593" y="93.85" font-size="11.55" fill="#21342b" font-weight="750" text-anchor="middle">+</text>
+    <circle cx="513.4" cy="100.8" r="5.6" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
+    <circle cx="538.6" cy="100.8" r="5.6" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
+    <circle cx="593" cy="90" r="11" fill="#ffb43c" stroke="#aa3f21" stroke-width="1" />
+    <text x="593" y="93.85" font-size="11.55" fill="#16143d" font-weight="750" text-anchor="middle">+</text>
     <path d="M644.0 104.2 658 93 672.0 104.2" fill="none" stroke="#3c6b7c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
     <circle cx="658" cy="93" r="10.92" fill="#85a9af" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="645.4" cy="102.8" r="5.6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="670.6" cy="102.8" r="5.6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="525" cy="134" r="15" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
-    <text x="525" y="139.25" font-size="15.75" fill="#21342b" font-weight="750" text-anchor="middle">−</text>
+    <circle cx="645.4" cy="102.8" r="5.6" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
+    <circle cx="670.6" cy="102.8" r="5.6" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
+    <circle cx="525" cy="134" r="15" fill="#8fe3c2" stroke="#2d2a74" stroke-width="1" />
+    <text x="525" y="139.25" font-size="15.75" fill="#16143d" font-weight="750" text-anchor="middle">−</text>
     <path d="M579.0 146.2 593 135 607.0 146.2" fill="none" stroke="#3c6b7c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
     <circle cx="593" cy="135" r="10.92" fill="#85a9af" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="580.4" cy="144.8" r="5.6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="605.6" cy="144.8" r="5.6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
+    <circle cx="580.4" cy="144.8" r="5.6" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
+    <circle cx="605.6" cy="144.8" r="5.6" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
     <path d="M644.0 143.2 658 132 672.0 143.2" fill="none" stroke="#3c6b7c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
     <circle cx="658" cy="132" r="10.92" fill="#85a9af" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="645.4" cy="141.8" r="5.6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="670.6" cy="141.8" r="5.6" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="22" cy="194" r="7" fill="#d09568" stroke="#aa3f21" stroke-width="1" />
-    <text x="35" y="200" font-size="15" fill="#21342b" font-weight="570" text-anchor="start">Copper atom</text>
+    <circle cx="645.4" cy="141.8" r="5.6" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
+    <circle cx="670.6" cy="141.8" r="5.6" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
+    <circle cx="22" cy="194" r="7" fill="#ffa41f" stroke="#aa3f21" stroke-width="1" />
+    <text x="35" y="200" font-size="15" fill="#16143d" font-weight="570" text-anchor="start">Copper atom</text>
     <path d="M159 200 169 192 179 200" fill="none" stroke="#3c6b7c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
     <circle cx="169" cy="192" r="7.8" fill="#85a9af" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="160" cy="199" r="4" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <circle cx="178" cy="199" r="4" fill="#fffdf7" stroke="#3c6b7c" stroke-width="1" />
-    <text x="185" y="200" font-size="15" fill="#21342b" font-weight="570" text-anchor="start">Water molecule</text>
-    <circle cx="340" cy="195" r="10" fill="#e7a274" stroke="#aa3f21" stroke-width="1" />
-    <text x="340" y="198.5" font-size="10.5" fill="#21342b" font-weight="750" text-anchor="middle">+</text>
-    <text x="360" y="200" font-size="16" fill="#21342b" font-weight="600" text-anchor="start">Sodium ion · Na⁺</text>
-    <circle cx="543" cy="195" r="13" fill="#c4d9cd" stroke="#345f50" stroke-width="1" />
-    <text x="543" y="199.55" font-size="13.65" fill="#21342b" font-weight="750" text-anchor="middle">−</text>
-    <text x="563" y="200" font-size="16" fill="#21342b" font-weight="600" text-anchor="start">Chloride ion · Cl⁻</text>
+    <circle cx="160" cy="199" r="4" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
+    <circle cx="178" cy="199" r="4" fill="#ffffff" stroke="#3c6b7c" stroke-width="1" />
+    <text x="185" y="200" font-size="15" fill="#16143d" font-weight="570" text-anchor="start">Water molecule</text>
+    <circle cx="340" cy="195" r="10" fill="#ffb43c" stroke="#aa3f21" stroke-width="1" />
+    <text x="340" y="198.5" font-size="10.5" fill="#16143d" font-weight="750" text-anchor="middle">+</text>
+    <text x="360" y="200" font-size="16" fill="#16143d" font-weight="600" text-anchor="start">Sodium ion · Na⁺</text>
+    <circle cx="543" cy="195" r="13" fill="#8fe3c2" stroke="#2d2a74" stroke-width="1" />
+    <text x="543" y="199.55" font-size="13.65" fill="#16143d" font-weight="750" text-anchor="middle">−</text>
+    <text x="563" y="200" font-size="16" fill="#16143d" font-weight="600" text-anchor="start">Chloride ion · Cl⁻</text>
   </g>
 </svg>

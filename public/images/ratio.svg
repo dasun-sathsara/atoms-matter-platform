@@ -1,30 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 162" role="img" aria-labelledby="title desc">
   <title id="title">Magnesium chloride: one magnesium ion to two chloride ions</title>
   <desc id="desc">One magnesium ion contributes plus two. Each of two chloride ions contributes minus one. The net charge is zero, giving a one-to-two ratio.</desc>
-  <rect width="720" height="162" fill="#f7f6f1"/>
-  <g font-family="system-ui, sans-serif" fill="#1e3932">
+  <rect width="720" height="162" fill="#f7f7ff"/>
+  <g font-family="system-ui, sans-serif" fill="#16143d">
     <text x="20" y="37" font-size="24" font-weight="675">Magnesium chloride</text>
-    <path d="M20 49H700" stroke="#b2c7bc"/>
+    <path d="M20 49H700" stroke="#a9ead0"/>
     <g data-ion="Mg²⁺" data-charge="2">
-    <rect x="20" y="62" width="118" height="45" fill="#e6eee8" stroke="#b2c7bc"/>
+    <rect x="20" y="62" width="118" height="45" fill="#eaecff" stroke="#a9ead0"/>
     <text x="79" y="92" text-anchor="middle" font-size="24" font-weight="670">Mg²⁺</text>
     </g>
     <g data-ion="Cl⁻" data-charge="-1">
-    <rect x="192" y="62" width="118" height="45" fill="#f7f6f1" stroke="#b2c7bc"/>
+    <rect x="192" y="62" width="118" height="45" fill="#f7f7ff" stroke="#a9ead0"/>
     <text x="251" y="92" text-anchor="middle" font-size="24" font-weight="670">Cl⁻</text>
     </g>
     <g data-ion="Cl⁻" data-charge="-1">
-    <rect x="324" y="62" width="118" height="45" fill="#f7f6f1" stroke="#b2c7bc"/>
+    <rect x="324" y="62" width="118" height="45" fill="#f7f7ff" stroke="#a9ead0"/>
     <text x="383" y="92" text-anchor="middle" font-size="24" font-weight="670">Cl⁻</text>
     </g>
-    <text x="164" y="93" text-anchor="middle" font-size="23" fill="#496359">+</text>
-    <path d="M20 114v5H138v-5M192 114v5H442v-5" fill="none" stroke="#245b50"/>
+    <text x="164" y="93" text-anchor="middle" font-size="23" fill="#454375">+</text>
+    <path d="M20 114v5H138v-5M192 114v5H442v-5" fill="none" stroke="#2d2a74"/>
     <text x="79" y="142" text-anchor="middle" font-size="16">1 magnesium ion</text>
     <text x="317" y="142" text-anchor="middle" font-size="16">2 chloride ions</text>
-    <rect x="468" y="62" width="232" height="88" fill="#e6eee8"/>
-    <text x="481" y="85" font-size="15" font-family="monospace" fill="#496359">NET CHARGE</text>
+    <rect x="468" y="62" width="232" height="88" fill="#eaecff"/>
+    <text x="481" y="85" font-size="15" font-family="monospace" fill="#454375">NET CHARGE</text>
     <text x="685" y="85" text-anchor="end" font-size="16" font-weight="650">+2 − 1 − 1 = 0</text>
-    <path d="M481 98H687" stroke="#b2c7bc"/>
+    <path d="M481 98H687" stroke="#a9ead0"/>
     <text x="481" y="128" font-size="22" font-weight="675">MgCl₂</text>
     <text x="685" y="128" text-anchor="end" font-size="18" font-weight="650">1 : 2</text>
   </g>

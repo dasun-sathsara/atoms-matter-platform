@@ -20,6 +20,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { LessonScene } from "@/components/art/lesson-scene";
 import {
   ForumThread,
   GlossaryPanel,
@@ -230,7 +231,12 @@ export function Workspace({
   const actionable = canFinish(lesson, entry, learner.assessments);
   return (
     <LessonContext.Provider value={{ lesson, current, open }}>
-      <main className="wrap lesson-layout" id="main-content" tabIndex={-1}>
+      <main
+        className="wrap lesson-layout"
+        id="main-content"
+        tabIndex={-1}
+        data-unit={lesson.week}
+      >
         <aside className="lesson-rail">
           <nav className="stage-stepper" aria-label="Lesson stages">
             {stages.map((stage, i) => (
@@ -296,6 +302,7 @@ export function Workspace({
           </div>
           <header className="lesson-header">
             <h1>{lesson.title}</h1>
+            <LessonScene lesson={lesson.lessonNumber} />
             <ul className="lesson-goals">
               {lesson.outcomes.map((outcome) => (
                 <li key={outcome.code}>{outcome.statement}</li>

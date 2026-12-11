@@ -1,53 +1,53 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 237" role="img" aria-labelledby="title desc">
   <title id="title">Sealed air at full and half volume</title>
   <desc id="desc">Two chambers have 8 markers of the same size at 20 °C. After pressing, the occupied chamber is half as wide.</desc>
-  <rect width="720" height="237" fill="#f7f6f1"/>
-  <g font-family="system-ui, sans-serif" fill="#1e3932">
+  <rect width="720" height="237" fill="#f7f7ff"/>
+  <g font-family="system-ui, sans-serif" fill="#16143d">
     <g data-volume="100" transform="translate(0 0)">
     <text x="23" y="32" font-size="22" font-weight="670">Before pressing</text>
-    <text x="334" y="32" text-anchor="end" font-size="16" font-family="monospace" fill="#245b50">100% VOLUME</text>
-    <path d="M23 46H337" stroke="#b2c7bc"/>
-    <text x="44" y="70" font-size="14" text-anchor="end" fill="#496359">Piston</text>
-    <text x="336" y="70" font-size="14" text-anchor="end" fill="#496359">Sealed tip</text>
-    <path d="M46 75h3v12M326 75v39" stroke="#496359" fill="none"/>
-    <rect data-chamber="air" x="49" y="88" width="260" height="82" fill="#e6eee8"/>
-    <path d="M49 88H309V116H326V142H309V170H49" stroke="#1e3932" stroke-width="2" fill="none"/>
-    <path d="M326 115v28" stroke="#245b50" stroke-width="4"/>
-    <path d="M49 88v82M48 129h-25m0-12v24" stroke="#1e3932" stroke-width="3" fill="none"/>
-    <circle data-particle="air" cx="209.76" cy="146.92" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="225.02" cy="100.04" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="263.34" cy="102.72" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="120.94" cy="101.30" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="251.93" cy="131.84" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="122.57" cy="115.15" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="151.99" cy="147.29" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="116.16" cy="137.93" r="4" fill="#245b50"/>
-    <path d="M49 181v5H309v-5" stroke="#245b50" fill="none"/>
-    <text x="179" y="205" font-size="14" font-weight="600" text-anchor="middle" fill="#245b50">Occupied chamber</text>
+    <text x="334" y="32" text-anchor="end" font-size="16" font-family="monospace" fill="#2d2a74">100% VOLUME</text>
+    <path d="M23 46H337" stroke="#a9ead0"/>
+    <text x="44" y="70" font-size="14" text-anchor="end" fill="#454375">Piston</text>
+    <text x="336" y="70" font-size="14" text-anchor="end" fill="#454375">Sealed tip</text>
+    <path d="M46 75h3v12M326 75v39" stroke="#454375" fill="none"/>
+    <rect data-chamber="air" x="49" y="88" width="260" height="82" fill="#eaecff"/>
+    <path d="M49 88H309V116H326V142H309V170H49" stroke="#16143d" stroke-width="2" fill="none"/>
+    <path d="M326 115v28" stroke="#2d2a74" stroke-width="4"/>
+    <path d="M49 88v82M48 129h-25m0-12v24" stroke="#16143d" stroke-width="3" fill="none"/>
+    <circle data-particle="air" cx="209.76" cy="146.92" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="225.02" cy="100.04" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="263.34" cy="102.72" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="120.94" cy="101.30" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="251.93" cy="131.84" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="122.57" cy="115.15" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="151.99" cy="147.29" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="116.16" cy="137.93" r="4" fill="#2d2a74"/>
+    <path d="M49 181v5H309v-5" stroke="#2d2a74" fill="none"/>
+    <text x="179" y="205" font-size="14" font-weight="600" text-anchor="middle" fill="#2d2a74">Occupied chamber</text>
     </g>
     <g data-volume="50" transform="translate(360 0)">
     <text x="23" y="32" font-size="22" font-weight="670">After pressing</text>
-    <text x="334" y="32" text-anchor="end" font-size="16" font-family="monospace" fill="#245b50">50% VOLUME</text>
-    <path d="M23 46H337" stroke="#b2c7bc"/>
-    <text x="174" y="70" font-size="14" text-anchor="end" fill="#496359">Piston</text>
-    <text x="336" y="70" font-size="14" text-anchor="end" fill="#496359">Sealed tip</text>
-    <path d="M176 75h3v12M326 75v39" stroke="#496359" fill="none"/>
-    <rect data-chamber="air" x="179" y="88" width="130" height="82" fill="#e6eee8"/>
-    <path d="M49 88H309V116H326V142H309V170H49" stroke="#1e3932" stroke-width="2" fill="none"/>
-    <path d="M326 115v28" stroke="#245b50" stroke-width="4"/>
-    <path d="M179 88v82M178 129h-25m0-12v24" stroke="#1e3932" stroke-width="3" fill="none"/>
-    <circle data-particle="air" cx="258.28" cy="152.36" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="229.99" cy="102.26" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="245.68" cy="147.59" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="222.73" cy="135.29" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="194.68" cy="122.87" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="215.29" cy="112.25" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="257.07" cy="115.26" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="232.07" cy="138.84" r="4" fill="#245b50"/>
-    <path d="M179 181v5H309v-5" stroke="#245b50" fill="none"/>
-    <text x="244" y="205" font-size="14" font-weight="600" text-anchor="middle" fill="#245b50">Occupied chamber</text>
+    <text x="334" y="32" text-anchor="end" font-size="16" font-family="monospace" fill="#2d2a74">50% VOLUME</text>
+    <path d="M23 46H337" stroke="#a9ead0"/>
+    <text x="174" y="70" font-size="14" text-anchor="end" fill="#454375">Piston</text>
+    <text x="336" y="70" font-size="14" text-anchor="end" fill="#454375">Sealed tip</text>
+    <path d="M176 75h3v12M326 75v39" stroke="#454375" fill="none"/>
+    <rect data-chamber="air" x="179" y="88" width="130" height="82" fill="#eaecff"/>
+    <path d="M49 88H309V116H326V142H309V170H49" stroke="#16143d" stroke-width="2" fill="none"/>
+    <path d="M326 115v28" stroke="#2d2a74" stroke-width="4"/>
+    <path d="M179 88v82M178 129h-25m0-12v24" stroke="#16143d" stroke-width="3" fill="none"/>
+    <circle data-particle="air" cx="258.28" cy="152.36" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="229.99" cy="102.26" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="245.68" cy="147.59" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="222.73" cy="135.29" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="194.68" cy="122.87" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="215.29" cy="112.25" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="257.07" cy="115.26" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="232.07" cy="138.84" r="4" fill="#2d2a74"/>
+    <path d="M179 181v5H309v-5" stroke="#2d2a74" fill="none"/>
+    <text x="244" y="205" font-size="14" font-weight="600" text-anchor="middle" fill="#2d2a74">Occupied chamber</text>
     </g>
-    <path d="M360 20v189" stroke="#b2c7bc"/>
-    <text x="360" y="225" text-anchor="middle" font-size="14" fill="#496359">20 °C in both readings · 8 equal-sized markers per chamber</text>
+    <path d="M360 20v189" stroke="#a9ead0"/>
+    <text x="360" y="225" text-anchor="middle" font-size="14" fill="#454375">20 °C in both readings · 8 equal-sized markers per chamber</text>
   </g>
 </svg>

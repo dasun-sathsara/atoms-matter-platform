@@ -97,10 +97,10 @@ export function CourseNav({ lessons }: { lessons: LessonNavEntry[] }) {
     return () => window.removeEventListener("hashchange", readWeek);
   }, [inCurriculum]);
   return (
-    <header className="course-sidebar">
-      <div className="course-nav">
+    <header className="bar">
+      <div className="bar-inner">
         <Brand href="/course" />
-        <nav className="course-links" aria-label="Course navigation">
+        <nav className="bar-links" aria-label="Course navigation">
           {links.map(([href, label, glyph]) => {
             const inLesson =
               href === "/course" && pathname.startsWith("/course/unit-");
@@ -118,8 +118,7 @@ export function CourseNav({ lessons }: { lessons: LessonNavEntry[] }) {
             );
           })}
         </nav>
-        <nav className="course-weeks" aria-label="Course weeks">
-          <p>Units</p>
+        <nav className="bar-units" aria-label="Course weeks">
           <ul>
             {units.map((unit) => {
               const entries = lessons.filter(
@@ -137,21 +136,19 @@ export function CourseNav({ lessons }: { lessons: LessonNavEntry[] }) {
               const active =
                 (inCurriculum && currentWeek === unit.slug) ||
                 pathname.startsWith(`/course/${unit.slug}/`);
+              const name = shortNames[unit.week - 1];
               return (
-                <li key={unit.slug}>
+                <li key={unit.slug} data-unit={unit.week}>
                   <WeekLink
                     href={`${inCurriculum ? "" : "/course"}#${unit.slug}`}
                     aria-current={active ? "location" : undefined}
+                    aria-label={`Week ${unit.week}: ${name}${completed ? ", completed" : ""}`}
+                    title={name}
                   >
-                    <span className="unit-number" aria-hidden="true">
-                      {unit.week}
-                    </span>
-                    <span>{shortNames[unit.week - 1]}</span>
-                    {completed && (
-                      <>
-                        <AppIcon glyph={IconCircleCheck} size="small" />
-                        <span className="sr-only">Unit completed</span>
-                      </>
+                    {completed ? (
+                      <AppIcon glyph={IconCircleCheck} size="small" />
+                    ) : (
+                      unit.week
                     )}
                   </WeekLink>
                 </li>

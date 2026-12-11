@@ -2,150 +2,97 @@ import { units } from "@content/course.meta";
 import IconArrowRight from "@tabler/icons-react/icons/IconArrowRight";
 import IconAtom from "@tabler/icons-react/icons/IconAtom";
 import Link from "next/link";
-import { ParticleLab, SaltExplorer } from "@/components/landing/labs";
+import { HeatScene } from "@/components/art/heat-scene";
+import { UnitEmblem } from "@/components/art/parts";
+import { SaltScene } from "@/components/art/salt-scene";
+import { SaltExplorer } from "@/components/landing/labs";
 import { FragmentFocus } from "@/components/shell/fragment-focus";
-import { Button } from "@/components/ui/button";
 import { Disclosure } from "@/components/ui/collapsible";
 import { AppIcon } from "@/components/ui/icon";
 import { lessonOverview } from "@/lib/content";
-import "./field-guide.css";
+import "./landing.css";
 
 export default function Home() {
   const lessons = lessonOverview();
   return (
-    <div className="field-guide">
+    <div className="home">
       <FragmentFocus anchors={["how-it-works", "particle-lab", "curriculum"]} />
-      <header className="field-header">
-        <div className="field-wrap field-header-inner">
-          <Link href="/" className="field-mark">
+      <div id="how-it-works" tabIndex={-1} className="home-hero">
+        <header className="home-wrap home-nav">
+          <Link href="/" className="home-mark">
             <AppIcon glyph={IconAtom} size="feature" />
             Atoms &amp; Matter
           </Link>
           <nav aria-label="Page sections">
-            <a href="#how-it-works">Salt explorer</a>
-            <a href="#particle-lab">Particle lab</a>
+            <a href="#particle-lab">Heating</a>
+            <a href="#salt-explorer">Salt up close</a>
             <a href="#curriculum">Curriculum</a>
           </nav>
-          <Link className="field-profile" href="/login">
+          <Link className="home-profile" href="/login">
             Choose profile
           </Link>
-        </div>
-      </header>
-      <main id="main-content" tabIndex={-1} className="field-wrap">
-        <section className="field-masthead" aria-labelledby="field-title">
-          <div className="field-lead">
-            <h1 id="field-title">
-              Atoms{" "}
-              <span>
-                <b>&amp;</b> Matter
-              </span>
-            </h1>
-            <p className="field-summary">
-              Heat water, build atoms, and explain why salt water conducts — an
-              interactive chemistry bridge for Sri Lankan O/L Science (Grades
-              9–10).
+        </header>
+        <main id="main-content" tabIndex={-1}>
+          <section className="home-wrap home-salt" aria-labelledby="home-title">
+            <SaltScene />
+          </section>
+        </main>
+      </div>
+
+      <section
+        id="particle-lab"
+        tabIndex={-1}
+        className="home-band home-heat"
+        aria-labelledby="heat-title"
+      >
+        <div className="home-wrap">
+          <div className="home-head">
+            <h2 id="heat-title">Turn up the heat</h2>
+            <p>
+              Drag the temperature. The particles keep their size. Only the way
+              they move changes.
             </p>
-            <div className="field-entry">
-              <Button asChild variant="primary">
-                <Link href="/course">
-                  Start learning <AppIcon glyph={IconArrowRight} inline />
-                </Link>
-              </Button>
-              <Button asChild variant="secondary">
-                <Link href="/login#examiner-preview">Examiner preview</Link>
-              </Button>
-            </div>
-            <ul className="field-facts" aria-label="Course length">
-              <li>
-                <strong>4</strong> units
-              </li>
-              <li>
-                <strong>8</strong> lessons
-              </li>
-              <li>
-                <strong>45</strong> min per lesson
-              </li>
-              <li>
-                <strong>NIE</strong> Grades 9–10
-              </li>
-            </ul>
           </div>
-          <figure
-            className="field-specimen"
-            aria-labelledby="field-specimen-title"
+          <HeatScene />
+          <Link
+            className="cta cta-ink"
+            href="/course/unit-1-matter/heating-cooling-particle-motion?stage=concrete"
           >
-            <div className="field-specimen-view">
-              <div className="field-specimen-note">
-                <span id="field-specimen-title">Solid sodium chloride</span>
-              </div>
-              {/* biome-ignore lint/performance/noImgElement: A local vector has its intrinsic dimensions and needs no raster optimisation. */}
-              <img
-                src="/images/salt-specimen.svg"
-                width={690}
-                height={568}
-                alt="In the cubic sodium chloride lattice, smaller sodium ions and larger chloride ions alternate in all three directions."
-                fetchPriority="high"
-              />
-            </div>
-            <figcaption>
-              <ul className="field-ion-key" aria-label="Ion key">
-                <li>
-                  <span data-ion="sodium" /> Sodium ion <b>Na⁺</b>
-                </li>
-                <li>
-                  <span data-ion="chloride" /> Chloride ion <b>Cl⁻</b>
-                </li>
-              </ul>
-              <a className="field-text-link" href="#how-it-works">
-                Test this salt in a circuit ↓
-              </a>
-            </figcaption>
-          </figure>
-        </section>
+            Start Lesson 1.1 <AppIcon glyph={IconArrowRight} inline />
+          </Link>
+        </div>
+      </section>
 
-        <section
-          id="how-it-works"
-          tabIndex={-1}
-          className="field-section field-salt"
-          aria-labelledby="field-salt-title"
-        >
+      <section
+        id="salt-explorer"
+        tabIndex={-1}
+        className="home-band home-explore"
+        aria-labelledby="field-salt-title"
+      >
+        <div className="home-wrap">
           <SaltExplorer />
-        </section>
+        </div>
+      </section>
 
-        <section
-          id="particle-lab"
-          tabIndex={-1}
-          className="field-section field-particle"
-          aria-labelledby="field-particle-title"
-        >
-          <header className="field-section-head">
-            <h2 id="field-particle-title">Heat and compress</h2>
-            <Link
-              className="field-text-link"
-              href="/course/unit-1-matter/heating-cooling-particle-motion?stage=concrete"
-            >
-              Read Lesson 1.1
-            </Link>
-          </header>
-          <ParticleLab />
-        </section>
-
-        <section
-          id="curriculum"
-          tabIndex={-1}
-          className="field-section field-curriculum"
-          aria-labelledby="field-curriculum-title"
-        >
-          <header className="field-section-head">
-            <h2 id="field-curriculum-title">Course curriculum</h2>
-            <Link className="field-text-link" href="/course">
-              Open course
-            </Link>
-          </header>
-          <ol className="field-unit-list">
+      <section
+        id="curriculum"
+        tabIndex={-1}
+        className="home-band home-course"
+        aria-labelledby="course-title"
+      >
+        <div className="home-wrap">
+          <div className="home-head">
+            <h2 id="course-title">Four weeks, four zoom levels</h2>
+            <p>
+              Eight lessons of 45 minutes, following the NIE syllabus for Grades
+              9 and 10.
+            </p>
+          </div>
+          <ol className="home-units">
             {units.map((unit) => (
               <li key={unit.slug}>
-                <p className="field-unit-week">Week {unit.week}</p>
+                <UnitEmblem week={unit.week} />
+                <p>Week {unit.week}</p>
                 <h3>
                   <Link href={`/course#${unit.slug}`}>{unit.title}</Link>
                 </h3>
@@ -157,8 +104,7 @@ export default function Home() {
                         <Link
                           href={`/course/${lesson.unitSlug}/${lesson.lessonSlug}`}
                         >
-                          <span>{lesson.title}</span>
-                          <AppIcon glyph={IconArrowRight} size="small" inline />
+                          {lesson.title}
                         </Link>
                       </li>
                     ))}
@@ -166,16 +112,17 @@ export default function Home() {
               </li>
             ))}
           </ol>
-          <Disclosure className="field-scope" label="NIE syllabus scope">
+          <Disclosure className="home-scope" label="NIE syllabus scope">
             <p>
               Excludes Grade 10 Unit 7 calculations, Unit 10 §§10.3–10.4,
               quantitative periodic trends, and oxide chemistry.
             </p>
           </Disclosure>
-        </section>
-      </main>
-      <footer className="field-footer">
-        <div className="field-wrap">
+        </div>
+      </section>
+
+      <footer className="home-footer">
+        <div className="home-wrap">
           <p>
             <strong>Atoms &amp; Matter</strong>
             <span>IS 4000 · Group 08 · University of Moratuwa</span>

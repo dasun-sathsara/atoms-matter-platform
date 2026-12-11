@@ -1,0 +1,472 @@
+/* The illustrated theme: saturated unit colours, deep ink, rounded panels.
+   Loaded after the base sheets. */
+:root {
+  --ink: #16143d;
+  --bg-canvas: #f4f4ff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #ebecff;
+  --border-default: #dcdef6;
+  --border-strong: #b4b8e4;
+  --ink-primary: #16143d;
+  --ink-secondary: #4c4e75;
+  --accent-primary: #3340c9;
+  --accent-primary-hover: #252f9e;
+  --accent-tint: #e7e9ff;
+  --rail-fill: #1e1c5c;
+  --focus: #3340c9;
+  --model-paper: #eef0ff;
+  --display:
+    var(--font-bricolage), "Noto Sans Sinhala", "Noto Sans Tamil", system-ui,
+    sans-serif;
+  --round: 10px;
+}
+[data-unit="1"] {
+  --unit: #2b46d8;
+  --unit-soft: #e6eaff;
+}
+[data-unit="2"] {
+  --unit: #0a7556;
+  --unit-soft: #dcf6ec;
+}
+[data-unit="3"] {
+  --unit: #6a25bd;
+  --unit-soft: #f0e4ff;
+}
+[data-unit="4"] {
+  --unit: #bd2b45;
+  --unit-soft: #ffe5e9;
+}
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+h3,
+h4 {
+  font-weight: 700;
+}
+strong,
+b,
+th,
+dt {
+  font-weight: 650;
+}
+::selection {
+  background: #ffc933;
+  color: var(--ink);
+}
+.button {
+  font-weight: 650;
+}
+.button.secondary,
+.icon-button {
+  background: #fff;
+}
+
+/* Page heads on the hub and course tools */
+.app-page .page-head {
+  padding: 22px 28px;
+  border: 0;
+  border-radius: 20px;
+  background: radial-gradient(
+    120% 140% at 85% 10%,
+    #5a9bff 0%,
+    #3355e2 45%,
+    #272a9e 100%
+  );
+  color: #fff;
+}
+.app-page .page-head :is(h1, p) {
+  color: #fff;
+}
+
+/* Hub */
+.app-page .course-overview {
+  margin-block: 20px;
+  padding: 24px 28px;
+  border: 0;
+  border-radius: 20px;
+  background: #ffc933;
+  color: var(--ink);
+}
+.app-page .course-overview :is(h2, p, .resume-time, .app-icon) {
+  color: var(--ink);
+}
+.app-page .course-overview .button.primary {
+  background: var(--ink);
+  color: #fff;
+}
+.app-page .course-overview .button.primary .app-icon {
+  color: #fff;
+}
+.app-page .course-overview .stats,
+.app-page .course-overview .stats > div {
+  border-color: #16143d33;
+}
+.app-page .unit-list {
+  display: grid;
+  gap: 20px;
+}
+.app-page .unit-card {
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+}
+.app-page .unit-card > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin: 0;
+  padding: 22px 24px;
+  background: var(--unit);
+  color: #fff;
+}
+.unit-card > header .emblem {
+  flex: none;
+  width: 84px;
+  height: 84px;
+}
+.unit-card > header .unit-heading {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.app-page .unit-card > header :is(h2, p, strong, span) {
+  color: #fff;
+}
+.app-page .unit-card > header h2 {
+  font-size: 1.25rem;
+}
+.app-page .unit-card .week-pill {
+  background: #ffc933;
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 2px 10px;
+  font-weight: 700;
+}
+.unit-card > header .ui-progress {
+  background: #ffffff40;
+}
+.unit-card > header [data-slot="progress-indicator"] {
+  background: #ffc933;
+}
+.app-page .unit-card .lesson-row {
+  margin: 0;
+  padding-inline: 24px;
+}
+.app-page .unit-card .lesson-row:hover {
+  background: var(--unit-soft);
+}
+.app-page .unit-card .lesson-row-action {
+  color: var(--unit);
+}
+
+/* Course tool panels */
+
+.app-page .terms-grid {
+  gap: 16px;
+}
+.app-page :is(.surface, .journal-guide),
+.app-page .examiner-tour,
+.app-page .post-list article,
+.rubric-grid article {
+  border-radius: 16px;
+}
+.app-page .examiner-tour {
+  margin-top: 20px;
+  padding: 24px;
+  border: 0;
+  background: #dcf6ec;
+}
+
+/* Lesson */
+.lesson-layout .lesson-header {
+  padding: 28px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--unit);
+  color: #fff;
+}
+.lesson-layout .lesson-header :is(h1, li, p, .disclosure-trigger) {
+  color: #fff;
+}
+.lesson-layout .lesson-header h1 {
+  font-size: clamp(1.85rem, 2.9vw, 2.5rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.lesson-layout .lesson-header :focus-visible {
+  outline-color: #ffc933;
+}
+.lesson-layout .stage-title h2 {
+  color: var(--unit);
+}
+.lesson-layout .lesson-stream .button.primary {
+  background: var(--unit);
+}
+.lesson-layout .stage-stepper button {
+  border-radius: 10px;
+}
+.lesson-layout .stage-stepper button[aria-current="step"] {
+  border-color: transparent;
+  background: var(--unit);
+  color: #fff;
+}
+.lesson-layout .stage-stepper button[aria-current="step"] :is(span, small) {
+  color: #fff;
+}
+.lesson-layout .stage-stepper button[aria-current="step"] .step-number {
+  border-color: transparent;
+  background: #ffc933;
+  color: var(--ink);
+}
+.lesson-layout .lesson-narration {
+  max-width: none;
+  border: 0;
+  border-radius: 16px;
+  background: var(--unit-soft);
+}
+.lesson-layout
+  :is(.course-lab, .static-model, .enjoyment, .evidence-panel, .question) {
+  border-radius: 16px;
+}
+
+/* Lesson opening picture */
+.lesson-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: 18px 6px;
+}
+.scene-box {
+  fill: #ffffff1c;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+.scene-ring {
+  fill: none;
+  stroke: #ffffffb0;
+  stroke-width: 2.5;
+}
+.scene-caption {
+  fill: #fff;
+  font: 700 19px var(--body);
+}
+.scene-formula {
+  fill: #fff;
+  font: 800 32px var(--display);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .a-shake {
+    animation: shake 0.22s linear infinite;
+  }
+  .a-drift {
+    animation: drift 3.2s ease-in-out infinite alternate;
+  }
+  .a-roam {
+    animation: roam 4s ease-in-out infinite alternate;
+  }
+  .a-orbit {
+    animation: orbit 9s linear infinite;
+  }
+  .a-orbit-slow {
+    animation: orbit 16s linear infinite reverse;
+  }
+  .a-fall {
+    animation: fall 2.5s ease-in infinite;
+  }
+  .a-pop {
+    animation: pop 4.8s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .a-join-left {
+    animation: join-left 4s ease-in-out infinite alternate;
+  }
+  .a-join-right {
+    animation: join-right 4s ease-in-out infinite alternate;
+  }
+  .a-transfer {
+    animation: transfer 3.6s ease-in-out infinite alternate;
+  }
+  .a-to-positive {
+    animation: to-positive 3.6s ease-in-out infinite alternate;
+  }
+  .a-to-negative {
+    animation: to-negative 3.6s ease-in-out infinite alternate;
+  }
+  .salt-jiggle {
+    animation: drift 2.6s ease-in-out infinite alternate;
+    animation-play-state: paused;
+  }
+  [data-wet] .salt-jiggle {
+    animation-play-state: running;
+  }
+  [data-wet] .salt-current {
+    animation: current 1s linear infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .salt-water,
+  .salt-ion,
+  .salt-halo,
+  .salt-current {
+    transition: none;
+  }
+}
+@keyframes shake {
+  25% {
+    transform: translate(1.6px, -1px);
+  }
+  75% {
+    transform: translate(-1.6px, 1px);
+  }
+}
+@keyframes drift {
+  from {
+    transform: translate(-7px, -4px);
+  }
+  to {
+    transform: translate(8px, 5px);
+  }
+}
+@keyframes roam {
+  from {
+    transform: translate(-26px, -18px);
+  }
+  to {
+    transform: translate(28px, 22px);
+  }
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes fall {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(112px);
+    opacity: 0.4;
+  }
+}
+@keyframes pop {
+  0%,
+  12%,
+  100% {
+    transform: scale(1);
+  }
+  6% {
+    transform: scale(1.16);
+  }
+}
+@keyframes join-left {
+  0%,
+  15% {
+    transform: translateX(-90px);
+  }
+  70%,
+  100% {
+    transform: translateX(8px);
+  }
+}
+@keyframes join-right {
+  0%,
+  15% {
+    transform: translateX(90px);
+  }
+  70%,
+  100% {
+    transform: translateX(-8px);
+  }
+}
+@keyframes transfer {
+  0%,
+  20% {
+    transform: translateX(0);
+  }
+  80%,
+  100% {
+    transform: translateX(104px);
+  }
+}
+@keyframes to-positive {
+  to {
+    transform: translateX(-30px);
+  }
+}
+@keyframes to-negative {
+  to {
+    transform: translateX(24px);
+  }
+}
+@keyframes current {
+  to {
+    stroke-dashoffset: -57;
+  }
+}
+
+/* Sign in */
+.auth-aside {
+  background: radial-gradient(
+    110% 80% at 70% 30%,
+    #5a9bff 0%,
+    #3355e2 46%,
+    #272a9e 100%
+  );
+  color: #fff;
+}
+.auth-aside .brand,
+.auth-aside .brand small {
+  color: #fff;
+}
+.auth-aside .brand-icon {
+  background: #ffc933;
+  color: var(--ink);
+}
+.auth-aside .auth-art {
+  display: grid;
+  gap: 24px;
+  background: none;
+}
+.auth-art p {
+  font: 800 clamp(1.3rem, 1.8vw, 1.6rem) / 1.15 var(--display);
+  text-wrap: balance;
+}
+.auth-art > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 340px;
+}
+.auth-art .emblem {
+  width: 100%;
+  height: auto;
+}
+
+.field-salt-controls {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+}
+.field-salt-controls button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+}
+.field-salt-controls button:is([aria-pressed="true"], [data-state="on"]) {
+  background: var(--ink);
+  color: #fff;
+}
+.auth-card h1 {
+  margin-bottom: 20px;
+}

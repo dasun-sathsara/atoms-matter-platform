@@ -171,8 +171,12 @@ export function TermCard({ term }: { term: Term }) {
   const owner = useCourse((state) => state.profile.id);
   const remove = useCourse((state) => state.removeContribution);
   return (
-    <article className="term-card">
-      <div className="section-head">
+    <article className="element-card" data-unit={term.unit}>
+      <div className="element-head">
+        <span className="element-symbol" aria-hidden="true">
+          {term.title.charAt(0).toUpperCase() +
+            term.title.charAt(1).toLowerCase()}
+        </span>
         <h3>{term.title}</h3>
         <SayTerm term={term} />
       </div>

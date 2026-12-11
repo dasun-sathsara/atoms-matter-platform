@@ -1,18 +1,16 @@
+import { Bricolage_Grotesque } from "next/font/google";
 import localFont from "next/font/local";
+
+export const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
 
 export const geistSans = localFont({
   src: "../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
   variable: "--font-geist-sans",
-  weight: "100 500",
-  display: "swap",
-  preload: false,
-  adjustFontFallback: false,
-});
-
-export const geistSerif = localFont({
-  src: "../../node_modules/geist/dist/fonts/geist-serif/GeistSerifVF.woff2",
-  variable: "--font-geist-serif",
-  weight: "100 900",
+  weight: "100 800",
   display: "swap",
   preload: false,
   adjustFontFallback: false,

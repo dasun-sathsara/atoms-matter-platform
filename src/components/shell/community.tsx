@@ -10,12 +10,13 @@ import {
 import IconBook2 from "@tabler/icons-react/icons/IconBook2";
 import IconChevronRight from "@tabler/icons-react/icons/IconChevronRight";
 import IconMessageCirclePlus from "@tabler/icons-react/icons/IconMessageCirclePlus";
-import IconNotebook from "@tabler/icons-react/icons/IconNotebook";
 import IconPlus from "@tabler/icons-react/icons/IconPlus";
 import IconSearch from "@tabler/icons-react/icons/IconSearch";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { z } from "zod";
+import { Beaker, Flask, ForumArt } from "@/components/art/page-art";
+import { UnitEmblem } from "@/components/art/parts";
 import { TermCard } from "@/components/lesson/glossary";
 import { useFragmentTarget } from "@/components/shell/fragment-target";
 import "./course-tools.css";
@@ -39,15 +40,22 @@ import {
 
 export function PageHeading({
   title,
+  tone,
+  art,
   children,
 }: {
   title: string;
-  children?: React.ReactNode;
+  tone: "glossary" | "forums" | "journal" | "progress";
+  art?: React.ReactNode;
+  children: React.ReactNode;
 }) {
   return (
-    <div className="page-head">
-      <h1>{title}</h1>
-      {children && <p>{children}</p>}
+    <div className="page-head" data-tone={tone}>
+      <div>
+        <h1>{title}</h1>
+        <p>{children}</p>
+      </div>
+      {art}
     </div>
   );
 }
@@ -118,13 +126,20 @@ export function GlossaryPanel({
             placeholder="Search chemistry terms"
           />
         </Label>
-        <SelectField
-          label="Filter by unit"
-          hideLabel
-          value={String(unit)}
-          onValueChange={(value) => setUnit(Number(value))}
-          options={filterOptions}
-        />
+        <fieldset className="unit-chips">
+          <legend className="sr-only">Filter by unit</legend>
+          {filterOptions.map((option) => (
+            <button
+              type="button"
+              key={option.value}
+              data-unit={option.value}
+              aria-pressed={unit === Number(option.value)}
+              onClick={() => setUnit(Number(option.value))}
+            >
+              {option.label}
+            </button>
+          ))}
+        </fieldset>
         {!compact && (
           <Button
             variant="primary"
@@ -244,10 +259,12 @@ export function ForumThread({ threadId }: { threadId: string }) {
   const draftId = useRef<string | null>(null);
   if (!thread) return <p>No discussion is scheduled for this lesson.</p>;
   return (
-    <section className="thread">
-      <p className="week-label">Lesson {thread.lesson}</p>
-      <h2>{thread.title}</h2>
-      <p>{thread.question}</p>
+    <section className="talk" data-unit={thread.lesson.charAt(0)}>
+      <div className="talk-question">
+        <p>Lesson {thread.lesson}</p>
+        <h2>{thread.title}</h2>
+        <p>{thread.question}</p>
+      </div>
       <div className="post-list">
         {thread.posts.map(([author, text]) => (
           <article key={author}>
@@ -343,7 +360,9 @@ export function ForumsPage() {
   const [thread, setThread] = useState(threads[0].id);
   return (
     <main id="main-content" tabIndex={-1} className="wrap app-page">
-      <PageHeading title="Discussion forums" />
+      <PageHeading title="Discussion forums" tone="forums" art={<ForumArt />}>
+        One question per lesson. Explain your idea, then ask one back.
+      </PageHeading>
       <Tabs
         className="forum-layout"
         value={thread}
@@ -355,6 +374,13 @@ export function ForumsPage() {
           <TabsList className="desktop-thread-list" aria-label="Lesson threads">
             {threads.map((item) => (
               <TabsTrigger key={item.id} value={item.id}>
+                <span
+                  className="thread-badge"
+                  data-unit={item.lesson.charAt(0)}
+                  aria-hidden="true"
+                >
+                  {item.lesson}
+                </span>
                 <span>
                   <small>Lesson {item.lesson}</small>
                   {item.title}
@@ -389,11 +415,13 @@ export function JournalEditor({
   const status = useCourse((state) => state.status[journalKey(profile, week)]);
   const entry = journal[week];
   return (
-    <section className="journal-editor">
-      <div className="section-head">
-        <h3>
-          <AppIcon glyph={IconNotebook} /> Week {week} reflection
-        </h3>
+    <section className="notebook" data-unit={week}>
+      <div className="notebook-head">
+        <UnitEmblem week={week} />
+        <div>
+          <h3>Week {week} reflection</h3>
+          <p>{units[week - 1]?.topics.join(" · ")}</p>
+        </div>
       </div>
       {prompt && <p>{prompt}</p>}
       {showPrompts && (
@@ -464,25 +492,25 @@ export function ProgressPage({
   ).filter((key) => key.startsWith("motion-check-")).length;
   return (
     <main id="main-content" tabIndex={-1} className="wrap app-page">
-      <PageHeading title="Mastery and progress" />
-      <section className="mastery-overview">
-        <div className="section-head">
+      <PageHeading title="Mastery and progress" tone="progress">
+        Five checkpoints, worth 20% each. The flask fills as you submit them.
+      </PageHeading>
+      <section className="mastery-hero">
+        <Flask level={total ?? 0} />
+        <div>
           <h2>Submitted mastery</h2>
-          <strong
-            className="status-pill"
-            data-state={total === null ? "empty" : "scored"}
-          >
+          <strong className="mastery-score">
             {total === null ? "Unassessed" : `${total}%`}
           </strong>
+          {total !== null && (
+            <Progress max={100} value={total} aria-label="Submitted mastery" />
+          )}
+          <p>{evidence.length} of 5 checkpoints submitted · 20% each</p>
         </div>
-        {total !== null && (
-          <Progress max={100} value={total} aria-label="Submitted mastery" />
-        )}
-        <p>{evidence.length} of 5 checkpoints submitted · 20% each</p>
       </section>
-      <div className="progress-grid">
-        <section className="surface">
-          <h2>Checkpoints</h2>
+      <section aria-labelledby="checkpoints-heading">
+        <h2 id="checkpoints-heading">Checkpoints</h2>
+        <ol className="checkpoint-trail">
           {["unit-1", "unit-2", "unit-3", "unit-4", "kcl-capstone"].map(
             (id, index) => {
               const attempt = learner.assessments[id];
@@ -496,20 +524,20 @@ export function ProgressPage({
                     ? "provisional"
                     : "empty";
               return (
-                <div className="score-row" key={id}>
-                  <span>
-                    {url ? (
-                      <Link className="checkpoint-link" href={url}>
-                        {label}{" "}
-                        <AppIcon glyph={IconChevronRight} size="small" inline />
-                      </Link>
-                    ) : (
-                      label
-                    )}
-                    {attempt?.selfAssessment && (
-                      <small>SOLO: {attempt.selfAssessment}</small>
-                    )}
-                  </span>
+                <li
+                  key={id}
+                  data-unit={Math.min(index + 1, 4)}
+                  data-state={state}
+                >
+                  <UnitEmblem week={Math.min(index + 1, 4)} />
+                  {url ? (
+                    <Link className="checkpoint-link" href={url}>
+                      {label}{" "}
+                      <AppIcon glyph={IconChevronRight} size="small" inline />
+                    </Link>
+                  ) : (
+                    <span>{label}</span>
+                  )}
                   <strong className="status-pill" data-state={state}>
                     {attempt?.status === "submitted"
                       ? `Submitted · ${attempt.score}%`
@@ -519,34 +547,38 @@ export function ProgressPage({
                           ? "Unassessed"
                           : "Unavailable"}
                   </strong>
-                </div>
+                  {attempt?.selfAssessment && (
+                    <small>SOLO: {attempt.selfAssessment}</small>
+                  )}
+                </li>
               );
             },
           )}
-        </section>
-        <section className="surface">
-          <h2>Course learning outcomes</h2>
-          {course.outcomes.map(([id, statement]) => {
+        </ol>
+      </section>
+      <section aria-labelledby="outcomes-heading">
+        <h2 id="outcomes-heading">Course learning outcomes</h2>
+        <ul className="outcome-grid">
+          {course.outcomes.map(([id, statement, week]) => {
             const results = evidence.flatMap((attempt) =>
               attempt.evidence[id] === undefined ? [] : [attempt.evidence[id]],
             );
             return (
-              <div className="score-row" key={id}>
-                <span>
-                  <strong>{id}</strong> · {statement}
-                  <small>
-                    {results.length
-                      ? `Submitted evidence: ${results.map((result) => `${result}%`).join(", ")}`
-                      : id === "CLO1" && references
-                        ? `Formative practice · ${references} of 4 items attempted`
-                        : "Unassessed"}
-                  </small>
-                </span>
-              </div>
+              <li key={id} data-unit={week}>
+                <strong>{id}</strong>
+                <p>{statement}</p>
+                <small>
+                  {results.length
+                    ? `Submitted evidence: ${results.map((result) => `${result}%`).join(", ")}`
+                    : id === "CLO1" && references
+                      ? `Formative practice · ${references} of 4 items attempted`
+                      : "Unassessed"}
+                </small>
+              </li>
             );
           })}
-        </section>
-      </div>
+        </ul>
+      </section>
       <section
         className="surface rubric"
         id="rubric"
@@ -559,6 +591,7 @@ export function ProgressPage({
         <div className="rubric-grid">
           {soloLevels.map((level, i) => (
             <article key={level}>
+              <Beaker step={i + 1} />
               <h3>{level}</h3>
               <p>{rubricDescriptions[i]}</p>
             </article>

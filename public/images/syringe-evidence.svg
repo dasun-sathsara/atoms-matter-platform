@@ -1,109 +1,109 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 237" role="img" aria-labelledby="title desc">
   <title id="title">Sealed air at full and half volume</title>
   <desc id="desc">Two chambers have 36 markers of the same size at 20 °C. After pressing, the occupied chamber is half as wide.</desc>
-  <rect width="720" height="237" fill="#f7f6f1"/>
-  <g font-family="system-ui, sans-serif" fill="#1e3932">
+  <rect width="720" height="237" fill="#f7f7ff"/>
+  <g font-family="system-ui, sans-serif" fill="#16143d">
     <g data-volume="100" transform="translate(0 0)">
     <text x="23" y="32" font-size="22" font-weight="670">Before pressing</text>
-    <text x="334" y="32" text-anchor="end" font-size="16" font-family="monospace" fill="#245b50">100% VOLUME</text>
-    <path d="M23 46H337" stroke="#b2c7bc"/>
-    <text x="44" y="70" font-size="14" text-anchor="end" fill="#496359">Piston</text>
-    <text x="336" y="70" font-size="14" text-anchor="end" fill="#496359">Sealed tip</text>
-    <path d="M46 75h3v12M326 75v39" stroke="#496359" fill="none"/>
-    <rect data-chamber="air" x="49" y="88" width="260" height="82" fill="#e6eee8"/>
-    <path d="M49 88H309V116H326V142H309V170H49" stroke="#1e3932" stroke-width="2" fill="none"/>
-    <path d="M326 115v28" stroke="#245b50" stroke-width="4"/>
-    <path d="M49 88v82M48 129h-25m0-12v24" stroke="#1e3932" stroke-width="3" fill="none"/>
-    <circle data-particle="air" cx="209.76" cy="146.92" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="225.02" cy="100.04" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="263.34" cy="102.72" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="120.94" cy="101.30" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="251.93" cy="131.84" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="122.57" cy="115.15" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="151.99" cy="147.29" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="116.16" cy="137.93" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="216.63" cy="123.39" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="259.25" cy="125.16" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="218.95" cy="135.12" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="170.95" cy="102.17" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="228.49" cy="134.47" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="201.94" cy="99.10" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="143.44" cy="112.61" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="285.86" cy="139.75" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="274.03" cy="133.31" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="181.28" cy="123.05" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="135.23" cy="142.22" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="110.33" cy="122.61" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="166.82" cy="114.91" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="261.67" cy="146.51" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="103.85" cy="142.43" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="250.16" cy="106.27" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="129.71" cy="125.59" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="296.80" cy="133.28" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="228.84" cy="110.70" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="184.25" cy="110.29" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="218.26" cy="157.30" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="195.11" cy="133.86" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="297.03" cy="105.15" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="275.18" cy="120.24" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="143.84" cy="101.44" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="182.90" cy="152.95" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="66.12" cy="119.21" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="92.88" cy="114.27" r="4" fill="#245b50"/>
-    <path d="M49 181v5H309v-5" stroke="#245b50" fill="none"/>
-    <text x="179" y="205" font-size="14" font-weight="600" text-anchor="middle" fill="#245b50">Occupied chamber</text>
+    <text x="334" y="32" text-anchor="end" font-size="16" font-family="monospace" fill="#2d2a74">100% VOLUME</text>
+    <path d="M23 46H337" stroke="#a9ead0"/>
+    <text x="44" y="70" font-size="14" text-anchor="end" fill="#454375">Piston</text>
+    <text x="336" y="70" font-size="14" text-anchor="end" fill="#454375">Sealed tip</text>
+    <path d="M46 75h3v12M326 75v39" stroke="#454375" fill="none"/>
+    <rect data-chamber="air" x="49" y="88" width="260" height="82" fill="#eaecff"/>
+    <path d="M49 88H309V116H326V142H309V170H49" stroke="#16143d" stroke-width="2" fill="none"/>
+    <path d="M326 115v28" stroke="#2d2a74" stroke-width="4"/>
+    <path d="M49 88v82M48 129h-25m0-12v24" stroke="#16143d" stroke-width="3" fill="none"/>
+    <circle data-particle="air" cx="209.76" cy="146.92" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="225.02" cy="100.04" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="263.34" cy="102.72" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="120.94" cy="101.30" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="251.93" cy="131.84" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="122.57" cy="115.15" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="151.99" cy="147.29" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="116.16" cy="137.93" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="216.63" cy="123.39" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="259.25" cy="125.16" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="218.95" cy="135.12" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="170.95" cy="102.17" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="228.49" cy="134.47" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="201.94" cy="99.10" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="143.44" cy="112.61" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="285.86" cy="139.75" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="274.03" cy="133.31" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="181.28" cy="123.05" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="135.23" cy="142.22" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="110.33" cy="122.61" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="166.82" cy="114.91" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="261.67" cy="146.51" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="103.85" cy="142.43" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="250.16" cy="106.27" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="129.71" cy="125.59" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="296.80" cy="133.28" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="228.84" cy="110.70" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="184.25" cy="110.29" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="218.26" cy="157.30" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="195.11" cy="133.86" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="297.03" cy="105.15" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="275.18" cy="120.24" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="143.84" cy="101.44" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="182.90" cy="152.95" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="66.12" cy="119.21" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="92.88" cy="114.27" r="4" fill="#2d2a74"/>
+    <path d="M49 181v5H309v-5" stroke="#2d2a74" fill="none"/>
+    <text x="179" y="205" font-size="14" font-weight="600" text-anchor="middle" fill="#2d2a74">Occupied chamber</text>
     </g>
     <g data-volume="50" transform="translate(360 0)">
     <text x="23" y="32" font-size="22" font-weight="670">After pressing</text>
-    <text x="334" y="32" text-anchor="end" font-size="16" font-family="monospace" fill="#245b50">50% VOLUME</text>
-    <path d="M23 46H337" stroke="#b2c7bc"/>
-    <text x="174" y="70" font-size="14" text-anchor="end" fill="#496359">Piston</text>
-    <text x="336" y="70" font-size="14" text-anchor="end" fill="#496359">Sealed tip</text>
-    <path d="M176 75h3v12M326 75v39" stroke="#496359" fill="none"/>
-    <rect data-chamber="air" x="179" y="88" width="130" height="82" fill="#e6eee8"/>
-    <path d="M49 88H309V116H326V142H309V170H49" stroke="#1e3932" stroke-width="2" fill="none"/>
-    <path d="M326 115v28" stroke="#245b50" stroke-width="4"/>
-    <path d="M179 88v82M178 129h-25m0-12v24" stroke="#1e3932" stroke-width="3" fill="none"/>
-    <circle data-particle="air" cx="258.28" cy="152.36" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="229.99" cy="102.26" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="245.68" cy="147.59" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="222.73" cy="135.29" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="194.68" cy="122.87" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="215.29" cy="112.25" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="257.07" cy="115.26" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="232.07" cy="138.84" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="294.86" cy="116.59" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="246.54" cy="158.93" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="253.42" cy="128.68" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="222.03" cy="120.49" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="280.16" cy="140.74" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="223.43" cy="148.99" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="271.92" cy="122.63" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="193.78" cy="135.60" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="274.89" cy="156.01" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="194.10" cy="146.90" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="203.62" cy="107.76" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="255.41" cy="104.30" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="282.89" cy="102.23" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="212.33" cy="102.00" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="243.64" cy="136.90" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="260.91" cy="136.31" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="246.36" cy="109.87" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="292.63" cy="104.35" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="286.30" cy="155.93" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="188.21" cy="103.47" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="234.47" cy="149.92" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="208.55" cy="126.67" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="208.91" cy="143.14" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="297.21" cy="142.67" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="277.18" cy="130.88" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="238.34" cy="122.41" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="284.41" cy="120.68" r="4" fill="#245b50"/>
-    <circle data-particle="air" cx="293.54" cy="128.42" r="4" fill="#245b50"/>
-    <path d="M179 181v5H309v-5" stroke="#245b50" fill="none"/>
-    <text x="244" y="205" font-size="14" font-weight="600" text-anchor="middle" fill="#245b50">Occupied chamber</text>
+    <text x="334" y="32" text-anchor="end" font-size="16" font-family="monospace" fill="#2d2a74">50% VOLUME</text>
+    <path d="M23 46H337" stroke="#a9ead0"/>
+    <text x="174" y="70" font-size="14" text-anchor="end" fill="#454375">Piston</text>
+    <text x="336" y="70" font-size="14" text-anchor="end" fill="#454375">Sealed tip</text>
+    <path d="M176 75h3v12M326 75v39" stroke="#454375" fill="none"/>
+    <rect data-chamber="air" x="179" y="88" width="130" height="82" fill="#eaecff"/>
+    <path d="M49 88H309V116H326V142H309V170H49" stroke="#16143d" stroke-width="2" fill="none"/>
+    <path d="M326 115v28" stroke="#2d2a74" stroke-width="4"/>
+    <path d="M179 88v82M178 129h-25m0-12v24" stroke="#16143d" stroke-width="3" fill="none"/>
+    <circle data-particle="air" cx="258.28" cy="152.36" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="229.99" cy="102.26" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="245.68" cy="147.59" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="222.73" cy="135.29" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="194.68" cy="122.87" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="215.29" cy="112.25" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="257.07" cy="115.26" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="232.07" cy="138.84" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="294.86" cy="116.59" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="246.54" cy="158.93" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="253.42" cy="128.68" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="222.03" cy="120.49" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="280.16" cy="140.74" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="223.43" cy="148.99" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="271.92" cy="122.63" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="193.78" cy="135.60" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="274.89" cy="156.01" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="194.10" cy="146.90" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="203.62" cy="107.76" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="255.41" cy="104.30" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="282.89" cy="102.23" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="212.33" cy="102.00" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="243.64" cy="136.90" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="260.91" cy="136.31" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="246.36" cy="109.87" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="292.63" cy="104.35" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="286.30" cy="155.93" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="188.21" cy="103.47" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="234.47" cy="149.92" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="208.55" cy="126.67" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="208.91" cy="143.14" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="297.21" cy="142.67" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="277.18" cy="130.88" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="238.34" cy="122.41" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="284.41" cy="120.68" r="4" fill="#2d2a74"/>
+    <circle data-particle="air" cx="293.54" cy="128.42" r="4" fill="#2d2a74"/>
+    <path d="M179 181v5H309v-5" stroke="#2d2a74" fill="none"/>
+    <text x="244" y="205" font-size="14" font-weight="600" text-anchor="middle" fill="#2d2a74">Occupied chamber</text>
     </g>
-    <path d="M360 20v189" stroke="#b2c7bc"/>
-    <text x="360" y="225" text-anchor="middle" font-size="14" fill="#496359">20 °C in both readings · 36 equal-sized markers per chamber</text>
+    <path d="M360 20v189" stroke="#a9ead0"/>
+    <text x="360" y="225" text-anchor="middle" font-size="14" fill="#454375">20 °C in both readings · 36 equal-sized markers per chamber</text>
   </g>
 </svg>

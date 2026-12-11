@@ -37,7 +37,7 @@ export default function ShellDiagram({
                 cx={150 + radius * Math.cos(angle)}
                 cy={135 + radius * Math.sin(angle)}
                 r="5"
-                fill="#0e6b6b"
+                fill="#3340c9"
                 stroke="white"
                 strokeWidth="1.2"
               />
@@ -52,7 +52,7 @@ export default function ShellDiagram({
         textAnchor="middle"
         fontSize="19"
         fontWeight="700"
-        fill="#172724"
+        fill="#16143d"
       >
         {symbol}
       </text>

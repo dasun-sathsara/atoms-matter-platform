@@ -168,7 +168,7 @@ export function CompletionBadge() {
         onClick={() =>
           downloadLocal(
             "atoms-and-matter-completion.svg",
-            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 265"><title>Atoms and Matter course summary</title><rect width="600" height="265" rx="18" fill="#faf9f5"/><rect x="18" y="18" width="564" height="229" rx="12" fill="none" stroke="#0e6b6b" stroke-width="2"/><g fill="#172724" font-family="sans-serif"><text x="38" y="74" font-size="30" font-weight="700">Atoms &amp; Matter</text><text x="38" y="119" font-size="23">5 checkpoints submitted</text><text x="38" y="154" font-size="19">Weighted multiple-choice score: ${score}%</text><text x="38" y="203" font-size="15">Browser practice summary · written work self-assessed</text></g></svg>`,
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 265"><title>Atoms and Matter course summary</title><rect width="600" height="265" rx="18" fill="#f5f4ff"/><rect x="18" y="18" width="564" height="229" rx="12" fill="none" stroke="#3340c9" stroke-width="2"/><g fill="#16143d" font-family="sans-serif"><text x="38" y="74" font-size="30" font-weight="700">Atoms &amp; Matter</text><text x="38" y="119" font-size="23">5 checkpoints submitted</text><text x="38" y="154" font-size="19">Weighted multiple-choice score: ${score}%</text><text x="38" y="203" font-size="15">Browser practice summary · written work self-assessed</text></g></svg>`,
             "image/svg+xml",
           )
         }

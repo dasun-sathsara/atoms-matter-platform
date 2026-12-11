@@ -1,43 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 244" role="img" aria-labelledby="title desc">
   <title id="title">Water and methane geometry</title>
   <desc id="desc">Water has a bent geometry with a hydrogen–oxygen–hydrogen angle of about 104.5 degrees. Methane is tetrahedral, with bond angles about 109.5 degrees. A solid wedge points towards the viewer. A hashed wedge points away.</desc>
-  <rect x="0" y="0" width="720" height="244" fill="#f8f7f0" stroke="none" stroke-width="1" />
+  <rect x="0" y="0" width="720" height="244" fill="#f7f7ff" stroke="none" stroke-width="1" />
   <g font-family="system-ui, sans-serif">
-    <text x="20" y="30" font-size="17" fill="#21342b" font-weight="700" text-anchor="start">Water · H₂O</text>
-    <text x="20" y="51" font-size="12" fill="#456055" font-weight="500" text-anchor="start" font-family="monospace">BENT</text>
-    <text x="376" y="30" font-size="17" fill="#21342b" font-weight="700" text-anchor="start">Methane · CH₄</text>
-    <text x="376" y="51" font-size="12" fill="#456055" font-weight="500" text-anchor="start" font-family="monospace">TETRAHEDRAL</text>
-    <path d="M359 20 V231" fill="none" stroke="#92a99a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="20" y="30" font-size="17" fill="#16143d" font-weight="700" text-anchor="start">Water · H₂O</text>
+    <text x="20" y="51" font-size="12" fill="#454375" font-weight="500" text-anchor="start" font-family="monospace">BENT</text>
+    <text x="376" y="30" font-size="17" fill="#16143d" font-weight="700" text-anchor="start">Methane · CH₄</text>
+    <text x="376" y="51" font-size="12" fill="#454375" font-weight="500" text-anchor="start" font-family="monospace">TETRAHEDRAL</text>
+    <path d="M359 20 V231" fill="none" stroke="#9c9bc4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
     <path d="M124.4889715429556 160.30407872254926 L183 115 L241.5110284570444 160.30407872254926" fill="none" stroke="#3c6b7c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
     <path d="M159.27931278768472 133.3665184010335 A30 30 0 0 0 206.72068721231528 133.3665184010335" fill="none" stroke="#aa3f21" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
     <text x="183" y="176" font-size="14" fill="#aa3f21" font-weight="650" text-anchor="middle">≈ 104.5°</text>
-    <circle cx="183" cy="115" r="15" fill="#dbe8e6" stroke="#345f50" stroke-width="1.6" />
-    <text x="183" y="120" font-size="14" fill="#21342b" font-weight="750" text-anchor="middle">O</text>
-    <circle cx="124.4889715429556" cy="160.30407872254926" r="12" fill="#fffdf7" stroke="#345f50" stroke-width="1.6" />
-    <text x="124.4889715429556" y="165.30407872254926" font-size="14" fill="#21342b" font-weight="750" text-anchor="middle">H</text>
-    <circle cx="241.5110284570444" cy="160.30407872254926" r="12" fill="#fffdf7" stroke="#345f50" stroke-width="1.6" />
-    <text x="241.5110284570444" y="165.30407872254926" font-size="14" fill="#21342b" font-weight="750" text-anchor="middle">H</text>
-    <text x="183" y="221" font-size="14" fill="#456055" font-weight="550" text-anchor="middle">H–O–H angle</text>
+    <circle cx="183" cy="115" r="15" fill="#e2e5ff" stroke="#2d2a74" stroke-width="1.6" />
+    <text x="183" y="120" font-size="14" fill="#16143d" font-weight="750" text-anchor="middle">O</text>
+    <circle cx="124.4889715429556" cy="160.30407872254926" r="12" fill="#ffffff" stroke="#2d2a74" stroke-width="1.6" />
+    <text x="124.4889715429556" y="165.30407872254926" font-size="14" fill="#16143d" font-weight="750" text-anchor="middle">H</text>
+    <circle cx="241.5110284570444" cy="160.30407872254926" r="12" fill="#ffffff" stroke="#2d2a74" stroke-width="1.6" />
+    <text x="241.5110284570444" y="165.30407872254926" font-size="14" fill="#16143d" font-weight="750" text-anchor="middle">H</text>
+    <text x="183" y="221" font-size="14" fill="#454375" font-weight="550" text-anchor="middle">H–O–H angle</text>
     <path d="M466 102 527 143 601 102" fill="none" stroke="#3c6b7c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M527 143 L458 187 L470 201 Z" fill="#345f50" stroke="#345f50" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M534.3711111111112 147.8377777777778 L533.4066666666666 149.0511111111111" fill="none" stroke="#345f50" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M541.7422222222223 152.67555555555555 L539.8133333333334 155.10222222222222" fill="none" stroke="#345f50" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M549.1133333333333 157.51333333333335 L546.2199999999999 161.15333333333334" fill="none" stroke="#345f50" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M556.4844444444444 162.3511111111111 L552.6266666666667 167.20444444444445" fill="none" stroke="#345f50" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M563.8555555555556 167.1888888888889 L559.0333333333333 173.25555555555556" fill="none" stroke="#345f50" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M571.2266666666667 172.02666666666667 L565.44 179.30666666666664" fill="none" stroke="#345f50" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M578.5977777777778 176.86444444444444 L571.8466666666666 185.35777777777778" fill="none" stroke="#345f50" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M585.9688888888888 181.70222222222222 L578.2533333333333 191.40888888888887" fill="none" stroke="#345f50" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="527" cy="143" r="15" fill="#dbe8e6" stroke="#345f50" stroke-width="1.6" />
-    <text x="527" y="148" font-size="14" fill="#21342b" font-weight="750" text-anchor="middle">C</text>
-    <circle cx="466" cy="102" r="12" fill="#fffdf7" stroke="#345f50" stroke-width="1.6" />
-    <text x="466" y="107" font-size="14" fill="#21342b" font-weight="750" text-anchor="middle">H</text>
-    <circle cx="601" cy="102" r="12" fill="#fffdf7" stroke="#345f50" stroke-width="1.6" />
-    <text x="601" y="107" font-size="14" fill="#21342b" font-weight="750" text-anchor="middle">H</text>
-    <circle cx="463" cy="194" r="12" fill="#fffdf7" stroke="#345f50" stroke-width="1.6" />
-    <text x="463" y="199" font-size="14" fill="#21342b" font-weight="750" text-anchor="middle">H</text>
-    <circle cx="589" cy="192" r="12" fill="#fffdf7" stroke="#345f50" stroke-width="1.6" />
-    <text x="589" y="197" font-size="14" fill="#21342b" font-weight="750" text-anchor="middle">H</text>
+    <path d="M527 143 L458 187 L470 201 Z" fill="#2d2a74" stroke="#2d2a74" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M534.3711111111112 147.8377777777778 L533.4066666666666 149.0511111111111" fill="none" stroke="#2d2a74" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M541.7422222222223 152.67555555555555 L539.8133333333334 155.10222222222222" fill="none" stroke="#2d2a74" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M549.1133333333333 157.51333333333335 L546.2199999999999 161.15333333333334" fill="none" stroke="#2d2a74" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M556.4844444444444 162.3511111111111 L552.6266666666667 167.20444444444445" fill="none" stroke="#2d2a74" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M563.8555555555556 167.1888888888889 L559.0333333333333 173.25555555555556" fill="none" stroke="#2d2a74" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M571.2266666666667 172.02666666666667 L565.44 179.30666666666664" fill="none" stroke="#2d2a74" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M578.5977777777778 176.86444444444444 L571.8466666666666 185.35777777777778" fill="none" stroke="#2d2a74" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M585.9688888888888 181.70222222222222 L578.2533333333333 191.40888888888887" fill="none" stroke="#2d2a74" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="527" cy="143" r="15" fill="#e2e5ff" stroke="#2d2a74" stroke-width="1.6" />
+    <text x="527" y="148" font-size="14" fill="#16143d" font-weight="750" text-anchor="middle">C</text>
+    <circle cx="466" cy="102" r="12" fill="#ffffff" stroke="#2d2a74" stroke-width="1.6" />
+    <text x="466" y="107" font-size="14" fill="#16143d" font-weight="750" text-anchor="middle">H</text>
+    <circle cx="601" cy="102" r="12" fill="#ffffff" stroke="#2d2a74" stroke-width="1.6" />
+    <text x="601" y="107" font-size="14" fill="#16143d" font-weight="750" text-anchor="middle">H</text>
+    <circle cx="463" cy="194" r="12" fill="#ffffff" stroke="#2d2a74" stroke-width="1.6" />
+    <text x="463" y="199" font-size="14" fill="#16143d" font-weight="750" text-anchor="middle">H</text>
+    <circle cx="589" cy="192" r="12" fill="#ffffff" stroke="#2d2a74" stroke-width="1.6" />
+    <text x="589" y="197" font-size="14" fill="#16143d" font-weight="750" text-anchor="middle">H</text>
     <text x="525" y="223" font-size="14" fill="#aa3f21" font-weight="650" text-anchor="middle">H–C–H angles ≈ 109.5°</text>
   </g>
 </svg>

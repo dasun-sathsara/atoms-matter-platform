@@ -15,13 +15,6 @@
 }
 
 /* Course sidebar links and the profile button. */
-.course-sidebar nav.course-links a,
-.course-sidebar nav.course-weeks a {
-  min-height: 40px;
-}
-.course-sidebar .course-profile .profile-button {
-  min-height: 44px;
-}
 
 /* Profile menu items. The menu renders in a portal, outside the sidebar. */
 body .menu [role="menuitem"] {
@@ -40,12 +33,6 @@ body .menu [role="menuitem"] {
 }
 
 /* Pronunciation buttons on the full glossary page grid. */
-.terms-grid .term-card .icon-button {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
-}
 
 /* Forum reply, remove-reply and journal actions. */
 .forum-form .button,
@@ -55,6 +42,3 @@ body .menu [role="menuitem"] {
 }
 
 /* Progress checkpoint links. */
-.progress-grid .checkpoint-link {
-  min-height: 44px;
-}

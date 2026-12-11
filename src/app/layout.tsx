@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { Preferences, SkipLink } from "@/components/shell/preferences";
 import "@fontsource/noto-sans-sinhala/sinhala-400.css";
 import "@fontsource/noto-sans-tamil/tamil-400.css";
-import { geistMono, geistSans, geistSerif } from "./fonts";
+import { bricolage, geistMono, geistSans } from "./fonts";
 import "./globals.css";
 import "./reading.css";
 import "./controls.css";
+import "./theme.css";
+import "./tools.css";
 
 export const metadata: Metadata = {
   title: { default: "Atoms & Matter", template: "%s · Atoms & Matter" },
@@ -21,7 +23,7 @@ export default function RootLayout({
       data-type="software"
       className={[
         geistSans.variable,
-        geistSerif.variable,
+        bricolage.variable,
         geistMono.variable,
       ].join(" ")}
     >

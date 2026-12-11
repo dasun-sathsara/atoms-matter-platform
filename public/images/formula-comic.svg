@@ -1,44 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 142" role="img" aria-labelledby="title desc">
   <title id="title">Coefficients and subscripts</title>
   <desc id="desc">H two O gives two hydrogen atoms per water molecule. Two H two O gives two identical water molecules. H O two describes a different count of atoms.</desc>
-  <rect width="720" height="142" fill="#f7f6f1"/>
-  <g font-family="system-ui, sans-serif" fill="#1e3932">
+  <rect width="720" height="142" fill="#f7f7ff"/>
+  <g font-family="system-ui, sans-serif" fill="#16143d">
     <g font-size="25" font-weight="680">
     <text x="17" y="31">H₂O</text>
     <text x="253" y="31">2H₂O</text>
     <text x="489" y="31">HO₂</text>
     </g>
-    <g font-size="16" fill="#496359">
+    <g font-size="16" fill="#454375">
     <text x="17" y="53">One water molecule</text>
     <text x="253" y="53">Two water molecules</text>
     <text x="489" y="53">A different atom count</text>
     </g>
-    <path d="M17 62H230m23 0h213m23 0h213M17 115H702" stroke="#b2c7bc"/>
+    <path d="M17 62H230m23 0h213m23 0h213M17 115H702" stroke="#a9ead0"/>
     <g data-molecule="H2O" transform="translate(116 85)">
-    <path d="M-19 14 0 0 19 14" fill="none" stroke="#245b50" stroke-width="1.7"/>
+    <path d="M-19 14 0 0 19 14" fill="none" stroke="#2d2a74" stroke-width="1.7"/>
     <g text-anchor="middle" font-size="13" font-weight="650">
-      <circle cx="0" cy="0" r="12" fill="#e6eee8" stroke="#245b50"/><text y="4.5">O</text>
-      <circle cx="-19" cy="14" r="8" fill="#f7f6f1" stroke="#245b50"/><text x="-19" y="18.5">H</text>
-      <circle cx="19" cy="14" r="8" fill="#f7f6f1" stroke="#245b50"/><text x="19" y="18.5">H</text>
+      <circle cx="0" cy="0" r="12" fill="#eaecff" stroke="#2d2a74"/><text y="4.5">O</text>
+      <circle cx="-19" cy="14" r="8" fill="#f7f7ff" stroke="#2d2a74"/><text x="-19" y="18.5">H</text>
+      <circle cx="19" cy="14" r="8" fill="#f7f7ff" stroke="#2d2a74"/><text x="19" y="18.5">H</text>
     </g>
     </g>
     <g data-molecule="H2O" transform="translate(310 85)">
-    <path d="M-19 14 0 0 19 14" fill="none" stroke="#245b50" stroke-width="1.7"/>
+    <path d="M-19 14 0 0 19 14" fill="none" stroke="#2d2a74" stroke-width="1.7"/>
     <g text-anchor="middle" font-size="13" font-weight="650">
-      <circle cx="0" cy="0" r="12" fill="#e6eee8" stroke="#245b50"/><text y="4.5">O</text>
-      <circle cx="-19" cy="14" r="8" fill="#f7f6f1" stroke="#245b50"/><text x="-19" y="18.5">H</text>
-      <circle cx="19" cy="14" r="8" fill="#f7f6f1" stroke="#245b50"/><text x="19" y="18.5">H</text>
+      <circle cx="0" cy="0" r="12" fill="#eaecff" stroke="#2d2a74"/><text y="4.5">O</text>
+      <circle cx="-19" cy="14" r="8" fill="#f7f7ff" stroke="#2d2a74"/><text x="-19" y="18.5">H</text>
+      <circle cx="19" cy="14" r="8" fill="#f7f7ff" stroke="#2d2a74"/><text x="19" y="18.5">H</text>
     </g>
     </g>
     <g data-molecule="H2O" transform="translate(404 85)">
-    <path d="M-19 14 0 0 19 14" fill="none" stroke="#245b50" stroke-width="1.7"/>
+    <path d="M-19 14 0 0 19 14" fill="none" stroke="#2d2a74" stroke-width="1.7"/>
     <g text-anchor="middle" font-size="13" font-weight="650">
-      <circle cx="0" cy="0" r="12" fill="#e6eee8" stroke="#245b50"/><text y="4.5">O</text>
-      <circle cx="-19" cy="14" r="8" fill="#f7f6f1" stroke="#245b50"/><text x="-19" y="18.5">H</text>
-      <circle cx="19" cy="14" r="8" fill="#f7f6f1" stroke="#245b50"/><text x="19" y="18.5">H</text>
+      <circle cx="0" cy="0" r="12" fill="#eaecff" stroke="#2d2a74"/><text y="4.5">O</text>
+      <circle cx="-19" cy="14" r="8" fill="#f7f7ff" stroke="#2d2a74"/><text x="-19" y="18.5">H</text>
+      <circle cx="19" cy="14" r="8" fill="#f7f7ff" stroke="#2d2a74"/><text x="19" y="18.5">H</text>
     </g>
     </g>
     <text x="489" y="98" font-family="monospace" font-size="20" font-weight="650">1 H + 2 O</text>
-    <text x="17" y="134" font-size="15" fill="#496359">Subscript counts atoms per molecule. Coefficient counts whole molecules.</text>
+    <text x="17" y="134" font-size="15" fill="#454375">Subscript counts atoms per molecule. Coefficient counts whole molecules.</text>
   </g>
 </svg>

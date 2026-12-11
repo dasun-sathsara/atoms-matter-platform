@@ -28,7 +28,7 @@ export function LatticeDiagram({
               x={x}
               y={y + 5}
               textAnchor="middle"
-              fill="#172724"
+              fill="#16143d"
               fontSize="14"
             >
               {ions[kind]}

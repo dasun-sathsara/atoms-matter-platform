@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 233" role="img" aria-labelledby="title desc">
   <title id="title">Filter the suspension</title>
   <desc id="desc">Sand stays on the filter paper. Drops of clear salt solution fall from the funnel stem into the flask below.</desc>
-  <rect width="720" height="233" fill="#f8f7f0" />
-  <path d="M24 48H696M24 194H696" stroke="#acb9ab" />
-  <g fill="#21342b" font-family="system-ui, sans-serif">
+  <rect width="720" height="233" fill="#f7f7ff" />
+  <path d="M24 48H696M24 194H696" stroke="#b4b8e4" />
+  <g fill="#16143d" font-family="system-ui, sans-serif">
     <text x="24" y="33" font-size="20" font-weight="660">Filter the suspension</text>
-    <path d="M287 63h146l-62 48v15h-22v-15Z" fill="#fffdf7" stroke="#21342b" stroke-width="2.5" />
-    <path d="M301 70 360 103 419 70" fill="none" stroke="#8b795e" stroke-width="2" />
-    <path d="M326 84h68l-34 19Z" fill="#d2a66d" stroke="#8b6243" />
-    <path d="M341 149h7v13l-25 23h74l-25-23v-13h7" fill="none" stroke="#21342b" stroke-width="2.5" />
+    <path d="M287 63h146l-62 48v15h-22v-15Z" fill="#ffffff" stroke="#16143d" stroke-width="2.5" />
+    <path d="M301 70 360 103 419 70" fill="none" stroke="#6f6e9c" stroke-width="2" />
+    <path d="M326 84h68l-34 19Z" fill="#ffa41f" stroke="#8b6243" />
+    <path d="M341 149h7v13l-25 23h74l-25-23v-13h7" fill="none" stroke="#16143d" stroke-width="2.5" />
     <path d="M337 173h46l11 10h-68Z" fill="#dbeaf0" />
     <path d="M360 131c-2 3-3 4-3 6a3 3 0 0 0 6 0c0-2-1-3-3-6Zm0 17c-2 3-3 4-3 6a3 3 0 0 0 6 0c0-2-1-3-3-6Z" fill="#3c6b7c" />
-    <path d="M223 97h56l62-8M394 177l63-24h28" stroke="#456055" fill="none" />
+    <path d="M223 97h56l62-8M394 177l63-24h28" stroke="#454375" fill="none" />
     <text x="25" y="87" font-size="17" font-weight="650">Sand residue</text>
     <text x="25" y="111" font-size="15">Grains stay on the paper</text>
     <text x="500" y="148" font-size="17" font-weight="650">Clear filtrate</text>
     <text x="500" y="172" font-size="15">Water and dissolved salt</text>
-    <text x="24" y="218" font-size="15" fill="#456055">Pore size separates the insoluble sand from the salt solution.</text>
+    <text x="24" y="218" font-size="15" fill="#454375">Pore size separates the insoluble sand from the salt solution.</text>
   </g>
 </svg>

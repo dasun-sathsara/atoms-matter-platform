@@ -10,6 +10,7 @@ import IconNotes from "@tabler/icons-react/icons/IconNotes";
 import IconTargetArrow from "@tabler/icons-react/icons/IconTargetArrow";
 import Link from "next/link";
 import { useState } from "react";
+import { UnitEmblem } from "@/components/art/parts";
 import { useFragmentTarget } from "@/components/shell/fragment-target";
 import "./hub.css";
 import { Confirmation } from "@/components/ui/alert-dialog";
@@ -133,8 +134,10 @@ export function Hub({ lessons }: { lessons: Lesson[] }) {
               aria-labelledby={`${unit.slug}-heading`}
               tabIndex={-1}
               key={unit.slug}
+              data-unit={unit.week}
             >
               <header>
+                <UnitEmblem week={unit.week} />
                 <div className="unit-heading">
                   <div className="unit-title-row">
                     <span className="week-pill">Week {unit.week}</span>

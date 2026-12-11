@@ -3,70 +3,14 @@
 import IconArrowsMove from "@tabler/icons-react/icons/IconArrowsMove";
 import IconCube from "@tabler/icons-react/icons/IconCube";
 import IconLayersIntersect from "@tabler/icons-react/icons/IconLayersIntersect";
-import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  AirComparison,
-  Diagram,
-  particleFallback,
-  StaticModel,
-} from "@/components/lesson/interactive";
+import { useCallback, useState } from "react";
+import { Diagram } from "@/components/lesson/interactive";
 import { useStaticMode } from "@/components/shell/preferences";
 import { Button } from "@/components/ui/button";
 import { AppIcon } from "@/components/ui/icon";
 import { Choices } from "@/components/widgets/controls";
-import { ParticleSimulator, SaltModel } from "@/components/widgets/registry";
+import { SaltModel } from "@/components/widgets/registry";
 
-export function ParticleLab() {
-  const staticMode = useStaticMode();
-  const element = useRef<HTMLDivElement>(null);
-  const [nearby, setNearby] = useState(false);
-  useEffect(() => {
-    const target = element.current;
-    if (!target) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setNearby(true);
-        observer.disconnect();
-      },
-      { rootMargin: "240px" },
-    );
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, []);
-  const showLab = !staticMode && nearby;
-  return (
-    <div ref={element} className="field-particle-model">
-      {showLab ? (
-        <>
-          <p className="field-lab-instruction">
-            Change the water temperature. Then press the plunger on a sealed air
-            sample and compare the particle spacing.
-          </p>
-          <ParticleSimulator compact />
-        </>
-      ) : (
-        <>
-          <p className="field-lab-instruction">
-            Compare water in three states, then compare the air readings before
-            and after pressing.
-          </p>
-          <div className="landing-particle-grid">
-            <StaticModel {...particleFallback} />
-            <section className="landing-air-comparison">
-              <h3>Air in a sealed syringe</h3>
-              <p>
-                Volume halves while temperature, particle count, and particle
-                size stay constant.
-              </p>
-              <AirComparison />
-            </section>
-          </div>
-        </>
-      )}
-    </div>
-  );
-}
 const views = {
   Front: [0, 0],
   "Oblique top": [-1.03, 0.38],
@@ -101,7 +45,7 @@ export function SaltExplorer() {
   return (
     <>
       <div className="field-section-head field-salt-head">
-        <h2 id="field-salt-title">Salt in a circuit</h2>
+        <h2 id="field-salt-title">Look inside the salt</h2>
         <Choices
           label="Salt sample"
           values={["Solid salt", "Salt water"] as const}

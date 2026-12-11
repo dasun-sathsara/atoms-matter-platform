@@ -4,24 +4,24 @@
   <defs><clipPath id="flask"><path d="M267 103v23a30 30 0 1 0 24 0v-23h23H267Z" /></clipPath><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="m1 1 7 4-7 4" fill="none" stroke="#3c6b7c" stroke-width="1.5" />
     </marker></defs>
-  <rect width="720" height="233" fill="#f8f7f0" />
-  <path d="M24 48H696M24 194H696" stroke="#acb9ab" />
-  <g fill="#21342b" font-family="system-ui, sans-serif">
+  <rect width="720" height="233" fill="#f7f7ff" />
+  <path d="M24 48H696M24 194H696" stroke="#b4b8e4" />
+  <g fill="#16143d" font-family="system-ui, sans-serif">
     <text x="24" y="33" font-size="20" font-weight="660">Vapour cools in the tube</text>
-    <path d="M267 103v23a30 30 0 1 0 24 0v-23h23" fill="#fffdf7" stroke="#21342b" stroke-width="2.5" />
+    <path d="M267 103v23a30 30 0 1 0 24 0v-23h23" fill="#ffffff" stroke="#16143d" stroke-width="2.5" />
     <rect clip-path="url(#flask)" x="249" y="155" width="60" height="40" fill="#dbeaf0" />
     <path d="M252 155h54" clip-path="url(#flask)" stroke="#6f99a7" stroke-width="1.3" />
-    <path d="M269 101h23l22 4 122 37 11 10v10" fill="none" stroke="#21342b" stroke-width="2.5" />
-    <path d="m319 97 113 34-6 22-113-35Z" fill="#e1eeee" fill-opacity=".75" stroke="#456055" stroke-width="1.5" />
-    <path d="M313 108 428 143" fill="none" stroke="#6b827f" stroke-width="1" />
-    <path d="M433 160v22h32v-22" fill="#fffdf7" stroke="#21342b" stroke-width="2" />
+    <path d="M269 101h23l22 4 122 37 11 10v10" fill="none" stroke="#16143d" stroke-width="2.5" />
+    <path d="m319 97 113 34-6 22-113-35Z" fill="#e6e9ff" fill-opacity=".75" stroke="#454375" stroke-width="1.5" />
+    <path d="M313 108 428 143" fill="none" stroke="#6f6e9c" stroke-width="1" />
+    <path d="M433 160v22h32v-22" fill="#ffffff" stroke="#16143d" stroke-width="2" />
     <path d="M279 147v-36l35 3 32 10" fill="none" stroke="#3c6b7c" stroke-width="2" stroke-dasharray="4 5" marker-end="url(#arrow)" />
     <path d="m356 126 52 16" stroke="#3c6b7c" fill="none" stroke-width="3" stroke-linecap="round" />
-    <path d="M181 115h77m129 17 20-48h77" fill="none" stroke="#456055" />
+    <path d="M181 115h77m129 17 20-48h77" fill="none" stroke="#454375" />
     <text x="25" y="111" font-size="17" font-weight="650">Water vapour</text>
     <text x="25" y="134" font-size="15">Leaves the flask</text>
     <text x="496" y="81" font-size="17" font-weight="650">Condensate</text>
     <text x="496" y="104" font-size="15">Forms in the cooling tube</text>
-    <text x="24" y="218" font-size="15" fill="#456055">The cooled vapour becomes liquid water.</text>
+    <text x="24" y="218" font-size="15" fill="#454375">The cooled vapour becomes liquid water.</text>
   </g>
 </svg>

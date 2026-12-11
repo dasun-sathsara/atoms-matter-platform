@@ -1,60 +1,60 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 242" role="img" aria-labelledby="title desc">
   <title id="title">Neutral calcium · electron occupancy</title>
   <desc id="desc">K: 2, L: 8, M: 8, N: 2. 20 electrons total. The rings model energy levels.</desc>
-  <rect width="720" height="242" fill="#f7f6f1"/>
-  <g font-family="system-ui, sans-serif" fill="#1e3932">
-    <rect x="20" y="18" width="249" height="204" fill="#e6eee8"/>
-    <circle cx="145" cy="118" r="34" fill="none" stroke="#6d8f82" stroke-width="1.2"/>
-    <circle data-shell="K" cx="145.00" cy="84.00" r="5.4" fill="#245b50" stroke="#e6eee8" stroke-width="1.4"/>
-    <circle data-shell="K" cx="145.00" cy="152.00" r="5.4" fill="#245b50" stroke="#e6eee8" stroke-width="1.4"/>
-    <circle cx="145" cy="118" r="52" fill="none" stroke="#6d8f82" stroke-width="1.2"/>
-    <circle data-shell="L" cx="132.56" cy="67.51" r="5.4" fill="#245b50" stroke="#e6eee8" stroke-width="1.4"/>
-    <circle data-shell="L" cx="171.90" cy="73.50" r="5.4" fill="#245b50" stroke="#e6eee8" stroke-width="1.4"/>
-    <circle data-shell="L" cx="195.49" cy="105.56" r="5.4" fill="#245b50" stroke="#e6eee8" stroke-width="1.4"/>
-    <circle data-shell="L" cx="189.50" cy="144.90" r="5.4" fill="#245b50" stroke="#e6eee8" stroke-width="1.4"/>
-    <circle data-shell="L" cx="157.44" cy="168.49" r="5.4" fill="#245b50" stroke="#e6eee8" stroke-width="1.4"/>
-    <circle data-shell="L" cx="118.10" cy="162.50" r="5.4" fill="#245b50" stroke="#e6eee8" stroke-width="1.4"/>
-    <circle data-shell="L" cx="94.51" cy="130.44" r="5.4" fill="#245b50" stroke="#e6eee8" stroke-width="1.4"/>
-    <circle data-shell="L" cx="100.50" cy="91.10" r="5.4" fill="#245b50" stroke="#e6eee8" stroke-width="1.4"/>
-    <circle cx="145" cy="118" r="70" fill="none" stroke="#6d8f82" stroke-width="1.2"/>
-    <circle data-shell="M" cx="112.47" cy="56.02" r="5.4" fill="#245b50" stroke="#e6eee8" stroke-width="1.4"/>
-    <circle data-shell="M" cx="165.83" cy="51.17" r="5.4" fill="#245b50" stroke="#e6eee8" stroke-width="1.4"/>
-    <circle data-shell="M" cx="206.98" cy="85.47" r="5.4" fill="#245b50" stroke="#e6eee8" stroke-width="1.4"/>
-    <circle data-shell="M" cx="211.83" cy="138.83" r="5.4" fill="#245b50" stroke="#e6eee8" stroke-width="1.4"/>
-    <circle data-shell="M" cx="177.53" cy="179.98" r="5.4" fill="#245b50" stroke="#e6eee8" stroke-width="1.4"/>
-    <circle data-shell="M" cx="124.17" cy="184.83" r="5.4" fill="#245b50" stroke="#e6eee8" stroke-width="1.4"/>
-    <circle data-shell="M" cx="83.02" cy="150.53" r="5.4" fill="#245b50" stroke="#e6eee8" stroke-width="1.4"/>
-    <circle data-shell="M" cx="78.17" cy="97.17" r="5.4" fill="#245b50" stroke="#e6eee8" stroke-width="1.4"/>
-    <circle cx="145" cy="118" r="88" fill="none" stroke="#245b50" stroke-width="1.8"/>
-    <circle data-shell="N" cx="86.65" cy="52.13" r="5.4" fill="#245b50" stroke="#e6eee8" stroke-width="1.4"/>
-    <circle data-shell="N" cx="203.35" cy="183.87" r="5.4" fill="#245b50" stroke="#e6eee8" stroke-width="1.4"/>
+  <rect width="720" height="242" fill="#f7f7ff"/>
+  <g font-family="system-ui, sans-serif" fill="#16143d">
+    <rect x="20" y="18" width="249" height="204" fill="#eaecff"/>
+    <circle cx="145" cy="118" r="34" fill="none" stroke="#7b79ab" stroke-width="1.2"/>
+    <circle data-shell="K" cx="145.00" cy="84.00" r="5.4" fill="#2d2a74" stroke="#eaecff" stroke-width="1.4"/>
+    <circle data-shell="K" cx="145.00" cy="152.00" r="5.4" fill="#2d2a74" stroke="#eaecff" stroke-width="1.4"/>
+    <circle cx="145" cy="118" r="52" fill="none" stroke="#7b79ab" stroke-width="1.2"/>
+    <circle data-shell="L" cx="132.56" cy="67.51" r="5.4" fill="#2d2a74" stroke="#eaecff" stroke-width="1.4"/>
+    <circle data-shell="L" cx="171.90" cy="73.50" r="5.4" fill="#2d2a74" stroke="#eaecff" stroke-width="1.4"/>
+    <circle data-shell="L" cx="195.49" cy="105.56" r="5.4" fill="#2d2a74" stroke="#eaecff" stroke-width="1.4"/>
+    <circle data-shell="L" cx="189.50" cy="144.90" r="5.4" fill="#2d2a74" stroke="#eaecff" stroke-width="1.4"/>
+    <circle data-shell="L" cx="157.44" cy="168.49" r="5.4" fill="#2d2a74" stroke="#eaecff" stroke-width="1.4"/>
+    <circle data-shell="L" cx="118.10" cy="162.50" r="5.4" fill="#2d2a74" stroke="#eaecff" stroke-width="1.4"/>
+    <circle data-shell="L" cx="94.51" cy="130.44" r="5.4" fill="#2d2a74" stroke="#eaecff" stroke-width="1.4"/>
+    <circle data-shell="L" cx="100.50" cy="91.10" r="5.4" fill="#2d2a74" stroke="#eaecff" stroke-width="1.4"/>
+    <circle cx="145" cy="118" r="70" fill="none" stroke="#7b79ab" stroke-width="1.2"/>
+    <circle data-shell="M" cx="112.47" cy="56.02" r="5.4" fill="#2d2a74" stroke="#eaecff" stroke-width="1.4"/>
+    <circle data-shell="M" cx="165.83" cy="51.17" r="5.4" fill="#2d2a74" stroke="#eaecff" stroke-width="1.4"/>
+    <circle data-shell="M" cx="206.98" cy="85.47" r="5.4" fill="#2d2a74" stroke="#eaecff" stroke-width="1.4"/>
+    <circle data-shell="M" cx="211.83" cy="138.83" r="5.4" fill="#2d2a74" stroke="#eaecff" stroke-width="1.4"/>
+    <circle data-shell="M" cx="177.53" cy="179.98" r="5.4" fill="#2d2a74" stroke="#eaecff" stroke-width="1.4"/>
+    <circle data-shell="M" cx="124.17" cy="184.83" r="5.4" fill="#2d2a74" stroke="#eaecff" stroke-width="1.4"/>
+    <circle data-shell="M" cx="83.02" cy="150.53" r="5.4" fill="#2d2a74" stroke="#eaecff" stroke-width="1.4"/>
+    <circle data-shell="M" cx="78.17" cy="97.17" r="5.4" fill="#2d2a74" stroke="#eaecff" stroke-width="1.4"/>
+    <circle cx="145" cy="118" r="88" fill="none" stroke="#2d2a74" stroke-width="1.8"/>
+    <circle data-shell="N" cx="86.65" cy="52.13" r="5.4" fill="#2d2a74" stroke="#eaecff" stroke-width="1.4"/>
+    <circle data-shell="N" cx="203.35" cy="183.87" r="5.4" fill="#2d2a74" stroke="#eaecff" stroke-width="1.4"/>
     <text x="145" y="125" text-anchor="middle" font-size="21" font-weight="675">Ca</text>
     <text x="308" y="44" font-size="29" font-weight="675">Calcium</text>
-    <g font-family="monospace" font-size="14" fill="#496359">
+    <g font-family="monospace" font-size="14" fill="#454375">
       <text x="320" y="69">LEVEL</text><text x="674" y="69" text-anchor="end">ELECTRONS</text>
     </g>
-    <rect x="306" y="79" width="391" height="28" fill="#f7f6f1"/>
-    <path d="M306 79H697" stroke="#b2c7bc"/>
+    <rect x="306" y="79" width="391" height="28" fill="#f7f7ff"/>
+    <path d="M306 79H697" stroke="#a9ead0"/>
     <text x="320" y="99" font-size="16" font-family="monospace" font-weight="700">K</text>
-    <text x="395" y="99" font-size="15" fill="#496359"></text>
+    <text x="395" y="99" font-size="15" fill="#454375"></text>
     <text x="674" y="99" text-anchor="end" font-family="monospace" font-size="18" font-weight="650">2</text>
-    <rect x="306" y="108" width="391" height="28" fill="#f7f6f1"/>
-    <path d="M306 108H697" stroke="#b2c7bc"/>
+    <rect x="306" y="108" width="391" height="28" fill="#f7f7ff"/>
+    <path d="M306 108H697" stroke="#a9ead0"/>
     <text x="320" y="128" font-size="16" font-family="monospace" font-weight="700">L</text>
-    <text x="395" y="128" font-size="15" fill="#496359"></text>
+    <text x="395" y="128" font-size="15" fill="#454375"></text>
     <text x="674" y="128" text-anchor="end" font-family="monospace" font-size="18" font-weight="650">8</text>
-    <rect x="306" y="137" width="391" height="28" fill="#f7f6f1"/>
-    <path d="M306 137H697" stroke="#b2c7bc"/>
+    <rect x="306" y="137" width="391" height="28" fill="#f7f7ff"/>
+    <path d="M306 137H697" stroke="#a9ead0"/>
     <text x="320" y="157" font-size="16" font-family="monospace" font-weight="700">M</text>
-    <text x="395" y="157" font-size="15" fill="#496359"></text>
+    <text x="395" y="157" font-size="15" fill="#454375"></text>
     <text x="674" y="157" text-anchor="end" font-family="monospace" font-size="18" font-weight="650">8</text>
-    <rect x="306" y="166" width="391" height="28" fill="#e6eee8"/>
-    <path d="M306 166H697" stroke="#b2c7bc"/>
+    <rect x="306" y="166" width="391" height="28" fill="#eaecff"/>
+    <path d="M306 166H697" stroke="#a9ead0"/>
     <text x="320" y="186" font-size="16" font-family="monospace" font-weight="700">N</text>
-    <text x="395" y="186" font-size="15" fill="#496359">Outer occupied level</text>
+    <text x="395" y="186" font-size="15" fill="#454375">Outer occupied level</text>
     <text x="674" y="186" text-anchor="end" font-family="monospace" font-size="18" font-weight="650">2</text>
-    <path d="M306 195H697" stroke="#b2c7bc"/>
-    <text x="309" y="220" font-size="15" fill="#496359">Rings represent levels</text>
+    <path d="M306 195H697" stroke="#a9ead0"/>
+    <text x="309" y="220" font-size="15" fill="#454375">Rings represent levels</text>
     <text x="674" y="220" text-anchor="end" font-size="15" font-weight="650">20 total</text>
   </g>
 </svg>

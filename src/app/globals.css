@@ -1,15 +1,15 @@
 @import "tailwindcss";
 :root {
-  --bg-canvas: #faf9f5;
+  --bg-canvas: #f5f5fa;
   --bg-surface: #fff;
-  --bg-subtle: #f2f0e8;
-  --border-default: #e2dfd7;
+  --bg-subtle: #e8e8f2;
+  --border-default: #d7d7e2;
   --border-strong: #c7c2b6;
   --ink-primary: #161b22;
   --ink-secondary: #4b5563;
-  --accent-primary: #0e6b6b;
-  --accent-primary-hover: #0a5454;
-  --accent-tint: #e6f3f3;
+  --accent-primary: #000879;
+  --accent-primary-hover: #00065e;
+  --accent-tint: #e3e4f6;
   --chem-heat: #c26d1f;
   --chem-electron: #2563eb;
   --state-success: #1b7a4a;
@@ -48,8 +48,8 @@ dt {
   font-weight: 500;
 }
 ::selection {
-  background: #c4e8e2;
-  color: #123f3b;
+  background: #bbbff1;
+  color: #070b4a;
 }
 :focus-visible {
   outline: 3px solid var(--accent-primary);
@@ -93,10 +93,10 @@ h4 {
   overflow-wrap: break-word;
 }
 h1 {
-  font-size: clamp(2.18rem, 4.5vw, 3.65rem);
+  font-size: clamp(1.95rem, 3.1vw, 2.6rem);
 }
 h2 {
-  font-size: clamp(1.45rem, 3.2vw, 2.4rem);
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
 }
 h3 {
   font-size: 1.16rem;
@@ -185,7 +185,7 @@ canvas {
 .icon-button:hover,
 .button.ghost:hover {
   background: var(--bg-subtle);
-  border-color: #a5b4ab;
+  border-color: #878cd2;
 }
 .button.ghost {
   color: var(--ink-primary);
@@ -246,14 +246,12 @@ canvas {
   color: white;
 }
 .marketing-links,
-.course-links,
 .nav-actions {
   display: flex;
   align-items: center;
   gap: 7px;
 }
-.marketing-links a,
-.course-links a {
+.marketing-links a {
   display: flex;
   min-height: 44px;
   align-items: center;
@@ -265,9 +263,7 @@ canvas {
   border-radius: 7px;
   white-space: nowrap;
 }
-.marketing-links a:hover,
-.course-links a:hover,
-.course-links a[aria-current="page"] {
+.marketing-links a:hover {
   color: var(--accent-primary-hover);
   background: var(--accent-tint);
 }
@@ -292,7 +288,7 @@ canvas {
   border: 1px solid var(--border-strong);
   padding: 4px;
   border-radius: 6px;
-  box-shadow: 0 4px 16px #17201e14;
+  box-shadow: 0 4px 16px #0e102914;
 }
 .menu {
   min-width: 196px;
@@ -334,7 +330,7 @@ canvas {
   align-items: center;
 }
 .hero-copy h1 {
-  font-size: clamp(3rem, 5.3vw, 5.05rem);
+  font-size: clamp(2.5rem, 4.7vw, 4.25rem);
   max-width: 12ch;
   letter-spacing: -0.047em;
   line-height: 1.045;
@@ -384,8 +380,8 @@ canvas {
   border-radius: 16px;
   overflow: hidden;
   box-shadow:
-    0 18px 54px #1d3b2918,
-    0 3px 8px #1d3b290b;
+    0 18px 54px #15184218,
+    0 3px 8px #1518420b;
 }
 .lab-top,
 .lab-data,
@@ -422,7 +418,7 @@ canvas {
   font-size: 0.8rem;
 }
 .lab-indicator {
-  color: #225749;
+  color: #151a64;
   font-size: 0.8rem;
   font-weight: 650;
   white-space: nowrap;
@@ -432,7 +428,7 @@ canvas {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #288066;
+  background: #121b96;
   margin-right: 5px;
 }
 .lab-view {
@@ -440,8 +436,8 @@ canvas {
   margin-inline: 11px;
   overflow: hidden;
   border-radius: 6px;
-  color: #e2f6f0;
-  background-color: #10373a;
+  color: #dddffb;
+  background-color: #050a44;
 }
 .lab-view canvas {
   width: 100%;
@@ -472,7 +468,7 @@ canvas {
 .lab-scale span {
   width: 24px;
   height: 5px;
-  border: 1px solid #b9d4ca;
+  border: 1px solid #adb0e0;
   border-top: 0;
 }
 .lab-data {
@@ -606,7 +602,7 @@ canvas {
 .formula {
   min-height: 135px;
   padding: 5px;
-  background: #f4f3ec;
+  background: #ececf4;
   border-radius: 8px;
   display: grid;
   align-items: center;
@@ -657,7 +653,7 @@ canvas {
   background: #d9984c;
 }
 .key-chloride {
-  background: #3c9789;
+  background: #252eae;
 }
 .curriculum-grid {
   display: grid;
@@ -680,7 +676,7 @@ canvas {
 }
 .unit-preview:hover {
   transform: translateY(-2px);
-  border-color: #9bbfb3;
+  border-color: #888dd2;
 }
 .unit-preview h3 {
   margin: 5px 0;
@@ -723,7 +719,7 @@ canvas {
   padding-block: 65px;
 }
 .site-footer {
-  background: #f0eee5;
+  background: #e5e5f0;
   border-top: var(--line);
   padding-block: 32px;
 }
@@ -784,7 +780,6 @@ canvas {
   gap: 14px;
 }
 .form-stack label,
-.journal-editor label,
 .prediction,
 .mastery-check label {
   display: grid;
@@ -844,16 +839,16 @@ canvas {
   justify-content: space-between;
   gap: 16px;
   background: var(--accent-tint);
-  border: 1px solid #bddbd3;
+  border: 1px solid #b5b8e3;
   border-radius: var(--round);
   padding: 22px;
 }
 .resume h2 {
-  font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+  font-size: 1.3rem;
   margin: 4px 0 7px;
 }
 .resume p {
-  color: #345c56;
+  color: #24296c;
 }
 .stats {
   display: grid;
@@ -891,11 +886,7 @@ canvas {
   gap: 32px;
 }
 .unit-card,
-.surface,
-.thread,
-.term-card,
-.journal-editor,
-.mastery-overview {
+.surface {
   background: white;
   border: var(--line);
   border-radius: var(--round);
@@ -909,10 +900,8 @@ canvas {
   padding: 18px 20px 12px;
 }
 .unit-card h2,
-.thread h2,
-.surface h2,
-.mastery-overview h2 {
-  font-size: 1.4rem;
+.surface h2 {
+  font-size: 1.2rem;
   margin: 4px 0;
 }
 .unit-progress {
@@ -935,7 +924,7 @@ canvas {
   padding: 3px 8px;
   border-radius: 5px;
   background: var(--bg-subtle);
-  color: #3c4842;
+  color: #212563;
   font-size: 0.8rem;
 }
 .lesson-row {
@@ -962,7 +951,7 @@ canvas {
   position: fixed;
   inset: 0;
   z-index: 19;
-  background: #102b2b75;
+  background: #090c3275;
 }
 .dialog {
   position: fixed;
@@ -975,11 +964,11 @@ canvas {
   background: white;
   border-radius: var(--round);
   border: var(--line);
-  box-shadow: 0 16px 55px #142d2a25;
+  box-shadow: 0 16px 55px #0e103325;
   padding: 18px;
 }
 .dialog h2 {
-  font-size: 1.4rem;
+  font-size: 1.25rem;
 }
 .dialog > header {
   margin-bottom: 14px;
@@ -1047,26 +1036,16 @@ canvas {
   margin: 10px 0 16px;
 }
 .terms-grid,
-.journal-grid,
-.progress-grid {
+.journal-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 13px;
 }
-.term-card,
-.journal-editor,
-.thread,
-.surface,
-.mastery-overview {
+.surface {
   padding: 20px;
   border-radius: 6px;
 }
-.journal-editor > label {
-  margin-top: 12px;
-}
-.term-card p {
-  margin: 5px 0;
-}
+
 .drawer-terms {
   display: grid;
   gap: 8px;
@@ -1097,7 +1076,7 @@ canvas {
 .thread-nav button[data-state="active"] {
   background: var(--accent-tint);
   color: var(--accent-primary-hover);
-  border-color: #bddbd3;
+  border-color: #b5b8e3;
 }
 .thread-nav small {
   display: block;
@@ -1117,8 +1096,7 @@ canvas {
 .post-list article + article {
   border-top: var(--line);
 }
-.forum-form ol,
-.journal-editor ul {
+.forum-form ol {
   list-style: decimal;
   padding-left: 1.4em;
 }
@@ -1129,30 +1107,7 @@ canvas {
   color: var(--accent-primary-hover);
   font-size: 0.8rem;
 }
-.journal-editor ul {
-  margin: 10px 0 13px;
-}
-.journal-editor .small-note {
-  margin-top: 7px;
-}
-.mastery-overview,
-.progress-grid {
-  margin-bottom: 14px;
-}
-.mastery-overview [data-slot="progress"] {
-  margin-top: 10px;
-}
-.score-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 9px 0;
-  border-bottom: var(--line);
-}
-.score-row small {
-  display: block;
-  color: var(--ink-secondary);
-}
+
 .rubric h2 {
   display: flex;
   align-items: center;
@@ -1209,7 +1164,7 @@ canvas {
 .stage-stepper button[aria-current="step"] {
   background: var(--accent-tint);
   color: var(--accent-primary-hover);
-  border-color: #bcdad3;
+  border-color: #b4b7e2;
   font-weight: 700;
 }
 .step-number {
@@ -1254,7 +1209,7 @@ canvas {
   padding: 19px;
 }
 .lesson-header h1 {
-  font-size: clamp(1.95rem, 4vw, 3rem);
+  font-size: clamp(1.85rem, 2.9vw, 2.5rem);
   margin-bottom: 8px;
 }
 .outcome {
@@ -1275,7 +1230,7 @@ canvas {
 }
 .lesson-stage h2 {
   margin: 6px 0 11px;
-  font-size: clamp(1.45rem, 3.4vw, 2.1rem);
+  font-size: clamp(1.5rem, 2.3vw, 1.85rem);
 }
 .prose {
   font-size: 17px;
@@ -1385,10 +1340,10 @@ canvas {
 }
 .question-options label:has([data-state="checked"]) {
   background: var(--accent-tint);
-  border-color: #aecfc4;
+  border-color: #a1a5dc;
 }
 .notice {
-  background: #faf0da;
+  background: #ddddf7;
   color: #654016;
   padding: 7px 9px;
   margin-top: 8px;
@@ -1399,7 +1354,7 @@ canvas {
   color: #215c3a;
 }
 .enjoyment {
-  background: #faf0da;
+  background: #ddddf7;
   border-color: #ebd7aa;
 }
 .enjoyment [data-slot="collapsible"] {
@@ -1470,7 +1425,7 @@ canvas {
 }
 
 .auth-card h1 {
-  font-size: clamp(1.85rem, 3.3vw, 2.65rem);
+  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
 }
 .segmented button {
   position: relative;
@@ -1480,7 +1435,7 @@ canvas {
   position: absolute;
   inset: 0;
   border-radius: 6px;
-  background: #d2eae4;
+  background: #cccef0;
   z-index: -1;
 }
 
@@ -1492,7 +1447,6 @@ canvas {
   z-index: 10;
 }
 .nav-inner,
-.course-links,
 .marketing-links,
 .nav-actions {
   flex-wrap: wrap;
@@ -1501,11 +1455,9 @@ canvas {
   padding-block: 8px;
   gap: 8px 18px;
 }
-.course-links,
 .marketing-links {
   min-width: 0;
 }
-.course-links a,
 .marketing-links a {
   padding-inline: 10px;
 }
@@ -1519,7 +1471,7 @@ canvas {
 }
 .hero-copy h1 {
   max-width: 9.5ch;
-  font-size: clamp(3rem, 7vw, 6.35rem);
+  font-size: clamp(2.5rem, 4.7vw, 4.25rem);
   letter-spacing: -0.056em;
 }
 .course-label {
@@ -1779,7 +1731,7 @@ canvas {
 }
 .system-notice {
   padding: 8px max(14px, 4.5vw);
-  background: #faf0da;
+  background: #ddddf7;
   color: #654016;
   display: flex;
   align-items: center;
@@ -1820,7 +1772,6 @@ canvas {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 40px;
 }
-.progress-grid,
 .rubric-grid,
 .curriculum-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
@@ -1829,11 +1780,7 @@ canvas {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
-.progress-grid {
-  align-items: start;
-  gap: 40px;
-  margin-bottom: 36px;
-}
+
 .journal-guide {
   background: transparent;
   border: 0;
@@ -1859,36 +1806,7 @@ canvas {
   font-size: 0.92rem;
   color: var(--ink-primary);
 }
-.term-card {
-  display: flex;
-  flex-direction: column;
-  background: transparent;
-  border: 0;
-  border-top: 1px solid var(--border-default);
-  border-radius: 0;
-  padding: 18px 0 20px;
-}
-.term-card .section-head {
-  align-items: center;
-  margin-bottom: 4px;
-}
-.term-card h3 {
-  font-size: 1rem;
-  font-weight: 500;
-}
-.term-card .icon-button {
-  min-height: 30px;
-  height: 30px;
-  width: 30px;
-  border-color: transparent;
-  background: transparent;
-  color: var(--ink-secondary);
-}
-.term-card .icon-button:hover {
-  background: var(--bg-subtle);
-  border-color: transparent;
-  color: var(--ink-primary);
-}
+
 .term-meta {
   margin-top: auto;
   padding-top: 8px;
@@ -1901,27 +1819,7 @@ canvas {
   color: var(--ink-secondary);
   font: 400 0.78rem / 1.4 var(--mono);
 }
-.mastery-overview {
-  background: transparent;
-  border: 0;
-  border-block: 1px solid var(--border-default);
-  border-radius: 0;
-  padding: 18px 0;
-  margin-bottom: 28px;
-}
-.progress-grid > .surface {
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-}
-.progress-grid > .surface h2 {
-  font-size: 1.32rem;
-  font-weight: 500;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-strong);
-  margin: 0;
-}
+
 .surface.rubric {
   background: transparent;
   border: 0;
@@ -1946,20 +1844,14 @@ canvas {
   font-weight: 400;
 }
 .status-pill[data-state="provisional"] {
-  background: #f5ecdc;
+  background: #dcdcf5;
   color: #7d4510;
 }
 .status-pill[data-state="scored"] {
   background: var(--accent-tint);
   color: var(--accent-primary-hover);
 }
-.score-row {
-  align-items: center;
-  padding: 11px 0;
-}
-.score-row:last-child {
-  border-bottom: 0;
-}
+
 .rubric-grid {
   gap: 24px;
   margin-top: 14px;
@@ -2055,7 +1947,6 @@ canvas {
     min-width: 95px;
   }
   .bridge-grid article,
-  .thread,
   .lesson-header {
     min-width: 0;
   }
@@ -2065,7 +1956,7 @@ canvas {
     margin-inline-start: 0;
   }
   .hero-copy h1 {
-    font-size: clamp(2.4rem, 9vw, 3.5rem);
+    font-size: clamp(2.35rem, 9.5vw, 3rem);
   }
   .hero-lab,
   .hero-lab .static-model {
@@ -2121,7 +2012,7 @@ canvas {
 .bingo-grid .button[data-state="on"] {
   color: var(--accent-primary-hover);
   background: var(--accent-tint);
-  border-color: #a1c6bc;
+  border-color: #9296d5;
 }
 .lab-grid {
   display: grid;
@@ -2182,7 +2073,7 @@ canvas {
   display: grid;
   gap: 3px;
   background: var(--accent-tint);
-  color: #1b433d;
+  color: #11154d;
   padding: 10px 12px;
   border-radius: 9px;
   overflow-wrap: anywhere;
@@ -2246,22 +2137,22 @@ canvas {
   align-content: center;
   padding: 2px;
   border: 1px solid transparent;
-  color: #18372f;
+  color: #10133f;
 }
 .element-cell small {
   font-size: 0.69rem;
   line-height: 1;
 }
 .element-cell[data-state="on"] {
-  border-color: #0e6b6b;
-  box-shadow: inset 0 0 0 2px #0e6b6b;
+  border-color: #000879;
+  box-shadow: inset 0 0 0 2px #000879;
 }
 .element-highlight {
-  background: #ebf3ed;
+  background: #e8e9f6;
 }
 .element-cell[data-kind="Metal"],
 .element-key [data-kind="Metal"] {
-  background: #d7e8ec;
+  background: #d2d4f1;
 }
 .element-cell[data-kind="Metalloid"],
 .element-key [data-kind="Metalloid"] {
@@ -2281,7 +2172,7 @@ canvas {
 .element-key span {
   border-radius: 5px;
   padding: 3px 7px;
-  color: #172724;
+  color: #10122f;
 }
 .formula-tiles > div,
 .particle-tiles,
@@ -2299,12 +2190,12 @@ canvas {
   border: var(--line);
   padding: 5px 8px;
   border-radius: 7px;
-  color: #244640;
+  color: #1b1e50;
   font-weight: 650;
 }
 .formula-tiles small {
   display: block;
-  color: #0e6b6b;
+  color: #000879;
   letter-spacing: 0.12em;
 }
 .particle-tiles {
@@ -2328,7 +2219,7 @@ canvas {
   aspect-ratio: 1;
   margin: 0 auto 8px;
   border-radius: 10px;
-  background: #eeebe4 url("/images/sorting-samples.webp") no-repeat;
+  background: #e4e4ee url("/images/sorting-samples.webp") no-repeat;
   background-size: 400% 300%;
   box-shadow: 0 0 0 1px #d4cec0;
 }
@@ -2353,7 +2244,7 @@ canvas {
   place-content: center;
   width: 62px;
   height: 62px;
-  border: 1px solid #7ea297;
+  border: 1px solid #5860c8;
   border-radius: 50%;
   background: #d6eee5;
   font-size: 1.35rem;
@@ -2368,7 +2259,7 @@ canvas {
   inset-inline-start: 34%;
   inset-block-start: 19%;
   font-weight: 750;
-  color: #0e6b6b;
+  color: #000879;
   transition: transform 0.46s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .transfer-electron.moved {
@@ -2409,8 +2300,8 @@ canvas {
   padding-inline: 8px;
 }
 .bingo-grid .button[data-solved="true"] {
-  background: #d9f0e1;
-  color: #214f38;
+  background: #d3d6f6;
+  color: #151a5a;
 }
 .assessment-actions {
   display: flex;
@@ -2459,18 +2350,12 @@ canvas {
 [dir="rtl"] [dir="ltr"] .icon-inline {
   transform: none;
 }
-.course-links a,
-.lesson-duration,
-.journal-editor h3 {
+.lesson-duration {
   display: inline-flex;
   align-items: center;
   gap: 7px;
 }
-.course-links a[aria-current="location"] {
-  background: var(--accent-tint);
-  color: var(--accent-primary-hover);
-}
-.course-links a,
+
 .profile-choice,
 .stage-stepper button,
 .thread-nav button {
@@ -2479,18 +2364,13 @@ canvas {
     color var(--ui-fast) var(--ease-ui),
     border-color var(--ui-fast) var(--ease-ui);
 }
-@media (max-width: 1100px) {
-  .course-links .app-icon {
-    display: none;
-  }
-}
 
 .hero {
   grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
   padding-block: clamp(36px, 4.4vw, 66px) clamp(42px, 4.8vw, 72px);
 }
 .hero-copy h1 {
-  font-size: clamp(3rem, 6.55vw, 6rem);
+  font-size: clamp(2.5rem, 4.7vw, 4.25rem);
   letter-spacing: -0.04em;
 }
 .hero-copy h1 span {
@@ -2503,7 +2383,7 @@ canvas {
   padding-top: 14px;
 }
 .hero-lab .lab {
-  box-shadow: 0 16px 38px #20372a14;
+  box-shadow: 0 16px 38px #16194114;
 }
 #how-it-works {
   border-block: var(--line);
@@ -2571,7 +2451,7 @@ canvas {
 .profile-choice:hover,
 .profile-choice:focus-visible {
   background: var(--accent-tint);
-  border-color: #9ec5b9;
+  border-color: #8f93d4;
 }
 .profile-choice > .app-icon {
   color: var(--accent-primary-hover);
@@ -2618,7 +2498,7 @@ canvas {
 }
 .course-overview .resume h2 {
   max-width: 32ch;
-  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-size: 1.3rem;
   font-weight: 500;
 }
 .course-overview .stats {
@@ -2719,7 +2599,7 @@ canvas {
   padding-bottom: 17px;
 }
 .lesson-header h1 {
-  font-size: clamp(1.9rem, 3.3vw, 2.85rem);
+  font-size: clamp(1.85rem, 2.9vw, 2.5rem);
 }
 .lesson-goals li + li {
   margin-top: 7px;
@@ -2777,7 +2657,7 @@ canvas {
 }
 .lab-switcher .button:is([data-state="on"], [data-state="active"]) {
   background: var(--bg-surface);
-  border-color: #a7c5ba;
+  border-color: #959ad7;
 }
 .lab-switcher .button:not([data-state="on"], [data-state="active"]):hover {
   background: var(--bg-surface);
@@ -2787,7 +2667,7 @@ canvas {
 }
 .lab-visual {
   border: 1px solid #e1e0d2;
-  background: #f6f5ed;
+  background: #ededf6;
   padding: 14px;
 }
 .model-toolbar {
@@ -2934,10 +2814,7 @@ canvas {
   justify-content: center;
   gap: 6px;
 }
-.drawer .thread,
-.drawer .journal-editor {
-  padding-inline: 14px;
-}
+
 .drawer[data-state="open"] {
   animation-duration: 280ms;
 }

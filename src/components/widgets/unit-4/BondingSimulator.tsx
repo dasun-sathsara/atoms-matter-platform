@@ -40,7 +40,7 @@ function DotCross({ formula, links }: { formula: Formula; links: number }) {
     >
       <title>Dot-and-cross model</title>
       <circle cx="150" cy="132" r="44" fill="#e6f3f3" stroke="#729c95" />
-      <text x="150" y="138" textAnchor="middle" fill="#17312d" fontSize="23">
+      <text x="150" y="138" textAnchor="middle" fill="#16143d" fontSize="23">
         {oxygen ? "O" : "C"}
       </text>
       {oxygen &&
@@ -50,7 +50,7 @@ function DotCross({ formula, links }: { formula: Formula; links: number }) {
           [161, 94],
           [172, 100],
         ].map(([x, y]) => (
-          <circle cx={x} cy={y} r="3.4" key={x} fill="#0e6b6b" />
+          <circle cx={x} cy={y} r="3.4" key={x} fill="#3340c9" />
         ))}
       {directions.map(([x, y], i) => {
         const cx = (150 + x) / 2,
@@ -78,7 +78,7 @@ function DotCross({ formula, links }: { formula: Formula; links: number }) {
                   fill="white"
                   stroke="#729c95"
                 />
-                <circle cx={cx - 6} cy={cy} r="3.2" fill="#0e6b6b" />
+                <circle cx={cx - 6} cy={cy} r="3.2" fill="#3340c9" />
                 <text
                   x={cx + 6}
                   y={cy + 5}
@@ -96,7 +96,7 @@ function DotCross({ formula, links }: { formula: Formula; links: number }) {
                   cx={cx + (150 - x) * 0.22}
                   cy={cy + (132 - y) * 0.22}
                   r="3.2"
-                  fill="#0e6b6b"
+                  fill="#3340c9"
                 />
                 <text
                   x={cx + (x - 150) * 0.29}

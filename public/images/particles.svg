@@ -1,59 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 202" role="img" aria-labelledby="title desc">
   <title id="title">Particle spacing in three states</title>
   <desc id="desc">Each panel shows twelve equal markers. Solid particles have regular spacing. Liquid particles stay close with irregular spacing. Gas particles spread throughout the box.</desc>
-  <rect width="720" height="202" fill="#f7f6f1"/>
-  <g font-family="system-ui, sans-serif" fill="#1e3932">
+  <rect width="720" height="202" fill="#f7f7ff"/>
+  <g font-family="system-ui, sans-serif" fill="#16143d">
     <g data-phase="solid" transform="translate(17 0)">
     <text y="34" font-size="23" font-weight="670">Solid</text>
-    <rect y="48" width="222" height="96" fill="#e6eee8" stroke="#b2c7bc"/>
-    <circle data-particle="phase" cx="70" cy="72" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="95" cy="72" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="120" cy="72" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="145" cy="72" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="70" cy="96" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="95" cy="96" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="120" cy="96" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="145" cy="96" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="70" cy="120" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="95" cy="120" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="120" cy="120" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="145" cy="120" r="5.5" fill="#245b50"/>
+    <rect y="48" width="222" height="96" fill="#eaecff" stroke="#a9ead0"/>
+    <circle data-particle="phase" cx="70" cy="72" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="95" cy="72" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="120" cy="72" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="145" cy="72" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="70" cy="96" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="95" cy="96" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="120" cy="96" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="145" cy="96" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="70" cy="120" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="95" cy="120" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="120" cy="120" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="145" cy="120" r="5.5" fill="#2d2a74"/>
     <text y="166" font-size="14" font-weight="550">Vibrate near fixed positions</text>
     </g>
     <g data-phase="liquid" transform="translate(249 0)">
     <text y="34" font-size="23" font-weight="670">Liquid</text>
-    <rect y="48" width="222" height="96" fill="#e6eee8" stroke="#b2c7bc"/>
-    <circle data-particle="phase" cx="62" cy="90" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="77" cy="70" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="78" cy="121" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="88" cy="98" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="101" cy="78" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="101" cy="121" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="113" cy="101" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="130" cy="73" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="127" cy="122" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="140" cy="99" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="155" cy="77" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="155" cy="118" r="5.5" fill="#245b50"/>
+    <rect y="48" width="222" height="96" fill="#eaecff" stroke="#a9ead0"/>
+    <circle data-particle="phase" cx="62" cy="90" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="77" cy="70" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="78" cy="121" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="88" cy="98" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="101" cy="78" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="101" cy="121" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="113" cy="101" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="130" cy="73" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="127" cy="122" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="140" cy="99" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="155" cy="77" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="155" cy="118" r="5.5" fill="#2d2a74"/>
     <text y="166" font-size="14" font-weight="550">Move past their neighbours</text>
     </g>
     <g data-phase="gas" transform="translate(481 0)">
     <text y="34" font-size="23" font-weight="670">Gas</text>
-    <rect y="48" width="222" height="96" fill="#e6eee8" stroke="#b2c7bc"/>
-    <circle data-particle="phase" cx="19" cy="68" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="29" cy="110" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="50" cy="131" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="64" cy="81" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="85" cy="107" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="100" cy="61" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="118" cy="130" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="137" cy="89" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="165" cy="66" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="174" cy="121" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="192" cy="91" r="5.5" fill="#245b50"/>
-    <circle data-particle="phase" cx="203" cy="125" r="5.5" fill="#245b50"/>
+    <rect y="48" width="222" height="96" fill="#eaecff" stroke="#a9ead0"/>
+    <circle data-particle="phase" cx="19" cy="68" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="29" cy="110" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="50" cy="131" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="64" cy="81" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="85" cy="107" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="100" cy="61" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="118" cy="130" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="137" cy="89" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="165" cy="66" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="174" cy="121" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="192" cy="91" r="5.5" fill="#2d2a74"/>
+    <circle data-particle="phase" cx="203" cy="125" r="5.5" fill="#2d2a74"/>
     <text y="166" font-size="14" font-weight="550">Move throughout the box</text>
     </g>
-  <text x="17" y="189" font-size="14" fill="#496359">Snapshots of moving particles · Sizes and distances are schematic</text>
+  <text x="17" y="189" font-size="14" fill="#454375">Snapshots of moving particles · Sizes and distances are schematic</text>
   </g>
 </svg>
