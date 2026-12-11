@@ -58,7 +58,14 @@ export function Diagram({
     : null;
   const [smallWidth, smallHeight] = (stacked && figureSizes[stacked]) || [];
   const image = (
-    <picture className={`diagram ${className}`}>
+    <picture
+      className={`diagram ${className}`}
+      style={
+        smallWidth
+          ? ({ "--stacked-width": `${smallWidth}px` } as CSSProperties)
+          : undefined
+      }
+    >
       {stacked && (
         <source
           media="(max-width: 600px)"

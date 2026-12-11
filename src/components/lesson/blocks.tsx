@@ -95,7 +95,13 @@ export function FormativeCheck({
   const answer = useCourse((state) => state.answer);
   return (
     <section className="formative">
-      {!insideMastery && <h3>Check your explanation</h3>}
+      {!insideMastery && (
+        <h3>
+          {id.endsWith("-topics")
+            ? "Check the wider ideas"
+            : "Check your explanation"}
+        </h3>
+      )}
       {questions.map((question, index) => {
         const key = `${id}-${question.id}`;
         const selected = saved[key];

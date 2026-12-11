@@ -357,10 +357,22 @@ h4 {
 .lesson-stage {
   --lesson-plate-width: 38rem;
 }
+/* Drawn figures use the whole reading column; narrower ones sit centred. */
+.lesson-stage :is(.prose, .lesson-review) > .diagram {
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-inline: auto;
+}
+@media (max-width: 600px) {
+  /* A stacked one-column figure would otherwise blow up to twice its size. */
+  .lesson-stage .diagram:has(source) img {
+    max-inline-size: min(100%, calc(var(--stacked-width, 100vw) * 1.2));
+    margin-inline: auto;
+  }
+}
 .lesson-stage
   :is(
-    .prose > .diagram,
-    .lesson-review > .diagram,
     .lesson-figure,
     .animated-diagram,
     .diagram-steps,
@@ -416,7 +428,7 @@ h4 {
 }
 .lesson-review,
 .lesson-stage .mastery-check {
-  max-width: 680px;
+  max-width: 47rem;
 }
 .lesson-review {
   margin-block: 40px 28px;
