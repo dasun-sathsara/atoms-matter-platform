@@ -591,23 +591,23 @@ html {
   display: block;
   flex: none;
   width: auto;
-  height: 40px;
+  height: 34px;
 }
 .home-mark .logo {
-  height: 48px;
+  height: 40px;
 }
 @media (max-width: 480px) {
   .home-mark .logo {
-    height: 36px;
+    height: 32px;
   }
 }
 @media (max-width: 360px) {
   .home-mark .logo {
-    height: 32px;
+    height: 29px;
   }
 }
 @media (max-width: 360px) {
   .bar .logo {
-    height: 32px;
+    height: 29px;
   }
 }
