@@ -2,6 +2,7 @@
 
 import { units } from "@content/course.meta";
 import IconCircleCheck from "@tabler/icons-react/icons/IconCircleCheck";
+import { Logo } from "@/components/art/logo";
 import { Button } from "@/components/ui/button";
 import { SelectField } from "@/components/ui/select-field";
 import type { Lesson } from "@/lib/schemas/lesson";
@@ -24,7 +25,6 @@ const shortNames = [
   "Chemical bonds",
 ];
 
-import IconAtom from "@tabler/icons-react/icons/IconAtom";
 import IconBook2 from "@tabler/icons-react/icons/IconBook2";
 import IconChartBar from "@tabler/icons-react/icons/IconChartBar";
 import IconChevronDown from "@tabler/icons-react/icons/IconChevronDown";
@@ -51,12 +51,7 @@ import "./course-tools.css";
 export function Brand({ href = "/" }: { href?: string }) {
   return (
     <Link href={href} className="brand">
-      <span className="brand-icon">
-        <AppIcon glyph={IconAtom} size="feature" />
-      </span>
-      <span>
-        Atoms <small>&amp;</small> Matter
-      </span>
+      <Logo className="logo" />
     </Link>
   );
 }

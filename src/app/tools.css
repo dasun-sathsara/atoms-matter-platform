@@ -585,3 +585,29 @@ html {
     font-size: 25px;
   }
 }
+
+/* Logo lockup */
+.logo {
+  display: block;
+  flex: none;
+  width: auto;
+  height: 40px;
+}
+.home-mark .logo {
+  height: 48px;
+}
+@media (max-width: 480px) {
+  .home-mark .logo {
+    height: 36px;
+  }
+}
+@media (max-width: 360px) {
+  .home-mark .logo {
+    height: 32px;
+  }
+}
+@media (max-width: 360px) {
+  .bar .logo {
+    height: 32px;
+  }
+}

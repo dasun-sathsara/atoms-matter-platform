@@ -1,8 +1,8 @@
 import { units } from "@content/course.meta";
 import IconArrowRight from "@tabler/icons-react/icons/IconArrowRight";
-import IconAtom from "@tabler/icons-react/icons/IconAtom";
 import Link from "next/link";
 import { HeatScene } from "@/components/art/heat-scene";
+import { Logo } from "@/components/art/logo";
 import { UnitEmblem } from "@/components/art/parts";
 import { SaltScene } from "@/components/art/salt-scene";
 import { SaltExplorer } from "@/components/landing/labs";
@@ -20,8 +20,7 @@ export default function Home() {
       <div id="how-it-works" tabIndex={-1} className="home-hero">
         <header className="home-wrap home-nav">
           <Link href="/" className="home-mark">
-            <AppIcon glyph={IconAtom} size="feature" />
-            Atoms &amp; Matter
+            <Logo className="logo" />
           </Link>
           <nav aria-label="Page sections">
             <a href="#particle-lab">Heating</a>
