@@ -263,7 +263,7 @@ scene(
   560,
   496,
   () =>
-    `${rect(70, 448, 170, 20, c.steel, 8, 3)}${rect(104, 52, 14, 398, c.steel, 6, 3)}
+    `<g transform="translate(-36 0)">${rect(70, 448, 170, 20, c.steel, 8, 3)}${rect(104, 52, 14, 398, c.steel, 6, 3)}
 ${path("M116 190H252", { width: 13 })}${path("M116 190H252", { stroke: c.steel, width: 7 })}
 ${path("M214 96H426L336 220V292H304V220Z", { fill: c.glass, width: 4 })}
 ${path("M232 100H408L320 214Z", { fill: "#fff3d6" })}
@@ -282,7 +282,7 @@ ${path("M320 306q12 17 0 24q-12-7 0-24Z", { fill: c.water })}
 ${path("M296 350h48v30l56 74q8 14-10 14H250q-18 0-10-14l56-74Z", { fill: c.white, width: 4 })}
 ${path("M262 428H378l18 26q6 11-8 11H252q-14 0-8-11Z", { fill: c.water, width: 2.5 })}
 ${leader("M378 150H428")}${t("Sand stays", 436, 148, { anchor: "start", size: 22, weight: "x" })}${t("on the paper", 436, 174, { anchor: "start", size: 18, weight: "r" })}
-${leader("M386 440H428")}${t("Filtrate", 436, 438, { anchor: "start", size: 22, weight: "x" })}${t("salt water", 436, 464, { anchor: "start", size: 18, weight: "r" })}`,
+${leader("M386 440H428")}${t("Filtrate", 436, 438, { anchor: "start", size: 22, weight: "x" })}${t("salt water", 436, 464, { anchor: "start", size: 18, weight: "r" })}</g>`,
 );
 
 function dish(level: number, extra = "") {
