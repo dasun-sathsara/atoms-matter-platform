@@ -47,7 +47,7 @@
   align-items: center;
   gap: 10px;
   min-height: 44px;
-  font: 800 1.4rem / 1 var(--display);
+  font: 650 1.4rem / 1 var(--display);
   white-space: nowrap;
 }
 .home-nav nav {
@@ -111,7 +111,7 @@
   padding: 0 24px;
   border: 2px solid transparent;
   border-radius: 14px;
-  font: 700 1.1rem / 1 var(--display);
+  font: 600 1.1rem / 1 var(--display);
   text-decoration: none;
 }
 .cta-sun {
@@ -198,7 +198,7 @@
 }
 .heat-read output {
   display: block;
-  font: 800 clamp(3rem, 5.5vw, 4.5rem) / 1 var(--display);
+  font: 650 clamp(3rem, 5.5vw, 4.5rem) / 1 var(--display);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -209,7 +209,7 @@
   border-radius: 10px;
   background: #2b46d8;
   color: #fff;
-  font: 700 1.6rem / 1.5 var(--display);
+  font: 600 1.6rem / 1.5 var(--display);
 }
 .heat-read strong[data-phase="Liquid"] {
   background: #7a2ccf;
@@ -294,7 +294,7 @@
 .field-salt-grid h3,
 .field-notation h3 {
   margin-bottom: 12px;
-  font: 700 1.3rem / 1.2 var(--display);
+  font: 600 1.3rem / 1.2 var(--display);
 }
 .field-salt-visual {
   margin-block: 12px;
@@ -372,7 +372,7 @@
 }
 .home-units h3 {
   margin-block: 4px 12px;
-  font: 700 1.35rem / 1.2 var(--display);
+  font: 600 1.35rem / 1.2 var(--display);
 }
 .home-units h3 a {
   text-decoration: none;

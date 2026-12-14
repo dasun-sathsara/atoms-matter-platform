@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Preferences, SkipLink } from "@/components/shell/preferences";
 import "@fontsource/noto-sans-sinhala/sinhala-400.css";
 import "@fontsource/noto-sans-tamil/tamil-400.css";
-import { bricolage, geistMono, geistSans } from "./fonts";
+import { atkinson, atkinsonMono, gabarito } from "./fonts";
 import "./globals.css";
 import "./reading.css";
 import "./controls.css";
@@ -22,9 +22,9 @@ export default function RootLayout({
       lang="en"
       data-type="software"
       className={[
-        geistSans.variable,
-        bricolage.variable,
-        geistMono.variable,
+        atkinson.variable,
+        gabarito.variable,
+        atkinsonMono.variable,
       ].join(" ")}
     >
       <body>

@@ -186,6 +186,16 @@ export function Workspace({
       window.removeEventListener("hashchange", focusAnchor);
     };
   }, [current, lesson.checkpointIds, ready]);
+  const stepper = useRef<HTMLElement>(null);
+  useEffect(() => {
+    // On phones the stage strip scrolls sideways; keep the current stage in view.
+    const nav = stepper.current;
+    const step = nav?.children[current] as HTMLElement | undefined;
+    if (!nav || !step || nav.scrollWidth <= nav.clientWidth) return;
+    nav.scrollTo({
+      left: step.offsetLeft - (nav.clientWidth - step.offsetWidth) / 2,
+    });
+  }, [current]);
   function go(index: number) {
     const url = new URL(window.location.href);
     url.searchParams.set("stage", stages[index]);
@@ -238,7 +248,11 @@ export function Workspace({
         data-unit={lesson.week}
       >
         <aside className="lesson-rail">
-          <nav className="stage-stepper" aria-label="Lesson stages">
+          <nav
+            className="stage-stepper"
+            aria-label="Lesson stages"
+            ref={stepper}
+          >
             {stages.map((stage, i) => (
               <Button
                 variant="bare"

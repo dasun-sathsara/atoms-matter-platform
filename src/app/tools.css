@@ -25,7 +25,7 @@ html {
 .bar .brand,
 .bar .brand small {
   color: #fff;
-  font: 800 1.2rem / 1 var(--display);
+  font: 650 1.2rem / 1 var(--display);
 }
 .bar .brand-icon {
   width: 34px;
@@ -74,7 +74,7 @@ html {
   border-radius: 50%;
   background: var(--unit);
   color: #fff;
-  font: 800 1rem / 1 var(--display);
+  font: 650 1rem / 1 var(--display);
   text-decoration: none;
 }
 .bar-units a[aria-current] {
@@ -211,7 +211,7 @@ html {
   border-radius: 10px;
   background: var(--unit);
   color: #fff;
-  font: 800 1.6rem / 1 var(--display);
+  font: 650 1.6rem / 1 var(--display);
 }
 .element-card .icon-button {
   width: 44px;
@@ -269,7 +269,7 @@ html {
   border-radius: 50%;
   background: var(--unit);
   color: #fff;
-  font: 800 0.95rem / 1 var(--display);
+  font: 650 0.95rem / 1 var(--display);
 }
 .talk-question {
   padding: 28px;
@@ -360,7 +360,7 @@ html {
   border-radius: 14px;
   background: #16143d;
   color: #fff;
-  font: 700 1.1rem / 1.3 var(--display);
+  font: 600 1.1rem / 1.3 var(--display);
 }
 .app-page .journal-grid {
   display: grid;
@@ -424,7 +424,7 @@ html {
 .mastery-score {
   display: block;
   margin-block: 6px;
-  font: 800 clamp(2rem, 4vw, 3rem) / 1.05 var(--display);
+  font: 650 clamp(2rem, 4vw, 3rem) / 1.05 var(--display);
 }
 .flask {
   width: 170px;
@@ -616,4 +616,129 @@ html {
 
 .app-page .rubric h2 {
   margin-top: 0;
+}
+
+/* Phone layout: one compact top row, tabs at the bottom, one-line stage strip. */
+@media (max-width: 640px) {
+  .bar-inner {
+    flex-wrap: nowrap;
+    gap: 10px;
+    width: calc(100% - 24px);
+    padding-block: 8px;
+  }
+  .bar-inner > .brand {
+    flex: 1;
+    min-width: 0;
+  }
+  .bar .logo {
+    height: 28px;
+  }
+  .bar-units {
+    order: 0;
+    flex-basis: auto;
+  }
+  .bar-units ul {
+    gap: 6px;
+  }
+  .bar-units a {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+  }
+  .bar-units a[aria-current] {
+    box-shadow: 0 0 0 2px #ffc933;
+  }
+  .bar .profile-button {
+    min-height: 40px;
+    padding: 4px;
+  }
+  .bar .profile-button > svg {
+    display: none;
+  }
+  .bar-links {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 12;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    border-top: 1px solid #ffffff1f;
+    background: #16143d;
+  }
+  .bar-links a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    min-height: 50px;
+    padding: 4px 0;
+    border: 0;
+    border-radius: 10px;
+    font-size: 0.72rem;
+  }
+  .bar-links a[aria-current] {
+    background: #ffffff17;
+    color: #ffc933;
+  }
+  body:has(.bar-links) {
+    padding-bottom: calc(66px + env(safe-area-inset-bottom));
+  }
+
+  .lesson-layout {
+    width: calc(100% - 24px);
+    gap: 14px;
+    padding-block: 14px 40px;
+  }
+  .lesson-rail {
+    padding-bottom: 12px;
+  }
+  .lesson-rail .review-link {
+    margin: 10px 0 0;
+  }
+  .lesson-breadcrumb {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .lesson-coordinate {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+  .lesson-coordinate .lesson-duration {
+    display: none;
+  }
+  .lesson-breadcrumb .lesson-tools-trigger {
+    flex: none;
+    padding-inline: 8px;
+  }
+  .lesson-layout .lesson-header {
+    padding: 20px;
+    border-radius: 16px;
+  }
+  .lesson-layout .lesson-header h1 {
+    font-size: 1.7rem;
+  }
+  .lesson-scene {
+    margin-block: 12px 4px;
+  }
+}
+@media (max-width: 360px) {
+  .bar-inner {
+    gap: 8px;
+    width: calc(100% - 20px);
+    padding-inline: 0;
+  }
+  .bar .logo {
+    height: 23px;
+  }
+  .bar-units ul {
+    gap: 5px;
+  }
+  .bar-units a {
+    width: 28px;
+    height: 28px;
+  }
+  .bar-links a {
+    font-size: 0.64rem;
+  }
 }

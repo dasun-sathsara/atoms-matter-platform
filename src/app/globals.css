@@ -16,12 +16,11 @@
   --state-warning: #b45309;
   --state-error: #b91c1c;
   --display:
-    var(--font-geist-serif), "Noto Sans Sinhala", "Noto Sans Tamil", Georgia,
-    serif;
+    var(--font-display), "Noto Sans Sinhala", "Noto Sans Tamil", Georgia, serif;
   --body:
-    var(--font-geist-sans), "Noto Sans Sinhala", "Noto Sans Tamil", system-ui,
+    var(--font-body), "Noto Sans Sinhala", "Noto Sans Tamil", system-ui,
     sans-serif;
-  --mono: var(--font-geist-mono), monospace;
+  --mono: var(--font-mono), monospace;
   --line: 1px solid var(--border-default);
   --round: 4px;
   color-scheme: light;
@@ -226,7 +225,7 @@ canvas {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  font: 750 1.07rem / 1 var(--display);
+  font: 650 1.07rem / 1 var(--display);
   letter-spacing: -0.04em;
   color: var(--ink-primary);
   white-space: nowrap;
@@ -456,7 +455,7 @@ canvas {
 .lab-view-label strong {
   display: block;
   margin-top: 4px;
-  font: 700 1.3rem / 1.1 var(--display);
+  font: 600 1.3rem / 1.1 var(--display);
 }
 .lab-scale {
   right: 13px;

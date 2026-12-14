@@ -1,26 +1,24 @@
-import { Bricolage_Grotesque } from "next/font/google";
-import localFont from "next/font/local";
+import {
+  Atkinson_Hyperlegible_Mono,
+  Atkinson_Hyperlegible_Next,
+  Gabarito,
+} from "next/font/google";
 
-export const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-bricolage",
+export const gabarito = Gabarito({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-display",
   display: "swap",
 });
 
-export const geistSans = localFont({
-  src: "../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
-  variable: "--font-geist-sans",
-  weight: "100 800",
+export const atkinson = Atkinson_Hyperlegible_Next({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-body",
   display: "swap",
-  preload: false,
-  adjustFontFallback: false,
 });
 
-export const geistMono = localFont({
-  src: "../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2",
-  variable: "--font-geist-mono",
-  weight: "100 900",
+export const atkinsonMono = Atkinson_Hyperlegible_Mono({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-mono",
   display: "swap",
   preload: false,
-  adjustFontFallback: false,
 });
